@@ -532,7 +532,7 @@ public class QuizService(
                     .Append("[")
                     .Append(previousAnswerResult.QuestionDto.Transcription!)
                     .Append("] ")
-                    .Append(previousAnswerResult.QuestionDto.PartOfSpeech)
+                    .Append(PartOfSpeechLabel.Get(previousAnswerResult.QuestionDto.PartOfSpeech))
                     .Append(" · ")
                     .AppendRow(previousAnswerResult.QuestionDto.CefrLevel);
             }
@@ -556,7 +556,7 @@ public class QuizService(
             .AppendRow($"{QuizMode.Question} {stats.AnsweredQuestions + 1}/{stats.TotalQuestions}")
             .AppendRow()
             .AppendRow($"<b>{data.Word}</b>")
-            .Append(data.PartOfSpeech);
+            .Append(PartOfSpeechLabel.Get(data.PartOfSpeech));
         
         if (!string.IsNullOrEmpty(data.CefrLevel))
             tmb.Append($" · {data.CefrLevel}");
