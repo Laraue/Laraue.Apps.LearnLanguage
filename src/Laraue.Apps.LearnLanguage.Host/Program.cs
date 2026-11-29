@@ -6,6 +6,7 @@ using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Core.DataAccess.Linq2DB.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Metrics;
 using Laraue.Apps.LearnLanguage.AppServices.Services;
+using Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Reminders;
 using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Telemetry;
@@ -29,6 +30,7 @@ builder.Services.AddHostedService<DictionarySyncService>();
 builder.Services.AddHostedService<ReminderService>();
 builder.Services.AddBackgroundJob<SeasonJob, EmptyJobData>(SeasonJob.Name);
 builder.Services.AddHostedService<AchievementCheckService>();
+builder.Services.AddHostedService<BotProfileService>();
 builder.Logging.ClearProviders().AddJsonConsole();
 
 builder.Services

@@ -10,6 +10,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Services;
 using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
+using Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Reminders;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
@@ -134,6 +135,8 @@ public static class WebApplicationBuilderExtensions
                 .AddScoped<ITrophyNotifier, TrophyNotifier>()
                 .AddSingleton<IBotUsernameProvider, BotUsernameProvider>()
                 .Configure<RemindersOptions>(builder.Configuration.GetSection("Reminders"))
+                .AddScoped<BotProfileUpdater>()
+                .Configure<BotProfileOptions>(builder.Configuration.GetSection("BotProfile"))
                 .AddScoped<IUserRepository, UserRepository>()
 
                 .AddScoped<ISelectLanguageService, SelectLanguageService>()
