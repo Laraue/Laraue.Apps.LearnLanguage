@@ -1,6 +1,14 @@
+using Laraue.Apps.Identity.Internal.Contracts;
+using Laraue.Apps.LearnLanguage.AppServices.Identity;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
 using Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
+using Laraue.Apps.LearnLanguage.DataAccess;
+using Laraue.Apps.LearnLanguage.Host;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Telegram.Bot;
 using Telegram.Bot.Args;
@@ -13,105 +21,177 @@ using Xunit;
 namespace Laraue.Apps.LearnEnglish.IntegrationTests;
 
 /// <summary>
-/// The bot's name and descriptions are set from code when the host starts.
+/// The bot's name and descriptions are set from code when the host starts, and what was set is kept in the
+/// database, so a restart with nothing changed makes no Telegram calls.
 /// </summary>
-public class BotProfileTests
+[Collection("IntegrationTest")]
+public class BotProfileTests : IAsyncLifetime
 {
-    [Fact]
-    public async Task SetsEveryTextThatDiffers()
+    private static readonly int FieldsCount = BotProfileTexts.All.Count * 3;
+
+    private readonly FakeBotClient _bot = new();
+    private readonly BotProfileOptions _options = new() { MaxRetryAfter = TimeSpan.FromSeconds(5) };
+    private ServiceProvider _provider = null!;
+
+    public async Task InitializeAsync()
     {
-        var bot = new FakeBotClient();
+        var builder = WebApplication.CreateBuilder();
+        builder.Configuration.AddJsonFile("appsettings.json");
+        builder
+            .AddTelegramOptions("Telegram")
+            .AddIdentityServices()
+            .AddApplicationServices()
+            .AddDatabaseServices("Postgre");
+        builder.Services
+            .Replace(ServiceDescriptor.Singleton<UserIdentityService.UserIdentityServiceClient, FakeUserIdentityServiceClient>())
+            .Replace(ServiceDescriptor.Singleton<ITelegramBotClient>(_bot))
+            .Replace(ServiceDescriptor.Singleton(Microsoft.Extensions.Options.Options.Create(_options)));
+        _provider = builder.Services.BuildServiceProvider();
 
-        await new BotProfileUpdater(bot).ApplyAsync();
+        using var scope = _provider.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+        await db.Database.MigrateAsync();
+        await scope.ServiceProvider.GetRequiredService<DictionarySync>().SyncAsync();
+        await db.BotProfileStates.ExecuteDeleteAsync();
+    }
 
-        foreach (var texts in BotProfileTexts.All)
+    public async Task DisposeAsync()
+    {
+        using (var scope = _provider.CreateScope())
         {
-            Assert.Equal(texts.Name, bot.Names[texts.LanguageCode]);
-            Assert.Equal(texts.ShortDescription, bot.ShortDescriptions[texts.LanguageCode]);
-            Assert.Equal(texts.Description, bot.Descriptions[texts.LanguageCode]);
+            await scope.ServiceProvider.GetRequiredService<DatabaseContext>().BotProfileStates.ExecuteDeleteAsync();
         }
 
-        Assert.Equal(BotProfileTexts.All.Count * 3, bot.SetRequests);
+        await _provider.DisposeAsync();
     }
 
     [Fact]
-    public async Task SetsNothingWhenTheTextsAreAlreadyThere()
+    public async Task SetsEveryTextOnTheFirstStartAndKeepsIt()
     {
-        var bot = new FakeBotClient();
-        await new BotProfileUpdater(bot).ApplyAsync();
-        var setAfterFirstRun = bot.SetRequests;
+        await ApplyAsync();
 
-        await new BotProfileUpdater(bot).ApplyAsync();
+        Assert.Equal(FieldsCount, _bot.Requests);
+        foreach (var texts in BotProfileTexts.All)
+        {
+            Assert.Equal(texts.Name, _bot.Names[texts.LanguageCode]);
+            Assert.Equal(texts.ShortDescription, _bot.ShortDescriptions[texts.LanguageCode]);
+            Assert.Equal(texts.Description, _bot.Descriptions[texts.LanguageCode]);
+        }
 
-        Assert.Equal(setAfterFirstRun, bot.SetRequests);
+        var states = GetFromDb(db => db.BotProfileStates.ToArray());
+        Assert.Equal(BotProfileTexts.All.Count, states.Length);
+        Assert.All(states, state => Assert.Equal(
+            BotProfileTexts.All.Single(t => t.LanguageCode == state.LanguageCode),
+            new BotProfileTexts(state.LanguageCode, state.Name!, state.ShortDescription!, state.Description!)));
     }
 
     [Fact]
-    public async Task SetsOnlyTheTextThatChanged()
+    public async Task MakesNoCallsWhenNothingChanged()
     {
-        var bot = new FakeBotClient();
-        await new BotProfileUpdater(bot).ApplyAsync();
-        bot.Names["ru"] = "Local testing bot";
-        var setBefore = bot.SetRequests;
+        await ApplyAsync();
+        _bot.Requests = 0;
 
-        await new BotProfileUpdater(bot).ApplyAsync();
+        await ApplyAsync();
 
-        Assert.Equal(setBefore + 1, bot.SetRequests);
-        Assert.Equal(BotProfileTexts.All.Single(t => t.LanguageCode == "ru").Name, bot.Names["ru"]);
+        Assert.Equal(0, _bot.Requests);
+    }
+
+    [Fact]
+    public async Task SetsOnlyTheFieldThatChanged()
+    {
+        await ApplyAsync();
+        _bot.Requests = 0;
+        var edited = BotProfileTexts.All
+            .Select(t => t.LanguageCode == "ru" ? t with { Name = "Новое имя — Vocabulary Bot" } : t)
+            .ToArray();
+
+        await ApplyAsync(edited);
+
+        Assert.Equal(1, _bot.Requests);
+        Assert.Equal("Новое имя — Vocabulary Bot", _bot.Names["ru"]);
+    }
+
+    [Fact]
+    public async Task WaitsForAShortRetryAfter()
+    {
+        _bot.RetryAfterOnRequest = (2, 1);
+
+        await ApplyAsync();
+
+        Assert.Equal(FieldsCount + 1, _bot.Requests);
+        Assert.Equal(BotProfileTexts.All.Count, GetFromDb(db => db.BotProfileStates.Count()));
+    }
+
+    [Fact]
+    public async Task StopsOnALongRetryAfterAndGoesOnFromThereNextStart()
+    {
+        _bot.RetryAfterOnRequest = (2, 3600);
+
+        await Assert.ThrowsAsync<ApiRequestException>(() => ApplyAsync());
+        // The first field was accepted and kept.
+        Assert.Equal(BotProfileTexts.All[0].Name, GetFromDb(db => db.BotProfileStates.Single()).Name);
+
+        _bot.RetryAfterOnRequest = null;
+        _bot.Requests = 0;
+        await ApplyAsync();
+
+        Assert.Equal(FieldsCount - 1, _bot.Requests);
     }
 
     [Fact]
     public async Task LeavesTheBotAloneWhenApplyIsOff()
     {
-        var bot = new FakeBotClient();
+        _options.Apply = false;
 
-        await RunServiceAsync(bot, new BotProfileOptions { Apply = false });
+        await RunServiceAsync();
 
-        Assert.Equal(0, bot.Requests);
+        Assert.Equal(0, _bot.Requests);
     }
 
     [Fact]
-    public async Task AppliesTheTextsWhenApplyIsOn()
+    public async Task KeepsTheBotRunningWhenTelegramRefuses()
     {
-        var bot = new FakeBotClient();
+        _options.Apply = true;
+        _bot.RetryAfterOnRequest = (1, 3600);
 
-        await RunServiceAsync(bot, new BotProfileOptions { Apply = true });
+        // The service logs the refusal and finishes instead of throwing.
+        await RunServiceAsync();
 
-        Assert.Equal(BotProfileTexts.All.Count * 3, bot.SetRequests);
+        Assert.Equal(1, _bot.Requests);
     }
 
     [Fact]
-    public async Task KeepsTheHostRunningWhenTelegramRefuses()
+    public void HasTextsForEveryTranslationLanguage()
     {
-        var bot = new FakeBotClient { Refuse = true };
+        var languages = GetFromDb(db => db.Languages.Select(l => l.Name).Where(n => n != "en").ToArray());
 
-        // A rate limit must not stop the bot: the service logs it and finishes.
-        await RunServiceAsync(bot, new BotProfileOptions { Apply = true });
-
-        Assert.True(bot.Requests > 0);
+        Assert.Equal(
+            languages.Append(string.Empty).Order(),
+            BotProfileTexts.All.Select(t => t.LanguageCode).Order());
     }
 
     [Fact]
     public void FitsTelegramLimits()
     {
-        foreach (var texts in BotProfileTexts.All)
+        Assert.All(BotProfileTexts.All, texts =>
         {
             Assert.InRange(texts.Name.Length, 1, 64);
             Assert.InRange(texts.ShortDescription.Length, 1, 120);
             Assert.InRange(texts.Description.Length, 1, 512);
-        }
+        });
     }
 
-    private static async Task RunServiceAsync(FakeBotClient bot, BotProfileOptions options)
+    private async Task ApplyAsync(IReadOnlyList<BotProfileTexts>? texts = null)
     {
-        await using var provider = new ServiceCollection()
-            .AddSingleton<ITelegramBotClient>(bot)
-            .AddScoped<BotProfileUpdater>()
-            .BuildServiceProvider();
+        await using var scope = _provider.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<BotProfileUpdater>().ApplyAsync(texts ?? BotProfileTexts.All);
+    }
 
+    private async Task RunServiceAsync()
+    {
         var service = new BotProfileService(
-            provider.GetRequiredService<IServiceScopeFactory>(),
-            Microsoft.Extensions.Options.Options.Create(options),
+            _provider.GetRequiredService<IServiceScopeFactory>(),
+            Microsoft.Extensions.Options.Options.Create(_options),
             NullLogger<BotProfileService>.Instance);
 
         await service.StartAsync(CancellationToken.None);
@@ -119,8 +199,15 @@ public class BotProfileTests
         await service.StopAsync(CancellationToken.None);
     }
 
+    private T GetFromDb<T>(Func<DatabaseContext, T> query)
+    {
+        using var scope = _provider.CreateScope();
+        return query(scope.ServiceProvider.GetRequiredService<DatabaseContext>());
+    }
+
     /// <summary>
-    /// Keeps the texts per language like Telegram does; with <see cref="Refuse"/> answers 429 to everything.
+    /// Keeps the texts per language like Telegram does. <see cref="RetryAfterOnRequest"/> answers 429 with that
+    /// many seconds to the request with that number (from 1), once.
     /// </summary>
     private sealed class FakeBotClient : ITelegramBotClient
     {
@@ -128,23 +215,23 @@ public class BotProfileTests
         public Dictionary<string, string> ShortDescriptions { get; } = [];
         public Dictionary<string, string> Descriptions { get; } = [];
 
-        public bool Refuse { get; init; }
-        public int Requests { get; private set; }
-        public int SetRequests { get; private set; }
+        public (int Request, int Seconds)? RetryAfterOnRequest { get; set; }
+        public int Requests { get; set; }
 
         public Task<TResponse> SendRequest<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default)
         {
             Requests++;
-            if (Refuse)
+            if (RetryAfterOnRequest is { } refuse && refuse.Request == Requests)
             {
-                throw new ApiRequestException("Too Many Requests: retry after 60", 429);
+                RetryAfterOnRequest = refuse.Seconds > 60 ? refuse : null;
+                throw new ApiRequestException(
+                    $"Too Many Requests: retry after {refuse.Seconds}",
+                    429,
+                    new ResponseParameters { RetryAfter = refuse.Seconds });
             }
 
             object response = request switch
             {
-                GetMyNameRequest r => new BotName { Name = Names.GetValueOrDefault(r.LanguageCode ?? string.Empty, string.Empty) },
-                GetMyShortDescriptionRequest r => new BotShortDescription { ShortDescription = ShortDescriptions.GetValueOrDefault(r.LanguageCode ?? string.Empty, string.Empty) },
-                GetMyDescriptionRequest r => new BotDescription { Description = Descriptions.GetValueOrDefault(r.LanguageCode ?? string.Empty, string.Empty) },
                 SetMyNameRequest r => Set(Names, r.LanguageCode, r.Name),
                 SetMyShortDescriptionRequest r => Set(ShortDescriptions, r.LanguageCode, r.ShortDescription),
                 SetMyDescriptionRequest r => Set(Descriptions, r.LanguageCode, r.Description),
@@ -154,9 +241,8 @@ public class BotProfileTests
             return Task.FromResult((TResponse)response);
         }
 
-        private bool Set(Dictionary<string, string> texts, string? languageCode, string? text)
+        private static bool Set(Dictionary<string, string> texts, string? languageCode, string? text)
         {
-            SetRequests++;
             texts[languageCode ?? string.Empty] = text ?? string.Empty;
             return true;
         }

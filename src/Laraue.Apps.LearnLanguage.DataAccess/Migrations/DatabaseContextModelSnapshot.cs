@@ -23,6 +23,38 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "uuid-ossp");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.BotProfileState", b =>
+                {
+                    b.Property<string>("LanguageCode")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("language_code");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("ShortDescription")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("short_description");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("LanguageCode")
+                        .HasName("pk_bot_profile_states");
+
+                    b.ToTable("bot_profile_states", (string)null);
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.CefrLevel", b =>
                 {
                     b.Property<long>("Id")
