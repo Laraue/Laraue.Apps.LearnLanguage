@@ -47,6 +47,8 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
     public DbSet<Reminder> Reminders { get; init; }
 
+    public DbSet<BotProfileState> BotProfileStates { get; init; }
+
     public DbSet<UserAchievement> UserAchievements { get; init; }
 
     public DbSet<Season> Seasons { get; init; }
