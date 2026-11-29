@@ -1,0 +1,62 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="CurrentLanguage" xml:space="preserve">
+        <value>🌐 Interfeys tili: {0}</value>
+    </data>
+    <data name="CurrentLearnLanguage" xml:space="preserve">
+        <value>📚 Til juftligi: {0}</value>
+    </data>
+    <data name="Edit" xml:space="preserve">
+        <value>O‘zgartirish:</value>
+    </data>
+    <data name="UpdateTitle" xml:space="preserve">
+        <value>Sozlamalarni o‘zgartirish</value>
+    </data>
+    <data name="SelectLanguage" xml:space="preserve">
+        <value>Interfeys tilini tanlang</value>
+    </data>
+    <data name="SelectLearnLanguage" xml:space="preserve">
+        <value>O‘rganish uchun asosiy til juftligini tanlang. Juftlik tanlangan bo‘lsa, u barcha rejimlarda avtomatik ishlatiladi. Aks holda har bir rejim juftlikni tanlashni so‘raydi.</value>
+    </data>
+    <data name="NotSet" xml:space="preserve">
+        <value>Tanlanmagan</value>
+    </data>
+    <data name="Reminders" xml:space="preserve">
+        <value>🔔 Kunlik eslatma: {0}</value>
+    </data>
+    <data name="RemindersOn" xml:space="preserve">
+        <value>yoqilgan, taxminan {0} UTC</value>
+    </data>
+    <data name="RemindersOff" xml:space="preserve">
+        <value>o‘chirilgan</value>
+    </data>
+    <data name="LeaderboardName" xml:space="preserve">
+        <value>🏆 Reytingdagi ism: {0}</value>
+    </data>
+    <data name="LeaderboardNameHidden" xml:space="preserve">
+        <value>yashirin</value>
+    </data>
+    <data name="SelectLeaderboardName" xml:space="preserve">
+        <value>Reytingda boshqalar sizni qanday ko‘rsin?</value>
+    </data>
+    <data name="AchievementMessages" xml:space="preserve">
+        <value>🏅 Yutuq xabarlari: {0}</value>
+    </data>
+    <data name="AchievementMessagesOn" xml:space="preserve">
+        <value>yoqilgan</value>
+    </data>
+    <data name="AchievementMessagesOff" xml:space="preserve">
+        <value>o‘chirilgan</value>
+    </data>
+</root>

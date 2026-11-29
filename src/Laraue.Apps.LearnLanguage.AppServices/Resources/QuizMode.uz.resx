@@ -1,0 +1,122 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ButtonName" xml:space="preserve">
+        <value>🎯 Yangi test</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Berilgan so‘z uchun to‘g‘ri tarjimani tanlash kerak bo‘lgan o‘yin</value>
+    </data>
+    <data name="StartButtonName" xml:space="preserve">
+        <value>🎯 Testni boshlash</value>
+    </data>
+    <data name="QuizAnswer_Correct" xml:space="preserve">
+        <value>✅</value>
+    </data>
+    <data name="QuizAnswer_Incorrect" xml:space="preserve">
+        <value>❌</value>
+    </data>
+    <data name="QuizAnswer_Skipped" xml:space="preserve">
+        <value>⏭</value>
+    </data>
+    <data name="Learned" xml:space="preserve">
+        <value>🔷 O‘rganildi</value>
+    </data>
+    <data name="CorrectAnswers" xml:space="preserve">
+        <value>✅ To‘g‘ri</value>
+    </data>
+    <data name="IncorrectAnswers" xml:space="preserve">
+        <value>❌ Noto‘g‘ri</value>
+    </data>
+    <data name="SkippedAnswers" xml:space="preserve">
+        <value>⏭ O‘tkazib yuborildi</value>
+    </data>
+    <data name="QuizFinishedTitle" xml:space="preserve">
+        <value>Test natijalari</value>
+    </data>
+    <data name="Perfect" xml:space="preserve">
+        <value>* Mukammal raund! Barcha javoblar to‘g‘ri!</value>
+    </data>
+    <data name="ThisSession" xml:space="preserve">
+        <value>Bu safar</value>
+    </data>
+    <data name="OverallProgress" xml:space="preserve">
+        <value>Umumiy natija</value>
+    </data>
+    <data name="TotalStat" xml:space="preserve">
+        <value>Umumiy statistika</value>
+    </data>
+    <data name="TranslateWord" xml:space="preserve">
+        <value>Tarjimasini tanlang:</value>
+    </data>
+    <data name="SkipButtonName" xml:space="preserve">
+        <value>⏭ O‘tkazib yuborish</value>
+    </data>
+    <data name="Question" xml:space="preserve">
+        <value>Savol</value>
+    </data>
+    <data name="FinishQuiz" xml:space="preserve">
+        <value>❌ Testni tugatish</value>
+    </data>
+    <data name="WinStreak" xml:space="preserve">
+        <value>Ketma-ket to‘g‘ri javoblar</value>
+    </data>
+    <data name="Meanings" xml:space="preserve">
+        <value>ma’no</value>
+    </data>
+    <data name="QuizReady" xml:space="preserve">
+        <value>🎯 Test tayyor</value>
+    </data>
+    <data name="CefrLevelWithIcon" xml:space="preserve">
+        <value>🎓 CEFR darajalari</value>
+    </data>
+    <data name="LanguagePair" xml:space="preserve">
+        <value>Til</value>
+    </data>
+    <data name="Topics" xml:space="preserve">
+        <value>Mavzular</value>
+    </data>
+    <data name="CefrLevel" xml:space="preserve">
+        <value>CEFR darajalari</value>
+    </data>
+    <data name="QuestionsWillBeAsked" xml:space="preserve">
+        <value>Savollar</value>
+    </data>
+    <data name="TotalQuestionsByCriteria" xml:space="preserve">
+        <value>Shu sozlamalar bo‘yicha natijangiz</value>
+    </data>
+    <data name="QuestionOptionsCount" xml:space="preserve">
+        <value>Javob variantlari soni</value>
+    </data>
+    <data name="StatsForTheCurrentCriteria" xml:space="preserve">
+        <value>Tanlangan mezonlar bo‘yicha statistika</value>
+    </data>
+    <data name="TopicsWithIcon" xml:space="preserve">
+        <value>🏷 Mavzular</value>
+    </data>
+    <data name="ChangeLanguagePair" xml:space="preserve">
+        <value>Til juftligini o‘zgartirish</value>
+    </data>
+    <data name="Selected" xml:space="preserve">
+        <value>Tanlangan: {0}</value>
+    </data>
+    <data name="AndMore" xml:space="preserve">
+        <value>va yana {0} ta</value>
+    </data>
+    <data name="All" xml:space="preserve">
+        <value>Hammasi</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 +{0} ta so‘z o‘rganilmoqda (o‘rganish uchun ketma-ket 3 ta to‘g‘ri javob)</value>
+    </data>
+</root>

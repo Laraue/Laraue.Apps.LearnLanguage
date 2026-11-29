@@ -1,0 +1,65 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="IndefiniteArticle" xml:space="preserve">
+        <value>أداة نكرة</value>
+    </data>
+    <data name="Verb" xml:space="preserve">
+        <value>فعل</value>
+    </data>
+    <data name="Noun" xml:space="preserve">
+        <value>اسم</value>
+    </data>
+    <data name="Adjective" xml:space="preserve">
+        <value>صفة</value>
+    </data>
+    <data name="Adverb" xml:space="preserve">
+        <value>ظرف</value>
+    </data>
+    <data name="Preposition" xml:space="preserve">
+        <value>حرف جر</value>
+    </data>
+    <data name="Conjunction" xml:space="preserve">
+        <value>حرف عطف</value>
+    </data>
+    <data name="Exclamation" xml:space="preserve">
+        <value>تعجّب</value>
+    </data>
+    <data name="Determiner" xml:space="preserve">
+        <value>محدِّد</value>
+    </data>
+    <data name="Pronoun" xml:space="preserve">
+        <value>ضمير</value>
+    </data>
+    <data name="AuxiliaryVerb" xml:space="preserve">
+        <value>فعل مساعد</value>
+    </data>
+    <data name="Number" xml:space="preserve">
+        <value>عدد</value>
+    </data>
+    <data name="ModalVerb" xml:space="preserve">
+        <value>فعل ناقص</value>
+    </data>
+    <data name="OrdinalNumber" xml:space="preserve">
+        <value>عدد ترتيبي</value>
+    </data>
+    <data name="LinkingVerb" xml:space="preserve">
+        <value>فعل ربط</value>
+    </data>
+    <data name="DefiniteArticle" xml:space="preserve">
+        <value>أداة تعريف</value>
+    </data>
+    <data name="InfinitiveMarker" xml:space="preserve">
+        <value>أداة المصدر</value>
+    </data>
+</root>
