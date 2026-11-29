@@ -123,6 +123,13 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                 "source is where the user came from (the /start link's source label), none without one.");
 
         meter.CreateObservableGauge(
+            "learnlanguage.new_user_funnel_by_language",
+            () => Measurements(_snapshot.FunnelByLanguage),
+            description: "The same funnel as new_user_funnel, by the language of the user's Telegram app instead of " +
+                "the source: telegram_language is the language part of the IETF tag, unknown without one, other " +
+                "outside the 10 languages with the most sign-ups in the widest window (MIN-64).");
+
+        meter.CreateObservableGauge(
             "learnlanguage.reminder_subscribers",
             () => new Measurement<long>(_snapshot.ReminderSubscribers),
             description: "Users with the daily reminder on who haven't blocked the bot.");
@@ -253,7 +260,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                 .LongCountAsync(x => x.LearnedAt >= since, cancellationToken);
         }
 
-        var funnel = await GetFunnelAsync(context, now, cancellationToken);
+        var (funnel, funnelByLanguage) = await GetFunnelAsync(context, now, cancellationToken);
 
         var reminderSubscribers = await context.Users
             .LongCountAsync(u => u.ReminderTime != null && u.BotBlockedAt == null, cancellationToken);
@@ -303,6 +310,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             wordsLearned,
             wordsLearnedInWindow,
             funnel,
+            funnelByLanguage,
             reminderSubscribers,
             reminders,
             languages,
@@ -328,7 +336,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             .ToArray();
     }
 
-    private static async Task<FunnelMeasurement[]> GetFunnelAsync(
+    private static async Task<(FunnelMeasurement[] BySource, LabeledValue[] ByLanguage)> GetFunnelAsync(
         DatabaseContext context,
         DateTime now,
         CancellationToken cancellationToken)
@@ -342,13 +350,14 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
         // Keep the label set small and the same in every window: the sources with the most sign-ups in the
         // widest window.
         var topSources = rowsByWindow[^1].Rows
-            .OrderByDescending(x => x.SignedUp)
-            .ThenBy(x => x.Source)
+            .GroupBy(x => x.Source)
+            .OrderByDescending(g => g.Sum(x => x.SignedUp))
+            .ThenBy(g => g.Key)
             .Take(MaxFunnelSources)
-            .Select(x => x.Source)
+            .Select(g => g.Key)
             .ToHashSet();
 
-        return rowsByWindow
+        var bySource = rowsByWindow
             .SelectMany(w => w.Rows
                 .GroupBy(x => topSources.Contains(x.Source) ? x.Source : OtherSource)
                 .SelectMany(g => new[]
@@ -360,6 +369,35 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                     new FunnelMeasurement(w.Window, "returned", g.Key, g.Sum(x => x.Returned)),
                 }))
             .ToArray();
+
+        // The same rule for the languages: the ones with the most sign-ups in the widest window, the rest "other".
+        var topLanguages = rowsByWindow[^1].Rows
+            .GroupBy(x => x.Language)
+            .OrderByDescending(g => g.Sum(x => x.SignedUp))
+            .ThenBy(g => g.Key)
+            .Take(MaxTelegramLanguages)
+            .Select(g => g.Key)
+            .ToHashSet();
+
+        var byLanguage = rowsByWindow
+            .SelectMany(w => w.Rows
+                .GroupBy(x => topLanguages.Contains(x.Language) ? x.Language : OtherSource)
+                .SelectMany(g => new (string Step, long Count)[]
+                    {
+                        ("signed_up", g.Sum(x => x.SignedUp)),
+                        ("started_quiz", g.Sum(x => x.StartedQuiz)),
+                        ("answered", g.Sum(x => x.Answered)),
+                        ("finished_quiz", g.Sum(x => x.FinishedQuiz)),
+                        ("returned", g.Sum(x => x.Returned)),
+                    }
+                    .Select(step => LabeledValue.Of(
+                        step.Count,
+                        ("window", w.Window),
+                        ("step", step.Step),
+                        ("telegram_language", g.Key)))))
+            .ToArray();
+
+        return (bySource, byLanguage);
     }
 
     private static async Task<FunnelRow[]> GetFunnelRowsAsync(
@@ -372,7 +410,9 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
         var sql = $$"""
             WITH cohort AS (
                 SELECT u.id, u.created_at,
-                    COALESCE(u.sign_up_source, 'none') AS source
+                    COALESCE(u.sign_up_source, 'none') AS source,
+                    -- The language part of the IETF tag, as new_users_by_telegram_language takes it.
+                    COALESCE(NULLIF(lower(split_part(u.telegram_language_code, '-', 1)), ''), '{{UnknownLanguage}}') AS language
                 FROM users u
                 WHERE u.created_at >= @since
             ),
@@ -385,7 +425,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                 SELECT lt.user_id, lt.learned_at FROM learned_translations lt
                 WHERE lt.learned_at IS NOT NULL
             )
-            SELECT c.source,
+            SELECT c.source, c.language,
                 count(*),
                 count(*) FILTER (WHERE EXISTS (
                     SELECT 1 FROM user_quizzes q WHERE q.user_id = c.id)),
@@ -398,7 +438,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                     SELECT 1 FROM activity a
                     WHERE a.user_id = c.id AND a.at >= date_trunc('day', c.created_at) + interval '1 day'))
             FROM cohort c
-            GROUP BY c.source
+            GROUP BY c.source, c.language
             """;
 
         var connection = context.Database.GetDbConnection();
@@ -419,11 +459,12 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             {
                 rows.Add(new FunnelRow(
                     reader.GetString(0),
-                    reader.GetInt64(1),
+                    reader.GetString(1),
                     reader.GetInt64(2),
                     reader.GetInt64(3),
                     reader.GetInt64(4),
-                    reader.GetInt64(5)));
+                    reader.GetInt64(5),
+                    reader.GetInt64(6)));
             }
 
             return rows.ToArray();
@@ -557,6 +598,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
 
     private sealed record FunnelRow(
         string Source,
+        string Language,
         long SignedUp,
         long StartedQuiz,
         long Answered,
@@ -575,6 +617,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
         long WordsLearned,
         IReadOnlyDictionary<string, long> WordsLearnedInWindow,
         IReadOnlyList<FunnelMeasurement> Funnel,
+        IReadOnlyList<LabeledValue> FunnelByLanguage,
         long ReminderSubscribers,
         IReadOnlyList<ReminderMeasurement> Reminders,
         LanguageStats Languages,
@@ -588,6 +631,7 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             new Dictionary<string, long>(),
             0,
             new Dictionary<string, long>(),
+            [],
             [],
             0,
             [],

@@ -206,6 +206,81 @@ public class MetricsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task StateMetrics_CountNewUserFunnelByTelegramLanguage()
+    {
+        var today = DateTime.UtcNow.Date;
+        using (var scope = _provider.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+            var language = await db.Languages.OrderBy(x => x.Id).FirstAsync();
+            var word = await db.Words.OrderBy(x => x.Id).FirstAsync();
+
+            // Uzbek, from "ads": answered and finished a quiz.
+            var uzbek = NewUser(1, today.AddDays(-2));
+            uzbek.TelegramLanguageCode = "uz";
+            uzbek.SignUpSource = "ads";
+            // Arabic, also from "ads": started a quiz and stopped.
+            var arabic = NewUser(2, today.AddDays(-2));
+            arabic.TelegramLanguageCode = "ar-SA";
+            arabic.SignUpSource = "ads";
+            // Arabic, did nothing.
+            var arabicIdle = NewUser(3, today.AddDays(-3));
+            arabicIdle.TelegramLanguageCode = "AR";
+            // No Telegram language, signed up three weeks ago.
+            var unknown = NewUser(4, today.AddDays(-20));
+            db.Users.AddRange(uzbek, arabic, arabicIdle, unknown);
+            await db.SaveChangesAsync();
+
+            db.UserQuizzes.AddRange(
+                new UserQuiz
+                {
+                    UserId = uzbek.Id,
+                    LanguageId = language.Id,
+                    Status = UserQuizStatus.Finished,
+                    CreatedAt = uzbek.CreatedAt.AddMinutes(1),
+                    UserQuizQuestions =
+                    [
+                        new UserQuizQuestion
+                        {
+                            WordId = word.Id,
+                            Status = UserQuizQuestionStatus.Correct,
+                            AnsweredAt = uzbek.CreatedAt.AddMinutes(2),
+                        },
+                    ],
+                },
+                new UserQuiz
+                {
+                    UserId = arabic.Id,
+                    LanguageId = language.Id,
+                    Status = UserQuizStatus.Active,
+                    CreatedAt = arabic.CreatedAt.AddMinutes(1),
+                });
+            await db.SaveChangesAsync();
+        }
+
+        var measurements = await CollectStateAsync();
+        var byLanguage = measurements["learnlanguage.new_user_funnel_by_language"];
+
+        Assert.Equal(1, byLanguage["7d/signed_up/uz"]);
+        Assert.Equal(1, byLanguage["7d/answered/uz"]);
+        Assert.Equal(1, byLanguage["7d/finished_quiz/uz"]);
+
+        // ar-SA and AR are the same language.
+        Assert.Equal(2, byLanguage["7d/signed_up/ar"]);
+        Assert.Equal(1, byLanguage["7d/started_quiz/ar"]);
+        Assert.Equal(0, byLanguage["7d/answered/ar"]);
+
+        Assert.DoesNotContain("7d/signed_up/unknown", byLanguage.Keys);
+        Assert.Equal(1, byLanguage["30d/signed_up/unknown"]);
+
+        // The source funnel still adds the languages of a source up.
+        var bySource = measurements["learnlanguage.new_user_funnel"];
+        Assert.Equal(2, bySource["7d/signed_up/ads"]);
+        Assert.Equal(2, bySource["7d/started_quiz/ads"]);
+        Assert.Equal(1, bySource["7d/finished_quiz/ads"]);
+    }
+
+    [Fact]
     public async Task StateMetrics_CountRemindersAndTheirFollowUp()
     {
         var now = DateTime.UtcNow;
