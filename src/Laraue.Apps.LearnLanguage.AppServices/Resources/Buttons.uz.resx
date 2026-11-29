@@ -1,0 +1,110 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Menu" xml:space="preserve">
+        <value>Menyu</value>
+    </data>
+    <data name="RepeatQuiz" xml:space="preserve">
+        <value>🎯 Yangi test</value>
+    </data>
+    <data name="Stat" xml:space="preserve">
+        <value>📊 Mening natijalarim</value>
+    </data>
+    <data name="ReleaseNotes" xml:space="preserve">
+        <value>📋 Yangiliklar</value>
+    </data>
+    <data name="Okay" xml:space="preserve">
+        <value>Yaxshi</value>
+    </data>
+    <data name="Settings" xml:space="preserve">
+        <value>⚙️ Sozlamalar</value>
+    </data>
+    <data name="Settings_Language" xml:space="preserve">
+        <value>🌐 Interfeys tili</value>
+    </data>
+    <data name="Settings_LearnLanguage" xml:space="preserve">
+        <value>📚 Til juftligi</value>
+    </data>
+    <data name="Settings_BackButton" xml:space="preserve">
+        <value>Sozlamalar 🔙</value>
+    </data>
+    <data name="Back" xml:space="preserve">
+        <value>← Orqaga</value>
+    </data>
+    <data name="StartFirstQuiz" xml:space="preserve">
+        <value>▶️ Boshlash: {0} ta oson so‘z</value>
+    </data>
+    <data name="RemindMeDaily" xml:space="preserve">
+        <value>🔔 Har kuni shu vaqtda eslatib turish</value>
+    </data>
+    <data name="TurnOnReminders" xml:space="preserve">
+        <value>🔔 Eslatmalarni yoqish</value>
+    </data>
+    <data name="TurnOffReminders" xml:space="preserve">
+        <value>🔕 Eslatmalarni o‘chirish</value>
+    </data>
+    <data name="ContinueQuiz" xml:space="preserve">
+        <value>▶️ Davom etish</value>
+    </data>
+    <data name="ReviewMissed" xml:space="preserve">
+        <value>🎯 Xato qilingan so‘zlarni takrorlash</value>
+    </data>
+    <data name="ShareProgress" xml:space="preserve">
+        <value>📤 Natijamni ulashish</value>
+    </data>
+    <data name="Leaderboard" xml:space="preserve">
+        <value>🏆 Reyting</value>
+    </data>
+    <data name="Leaderboard_Week" xml:space="preserve">
+        <value>Shu hafta</value>
+    </data>
+    <data name="Leaderboard_Month" xml:space="preserve">
+        <value>Shu oy</value>
+    </data>
+    <data name="Settings_LeaderboardName" xml:space="preserve">
+        <value>🏆 Reytingdagi ism</value>
+    </data>
+    <data name="LeaderboardName_Hidden" xml:space="preserve">
+        <value>🙈 Yashirin</value>
+    </data>
+    <data name="Achievement_Ok" xml:space="preserve">
+        <value>👌 OK</value>
+    </data>
+    <data name="Achievement_DontNotify" xml:space="preserve">
+        <value>🔕 Xabar bermang</value>
+    </data>
+    <data name="Settings_AchievementMessagesOn" xml:space="preserve">
+        <value>🔔 Yutuq xabarlarini yoqish</value>
+    </data>
+    <data name="Settings_AchievementMessagesOff" xml:space="preserve">
+        <value>🔕 Yutuq xabarlarini o‘chirish</value>
+    </data>
+    <data name="Achievement_Share" xml:space="preserve">
+        <value>📤 Ulashish</value>
+    </data>
+    <data name="Achievements" xml:space="preserve">
+        <value>🏅 Yutuqlar</value>
+    </data>
+    <data name="Achievements_Title" xml:space="preserve">
+        <value>🎖 Unvon: {0}</value>
+    </data>
+    <data name="Achievements_ChooseTitle" xml:space="preserve">
+        <value>🎖 Unvon tanlash</value>
+    </data>
+    <data name="Achievements_NoTitle" xml:space="preserve">
+        <value>Unvonsiz</value>
+    </data>
+    <data name="Achievements_ShowLocked" xml:space="preserve">
+        <value>🔒 Yopiqlarini ko‘rsatish</value>
+    </data>
+</root>

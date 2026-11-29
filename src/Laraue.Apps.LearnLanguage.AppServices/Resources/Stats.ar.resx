@@ -1,0 +1,98 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AdminStats_Title" xml:space="preserve">
+        <value>إحصاءات المشرف لآخر 7 أيام</value>
+    </data>
+    <data name="AdminStats_TotalUsers" xml:space="preserve">
+        <value>إجمالي المستخدمين: {0}</value>
+    </data>
+    <data name="AdminStats_ActiveUsers" xml:space="preserve">
+        <value>المستخدمون النشطون: {0} يوميًا</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>📊 تقدّمي · English → {0}</value>
+    </data>
+    <data name="Streak" xml:space="preserve">
+        <value>🔥 {0} أيام متتالية</value>
+    </data>
+    <data name="Week" xml:space="preserve">
+        <value>📅 هذا الأسبوع: {0} اختبارات · {1} إجابات · {2}% صحيحة</value>
+    </data>
+    <data name="Learned" xml:space="preserve">
+        <value>🔷 تم تعلُّمها: {0}</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 قيد التعلُّم: {0}</value>
+    </data>
+    <data name="NotStarted" xml:space="preserve">
+        <value>📚 لم تبدأ بعد: {0}</value>
+    </data>
+    <data name="ByLevel" xml:space="preserve">
+        <value>حسب المستوى</value>
+    </data>
+    <data name="PerDay" xml:space="preserve">
+        <value>المتعلَّم يوميًا</value>
+    </data>
+    <data name="MostMissed" xml:space="preserve">
+        <value>الأكثر خطأً: {0}</value>
+    </data>
+    <data name="NoPractice" xml:space="preserve">
+        <value>لا توجد اختبارات بعد. ابدأ اختبارًا، وسيظهر تقدّمك هنا.</value>
+    </data>
+    <data name="ShareText" xml:space="preserve">
+        <value>تعلّمت {0} كلمة إنجليزية مع @{1}</value>
+    </data>
+    <data name="ShareTextNoWords" xml:space="preserve">
+        <value>أتعلّم الكلمات الإنجليزية مع @{0}</value>
+    </data>
+    <data name="ShareStreak" xml:space="preserve">
+        <value> · 🔥 {0} أيام متتالية</value>
+    </data>
+    <data name="ShareTextFirstWord" xml:space="preserve">
+        <value>تعلّمت أول كلمة إنجليزية مع @{0}</value>
+    </data>
+    <data name="Leaderboard_Title" xml:space="preserve">
+        <value>🏆 لوحة الصدارة · {0}</value>
+    </data>
+    <data name="Leaderboard_Week" xml:space="preserve">
+        <value>هذا الأسبوع</value>
+    </data>
+    <data name="Leaderboard_Month" xml:space="preserve">
+        <value>هذا الشهر</value>
+    </data>
+    <data name="Leaderboard_Scoring" xml:space="preserve">
+        <value>+3 للإجابة الصحيحة، −1 للإجابة الخاطئة</value>
+    </data>
+    <data name="Leaderboard_Player" xml:space="preserve">
+        <value>اللاعب</value>
+    </data>
+    <data name="Leaderboard_Points" xml:space="preserve">
+        <value>النقاط</value>
+    </data>
+    <data name="Leaderboard_Correct" xml:space="preserve">
+        <value>صحيحة</value>
+    </data>
+    <data name="Leaderboard_You" xml:space="preserve">
+        <value>(أنت)</value>
+    </data>
+    <data name="Leaderboard_FewPlayers" xml:space="preserve">
+        <value>لم يلعب أحد تقريبًا بعد. أجب عن بعض الأسئلة وتصدّر اللوحة!</value>
+    </data>
+    <data name="Leaderboard_NameHidden" xml:space="preserve">
+        <value>🙈 اسمك مخفي عن الآخرين. يمكنك إظهاره في ⚙️ الإعدادات.</value>
+    </data>
+    <data name="Achievements" xml:space="preserve">
+        <value>🏅 الإنجازات: {0} من {1}</value>
+    </data>
+</root>

@@ -1,0 +1,314 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="WordsLearned" xml:space="preserve">
+        <value>الكلمات المتعلَّمة</value>
+    </data>
+    <data name="WordsLearned_1" xml:space="preserve">
+        <value>عاشق الكتب</value>
+    </data>
+    <data name="WordsLearned_2" xml:space="preserve">
+        <value>جامع الكلمات</value>
+    </data>
+    <data name="WordsLearned_3" xml:space="preserve">
+        <value>العالِم</value>
+    </data>
+    <data name="WordsLearned_4" xml:space="preserve">
+        <value>قاموس متنقّل</value>
+    </data>
+    <data name="WordsLearned_5" xml:space="preserve">
+        <value>سيّد الكلمات</value>
+    </data>
+    <data name="QuizzesFinished" xml:space="preserve">
+        <value>الاختبارات المكتملة</value>
+    </data>
+    <data name="QuizzesFinished_1" xml:space="preserve">
+        <value>المثابرة</value>
+    </data>
+    <data name="QuizzesFinished_2" xml:space="preserve">
+        <value>إرادة حديدية</value>
+    </data>
+    <data name="QuizzesFinished_3" xml:space="preserve">
+        <value>قوة لا تتوقف</value>
+    </data>
+    <data name="DaysInARow" xml:space="preserve">
+        <value>أيام متتالية</value>
+    </data>
+    <data name="DaysInARow_1" xml:space="preserve">
+        <value>شرارة</value>
+    </data>
+    <data name="DaysInARow_2" xml:space="preserve">
+        <value>شعلة</value>
+    </data>
+    <data name="DaysInARow_3" xml:space="preserve">
+        <value>بركان</value>
+    </data>
+    <data name="WithoutMistakes" xml:space="preserve">
+        <value>بلا أخطاء</value>
+    </data>
+    <data name="WithoutMistakes_1" xml:space="preserve">
+        <value>عين ثاقبة</value>
+    </data>
+    <data name="WithoutMistakes_2" xml:space="preserve">
+        <value>القنّاص</value>
+    </data>
+    <data name="WithoutMistakes_3" xml:space="preserve">
+        <value>الكمال</value>
+    </data>
+    <data name="LanguagePairs" xml:space="preserve">
+        <value>أزواج اللغات</value>
+    </data>
+    <data name="LanguagePairs_1" xml:space="preserve">
+        <value>المستكشف</value>
+    </data>
+    <data name="LanguagePairs_2" xml:space="preserve">
+        <value>متعدد اللغات</value>
+    </data>
+    <data name="LevelsCompleted" xml:space="preserve">
+        <value>المستويات المكتملة</value>
+    </data>
+    <data name="LevelsCompleted_1" xml:space="preserve">
+        <value>A1 مبتدئ</value>
+    </data>
+    <data name="LevelsCompleted_2" xml:space="preserve">
+        <value>A2 أساسي</value>
+    </data>
+    <data name="LevelsCompleted_3" xml:space="preserve">
+        <value>B1 متوسط</value>
+    </data>
+    <data name="LevelsCompleted_4" xml:space="preserve">
+        <value>B2 فوق المتوسط</value>
+    </data>
+    <data name="LevelsCompleted_5" xml:space="preserve">
+        <value>C1 متقدم</value>
+    </data>
+    <data name="FirstQuiz_1" xml:space="preserve">
+        <value>الخطوات الأولى</value>
+    </data>
+    <data name="TenQuizzesInADay_1" xml:space="preserve">
+        <value>ماراثون</value>
+    </data>
+    <data name="TenQuizzesInADay" xml:space="preserve">
+        <value>اختبارات في يوم واحد</value>
+    </data>
+    <data name="TenQuizzesInADay_2" xml:space="preserve">
+        <value>ألترا ماراثون</value>
+    </data>
+    <data name="TenQuizzesInADay_3" xml:space="preserve">
+        <value>الرجل الحديدي</value>
+    </data>
+    <data name="FirstC1Word_1" xml:space="preserve">
+        <value>الرائد</value>
+    </data>
+    <data name="FirstC1Word" xml:space="preserve">
+        <value>كلمات C1</value>
+    </data>
+    <data name="FirstC1Word_2" xml:space="preserve">
+        <value>مكتشف الطريق</value>
+    </data>
+    <data name="FirstC1Word_3" xml:space="preserve">
+        <value>الفاتح</value>
+    </data>
+    <data name="WelcomeBack_1" xml:space="preserve">
+        <value>العودة</value>
+    </data>
+    <data name="AllWordsLearned_1" xml:space="preserve">
+        <value>أستاذ الكلمات</value>
+    </data>
+    <data name="Rarity" xml:space="preserve">
+        <value>يملكه {0}% من اللاعبين</value>
+    </data>
+    <data name="RarityUnderOnePercent" xml:space="preserve">
+        <value>يملكه أقل من 1% من اللاعبين</value>
+    </data>
+    <data name="ShareText" xml:space="preserve">
+        <value>إنجازي الجديد: {0}. {1}</value>
+    </data>
+    <data name="NobodyYet" xml:space="preserve">
+        <value>لم يحصل عليه أحد بعد</value>
+    </data>
+    <data name="ScreenTitle" xml:space="preserve">
+        <value>🏅 الإنجازات · {0} من {1}</value>
+    </data>
+    <data name="NoTitles" xml:space="preserve">
+        <value>احصل على الإنجازات لتنال الألقاب: يمكن عرض اسم كل مستوى بجانب اسمك في لوحة الصدارة.</value>
+    </data>
+    <data name="ChooseTitle" xml:space="preserve">
+        <value>اختر لقبًا يظهر بجانب اسمك في لوحة الصدارة:</value>
+    </data>
+    <data name="Trophy_Place_1" xml:space="preserve">
+        <value>🥇 المركز الأول</value>
+    </data>
+    <data name="Trophy_Place_2" xml:space="preserve">
+        <value>🥈 المركز الثاني</value>
+    </data>
+    <data name="Trophy_Place_3" xml:space="preserve">
+        <value>🥉 المركز الثالث</value>
+    </data>
+    <data name="Trophy_Week" xml:space="preserve">
+        <value>الأسبوع {0}</value>
+    </data>
+    <data name="Trophy_ShareText" xml:space="preserve">
+        <value>{0} مع @{1}</value>
+    </data>
+    <data name="Trophies" xml:space="preserve">
+        <value>🏆 الكؤوس: {0}</value>
+    </data>
+    <data name="PendingMessage" xml:space="preserve">
+        <value>⏳ إنجازات جديدة في الطريق: افتح هذا القسم مرة أخرى بعد وصول الرسالة عنها.</value>
+    </data>
+    <data name="PendingRefresh" xml:space="preserve">
+        <value>⏳ إنجازات جديدة في الطريق: افتح هذا القسم مرة أخرى بعد بضع ثوانٍ.</value>
+    </data>
+    <data name="WordsLearned_Description_1" xml:space="preserve">
+        <value>تعلُّم 100 كلمة</value>
+    </data>
+    <data name="WordsLearned_Description_2" xml:space="preserve">
+        <value>تعلُّم 500 كلمة</value>
+    </data>
+    <data name="WordsLearned_Description_3" xml:space="preserve">
+        <value>تعلُّم 1000 كلمة</value>
+    </data>
+    <data name="WordsLearned_Description_4" xml:space="preserve">
+        <value>تعلُّم 3000 كلمة</value>
+    </data>
+    <data name="WordsLearned_Description_5" xml:space="preserve">
+        <value>تعلُّم 5000 كلمة</value>
+    </data>
+    <data name="QuizzesFinished_Description_1" xml:space="preserve">
+        <value>إكمال 100 اختبار</value>
+    </data>
+    <data name="QuizzesFinished_Description_2" xml:space="preserve">
+        <value>إكمال 1000 اختبار</value>
+    </data>
+    <data name="QuizzesFinished_Description_3" xml:space="preserve">
+        <value>إكمال 10000 اختبار</value>
+    </data>
+    <data name="DaysInARow_Description_1" xml:space="preserve">
+        <value>اختبار كل يوم، 7 أيام متتالية</value>
+    </data>
+    <data name="DaysInARow_Description_2" xml:space="preserve">
+        <value>اختبار كل يوم، 30 يومًا متتاليًا</value>
+    </data>
+    <data name="DaysInARow_Description_3" xml:space="preserve">
+        <value>اختبار كل يوم، 100 يوم متتالٍ</value>
+    </data>
+    <data name="WithoutMistakes_Description_1" xml:space="preserve">
+        <value>اختبار بلا أخطاء</value>
+    </data>
+    <data name="WithoutMistakes_Description_2" xml:space="preserve">
+        <value>5 اختبارات متتالية بلا أخطاء</value>
+    </data>
+    <data name="WithoutMistakes_Description_3" xml:space="preserve">
+        <value>20 اختبارًا متتاليًا بلا أخطاء</value>
+    </data>
+    <data name="LevelsCompleted_Description_1" xml:space="preserve">
+        <value>تعلُّم كل كلمات A1</value>
+    </data>
+    <data name="LevelsCompleted_Description_2" xml:space="preserve">
+        <value>تعلُّم كل كلمات A1–A2</value>
+    </data>
+    <data name="LevelsCompleted_Description_3" xml:space="preserve">
+        <value>تعلُّم كل كلمات A1–B1</value>
+    </data>
+    <data name="LevelsCompleted_Description_4" xml:space="preserve">
+        <value>تعلُّم كل كلمات A1–B2</value>
+    </data>
+    <data name="LevelsCompleted_Description_5" xml:space="preserve">
+        <value>تعلُّم كل كلمات A1–C1</value>
+    </data>
+    <data name="FirstQuiz_Description_1" xml:space="preserve">
+        <value>إكمال أول اختبار</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_1" xml:space="preserve">
+        <value>10 اختبارات في يوم واحد</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_2" xml:space="preserve">
+        <value>25 اختبارًا في يوم واحد</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_3" xml:space="preserve">
+        <value>50 اختبارًا في يوم واحد</value>
+    </data>
+    <data name="TenQuizzesInADay_Progress" xml:space="preserve">
+        <value>{0} من {1} اختبارات اليوم</value>
+    </data>
+    <data name="FirstC1Word_Description_1" xml:space="preserve">
+        <value>تعلُّم أول كلمة من C1</value>
+    </data>
+    <data name="FirstC1Word_Description_2" xml:space="preserve">
+        <value>تعلُّم 100 كلمة من C1</value>
+    </data>
+    <data name="FirstC1Word_Description_3" xml:space="preserve">
+        <value>تعلُّم 500 كلمة من C1</value>
+    </data>
+    <data name="FirstC1Word_Progress" xml:space="preserve">
+        <value>{0} من {1} كلمات C1</value>
+    </data>
+    <data name="WelcomeBack_Description_1" xml:space="preserve">
+        <value>العودة بعد غياب أسبوع</value>
+    </data>
+    <data name="AllWordsLearned_Description_1" xml:space="preserve">
+        <value>تعلُّم كل كلمات زوج لغوي واحد</value>
+    </data>
+    <data name="NewOne" xml:space="preserve">
+        <value>🎉 إنجاز جديد</value>
+    </data>
+    <data name="NewMany" xml:space="preserve">
+        <value>🎉 إنجازات جديدة</value>
+    </data>
+    <data name="OnlyYou" xml:space="preserve">
+        <value>✨ أنت وحدك تملكه</value>
+    </data>
+    <data name="WordsLearned_Progress" xml:space="preserve">
+        <value>{0} من {1} كلمة</value>
+    </data>
+    <data name="QuizzesFinished_Progress" xml:space="preserve">
+        <value>{0} من {1} اختبار</value>
+    </data>
+    <data name="DaysInARow_Progress" xml:space="preserve">
+        <value>{0} من {1} أيام متتالية مع اختبار</value>
+    </data>
+    <data name="WithoutMistakes_Progress" xml:space="preserve">
+        <value>{0} من {1} اختبارات متتالية بلا أخطاء</value>
+    </data>
+    <data name="WithoutMistakes_Progress_1" xml:space="preserve">
+        <value>{0} من 1 اختبار بلا أخطاء</value>
+    </data>
+    <data name="LanguagePairs_Progress" xml:space="preserve">
+        <value>كلمات متعلَّمة مع ترجمات إلى {0} من {1} لغات</value>
+    </data>
+    <data name="LevelsCompleted_Progress" xml:space="preserve">
+        <value>تعلَّم كل كلمات {1}</value>
+    </data>
+    <data name="LanguagePairs_Description_1" xml:space="preserve">
+        <value>كلمات متعلَّمة مع ترجمات إلى لغتين</value>
+    </data>
+    <data name="LanguagePairs_Description_2" xml:space="preserve">
+        <value>كلمات متعلَّمة مع ترجمات إلى 5 لغات</value>
+    </data>
+    <data name="Column_Achievement" xml:space="preserve">
+        <value>الإنجاز</value>
+    </data>
+    <data name="Column_Level" xml:space="preserve">
+        <value>المستوى</value>
+    </data>
+    <data name="Column_Next" xml:space="preserve">
+        <value>التالي</value>
+    </data>
+    <data name="LockedCount" xml:space="preserve">
+        <value>🔒 ما زالت مقفلة: {0}</value>
+    </data>
+    <data name="LockedTitle" xml:space="preserve">
+        <value>🔒 الإنجازات المقفلة</value>
+    </data>
+</root>

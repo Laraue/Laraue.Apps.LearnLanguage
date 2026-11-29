@@ -1,0 +1,98 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AdminStats_Title" xml:space="preserve">
+        <value>So‘nggi 7 kunlik admin statistikasi</value>
+    </data>
+    <data name="AdminStats_TotalUsers" xml:space="preserve">
+        <value>Jami foydalanuvchilar: {0}</value>
+    </data>
+    <data name="AdminStats_ActiveUsers" xml:space="preserve">
+        <value>Faol foydalanuvchilar: kuniga {0}</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>📊 Mening natijalarim · English → {0}</value>
+    </data>
+    <data name="Streak" xml:space="preserve">
+        <value>🔥 Ketma-ket {0} kun</value>
+    </data>
+    <data name="Week" xml:space="preserve">
+        <value>📅 Shu hafta: {0} ta test · {1} ta javob · {2}% to‘g‘ri</value>
+    </data>
+    <data name="Learned" xml:space="preserve">
+        <value>🔷 O‘rganilgan: {0}</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 O‘rganilmoqda: {0}</value>
+    </data>
+    <data name="NotStarted" xml:space="preserve">
+        <value>📚 Hali boshlanmagan: {0}</value>
+    </data>
+    <data name="ByLevel" xml:space="preserve">
+        <value>Darajalar bo‘yicha</value>
+    </data>
+    <data name="PerDay" xml:space="preserve">
+        <value>Kuniga o‘rganilgan</value>
+    </data>
+    <data name="MostMissed" xml:space="preserve">
+        <value>Ko‘p xato qilinganlar: {0}</value>
+    </data>
+    <data name="NoPractice" xml:space="preserve">
+        <value>Hali testlar yo‘q. Birinchisini boshlang — natijangiz shu yerda ko‘rinadi.</value>
+    </data>
+    <data name="ShareText" xml:space="preserve">
+        <value>Men @{1} bilan {0} ta inglizcha so‘z o‘rgandim</value>
+    </data>
+    <data name="ShareTextNoWords" xml:space="preserve">
+        <value>Men @{0} bilan inglizcha so‘zlarni o‘rganyapman</value>
+    </data>
+    <data name="ShareStreak" xml:space="preserve">
+        <value> · 🔥 ketma-ket {0} kun</value>
+    </data>
+    <data name="ShareTextFirstWord" xml:space="preserve">
+        <value>Men @{0} bilan birinchi inglizcha so‘zimni o‘rgandim</value>
+    </data>
+    <data name="Leaderboard_Title" xml:space="preserve">
+        <value>🏆 Reyting · {0}</value>
+    </data>
+    <data name="Leaderboard_Week" xml:space="preserve">
+        <value>shu hafta</value>
+    </data>
+    <data name="Leaderboard_Month" xml:space="preserve">
+        <value>shu oy</value>
+    </data>
+    <data name="Leaderboard_Scoring" xml:space="preserve">
+        <value>To‘g‘ri javob uchun +3, noto‘g‘ri javob uchun −1</value>
+    </data>
+    <data name="Leaderboard_Player" xml:space="preserve">
+        <value>O‘yinchi</value>
+    </data>
+    <data name="Leaderboard_Points" xml:space="preserve">
+        <value>Ball</value>
+    </data>
+    <data name="Leaderboard_Correct" xml:space="preserve">
+        <value>To‘g‘ri</value>
+    </data>
+    <data name="Leaderboard_You" xml:space="preserve">
+        <value>(siz)</value>
+    </data>
+    <data name="Leaderboard_FewPlayers" xml:space="preserve">
+        <value>Hali deyarli hech kim o‘ynamagan. Bir nechta savolga javob bering va peshqadam bo‘ling!</value>
+    </data>
+    <data name="Leaderboard_NameHidden" xml:space="preserve">
+        <value>🙈 Ismingiz boshqalardan yashirilgan. Uni ⚙️ Sozlamalarda ko‘rsatishingiz mumkin.</value>
+    </data>
+    <data name="Achievements" xml:space="preserve">
+        <value>🏅 Yutuqlar: {0} / {1}</value>
+    </data>
+</root>
