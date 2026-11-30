@@ -1,5 +1,6 @@
 ﻿using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -59,8 +60,6 @@ public sealed class AlphabetService(
     /// </summary>
     public const int ReviewQuestionsCount = 2;
 
-    private const long SkipOptionId = 0;
-    private const int WinStreakToLearn = 3;
 
     public async Task OpenAlphabetWindowAsync(
         ReplyData replyData,
@@ -140,11 +139,7 @@ public sealed class AlphabetService(
             return;
         }
 
-        var status = request.SelectedLetterId == SkipOptionId
-            ? UserQuizQuestionStatus.Skipped
-            : request.SelectedLetterId == question.LetterId
-                ? UserQuizQuestionStatus.Correct
-                : UserQuizQuestionStatus.Incorrect;
+        var status = QuizAnswer.GetStatus(request.SelectedLetterId, question.LetterId);
 
         await context.LetterQuizQuestions
             .Where(q => q.Id == question.Id)
@@ -285,16 +280,7 @@ public sealed class AlphabetService(
         var tmb = new TelegramMessageBuilder();
 
         if (previousAnswer is not null)
-        {
-            tmb
-                .Append(GetStatusMark(previousAnswer.Status))
-                .Append(" ")
-                .Append(previousAnswer.Text)
-                .Append(" — ")
-                .AppendRow(previousAnswer.Name)
-                .AppendRow()
-                .AppendRow(CommonStrings.Divider);
-        }
+            tmb.AppendAnswerFeedback(previousAnswer.Status, previousAnswer.Text, previousAnswer.Name);
 
         var question = (await GetCurrentQuestionAsync(quiz.Id, ct))!;
 
@@ -304,32 +290,15 @@ public sealed class AlphabetService(
             .Select(l => new { l.Id, l.Name })
             .ToArrayAsyncEF(ct);
 
-        tmb
-            .AppendRow($"{QuizMode.Question} {quiz.AnsweredQuestions + 1}/{quiz.TotalQuestions}")
-            .AppendRow()
-            .Append($"<b>{question.Text}</b>");
-
-        foreach (var row in options.Chunk(2))
-        {
-            tmb.AddInlineKeyboardButtons(row
-                .Select(option => new CallbackRoutePath(TelegramRoutes.SelectLetterAnswer, RouteMethod.Post)
-                    .WithQueryParameter(ParameterNames.QuestionId, question.Id)
-                    .WithQueryParameter(ParameterNames.AnswerWordId, option.Id)
-                    .ToInlineKeyboardButton(option.Name)));
-        }
-
-        tmb
-            .AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.SelectLetterAnswer, RouteMethod.Post)
-                    .WithQueryParameter(ParameterNames.QuestionId, question.Id)
-                    .WithQueryParameter(ParameterNames.AnswerWordId, SkipOptionId)
-                    .ToInlineKeyboardButton(QuizMode.SkipButtonName)
-            ])
-            .AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.FinishAlphabetQuiz, RouteMethod.Post)
-                    .ToInlineKeyboardButton(QuizMode.FinishQuiz)
-            ])
-            .AddBackMenuButton(TelegramRoutes.Menu);
+        tmb.AppendQuestion(
+            quiz.AnsweredQuestions + 1,
+            quiz.TotalQuestions,
+            question.Text,
+            details: null,
+            options.Select(o => new QuizMessages.Option(o.Id, o.Name)),
+            question.Id,
+            TelegramRoutes.SelectLetterAnswer,
+            TelegramRoutes.FinishAlphabetQuiz);
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -358,39 +327,14 @@ public sealed class AlphabetService(
             })
             .ToArrayAsyncEF(ct);
 
-        var tmb = new TelegramMessageBuilder()
-            .AppendRow(QuizMode.QuizFinishedTitle)
-            .AppendRow();
-
-        foreach (var question in questions)
-        {
-            tmb.AppendRow($"{GetStatusMark(question.Status)} {question.Text} — {question.Name}");
-        }
-
         var correct = questions.Where(q => q.Status == UserQuizQuestionStatus.Correct).ToArray();
-        var correctCount = correct.Length;
-        var skippedCount = questions.Count(q => q.Status == UserQuizQuestionStatus.Skipped);
-        var learnedCount = correct.Count(q => q.WinStreak == WinStreakToLearn);
-        var inProgressCount = correct.Count(q => q.WinStreak < WinStreakToLearn);
+        var learnedCount = correct.Count(q => q.WinStreak == QuizAnswer.WinStreakToLearn);
+        var inProgressCount = correct.Count(q => q.WinStreak < QuizAnswer.WinStreakToLearn);
 
-        tmb
-            .AppendRow()
-            .AppendRow(CommonStrings.Divider)
-            .AppendRow(QuizMode.ThisSession);
-
-        if (questions.Length > 0 && correctCount == questions.Length)
-            tmb.AppendRow(QuizMode.Perfect);
-
-        tmb
-            .AppendRow($"{QuizMode.CorrectAnswers}: {correctCount}")
-            .AppendRow($"{QuizMode.IncorrectAnswers}: {questions.Length - correctCount - skippedCount}")
-            .AppendRow($"{QuizMode.SkippedAnswers}: {skippedCount}");
-
-        if (learnedCount > 0)
-            tmb.AppendRow(string.Format(Resources.Alphabet.LearnedInSession, learnedCount));
-
-        if (inProgressCount > 0)
-            tmb.AppendRow(string.Format(Resources.Alphabet.InProgress, inProgressCount));
+        var tmb = new TelegramMessageBuilder().AppendResults(
+            questions.Select(q => new QuizMessages.ResultRow(q.Status, q.Text, q.Name)).ToArray(),
+            learnedCount > 0 ? string.Format(Resources.Alphabet.LearnedInSession, learnedCount) : null,
+            inProgressCount > 0 ? string.Format(Resources.Alphabet.InProgress, inProgressCount) : null);
 
         var languageId = await context.Scripts
             .Where(s => s.Id == quiz.ScriptId)
@@ -436,12 +380,12 @@ public sealed class AlphabetService(
                 UserId = x.UserId,
                 LetterId = x.LetterId,
                 WinStreakCount = increase ? 1 : 0,
-                LearnedAt = increase && 1 >= WinStreakToLearn ? now : null,
+                LearnedAt = increase && 1 >= QuizAnswer.WinStreakToLearn ? now : null,
             })
             .UpdateWhenMatched((o, n) => new LearnedLetter
             {
                 WinStreakCount = increase ? o.WinStreakCount + 1 : 0,
-                LearnedAt = increase && o.WinStreakCount + 1 >= WinStreakToLearn ? now : null,
+                LearnedAt = increase && o.WinStreakCount + 1 >= QuizAnswer.WinStreakToLearn ? now : null,
             })
             .MergeAsync(ct);
     }
@@ -496,10 +440,6 @@ public sealed class AlphabetService(
         return Resources.Alphabet.ResourceManager.GetString($"Script_{code}") ?? code;
     }
 
-    private static string GetStatusMark(UserQuizQuestionStatus status)
-    {
-        return QuizMode.ResourceManager.GetString($"QuizAnswer_{status}") ?? string.Empty;
-    }
 
     private sealed record ActiveQuiz(long Id, long ScriptId, int TotalQuestions, int AnsweredQuestions);
 

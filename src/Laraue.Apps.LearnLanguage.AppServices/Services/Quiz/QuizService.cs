@@ -33,8 +33,6 @@ public class QuizService(
     IAchievementChecker achievementChecker)
     : IQuizService
 {
-    private const long NullOptionId = 0;
-    private const int WinStreakToLearn = 3;
     private const int MaxTopicsCount = 30;
     
     // TODO - use settings to setup
@@ -531,30 +529,16 @@ public class QuizService(
 
         if (previousAnswerResult != null)
         {
-            tmb
-                .Append(QuizMode.ResourceManager.GetString($"QuizAnswer_{previousAnswerResult.Status}") ?? string.Empty)
-                .Append(" ")
-                .Append(previousAnswerResult.QuestionDto.Word)
-                .Append(" — ")
-                .AppendRow(previousAnswerResult.QuestionDto.Translation);
-
-            if (previousAnswerResult.Status != UserQuizQuestionStatus.Correct)
-            {
-                tmb
-                    .Append("[")
-                    .Append(previousAnswerResult.QuestionDto.Transcription!)
-                    .Append("] ")
-                    .Append(PartOfSpeechLabel.Get(previousAnswerResult.QuestionDto.PartOfSpeech))
-                    .Append(" · ")
-                    .AppendRow(previousAnswerResult.QuestionDto.CefrLevel);
-            }
-            
-            tmb
-                .AppendRow()
-                .AppendRow(CommonStrings.Divider);
+            var question = previousAnswerResult.QuestionDto;
+            tmb.AppendAnswerFeedback(
+                previousAnswerResult.Status,
+                question.Word,
+                question.Translation,
+                previousAnswerResult.Status == UserQuizQuestionStatus.Correct
+                    ? null
+                    : $"[{question.Transcription}] {PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}");
         }
-        
-        
+
         var stats = await repository.GetCurrentQuizStatsAsync(replyData.UserId, ct);
         if (stats.AnsweredQuestions == stats.TotalQuestions)
         {
@@ -564,40 +548,21 @@ public class QuizService(
         
         var data = await repository.GetFlashCardsAsync(stats.Id, stats.LanguageId, ct);
 
-        tmb
-            .AppendRow($"{QuizMode.Question} {stats.AnsweredQuestions + 1}/{stats.TotalQuestions}")
-            .AppendRow()
-            .AppendRow($"<b>{data.Word}</b>")
-            .Append(PartOfSpeechLabel.Get(data.PartOfSpeech));
-        
+        var details = PartOfSpeechLabel.Get(data.PartOfSpeech);
         if (!string.IsNullOrEmpty(data.CefrLevel))
-            tmb.Append($" · {data.CefrLevel}");
+            details += $" · {data.CefrLevel}";
 
-        foreach (var flashCardsChunk in data.FlashCards.Chunk(2))
-        {
-            tmb.AddInlineKeyboardButtons(flashCardsChunk
-                .Select(x => InlineKeyboardButton.WithCallbackData(
-                    System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(x.Text),
-                    new CallbackRoutePath(TelegramRoutes.SelectQuizAnswer, RouteMethod.Post)
-                        .WithQueryParameter(ParameterNames.QuestionId, data.QuestionId)
-                        .WithQueryParameter(ParameterNames.AnswerWordId, x.WordId))));
-        }
-
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(
-                QuizMode.SkipButtonName,
-                new CallbackRoutePath(TelegramRoutes.SelectQuizAnswer, RouteMethod.Post)
-                    .WithQueryParameter(ParameterNames.QuestionId, data.QuestionId)
-                    .WithQueryParameter(ParameterNames.AnswerWordId, NullOptionId))
-        ]);
-        
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(
-                QuizMode.FinishQuiz,
-                new CallbackRoutePath(TelegramRoutes.FinishQuiz, RouteMethod.Post))
-        ]);
-        
-        tmb.AddBackMenuButton(TelegramRoutes.Menu);
+        tmb.AppendQuestion(
+            stats.AnsweredQuestions + 1,
+            stats.TotalQuestions,
+            data.Word,
+            details,
+            data.FlashCards.Select(x => new QuizMessages.Option(
+                x.WordId,
+                System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(x.Text))),
+            data.QuestionId,
+            TelegramRoutes.SelectQuizAnswer,
+            TelegramRoutes.FinishQuiz);
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -618,58 +583,22 @@ public class QuizService(
             ct);
         
         var lastQuizQuestions = await repository.GetLastQuizQuestionsAsync(replyData.UserId, ct);
-        var correctCount = lastQuizQuestions.Count(q => q.Status == UserQuizQuestionStatus.Correct);
-        var skippedCount = lastQuizQuestions.Count(q => q.Status == UserQuizQuestionStatus.Skipped);
-        var incorrectCount = lastQuizQuestions.Length - correctCount - skippedCount;
-
-        var tmb = new TelegramMessageBuilder()
-            .AppendRow(QuizMode.QuizFinishedTitle)
-            .AppendRow();
-
-        for (var index = 0; index < lastQuizQuestions.Length; index++)
-        {
-            var lastQuizQuestion = lastQuizQuestions[index];
-            
-            tmb
-                .Append(QuizMode.ResourceManager.GetString($"QuizAnswer_{lastQuizQuestion.Status}") ?? string.Empty)
-                .Append(" ")
-                .Append(lastQuizQuestion.Word)
-                .Append(" - ")
-                .Append(lastQuizQuestion.Translation);
-
-            tmb.AppendRow();
-        }
-
-        tmb.AppendRow();
-
-        var learnedInSessionCount = lastQuizQuestions
-            .Where(q => q.Status == UserQuizQuestionStatus.Correct)
-            .Count(q => q.LearnedAttempts == WinStreakToLearn);
-        
-        
-        tmb
-            .AppendRow(CommonStrings.Divider)
-            .AppendRow(QuizMode.ThisSession);
-            
-        if (correctCount == lastQuizQuestions.Length)
-            tmb.AppendRow($"{QuizMode.Perfect}");
-        
-        tmb
-            .AppendRow($"{QuizMode.CorrectAnswers}: {correctCount}")
-            .AppendRow($"{QuizMode.IncorrectAnswers}: {incorrectCount}")
-            .AppendRow($"{QuizMode.SkippedAnswers}: {skippedCount}");
-
-        if (learnedInSessionCount > 0)
-            tmb.AppendRow($"{QuizMode.Learned}: +{learnedInSessionCount} {QuizMode.Meanings}");
-
+        var correct = lastQuizQuestions.Where(q => q.Status == UserQuizQuestionStatus.Correct).ToArray();
+        var learnedInSessionCount = correct.Count(q => q.LearnedAttempts == QuizAnswer.WinStreakToLearn);
         // A word needs several quizzes to be learned, so show the words that moved towards it as well.
-        var inProgressInSessionCount = lastQuizQuestions
-            .Where(q => q.Status == UserQuizQuestionStatus.Correct)
-            .Count(q => q.LearnedAttempts < WinStreakToLearn);
+        var inProgressInSessionCount = correct.Count(q => q.LearnedAttempts < QuizAnswer.WinStreakToLearn);
 
-        if (inProgressInSessionCount > 0)
-            tmb.AppendRow(string.Format(QuizMode.InProgress, inProgressInSessionCount));
-            
+        var tmb = new TelegramMessageBuilder().AppendResults(
+            lastQuizQuestions
+                .Select(q => new QuizMessages.ResultRow(q.Status, q.Word, q.Translation))
+                .ToArray(),
+            learnedInSessionCount > 0
+                ? $"{QuizMode.Learned}: +{learnedInSessionCount} {QuizMode.Meanings}"
+                : null,
+            inProgressInSessionCount > 0
+                ? string.Format(QuizMode.InProgress, inProgressInSessionCount)
+                : null);
+
         tmb
             .AppendRow(CommonStrings.Divider)
             .AppendRow(QuizMode.OverallProgress)
@@ -720,11 +649,7 @@ public class QuizService(
             // Race condition, the answer is already processed
             return null;
 
-        var status = selectedOptionId == NullOptionId
-            ? UserQuizQuestionStatus.Skipped
-            : selectedOptionId == currentQuestion.CorrectWordId
-                ? UserQuizQuestionStatus.Correct
-                : UserQuizQuestionStatus.Incorrect;
+        var status = QuizAnswer.GetStatus(selectedOptionId, currentQuestion.CorrectWordId);
         
         await repository.SetQuizQuestionStatus(currentQuestion.QuestionId, status, ct);
         metrics.RecordQuizAnswer(status);
@@ -1053,12 +978,12 @@ public class QuizService(
                     WordId = x.WordId,
                     UserId = x.UserId,
                     WinStreakCount = increase ? 1 : 0,
-                    LearnedAt =  increase ? x.WinStreakCount + 1 >= WinStreakToLearn ? dateTimeProvider.UtcNow : null : null,
+                    LearnedAt =  increase ? x.WinStreakCount + 1 >= QuizAnswer.WinStreakToLearn ? dateTimeProvider.UtcNow : null : null,
                 })
                 .UpdateWhenMatched((o, n) => new LearnedTranslation
                 {
                     WinStreakCount = increase ? o.WinStreakCount + 1 : 0,
-                    LearnedAt = increase ? o.WinStreakCount + 1 >= WinStreakToLearn ? dateTimeProvider.UtcNow : null : null,
+                    LearnedAt = increase ? o.WinStreakCount + 1 >= QuizAnswer.WinStreakToLearn ? dateTimeProvider.UtcNow : null : null,
                 })
                 .MergeAsync(ct);
         }
