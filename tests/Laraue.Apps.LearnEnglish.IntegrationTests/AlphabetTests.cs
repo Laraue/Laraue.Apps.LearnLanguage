@@ -1,4 +1,4 @@
-using Laraue.Apps.LearnLanguage.AppServices;
+﻿using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -190,11 +190,12 @@ public class AlphabetTests : IntegrationTest
         Assert.Equal(0, progress.Single(p => p.LetterId == questions[0].LetterId).WinStreakCount);
         Assert.All(progress.Where(p => p.LetterId != questions[0].LetterId), p => Assert.Equal(1, p.WinStreakCount));
 
-        // Letters are no word progress: nothing for stats, achievements or the leaderboard.
+        // Letters are no learned words, and the leaderboard counts word answers only.
         Assert.Empty(telegramTestHost.GetFromDb(db => db.UserQuizzes.ToArray()));
         Assert.Empty(telegramTestHost.GetFromDb(db => db.UserQuizQuestions.ToArray()));
         Assert.Empty(telegramTestHost.GetFromDb(db => db.LearnedTranslations.ToArray()));
-        Assert.Null(telegramTestHost.GetFromDb(db => db.Users.Single()).AchievementsCheckRequestedAt);
+        // The day counts for the days-in-a-row achievement, so it is checked.
+        Assert.NotNull(telegramTestHost.GetFromDb(db => db.Users.Single()).AchievementsCheckRequestedAt);
     }
 
     [Fact]
@@ -253,6 +254,42 @@ public class AlphabetTests : IntegrationTest
             telegramTestHost.GetFromDb(db => db.LetterQuizQuestions.ToArray()),
             q => Assert.Equal(UserQuizQuestionStatus.Skipped, q.Status));
         Assert.Equal(UserQuizStatus.Finished, telegramTestHost.GetFromDb(db => db.LetterQuizzes.Single()).Status);
+    }
+
+    [Fact]
+    public async Task MyProgress_ShowsTheAlphabets_AndLettersKeepTheStreak()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var hiraganaId = ScriptId("hiragana");
+
+        await telegramTestHost.SendUpdateAsync(StartCallback(hiraganaId));
+        var quizId = telegramTestHost.GetFromDb(db => db.LetterQuizzes.Single()).Id;
+        foreach (var question in QuestionsOf(telegramTestHost, quizId))
+        {
+            await telegramTestHost.SendUpdateAsync(AnswerCallback(question.Id, question.LetterId));
+        }
+
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Stat)));
+
+        // Only letters practised: the screen is for Japanese, not "no practice yet".
+        var stats = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains("Japanese", stats.Text);
+        Assert.Contains("🔥 1 ", stats.Text);
+        Assert.Contains(
+            """
+            🔤 Alphabet
+            Hiragana: 🔷 <b>0 / 46</b> learned
+            Katakana: 🔷 <b>0 / 46</b> learned
+            """,
+            stats.Text);
+        Assert.Contains(
+            ("🔤 Alphabet", (string?)$"ab?lt={JapaneseId}"),
+            Buttons(stats).SelectMany(row => row));
+
+        // A language without letter practice has no alphabet block.
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Stat)
+            .WithTranslationDirection(new SelectedTranslation(DefaultContextData.GetWordLanguages().GetId("ru")))));
+        Assert.DoesNotContain("🔤", telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
     }
 
     private static LetterQuizQuestion[] QuestionsOf(AppTelegramTestHost telegramTestHost, long quizId) =>

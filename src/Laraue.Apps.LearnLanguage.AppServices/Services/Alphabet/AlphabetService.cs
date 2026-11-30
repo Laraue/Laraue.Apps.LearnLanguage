@@ -1,4 +1,5 @@
-using Laraue.Apps.LearnLanguage.AppServices.Extensions;
+﻿using Laraue.Apps.LearnLanguage.AppServices.Extensions;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -18,7 +19,8 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 
 /// <summary>
 /// Quizzes on the letters of a language's alphabets (MIN-66): a letter is shown, and the user picks how it is read.
-/// They are kept apart from word quizzes and count towards no word progress, achievements or the leaderboard.
+/// They are kept apart from word quizzes: letters count towards no learned words or the leaderboard, but they are
+/// shown on My Progress and keep the day streak (and its achievement) going.
 /// </summary>
 public interface IAlphabetService
 {
@@ -45,7 +47,8 @@ public sealed class AlphabetService(
     DatabaseContext context,
     ITelegramBotClient client,
     IRandomizer randomizer,
-    IDateTimeProvider dateTimeProvider)
+    IDateTimeProvider dateTimeProvider,
+    IAchievementChecker achievementChecker)
     : IAlphabetService
 {
     public const int QuestionsCount = 10;
@@ -415,6 +418,9 @@ public sealed class AlphabetService(
             .AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+
+        // A day with letters only still counts for the days-in-a-row achievement.
+        await achievementChecker.RequestCheckAsync(replyData.UserId, ct);
     }
 
     private Task UpdateWinStreakAsync(Guid userId, long letterId, bool increase, CancellationToken ct)

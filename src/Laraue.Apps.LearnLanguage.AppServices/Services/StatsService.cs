@@ -94,6 +94,20 @@ public class StatsService(
             .AppendRow(string.Join(" · ", progress.LastDays.Select(d =>
                 $"{CultureInfo.CurrentUICulture.DateTimeFormat.GetShortestDayName(d.Date.DayOfWeek)} {d.Learned}")));
 
+        if (progress.Alphabets.Count > 0)
+        {
+            tmb.AppendRow()
+                .AppendRow(Resources.Alphabet.ButtonName);
+            foreach (var alphabet in progress.Alphabets)
+            {
+                tmb.AppendRow(string.Format(
+                    Resources.Alphabet.ScriptProgress,
+                    Resources.Alphabet.ResourceManager.GetString($"Script_{alphabet.ScriptName}") ?? alphabet.ScriptName,
+                    alphabet.Learned,
+                    alphabet.Total));
+            }
+        }
+
         if (progress.MostMissed.Count > 0)
         {
             tmb.AppendRow()
@@ -114,6 +128,15 @@ public class StatsService(
             .WithTranslationDirection(pair)
             .ToInlineKeyboardButton(QuizMode.ButtonName));
         tmb.AddInlineKeyboardButtons(quizButtons);
+
+        if (progress.Alphabets.Count > 0)
+        {
+            tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.Alphabet)
+                    .WithTranslationDirection(pair)
+                    .ToInlineKeyboardButton(Resources.Alphabet.ButtonName)
+            ]);
+        }
 
         if (await botUsernameProvider.GetUsernameAsync(ct) is { } botUsername)
         {

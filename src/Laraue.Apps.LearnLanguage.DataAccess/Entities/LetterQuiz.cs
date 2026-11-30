@@ -1,8 +1,8 @@
-namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
+﻿namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
 
 /// <summary>
 /// A quiz on the letters of a <see cref="Script"/> (MIN-66). Kept apart from <see cref="UserQuiz"/>, so letters
-/// count towards no word progress: stats, achievements, the leaderboard and reminders read only word quizzes.
+/// count towards no learned words or the leaderboard. My Progress shows them, and they keep the day streak.
 /// </summary>
 public class LetterQuiz : BaseEntity
 {
