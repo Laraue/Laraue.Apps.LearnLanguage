@@ -180,10 +180,10 @@ public sealed class AlphabetService(
             tmb.AppendRow($"<p>{Resources.Alphabet.Intro}</p>");
 
         tmb
+            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount))}</p>")
             .AppendRow("<table bordered compact>")
             .AppendRows(tableRows)
-            .AppendRow("</table>")
-            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount))}</p>");
+            .AppendRow("</table>");
 
         if (learnedCount > 0)
             tmb.AppendRow($"<footer>{Resources.Alphabet.LearnedInBold}</footer>");

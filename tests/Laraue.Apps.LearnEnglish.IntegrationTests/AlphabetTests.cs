@@ -335,7 +335,9 @@ public class AlphabetTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
-        Assert.StartsWith("<h3>🔤 Hiragana</h3>\n<table bordered compact>", Html(request));
+        Assert.StartsWith(
+            "<h3>🔤 Hiragana</h3>\n<p>Hiragana: 🔷 <b>0 / 46</b> learned</p>\n<table bordered compact>",
+            Html(request));
         Assert.Equal(
             [
                 "あ a | い i | う u | え e | お o",
@@ -351,7 +353,6 @@ public class AlphabetTests : IntegrationTest
                 "ん n |  |  |  | ",
             ],
             Rows(request));
-        Assert.EndsWith("</table>\n<p>Hiragana: 🔷 <b>0 / 46</b> learned</p>", Html(request).TrimEnd());
         Assert.Equal<(string, string?)[][]>(
             [
                 [("▶️ Start quiz", $"1 ab/s?sc={hiraganaId}")],
@@ -376,9 +377,8 @@ public class AlphabetTests : IntegrationTest
         var learned = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.Equal("<b>あ a</b> | <b>い i</b> | <b>う u</b> | <b>え e</b> | <b>お o</b>", Rows(learned)[0]);
         Assert.StartsWith("さ sa | し shi", Rows(learned)[2]);
-        Assert.EndsWith(
-            "<p>Hiragana: 🔷 <b>10 / 46</b> learned</p>\n<footer>Learned letters are in bold.</footer>",
-            Html(learned).TrimEnd());
+        Assert.Contains("<p>Hiragana: 🔷 <b>10 / 46</b> learned</p>\n<table bordered compact>", Html(learned));
+        Assert.EndsWith("</table>\n<footer>Learned letters are in bold.</footer>", Html(learned).TrimEnd());
     }
 
     [Fact]
@@ -394,10 +394,10 @@ public class AlphabetTests : IntegrationTest
         var html = Html(request);
         Assert.StartsWith(
             "<h3>🔤 Georgian</h3>\n<p>A letter is shown: pick how it is read. New letters come in the alphabet's order, " +
-            "3 correct answers in a row to learn one.</p>\n<table bordered compact>",
+            "3 correct answers in a row to learn one.</p>\n<p>Georgian: 🔷 <b>0 / 33</b> learned</p>\n" +
+            "<table bordered compact>",
             html);
         Assert.Equal("ა a | ბ b | გ g | დ d | ე e | ვ v", Rows(request)[0]);
-        Assert.Contains("<p>Georgian: 🔷 <b>0 / 33</b> learned</p>", html);
 
         // Back goes to the quiz screen: the alphabet screen would open this table again.
         Assert.Equal<(string, string?)[][]>(
