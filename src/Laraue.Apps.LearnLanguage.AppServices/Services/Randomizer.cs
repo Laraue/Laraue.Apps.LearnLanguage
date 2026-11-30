@@ -4,8 +4,6 @@ public interface IRandomizer
 {
     IQueryable<NewQuestionDto> InRandomOrder(IQueryable<NewQuestionDto> queryable);
     IEnumerable<NewQuestionDto> InRandomOrder(IEnumerable<NewQuestionDto> enumerable);
-    int NextRandomValue(int minValue, int maxValue);
-
     /// <summary>
     /// Puts the items in a random order, in place.
     /// </summary>
@@ -29,11 +27,6 @@ public class Randomizer : IRandomizer
     {
         return enumerable
             .OrderBy(x => Guid.NewGuid());
-    }
-
-    public int NextRandomValue(int minValue, int maxValue)
-    {
-        return Random.Shared.Next(minValue, maxValue);
     }
 
     public void Shuffle<T>(IList<T> items)
