@@ -25,7 +25,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             .Select(q => q.LanguageId)
             .Union(context.LetterQuizzes
                 .Where(q => q.UserId == userId)
-                .Select(q => q.Script.LanguageId))
+                .Select(q => q.Script!.LanguageId))
             .Distinct()
             .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Description))
             .ToArrayAsync(ct);
@@ -42,7 +42,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
         languageId ??= await context.LetterQuizzes
             .Where(q => q.UserId == userId)
             .OrderByDescending(q => q.CreatedAt)
-            .Select(q => (long?)q.Script.LanguageId)
+            .Select(q => (long?)q.Script!.LanguageId)
             .FirstOrDefaultAsync(ct);
         if (languageId is not { } lang)
         {
@@ -119,7 +119,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
     private async Task<AlphabetProgress[]> GetAlphabetProgressAsync(Guid userId, long languageId, CancellationToken ct)
     {
         var practised = await context.LetterQuizzes
-            .AnyAsync(q => q.UserId == userId && q.Script.LanguageId == languageId, ct);
+            .AnyAsync(q => q.UserId == userId && q.Script!.LanguageId == languageId, ct);
         if (!practised)
         {
             return [];
@@ -131,7 +131,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             .Select(s => new AlphabetProgress(
                 s.Name,
                 context.LearnedLetters.Count(l =>
-                    l.UserId == userId && l.Letter.ScriptId == s.Id && l.LearnedAt != null),
+                    l.UserId == userId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null),
                 s.Letters.Count))
             .ToArrayAsync(ct);
     }
@@ -313,7 +313,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             .Distinct()
             .ToListAsync(ct);
         var letterAnswerDays = await context.LetterQuizQuestions
-            .Where(x => x.Quiz.UserId == userId && x.AnsweredAt >= since)
+            .Where(x => x.Quiz!.UserId == userId && x.AnsweredAt >= since)
             .Select(x => x.AnsweredAt!.Value.Date)
             .Distinct()
             .ToListAsync(ct);

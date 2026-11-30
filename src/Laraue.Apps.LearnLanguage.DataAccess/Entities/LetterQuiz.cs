@@ -7,12 +7,12 @@
 public class LetterQuiz : BaseEntity
 {
     public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
+    public User? User { get; set; }
     public long ScriptId { get; set; }
-    public Script Script { get; set; } = null!;
+    public Script? Script { get; set; }
     public UserQuizStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? FinishedAt { get; set; }
 
-    public IList<LetterQuizQuestion> Questions { get; set; } = null!;
+    public IList<LetterQuizQuestion> Questions { get; set; } = [];
 }

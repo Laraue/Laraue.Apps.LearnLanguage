@@ -3,10 +3,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
 public class LetterQuizQuestion : BaseEntity
 {
     public long QuizId { get; set; }
-    public LetterQuiz Quiz { get; set; } = null!;
+    public LetterQuiz? Quiz { get; set; }
 
     public long LetterId { get; set; }
-    public Letter Letter { get; set; } = null!;
+    public Letter? Letter { get; set; }
 
     public DateTime? AnsweredAt { get; set; }
     public UserQuizQuestionStatus Status { get; set; }

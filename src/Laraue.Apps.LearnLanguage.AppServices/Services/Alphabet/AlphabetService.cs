@@ -290,8 +290,8 @@ public sealed class AlphabetService(
             .Select(q => new
             {
                 q.Status,
-                q.Letter.Text,
-                q.Letter.Name,
+                q.Letter!.Text,
+                q.Letter!.Name,
                 WinStreak = context.LearnedLetters
                     .Where(l => l.UserId == replyData.UserId && l.LetterId == q.LetterId)
                     .Select(l => l.WinStreakCount)
@@ -380,7 +380,7 @@ public sealed class AlphabetService(
         return context.LetterQuizQuestions
             .Where(q => q.QuizId == quizId && q.Status == UserQuizQuestionStatus.New)
             .OrderBy(q => q.Id)
-            .Select(q => new CurrentQuestion(q.Id, q.LetterId, q.Letter.Text, q.Letter.Name, q.OptionIds))
+            .Select(q => new CurrentQuestion(q.Id, q.LetterId, q.Letter!.Text, q.Letter!.Name, q.OptionIds))
             .FirstOrDefaultAsyncEF(ct);
     }
 
@@ -394,7 +394,7 @@ public sealed class AlphabetService(
                 s.Name,
                 s.Letters.Count,
                 context.LearnedLetters.Count(l =>
-                    l.UserId == userId && l.Letter.ScriptId == s.Id && l.LearnedAt != null)))
+                    l.UserId == userId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null)))
             .ToArrayAsyncEF(ct);
     }
 

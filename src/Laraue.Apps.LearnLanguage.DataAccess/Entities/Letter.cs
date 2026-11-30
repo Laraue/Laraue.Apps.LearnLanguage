@@ -8,7 +8,7 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
 public sealed class Letter : BaseEntity
 {
     public long ScriptId { get; init; }
-    public Script Script { get; set; } = null!;
+    public Script? Script { get; set; }
 
     /// <summary>
     /// How the letter is written, e.g. "あ" or "Б б".

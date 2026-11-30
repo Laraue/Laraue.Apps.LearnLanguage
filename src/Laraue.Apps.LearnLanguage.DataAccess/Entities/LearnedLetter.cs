@@ -6,10 +6,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
 public class LearnedLetter
 {
     public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
+    public User? User { get; set; }
 
     public long LetterId { get; set; }
-    public Letter Letter { get; set; } = null!;
+    public Letter? Letter { get; set; }
 
     public int WinStreakCount { get; set; }
     public DateTime? LearnedAt { get; set; }

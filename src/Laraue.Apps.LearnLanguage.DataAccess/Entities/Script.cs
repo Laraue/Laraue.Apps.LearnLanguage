@@ -14,7 +14,7 @@ public sealed class Script : BaseEntity
     public required string Name { get; init; }
 
     public long LanguageId { get; init; }
-    public WordLanguage Language { get; set; } = null!;
+    public WordLanguage? Language { get; set; }
 
-    public ICollection<Letter> Letters { get; set; } = null!;
+    public ICollection<Letter> Letters { get; set; } = [];
 }
