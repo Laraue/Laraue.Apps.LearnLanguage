@@ -21,7 +21,7 @@
         <value>المستخدمون النشطون: {0} يوميًا</value>
     </data>
     <data name="Title" xml:space="preserve">
-        <value>📊 تقدّمي · English → {0}</value>
+        <value>📊 تقدّمي · {0}</value>
     </data>
     <data name="Streak" xml:space="preserve">
         <value>🔥 {0} أيام متتالية</value>

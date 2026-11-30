@@ -308,7 +308,7 @@ public class AlphabetTests : IntegrationTest
         // As if the file had the answers of the first two letters the other way round before.
         await telegramTestHost.ExecuteInDbAsync(async db =>
         {
-            await db.Database.ExecuteSqlRawAsync($"""
+            await db.Database.ExecuteSqlAsync($"""
                 UPDATE letters SET name = '#' || id WHERE script_id = {devanagariId} AND "order" IN (1, 2);
                 UPDATE letters SET name = CASE "order" WHEN 1 THEN 'aa' ELSE 'a' END
                 WHERE script_id = {devanagariId} AND "order" IN (1, 2);

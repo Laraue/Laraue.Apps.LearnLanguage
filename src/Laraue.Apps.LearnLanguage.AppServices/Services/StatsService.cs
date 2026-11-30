@@ -51,7 +51,7 @@ public class StatsService(
             return;
         }
 
-        tmb.AppendRow($"<b>{string.Format(Stats.Title, progress.LanguageTitle)}</b>")
+        tmb.AppendRow($"<b>{string.Format(Stats.Title, LanguageNames.Pair(progress.LanguageCode))}</b>")
             .AppendRow();
 
         if (progress.StreakDays > 0)
@@ -146,12 +146,14 @@ public class StatsService(
         }
 
         // Other pairs the user has practised, to switch the screen to them.
-        foreach (var other in progress.PracticedPairs.Where(p => p.LanguageId != progress.LanguageId))
+        foreach (var other in LanguageNames.OrderByName(
+                     progress.PracticedPairs.Where(p => p.LanguageId != progress.LanguageId),
+                     p => p.LanguageCode))
         {
             tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.Stat)
                     .WithTranslationDirection(new SelectedTranslation(other.LanguageId))
-                    .ToInlineKeyboardButton($"📊 English → {other.Title}")
+                    .ToInlineKeyboardButton($"📊 {LanguageNames.Pair(other.LanguageCode)}")
             ]);
         }
 

@@ -5,7 +5,7 @@
 /// </summary>
 public record ProgressStats(
     long LanguageId,
-    string LanguageTitle,
+    string LanguageCode,
     IReadOnlyList<PracticedPair> PracticedPairs,
     int StreakDays,
     int WeekQuizzes,
@@ -19,7 +19,7 @@ public record ProgressStats(
     IReadOnlyList<MissedWord> MostMissed,
     IReadOnlyList<AlphabetProgress> Alphabets);
 
-public record PracticedPair(long LanguageId, string Title);
+public record PracticedPair(long LanguageId, string LanguageCode);
 
 public record CefrLevelProgress(string Level, int Learned, int Total);
 

@@ -67,13 +67,13 @@ public class SelectLanguageService(
 
         var immutableRoute = nextRoute.Freeze();
         
-        foreach (var pair in availablePairs)
+        foreach (var pair in LanguageNames.OrderByName(availablePairs, p => p.LanguageToLearn.Code))
         {
             var button = immutableRoute
                 .WithTranslationDirection(
                     new SelectedTranslation(
                         pair.LanguageToLearn.Id))
-                .ToInlineKeyboardButton($"English → {pair.LanguageToLearn.Title}");
+                .ToInlineKeyboardButton(LanguageNames.Pair(pair.LanguageToLearn.Code));
             
             messageBuilder.AddInlineKeyboardButtons([button]);
         }

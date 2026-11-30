@@ -75,16 +75,16 @@ public class FirstQuizTests : IntegrationTest
         Assert.Equal<(string, string?)[][]>(
             [
                 [("English → Arabic", "1 sfq?lt=10")],
-                [("English → German", "1 sfq?lt=6")],
-                [("English → Spanish", "1 sfq?lt=5")],
-                [("English → Persian", "1 sfq?lt=11")],
+                [("English → Chinese", "1 sfq?lt=7")],
                 [("English → French", "1 sfq?lt=3")],
+                [("English → Georgian", "1 sfq?lt=12")],
+                [("English → German", "1 sfq?lt=6")],
                 [("English → Hindi", "1 sfq?lt=8")],
                 [("English → Japanese", "1 sfq?lt=4")],
-                [("English → Georgian", "1 sfq?lt=12")],
+                [("English → Persian", "1 sfq?lt=11")],
                 [("English → Russian", "1 sfq?lt=2")],
+                [("English → Spanish", "1 sfq?lt=5")],
                 [("English → Uzbek", "1 sfq?lt=9")],
-                [("English → Chinese", "1 sfq?lt=7")],
                 [("Menu", "m")],
             ],
             Buttons(request));

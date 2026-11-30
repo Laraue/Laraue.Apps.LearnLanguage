@@ -83,15 +83,15 @@ public sealed class AlphabetService(
             .Select(u => u.LanguageToLearnId)
             .FirstOrDefaultAsyncEF(ct);
 
-        var languageName = await context.Languages
+        var languageCode = await context.Languages
             .Where(l => l.Id == languageId)
-            .Select(l => l.Description)
+            .Select(l => l.Name)
             .FirstOrDefaultAsyncEF(ct);
 
         var scripts = await GetScriptProgressAsync(replyData.UserId, languageId, ct);
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow(string.Format(Resources.Alphabet.Title, languageName))
+            .AppendRow(string.Format(Resources.Alphabet.Title, languageCode is null ? null : LanguageNames.Get(languageCode)))
             .AppendRow()
             .AppendRow(Resources.Alphabet.Intro)
             .AppendRow()
