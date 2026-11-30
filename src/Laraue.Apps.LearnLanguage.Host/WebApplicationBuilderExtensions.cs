@@ -10,6 +10,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Services;
 using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Reminders;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -146,7 +147,8 @@ public static class WebApplicationBuilderExtensions
 
                 .AddScoped<IQuizService, QuizService>()
                 .AddScoped<QuizService.IRepository, QuizService.Repository>()
-                .AddScoped<IQuestionsGenerator, QuestionsGenerator>();
+                .AddScoped<IQuestionsGenerator, QuestionsGenerator>()
+                .AddScoped<IAlphabetService, AlphabetService>();
 
             builder.Services.AddControllers();
 

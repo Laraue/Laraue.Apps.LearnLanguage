@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+        <data name="ButtonName" xml:space="preserve">
+        <value>🔤 الأبجدية</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>&lt;b&gt;🔤 الأبجدية · {0}&lt;/b&gt;</value>
+    </data>
+    <data name="Intro" xml:space="preserve">
+        <value>يظهر حرف: اختر كيف يُقرأ. تأتي الحروف الجديدة بترتيب الأبجدية، و3 إجابات صحيحة متتالية لتعلّم الحرف.</value>
+    </data>
+    <data name="ScriptProgress" xml:space="preserve">
+        <value>{0}: 🔷 تم تعلّم &lt;b&gt;{1} / {2}&lt;/b&gt;</value>
+    </data>
+    <data name="LearnedInSession" xml:space="preserve">
+        <value>🔷 حروف تم تعلّمها: +{0}</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 حروف قيد التعلّم: +{0} (3 إجابات صحيحة متتالية للتعلّم)</value>
+    </data>
+    <data name="NextRound" xml:space="preserve">
+        <value>🔤 جولة أخرى</value>
+    </data>
+    <data name="BackToAlphabet" xml:space="preserve">
+        <value>← الأبجدية</value>
+    </data>
+    <data name="Script_cyrillic" xml:space="preserve">
+        <value>السيريلية</value>
+    </data>
+    <data name="Script_hiragana" xml:space="preserve">
+        <value>الهيراغانا</value>
+    </data>
+    <data name="Script_katakana" xml:space="preserve">
+        <value>الكاتاكانا</value>
+    </data>
+    <data name="Script_devanagari" xml:space="preserve">
+        <value>الديفاناغارية</value>
+    </data>
+    <data name="Script_arabic" xml:space="preserve">
+        <value>العربية</value>
+    </data>
+    <data name="Script_persian" xml:space="preserve">
+        <value>الفارسية</value>
+    </data>
+</root>

@@ -493,6 +493,18 @@ public class QuizService(
                     new CallbackRoutePath(TelegramRoutes.CefrLevelSelection)
                         .WithTranslationDirection(selectedTranslation))
             ]);
+
+        // Letters of the language's alphabets are learned in their own quizzes (MIN-66).
+        var hasAlphabet = await context.Scripts
+            .AnyAsyncEF(s => s.LanguageId == selectedTranslation.LanguageToLearnId, ct);
+        if (hasAlphabet)
+        {
+            tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.Alphabet)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(Resources.Alphabet.ButtonName)
+            ]);
+        }
         
         // Add back button only when language pair setup is available
         var isDefaultLanguagePairSet = await repository.DoesUserSetDefaultLanguagePairAsync(replyData.UserId, ct);
