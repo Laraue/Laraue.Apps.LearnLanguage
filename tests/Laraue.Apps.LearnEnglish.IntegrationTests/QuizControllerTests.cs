@@ -1,6 +1,7 @@
 ﻿using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.DataAccess;
+using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Testing;
 using Telegram.Bot.Requests;
@@ -195,5 +196,159 @@ You progress for these settings
         var quizQuestions = telegramTestHost.GetFromDb(x => x.UserQuizQuestions.ToArray());
         Assert.Equal(10, quizQuestions.Length);
         Assert.All(quizQuestions, q => Assert.Equal(4, q.OptionIds.Length));
+    }
+
+    [Fact]
+    public async Task CurrentQuiz_ShouldOfferOtherPractisedPairs_AndKeepTheDefault()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var languages = DefaultContextData.GetWordLanguages();
+        var kaId = languages.GetId("ka");
+        var ruId = languages.GetId("ru");
+        var userId = InsertUser(telegramTestHost, kaId);
+        // ru through a word quiz, ka through a letter quiz of its alphabet; fr is never practised.
+        InsertWordQuiz(telegramTestHost, userId, ruId);
+        InsertLetterQuiz(telegramTestHost, userId, kaId);
+
+        await SendCallbackAsync(telegramTestHost, TelegramRoutes.CurrentQuiz);
+
+        telegramTestHost.Requests().Single<EditMessageTextRequest>().CheckButtonsSequentially(assert =>
+            assert
+                .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=12"))
+                .HasButtonsRow(
+                    new ButtonAssert("🏷 Topics", "ts?lt=12"),
+                    new ButtonAssert("🎓 CEFR Levels", "cs?lt=12"))
+                .HasButtonsRow(new ButtonAssert("🔤 Alphabet", "ab?lt=12"))
+                .HasButtonsRow(new ButtonAssert("🔁 English → Russian", "quiz?lt=2"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("← Back", "m")));
+
+        await SendCallbackAsync(telegramTestHost, "quiz?lt=2");
+
+        var ruScreen = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains("Language: <b>English → Russian</b>", ruScreen.Text);
+        ruScreen.CheckButtonsSequentially(assert =>
+            assert
+                .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=2"))
+                .HasButtonsRow(
+                    new ButtonAssert("🏷 Topics", "ts?lt=2"),
+                    new ButtonAssert("🎓 CEFR Levels", "cs?lt=2"))
+                .HasButtonsRow(new ButtonAssert("🔤 Alphabet", "ab?lt=2"))
+                .HasButtonsRow(new ButtonAssert("🔁 English → Georgian", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("← Back", "m")));
+
+        var user = telegramTestHost.GetFromDb(db => db.Users.Single(u => u.Id == userId));
+        Assert.Equal(kaId, user.LanguageToLearnId);
+    }
+
+    [Fact]
+    public async Task CurrentQuiz_ShouldOfferNoSwitch_WhenOnePairIsPractised()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var frId = DefaultContextData.GetWordLanguages().GetId("fr");
+        var userId = InsertUser(telegramTestHost, frId);
+        InsertWordQuiz(telegramTestHost, userId, frId);
+
+        await SendCallbackAsync(telegramTestHost, TelegramRoutes.CurrentQuiz);
+
+        telegramTestHost.Requests().Single<EditMessageTextRequest>().CheckButtonsSequentially(assert =>
+            assert
+                .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=3"))
+                .HasButtonsRow(
+                    new ButtonAssert("🏷 Topics", "ts?lt=3"),
+                    new ButtonAssert("🎓 CEFR Levels", "cs?lt=3"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("← Back", "m")));
+    }
+
+    [Fact]
+    public async Task OtherLanguages_ShouldListPairsWithPractisedFirst_EvenWithADefault()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var languages = DefaultContextData.GetWordLanguages();
+        var userId = InsertUser(telegramTestHost, languages.GetId("ru"));
+        InsertWordQuiz(telegramTestHost, userId, languages.GetId("ru"));
+        InsertWordQuiz(telegramTestHost, userId, languages.GetId("ja"));
+
+        await SendCallbackAsync(telegramTestHost, TelegramRoutes.QuizLanguagePairs);
+
+        telegramTestHost.Requests().Single<EditMessageTextRequest>().CheckButtonsSequentially(assert =>
+            assert
+                .HasButtonsRow(new ButtonAssert("English → Japanese", "quiz?lt=4"))
+                .HasButtonsRow(new ButtonAssert("English → Russian", "quiz?lt=2"))
+                .HasButtonsRow(new ButtonAssert("English → Arabic", "quiz?lt=10"))
+                .HasButtonsRow(new ButtonAssert("English → Chinese", "quiz?lt=7"))
+                .HasButtonsRow(new ButtonAssert("English → French", "quiz?lt=3"))
+                .HasButtonsRow(new ButtonAssert("English → Georgian", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("English → German", "quiz?lt=6"))
+                .HasButtonsRow(new ButtonAssert("English → Hindi", "quiz?lt=8"))
+                .HasButtonsRow(new ButtonAssert("English → Persian", "quiz?lt=11"))
+                .HasButtonsRow(new ButtonAssert("English → Spanish", "quiz?lt=5"))
+                .HasButtonsRow(new ButtonAssert("English → Uzbek", "quiz?lt=9"))
+                .HasButtonsRow(new ButtonAssert("Menu", "m")));
+    }
+
+    [Fact]
+    public async Task CurrentQuiz_ShouldListPractisedPairsFirst_WithoutADefault()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var userId = InsertUser(telegramTestHost, languageToLearnId: null);
+        InsertWordQuiz(telegramTestHost, userId, DefaultContextData.GetWordLanguages().GetId("uz"));
+
+        await SendCallbackAsync(telegramTestHost, TelegramRoutes.CurrentQuiz);
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        var firstButton = request.ReplyMarkup!.InlineKeyboard.First().Single();
+        Assert.Equal("English → Uzbek", firstButton.Text);
+        Assert.Equal("quiz?lt=9", firstButton.CallbackData);
+    }
+
+    private static Guid InsertUser(AppTelegramTestHost telegramTestHost, long? languageToLearnId)
+    {
+        telegramTestHost.InsertIntoDb(new User
+        {
+            TelegramId = DefaultUser.Id,
+            LanguageToLearnId = languageToLearnId,
+        });
+
+        return telegramTestHost.GetFromDb(db => db.Users.Single(u => u.TelegramId == DefaultUser.Id)).Id;
+    }
+
+    private static void InsertWordQuiz(AppTelegramTestHost telegramTestHost, Guid userId, long languageId)
+    {
+        telegramTestHost.InsertIntoDb(new UserQuiz
+        {
+            UserId = userId,
+            LanguageId = languageId,
+            Status = UserQuizStatus.Finished,
+            CreatedAt = DateTime.UtcNow,
+            FinishedAt = DateTime.UtcNow,
+        });
+    }
+
+    private static void InsertLetterQuiz(AppTelegramTestHost telegramTestHost, Guid userId, long languageId)
+    {
+        telegramTestHost.InsertIntoDb(new LetterQuiz
+        {
+            UserId = userId,
+            ScriptId = DefaultContextData.GetScripts().Scripts.First(s => s.LanguageId == languageId).Id,
+            Status = UserQuizStatus.Finished,
+            CreatedAt = DateTime.UtcNow,
+            FinishedAt = DateTime.UtcNow,
+        });
+    }
+
+    private static Task SendCallbackAsync(AppTelegramTestHost telegramTestHost, string data)
+    {
+        return telegramTestHost.SendUpdateAsync(new Update
+        {
+            CallbackQuery = new CallbackQuery
+            {
+                From = DefaultUser,
+                Data = data,
+                Message = new Message { Id = 1 },
+            },
+        });
     }
 }

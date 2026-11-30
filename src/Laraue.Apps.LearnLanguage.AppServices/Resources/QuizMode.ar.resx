@@ -104,8 +104,8 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 المواضيع</value>
     </data>
-    <data name="ChangeLanguagePair" xml:space="preserve">
-        <value>تغيير الزوج اللغوي</value>
+    <data name="OtherLanguagePairs" xml:space="preserve">
+        <value>🌐 لغات أخرى…</value>
     </data>
     <data name="Selected" xml:space="preserve">
         <value>المحدد: {0}</value>

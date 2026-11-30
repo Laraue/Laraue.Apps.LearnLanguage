@@ -7,6 +7,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.DataAccess;
+using Laraue.Apps.LearnLanguage.DataAccess.Extensions;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Core.DataAccess.EFCore.Extensions;
 using Laraue.Core.DateTime.Services.Abstractions;
@@ -402,6 +403,23 @@ public class QuizService(
         return repository.HasActiveQuizAsync(userId, ct);
     }
 
+    public async Task OpenLanguagePairsWindowAsync(
+        ReplyData replyData,
+        CancellationToken ct = default)
+    {
+        if (await HasActiveQuizAsync(replyData.UserId, ct))
+        {
+            await OpenNextQuizQuestionWindowAsync(replyData, previousAnswerResult: null, ct);
+            return;
+        }
+
+        await selectLanguageService.ShowLanguageWindowAsync(
+            QuizMode.ButtonName,
+            TelegramRoutes.CurrentQuiz,
+            replyData,
+            ct);
+    }
+
     /// <summary>
     /// Before start a new quiz ask user to select language pair for this quiz (or take it from settings if set).
     /// </summary>
@@ -504,16 +522,25 @@ public class QuizService(
             ]);
         }
         
-        // Add back button only when language pair setup is available
-        var isDefaultLanguagePairSet = await repository.DoesUserSetDefaultLanguagePairAsync(replyData.UserId, ct);
-        if (!isDefaultLanguagePairSet)
+        // One tap to the other pairs the user practises (MIN-68). The default pair stays as it is.
+        var otherPracticedPairs = await context.PracticedLanguageIds(replyData.UserId)
+            .Where(id => id != selectedTranslation.LanguageToLearnId)
+            .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
+            .ToArrayAsyncEF(ct);
+        foreach (var pair in LanguageNames.OrderByName(otherPracticedPairs, p => p.LanguageCode))
         {
             tmb.AddInlineKeyboardButtons([
-                InlineKeyboardButton.WithCallbackData(
-                    QuizMode.ChangeLanguagePair,
-                    TelegramRoutes.CurrentQuiz)
+                new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+                    .WithTranslationDirection(new SelectedTranslation(pair.LanguageId))
+                    .ToInlineKeyboardButton($"🔁 {LanguageNames.Pair(pair.LanguageCode)}")
             ]);
         }
+
+        tmb.AddInlineKeyboardButtons([
+            InlineKeyboardButton.WithCallbackData(
+                QuizMode.OtherLanguagePairs,
+                TelegramRoutes.QuizLanguagePairs)
+        ]);
         
         tmb.AddBackMenuButton(TelegramRoutes.Menu);
         
@@ -738,8 +765,6 @@ public class QuizService(
             long cefrLevelId,
             bool enable,
             CancellationToken ct = default);
-        
-        Task<bool> DoesUserSetDefaultLanguagePairAsync(Guid userId, CancellationToken ct = default);
     }
 
     public class FlashCard
@@ -1265,13 +1290,6 @@ public class QuizService(
             return context.UserQuizCefrLevels
                 .Where(x => x.UserId == userId && x.CefrLevelId == cefrLevelId)
                 .ExecuteDeleteAsync(ct);
-        }
-
-        public Task<bool> DoesUserSetDefaultLanguagePairAsync(Guid userId, CancellationToken ct = default)
-        {
-            return context.Users
-                .Where(u => u.Id == userId)
-                .AnyAsyncEF(u => u.LanguageToLearnId != null, ct);
         }
     }
 }

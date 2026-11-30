@@ -72,8 +72,8 @@
     <data name="StatsForTheCurrentCriteria" xml:space="preserve">
         <value>Статистика по заданным фильтрам</value>
     </data>
-    <data name="ChangeLanguagePair" xml:space="preserve">
-        <value>Изменить языковую пару</value>
+    <data name="OtherLanguagePairs" xml:space="preserve">
+        <value>🌐 Другие языки…</value>
     </data>
     <data name="SkippedAnswers" xml:space="preserve">
         <value>⏭ Пропущено</value>

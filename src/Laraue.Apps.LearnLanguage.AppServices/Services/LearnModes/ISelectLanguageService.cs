@@ -15,8 +15,21 @@ public interface ISelectLanguageService
         CancellationToken ct = default)
         where TRequest : WithSelectedTranslationRequest;
 
+    /// <summary>
+    /// A button per language pair, the pairs the user has practised first.
+    /// </summary>
     Task AppendLanguagePairButtonsAsync(
         TelegramMessageBuilder messageBuilder,
         CallbackRoutePath nextRoute,
+        Guid userId,
         CancellationToken ct);
+
+    /// <summary>
+    /// The language pair list, even when the user has a default pair.
+    /// </summary>
+    Task ShowLanguageWindowAsync(
+        string languageWindowTitle,
+        string nextRoute,
+        ReplyData replyData,
+        CancellationToken ct = default);
 }

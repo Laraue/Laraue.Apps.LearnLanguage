@@ -2,6 +2,7 @@
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using Laraue.Apps.LearnLanguage.DataAccess.Extensions;
 using LinqToDB;
 using LinqToDB.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -82,5 +83,10 @@ public class UserRepository(DatabaseContext context) : IUserRepository
             {
                 LanguageToLearnId = selectedTranslation.LanguageToLearnId,
             }, ct);
+    }
+
+    public Task<long[]> GetPracticedLanguageIdsAsync(Guid userId, CancellationToken ct = default)
+    {
+        return context.PracticedLanguageIds(userId).ToArrayAsyncEF(ct);
     }
 }

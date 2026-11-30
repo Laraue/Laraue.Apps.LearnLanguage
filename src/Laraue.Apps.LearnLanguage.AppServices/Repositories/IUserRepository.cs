@@ -31,4 +31,9 @@ public interface IUserRepository
         Guid userId,
         SelectedTranslation selectedTranslation,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// The languages the user has practised in word or letter quizzes.
+    /// </summary>
+    Task<long[]> GetPracticedLanguageIdsAsync(Guid userId, CancellationToken ct = default);
 }

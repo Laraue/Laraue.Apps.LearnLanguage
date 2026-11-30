@@ -3,6 +3,7 @@
 public static class TelegramRoutes
 {
     public const string CurrentQuiz = "quiz";
+    public const string QuizLanguagePairs = "quiz/pairs";
     public const string StartQuiz = "sq";
     public const string StartFirstQuiz = "sfq";
     public const string ReviewQuiz = "rvq";

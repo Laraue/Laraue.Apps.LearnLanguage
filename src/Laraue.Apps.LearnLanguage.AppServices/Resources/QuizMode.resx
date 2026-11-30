@@ -111,8 +111,8 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 Topics</value>
     </data>
-    <data name="ChangeLanguagePair" xml:space="preserve">
-        <value>Change language pair</value>
+    <data name="OtherLanguagePairs" xml:space="preserve">
+        <value>🌐 Other languages…</value>
     </data>
     <data name="Selected" xml:space="preserve">
         <value>Selected: {0}</value>

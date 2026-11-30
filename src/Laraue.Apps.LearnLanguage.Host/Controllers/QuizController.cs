@@ -16,6 +16,14 @@ public class QuizController(IQuizService service) : TelegramController
     {
         return service.OpenQuizWindowAsync(ReplyData.FromRequest(context), request, ct);
     }
+
+    [TelegramCallbackRoute(TelegramRoutes.QuizLanguagePairs)]
+    public Task OpenLanguagePairsWindowAsync(
+        RequestContext context,
+        CancellationToken ct)
+    {
+        return service.OpenLanguagePairsWindowAsync(ReplyData.FromRequest(context), ct);
+    }
     
     [TelegramCallbackRoute(TelegramRoutes.TopicSelection)]
     public Task OpenSelectTopicWindowAsync(
