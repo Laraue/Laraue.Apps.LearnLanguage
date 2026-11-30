@@ -70,6 +70,6 @@
         <value>Выученные буквы выделены жирным.</value>
     </data>
     <data name="ScriptTitle" xml:space="preserve">
-        <value>&lt;b&gt;🔤 {0}&lt;/b&gt;</value>
+        <value>🔤 {0}</value>
     </data>
 </root>

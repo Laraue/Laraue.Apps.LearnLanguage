@@ -1,4 +1,5 @@
-﻿using Laraue.Apps.LearnLanguage.AppServices;
+﻿using System.Text.RegularExpressions;
+using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -326,7 +327,7 @@ public class AlphabetTests : IntegrationTest
     }
 
     [Fact]
-    public async Task ScriptWindow_ShowsTheAlphabetInRows_WithLearnedLettersInBold()
+    public async Task ScriptWindow_ShowsTheAlphabetAsATable_WithLearnedLettersInBold()
     {
         using var telegramTestHost = GetTelegramTestHost();
         var hiraganaId = ScriptId("hiragana");
@@ -334,24 +335,23 @@ public class AlphabetTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
-        request.CheckMessage(
-            """
-            <b>🔤 Hiragana</b>
-
-            あ a · い i · う u · え e · お o
-            か ka · き ki · く ku · け ke · こ ko
-            さ sa · し shi · す su · せ se · そ so
-            た ta · ち chi · つ tsu · て te · と to
-            な na · に ni · ぬ nu · ね ne · の no
-            は ha · ひ hi · ふ fu · へ he · ほ ho
-            ま ma · み mi · む mu · め me · も mo
-            や ya · ゆ yu · よ yo
-            ら ra · り ri · る ru · れ re · ろ ro
-            わ wa · を wo
-            ん n
-
-            Hiragana: 🔷 <b>0 / 46</b> learned
-            """);
+        Assert.StartsWith("<h3>🔤 Hiragana</h3>\n<table bordered compact>", Html(request));
+        Assert.Equal(
+            [
+                "あ a | い i | う u | え e | お o",
+                "か ka | き ki | く ku | け ke | こ ko",
+                "さ sa | し shi | す su | せ se | そ so",
+                "た ta | ち chi | つ tsu | て te | と to",
+                "な na | に ni | ぬ nu | ね ne | の no",
+                "は ha | ひ hi | ふ fu | へ he | ほ ho",
+                "ま ma | み mi | む mu | め me | も mo",
+                "や ya | ゆ yu | よ yo |  | ",
+                "ら ra | り ri | る ru | れ re | ろ ro",
+                "わ wa | を wo |  |  | ",
+                "ん n |  |  |  | ",
+            ],
+            Rows(request));
+        Assert.EndsWith("</table>\n<p>Hiragana: 🔷 <b>0 / 46</b> learned</p>", Html(request).TrimEnd());
         Assert.Equal<(string, string?)[][]>(
             [
                 [("▶️ Start quiz", $"1 ab/s?sc={hiraganaId}")],
@@ -373,15 +373,12 @@ public class AlphabetTests : IntegrationTest
 
         await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
 
-        var text = telegramTestHost.Requests().Last<EditMessageTextRequest>().Text;
-        Assert.Contains("<b>あ a</b> · <b>い i</b> · <b>う u</b> · <b>え e</b> · <b>お o</b>", text);
-        Assert.Contains("さ sa · し shi", text);
+        var learned = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Equal("<b>あ a</b> | <b>い i</b> | <b>う u</b> | <b>え e</b> | <b>お o</b>", Rows(learned)[0]);
+        Assert.StartsWith("さ sa | し shi", Rows(learned)[2]);
         Assert.EndsWith(
-            """
-            Hiragana: 🔷 <b>10 / 46</b> learned
-            Learned letters are in bold.
-            """,
-            text);
+            "<p>Hiragana: 🔷 <b>10 / 46</b> learned</p>\n<footer>Learned letters are in bold.</footer>",
+            Html(learned).TrimEnd());
     }
 
     [Fact]
@@ -394,16 +391,13 @@ public class AlphabetTests : IntegrationTest
             .WithTranslationDirection(new SelectedTranslation(georgianId))));
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        var html = Html(request);
         Assert.StartsWith(
-            """
-            <b>🔤 Georgian</b>
-
-            A letter is shown: pick how it is read. New letters come in the alphabet's order, 3 correct answers in a row to learn one.
-
-            ა a · ბ b · გ g · დ d · ე e · ვ v
-            """,
-            request.Text);
-        Assert.EndsWith("Georgian: 🔷 <b>0 / 33</b> learned", request.Text);
+            "<h3>🔤 Georgian</h3>\n<p>A letter is shown: pick how it is read. New letters come in the alphabet's order, " +
+            "3 correct answers in a row to learn one.</p>\n<table bordered compact>",
+            html);
+        Assert.Equal("ა a | ბ b | გ g | დ d | ე e | ვ v", Rows(request)[0]);
+        Assert.Contains("<p>Georgian: 🔷 <b>0 / 33</b> learned</p>", html);
 
         // Back goes to the quiz screen: the alphabet screen would open this table again.
         Assert.Equal<(string, string?)[][]>(
@@ -422,8 +416,10 @@ public class AlphabetTests : IntegrationTest
 
         await telegramTestHost.SendUpdateAsync(ScriptCallback(ScriptId("cyrillic")));
 
-        var text = telegramTestHost.Requests().Single<EditMessageTextRequest>().Text;
-        Assert.Contains("А а a · Б б b · В в v · Г г g · Д д d · Е е ye\nЁ ё yo", text);
+        var rows = Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>());
+        Assert.Equal(6, rows.Length);
+        Assert.Equal("А а a | Б б b | В в v | Г г g | Д д d | Е е ye", rows[0]);
+        Assert.Equal("Э э e | Ю ю yu | Я я ya |  |  | ", rows[5]);
     }
 
     private static Update ScriptCallback(long scriptId) => Callback(new CallbackRoutePath(TelegramRoutes.AlphabetScript)
@@ -446,6 +442,19 @@ public class AlphabetTests : IntegrationTest
         new CallbackRoutePath(TelegramRoutes.SelectLetterAnswer, RouteMethod.Post)
             .WithQueryParameter(ParameterNames.QuestionId, questionId)
             .WithQueryParameter(ParameterNames.AnswerWordId, letterId));
+
+    private static string Html(EditMessageTextRequest request)
+    {
+        Assert.Null(request.Text);
+        return Assert.IsType<InputRichMessage>(request.RichMessage).Html!;
+    }
+
+    // Table rows as "cell | cell | …".
+    private static string[] Rows(EditMessageTextRequest request) =>
+        Regex.Matches(Html(request), "<tr>(.*?)</tr>")
+            .Select(row => string.Join(" | ", Regex.Matches(row.Groups[1].Value, "<td[^>]*>(.*?)</td>")
+                .Select(cell => cell.Groups[1].Value)))
+            .ToArray();
 
     private static (string, string?)[][] Buttons(EditMessageTextRequest request) =>
         ((InlineKeyboardMarkup)request.ReplyMarkup!).InlineKeyboard

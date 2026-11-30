@@ -155,12 +155,17 @@ public sealed class AlphabetService(
             })
             .ToArrayAsyncEF(ct);
 
-        // Plain lines, not aligned columns: right-to-left scripts and letters of different widths break them.
-        var rows = letters
-            .GroupBy(l => l.Row)
-            .Select(row => string.Join(" · ", row.Select(l => l.IsLearned
-                ? $"<b>{l.Text} {l.Name}</b>"
-                : $"{l.Text} {l.Name}")));
+        // A rich message with a table, like the leaderboard: a row of the table is a row of the alphabet, shorter
+        // rows are filled up with empty cells.
+        var rows = letters.GroupBy(l => l.Row).Select(row => row.ToArray()).ToArray();
+        var columns = rows.Max(row => row.Length);
+        var tableRows = rows.Select(row =>
+            "<tr>" +
+            string.Concat(row.Select(l => l.IsLearned
+                ? $"<td align=\"center\"><b>{l.Text} {l.Name}</b></td>"
+                : $"<td align=\"center\">{l.Text} {l.Name}</td>")) +
+            string.Concat(Enumerable.Repeat("<td></td>", columns - row.Length)) +
+            "</tr>");
 
         var learnedCount = letters.Count(l => l.IsLearned);
 
@@ -169,19 +174,19 @@ public sealed class AlphabetService(
         var isOnlyScript = await context.Scripts.CountAsyncEF(s => s.LanguageId == script.LanguageId, ct) == 1;
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow(string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name)))
-            .AppendRow();
+            .AppendRow($"<h3>{string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name))}</h3>");
 
         if (isOnlyScript)
-            tmb.AppendRow(Resources.Alphabet.Intro).AppendRow();
+            tmb.AppendRow($"<p>{Resources.Alphabet.Intro}</p>");
 
         tmb
-            .AppendRows(rows)
-            .AppendRow()
-            .Append(FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount)));
+            .AppendRow("<table bordered compact>")
+            .AppendRows(tableRows)
+            .AppendRow("</table>")
+            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount))}</p>");
 
         if (learnedCount > 0)
-            tmb.AppendRow().Append(Resources.Alphabet.LearnedInBold);
+            tmb.AppendRow($"<footer>{Resources.Alphabet.LearnedInBold}</footer>");
 
         tmb
             .AddInlineKeyboardButtons([
@@ -193,7 +198,7 @@ public sealed class AlphabetService(
                 .WithTranslationDirection(new SelectedTranslation(script.LanguageId)))
             .AddMainMenuButton();
 
-        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+        await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
     }
 
     public async Task StartQuizAsync(

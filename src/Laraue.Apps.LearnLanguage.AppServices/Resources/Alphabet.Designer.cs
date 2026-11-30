@@ -141,7 +141,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;b&gt;🔤 {0}&lt;/b&gt;.
+        ///   Looks up a localized string similar to 🔤 {0}.
         /// </summary>
         public static string ScriptTitle {
             get {
