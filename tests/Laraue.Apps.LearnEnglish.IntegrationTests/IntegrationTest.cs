@@ -85,6 +85,16 @@ public class IntegrationTest
             
             return _nextRandomValue++;
         }
+
+        // Keeps the order, so tests know what is asked.
+        public void Shuffle<T>(IList<T> items)
+        {
+        }
+
+        public T[] Pick<T>(IReadOnlyList<T> items, int count)
+        {
+            return items.Take(count).ToArray();
+        }
     }
 }
 

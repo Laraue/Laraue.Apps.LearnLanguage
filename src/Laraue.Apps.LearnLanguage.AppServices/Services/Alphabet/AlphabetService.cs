@@ -199,7 +199,8 @@ public sealed class AlphabetService(
         var newCount = Math.Min(QuestionsCount - reviewCount, notLearned.Length);
         reviewCount = Math.Min(QuestionsCount - newCount, learned.Length);
 
-        var askedLetterIds = Shuffle(notLearned.Take(newCount).Concat(learned.Take(reviewCount)).ToList());
+        var askedLetterIds = notLearned.Take(newCount).Concat(learned.Take(reviewCount)).ToList();
+        randomizer.Shuffle(askedLetterIds);
         var allLetterIds = letters.Select(l => l.Id).ToArray();
 
         var quiz = new LetterQuiz
@@ -227,36 +228,7 @@ public sealed class AlphabetService(
     /// </summary>
     private long[] GetOptions(long letterId, long[] allLetterIds)
     {
-        var options = new List<long> { letterId };
-        var others = allLetterIds.Where(id => id != letterId).ToList();
-
-        while (options.Count < OptionsCount && others.Count > 0)
-        {
-            var index = NextIndex(others.Count);
-            options.Add(others[index]);
-            others.RemoveAt(index);
-        }
-
-        return options.ToArray();
-    }
-
-    private List<long> Shuffle(List<long> items)
-    {
-        for (var i = items.Count - 1; i > 0; i--)
-        {
-            var j = NextIndex(i + 1);
-            (items[i], items[j]) = (items[j], items[i]);
-        }
-
-        return items;
-    }
-
-    /// <summary>
-    /// A random index below <paramref name="count"/>, whether the randomizer's upper bound is inclusive or not.
-    /// </summary>
-    private int NextIndex(int count)
-    {
-        return Math.Clamp(randomizer.NextRandomValue(0, count), 0, count - 1);
+        return [letterId, ..randomizer.Pick(allLetterIds.Where(id => id != letterId).ToArray(), OptionsCount - 1)];
     }
 
     private async Task OpenNextQuestionWindowAsync(
