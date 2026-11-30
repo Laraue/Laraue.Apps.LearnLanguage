@@ -60,4 +60,7 @@
     <data name="Script_persian" xml:space="preserve">
         <value>الفارسية</value>
     </data>
+    <data name="Script_georgian" xml:space="preserve">
+        <value>الجورجية</value>
+    </data>
 </root>

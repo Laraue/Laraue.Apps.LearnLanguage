@@ -956,5 +956,144 @@
         "name": "ye"
       }
     ]
+  },
+  {
+    "id": 7,
+    "language": "ka",
+    "name": "georgian",
+    "letters": [
+      {
+        "text": "ა",
+        "name": "a"
+      },
+      {
+        "text": "ბ",
+        "name": "b"
+      },
+      {
+        "text": "გ",
+        "name": "g"
+      },
+      {
+        "text": "დ",
+        "name": "d"
+      },
+      {
+        "text": "ე",
+        "name": "e"
+      },
+      {
+        "text": "ვ",
+        "name": "v"
+      },
+      {
+        "text": "ზ",
+        "name": "z"
+      },
+      {
+        "text": "თ",
+        "name": "t"
+      },
+      {
+        "text": "ი",
+        "name": "i"
+      },
+      {
+        "text": "კ",
+        "name": "k'"
+      },
+      {
+        "text": "ლ",
+        "name": "l"
+      },
+      {
+        "text": "მ",
+        "name": "m"
+      },
+      {
+        "text": "ნ",
+        "name": "n"
+      },
+      {
+        "text": "ო",
+        "name": "o"
+      },
+      {
+        "text": "პ",
+        "name": "p'"
+      },
+      {
+        "text": "ჟ",
+        "name": "zh"
+      },
+      {
+        "text": "რ",
+        "name": "r"
+      },
+      {
+        "text": "ს",
+        "name": "s"
+      },
+      {
+        "text": "ტ",
+        "name": "t'"
+      },
+      {
+        "text": "უ",
+        "name": "u"
+      },
+      {
+        "text": "ფ",
+        "name": "p"
+      },
+      {
+        "text": "ქ",
+        "name": "k"
+      },
+      {
+        "text": "ღ",
+        "name": "gh"
+      },
+      {
+        "text": "ყ",
+        "name": "q'"
+      },
+      {
+        "text": "შ",
+        "name": "sh"
+      },
+      {
+        "text": "ჩ",
+        "name": "ch"
+      },
+      {
+        "text": "ც",
+        "name": "ts"
+      },
+      {
+        "text": "ძ",
+        "name": "dz"
+      },
+      {
+        "text": "წ",
+        "name": "ts'"
+      },
+      {
+        "text": "ჭ",
+        "name": "ch'"
+      },
+      {
+        "text": "ხ",
+        "name": "kh"
+      },
+      {
+        "text": "ჯ",
+        "name": "j"
+      },
+      {
+        "text": "ჰ",
+        "name": "h"
+      }
+    ]
   }
 ]

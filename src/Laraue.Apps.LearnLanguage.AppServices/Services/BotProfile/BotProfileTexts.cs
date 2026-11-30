@@ -1,4 +1,4 @@
-namespace Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
+﻿namespace Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
 
 /// <summary>
 /// What Telegram shows about the bot: in search, on its profile and before the first /start. Users find the bot
@@ -20,11 +20,11 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
         new(
             LanguageCode: string.Empty,
             Name: "Vocabulary Bot — Learn English Words",
-            ShortDescription: "Learn English words in Telegram: quizzes on 6,000 words from A1 to C1 in 10 languages. Free, no signup.",
+            ShortDescription: "Learn English words in Telegram: quizzes on 6,000 words from A1 to C1 in 11 languages. Free, no signup.",
             Description: """
                 A free bot for building your English vocabulary.
                 • Short quizzes on nearly 6,000 words from A1 to C1
-                • Translations into 10 languages
+                • Translations into 11 languages
                 • Daily reminders and progress stats
                 • Weekly leaderboard and achievements
                 No app to install, no account to create — just press Start.
@@ -36,7 +36,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 Бесплатный бот, чтобы учить английские слова и пополнять словарный запас.
                 • Короткие квизы на почти 6 000 слов от A1 до C1
-                • Перевод на русский и ещё 9 языков
+                • Перевод на русский и ещё 10 языков
                 • Ежедневные напоминания и статистика прогресса
                 • Еженедельный рейтинг и достижения
                 Без установки и регистрации — нажмите «Старт».
@@ -48,7 +48,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 Un bot gratuit pour enrichir votre vocabulaire anglais.
                 • Des quiz courts sur près de 6 000 mots, du A1 au C1
-                • Traductions en français et dans 9 autres langues
+                • Traductions en français et dans 10 autres langues
                 • Rappels quotidiens et statistiques de progression
                 • Classement hebdomadaire et succès
                 Rien à installer, aucun compte à créer — appuyez sur Démarrer.
@@ -60,7 +60,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 英語の語彙を増やすための無料ボットです。
                 • A1〜C1の約6000語を短いクイズで
-                • 日本語を含む10言語の訳
+                • 日本語を含む11言語の訳
                 • 毎日のリマインダーと学習の統計
                 • 週間ランキングと実績
                 アプリのインストールもアカウント登録も不要。「開始」を押すだけです。
@@ -72,7 +72,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 Un bot gratuito para ampliar tu vocabulario en inglés.
                 • Tests cortos con casi 6000 palabras del A1 al C1
-                • Traducción al español y a otros 9 idiomas
+                • Traducción al español y a otros 10 idiomas
                 • Recordatorios diarios y estadísticas de progreso
                 • Clasificación semanal y logros
                 Sin instalar nada ni crear una cuenta: pulsa Iniciar.
@@ -84,7 +84,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 Ein kostenloser Bot, um deinen englischen Wortschatz aufzubauen.
                 • Kurze Quiz zu fast 6.000 Wörtern von A1 bis C1
-                • Übersetzungen ins Deutsche und in 9 weitere Sprachen
+                • Übersetzungen ins Deutsche und in 10 weitere Sprachen
                 • Tägliche Erinnerungen und Lernstatistik
                 • Wöchentliche Bestenliste und Erfolge
                 Keine App, kein Konto – einfach auf Starten tippen.
@@ -96,7 +96,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 一个免费的英语词汇学习机器人。
                 • 约 6000 个 A1–C1 单词的简短测验
-                • 提供中文等 10 种语言的翻译
+                • 提供中文等 11 种语言的翻译
                 • 每日提醒和学习统计
                 • 每周排行榜和成就
                 无需安装应用，无需注册账号——点击“开始”即可。
@@ -108,7 +108,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 अंग्रेज़ी शब्दावली बढ़ाने के लिए एक मुफ़्त बॉट।
                 • A1 से C1 तक लगभग 6000 शब्दों पर छोटी क्विज़
-                • हिंदी सहित 10 भाषाओं में अनुवाद
+                • हिंदी सहित 11 भाषाओं में अनुवाद
                 • रोज़ाना रिमाइंडर और प्रगति के आँकड़े
                 • साप्ताहिक लीडरबोर्ड और उपलब्धियाँ
                 कोई ऐप इंस्टॉल नहीं, कोई अकाउंट नहीं — बस Start दबाएँ।
@@ -120,7 +120,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 Ingliz tili lug‘atini boyitish uchun bepul bot.
                 • A1 dan C1 gacha qariyb 6000 ta so‘z bo‘yicha qisqa testlar
-                • O‘zbek tili va yana 9 ta tilga tarjima
+                • O‘zbek tili va yana 10 ta tilga tarjima
                 • Kunlik eslatmalar va natijalar statistikasi
                 • Haftalik reyting va yutuqlar
                 Ilova o‘rnatish yoki ro‘yxatdan o‘tish shart emas — «Start» tugmasini bosing.
@@ -132,7 +132,7 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 بوت مجاني لتوسيع مفرداتك الإنجليزية.
                 • اختبارات قصيرة لنحو 6000 كلمة من A1 إلى C1
-                • ترجمة إلى العربية و9 لغات أخرى
+                • ترجمة إلى العربية و10 لغات أخرى
                 • تذكيرات يومية وإحصاءات التقدّم
                 • لوحة صدارة أسبوعية وإنجازات
                 لا حاجة لتثبيت تطبيق أو إنشاء حساب — فقط اضغط «ابدأ».
@@ -144,10 +144,22 @@ public sealed record BotProfileTexts(string LanguageCode, string Name, string Sh
             Description: """
                 رباتی رایگان برای افزایش دایره لغات انگلیسی.
                 • آزمون‌های کوتاه برای حدود ۶۰۰۰ کلمه از A1 تا C1
-                • ترجمه به فارسی و ۹ زبان دیگر
+                • ترجمه به فارسی و ۱۰ زبان دیگر
                 • یادآوری روزانه و آمار پیشرفت
                 • جدول رده‌بندی هفتگی و دستاوردها
                 بدون نصب برنامه و بدون ساخت حساب — فقط «شروع» را بزنید.
+                """),
+        new(
+            LanguageCode: "ka",
+            Name: "ინგლისური სიტყვები — Vocabulary Bot",
+            ShortDescription: "ისწავლე ინგლისური სიტყვები ტელეგრამში: ქვიზები 3000 სიტყვაზე A1-დან B1-მდე. უფასოდ, რეგისტრაციის გარეშე.",
+            Description: """
+                უფასო ბოტი ინგლისური ლექსიკის გასამდიდრებლად.
+                • მოკლე ქვიზები 3000 სიტყვაზე A1-დან B1-მდე
+                • თარგმანი ქართულად და კიდევ 10 ენაზე
+                • ყოველდღიური შეხსენებები და პროგრესის სტატისტიკა
+                • კვირის რეიტინგი და მიღწევები
+                არაფრის დაყენება და ანგარიშის შექმნა არ არის საჭირო — უბრალოდ დააჭირე «Start»-ს.
                 """),
     ];
 }

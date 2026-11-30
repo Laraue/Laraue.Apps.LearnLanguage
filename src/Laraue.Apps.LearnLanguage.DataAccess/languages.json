@@ -53,5 +53,10 @@
     "name": "fa",
     "description": "Persian",
     "id": 11
+  },
+  {
+    "name": "ka",
+    "description": "Georgian",
+    "id": 12
   }
 ]

@@ -13663,6 +13663,12 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                             Id = 11L,
                             Description = "Persian",
                             Name = "fa"
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            Description = "Georgian",
+                            Name = "ka"
                         });
                 });
 

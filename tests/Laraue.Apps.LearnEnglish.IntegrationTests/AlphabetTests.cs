@@ -31,6 +31,7 @@ public class AlphabetTests : IntegrationTest
     [InlineData("hi", "devanagari", 44)]
     [InlineData("ar", "arabic", 28)]
     [InlineData("fa", "persian", 32)]
+    [InlineData("ka", "georgian", 33)]
     public void Script_HasItsLetters_WithDifferentAnswers(string language, string script, int lettersCount)
     {
         var scriptsData = DefaultContextData.GetScripts();
@@ -46,6 +47,7 @@ public class AlphabetTests : IntegrationTest
     [Theory]
     [InlineData("ja", true)]
     [InlineData("ru", true)]
+    [InlineData("ka", true)]
     [InlineData("fr", false)]
     [InlineData("zh", false)]
     public async Task QuizWindow_ShowsAlphabetButton_OnlyForLanguagesWithAnAlphabet(string language, bool expected)
