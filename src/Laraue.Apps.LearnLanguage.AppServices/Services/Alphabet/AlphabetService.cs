@@ -90,6 +90,13 @@ public sealed class AlphabetService(
 
         var scripts = await GetScriptProgressAsync(replyData.UserId, languageId, ct);
 
+        // Nothing to choose: the table of the only alphabet.
+        if (scripts.Length == 1)
+        {
+            await OpenScriptWindowAsync(replyData, new AlphabetScriptRequest { ScriptId = scripts[0].Id }, ct);
+            return;
+        }
+
         var tmb = new TelegramMessageBuilder()
             .AppendRow(string.Format(Resources.Alphabet.Title, languageCode is null ? null : LanguageNames.Get(languageCode)))
             .AppendRow()
@@ -157,9 +164,18 @@ public sealed class AlphabetService(
 
         var learnedCount = letters.Count(l => l.IsLearned);
 
+        // The language's only alphabet is opened instead of the alphabet screen, so the table explains the quiz
+        // and goes back to the quiz screen.
+        var isOnlyScript = await context.Scripts.CountAsyncEF(s => s.LanguageId == script.LanguageId, ct) == 1;
+
         var tmb = new TelegramMessageBuilder()
             .AppendRow(string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name)))
-            .AppendRow()
+            .AppendRow();
+
+        if (isOnlyScript)
+            tmb.AppendRow(Resources.Alphabet.Intro).AppendRow();
+
+        tmb
             .AppendRows(rows)
             .AppendRow()
             .Append(FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount)));
@@ -173,7 +189,7 @@ public sealed class AlphabetService(
                     .WithQueryParameter(ParameterNames.ScriptId, request.ScriptId)
                     .ToInlineKeyboardButton(Resources.Alphabet.StartQuiz)
             ])
-            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.Alphabet)
+            .AddBackMenuButton(new CallbackRoutePath(isOnlyScript ? TelegramRoutes.CurrentQuiz : TelegramRoutes.Alphabet)
                 .WithTranslationDirection(new SelectedTranslation(script.LanguageId)))
             .AddMainMenuButton();
 

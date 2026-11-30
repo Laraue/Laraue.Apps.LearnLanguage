@@ -385,6 +385,37 @@ public class AlphabetTests : IntegrationTest
     }
 
     [Fact]
+    public async Task AlphabetWindow_OpensTheTable_WhenTheLanguageHasOneAlphabet()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var georgianId = DefaultContextData.GetWordLanguages().GetId("ka");
+
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Alphabet)
+            .WithTranslationDirection(new SelectedTranslation(georgianId))));
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        Assert.StartsWith(
+            """
+            <b>🔤 Georgian</b>
+
+            A letter is shown: pick how it is read. New letters come in the alphabet's order, 3 correct answers in a row to learn one.
+
+            ა a · ბ b · გ g · დ d · ე e · ვ v
+            """,
+            request.Text);
+        Assert.EndsWith("Georgian: 🔷 <b>0 / 33</b> learned", request.Text);
+
+        // Back goes to the quiz screen: the alphabet screen would open this table again.
+        Assert.Equal<(string, string?)[][]>(
+            [
+                [("▶️ Start quiz", $"1 ab/s?sc={ScriptId("georgian")}")],
+                [("← Back", $"quiz?lt={georgianId}")],
+                [("Menu", "m")],
+            ],
+            Buttons(request));
+    }
+
+    [Fact]
     public async Task ScriptWindow_UsesRowsOfSix_WhenTheScriptHasNoRows()
     {
         using var telegramTestHost = GetTelegramTestHost();
