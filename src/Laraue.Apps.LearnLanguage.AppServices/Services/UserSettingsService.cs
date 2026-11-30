@@ -34,8 +34,8 @@ public class UserSettingsService(
             .AppendRow(string.Format(Settings.CurrentLanguage, $"<b>{interfaceLanguage.Title}</b>"))
             .AppendRow(string.Format(
                 Settings.CurrentLearnLanguage,
-                settings.LanguageToLearnTitle is not null
-                    ? $"<b>English → {settings.LanguageToLearnTitle}</b>"
+                settings.LanguageToLearnCode is not null
+                    ? $"<b>{LanguageNames.Pair(settings.LanguageToLearnCode)}</b>"
                     : $"<b>{Settings.NotSet}</b>"))
             .AppendRow(string.Format(
                 Settings.Reminders,
@@ -211,11 +211,11 @@ public class UserSettingsService(
             .AppendRow(Settings.SelectLearnLanguage);
 
 
-        foreach (var pair in availableLanguagePairs)
+        foreach (var pair in LanguageNames.OrderByName(availableLanguagePairs, p => p.LanguageToLearn.Code))
         {
             tmb.AddInlineKeyboardButtons([path
                 .WithQueryParameter(ParameterNames.LanguageToLearn, pair.LanguageToLearn.Id)
-                .ToInlineKeyboardButton($"en < - > {pair.LanguageToLearn.Code} ({pair.Count})")]);
+                .ToInlineKeyboardButton($"{LanguageNames.Pair(pair.LanguageToLearn.Code)} ({pair.Count})")]);
         }
 
         tmb.AddInlineKeyboardButtons([

@@ -215,6 +215,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("order");
 
+                    b.Property<int>("Row")
+                        .HasColumnType("integer")
+                        .HasColumnName("row");
+
                     b.Property<long>("ScriptId")
                         .HasColumnType("bigint")
                         .HasColumnName("script_id");

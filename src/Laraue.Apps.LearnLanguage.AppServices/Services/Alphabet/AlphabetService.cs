@@ -32,6 +32,12 @@ public interface IAlphabetService
     Task OpenAlphabetWindowAsync(ReplyData replyData, AlphabetRequest request, CancellationToken ct = default);
 
     /// <summary>
+    /// The table of the script's letters with the learned ones marked, to look at before a quiz, or the current
+    /// question when an alphabet quiz is going on.
+    /// </summary>
+    Task OpenScriptWindowAsync(ReplyData replyData, AlphabetScriptRequest request, CancellationToken ct = default);
+
+    /// <summary>
     /// Start a quiz on the script and show its first question. An alphabet quiz already going on is resumed.
     /// </summary>
     Task StartQuizAsync(ReplyData replyData, StartAlphabetQuizRequest request, CancellationToken ct = default);
@@ -77,15 +83,22 @@ public sealed class AlphabetService(
             .Select(u => u.LanguageToLearnId)
             .FirstOrDefaultAsyncEF(ct);
 
-        var languageName = await context.Languages
+        var languageCode = await context.Languages
             .Where(l => l.Id == languageId)
-            .Select(l => l.Description)
+            .Select(l => l.Name)
             .FirstOrDefaultAsyncEF(ct);
 
         var scripts = await GetScriptProgressAsync(replyData.UserId, languageId, ct);
 
+        // Nothing to choose: the table of the only alphabet.
+        if (scripts.Length == 1)
+        {
+            await OpenScriptWindowAsync(replyData, new AlphabetScriptRequest { ScriptId = scripts[0].Id }, ct);
+            return;
+        }
+
         var tmb = new TelegramMessageBuilder()
-            .AppendRow(string.Format(Resources.Alphabet.Title, languageName))
+            .AppendRow(string.Format(Resources.Alphabet.Title, languageCode is null ? null : LanguageNames.Get(languageCode)))
             .AppendRow()
             .AppendRow(Resources.Alphabet.Intro)
             .AppendRow()
@@ -94,9 +107,9 @@ public sealed class AlphabetService(
         foreach (var script in scripts)
         {
             tmb.AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)
+                new CallbackRoutePath(TelegramRoutes.AlphabetScript)
                     .WithQueryParameter(ParameterNames.ScriptId, script.Id)
-                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.StartButton, GetScriptName(script.Name)))
+                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.ScriptButton, GetScriptName(script.Name)))
             ]);
         }
 
@@ -106,6 +119,86 @@ public sealed class AlphabetService(
             .AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    public async Task OpenScriptWindowAsync(
+        ReplyData replyData,
+        AlphabetScriptRequest request,
+        CancellationToken ct = default)
+    {
+        if (await GetActiveQuizAsync(replyData.UserId, ct) is not null)
+        {
+            await OpenNextQuestionWindowAsync(replyData, previousAnswer: null, ct);
+            return;
+        }
+
+        var script = await context.Scripts
+            .Where(s => s.Id == request.ScriptId)
+            .Select(s => new { s.Name, s.LanguageId })
+            .FirstOrDefaultAsyncEF(ct);
+        if (script is null)
+        {
+            await OpenAlphabetWindowAsync(replyData, new AlphabetRequest(), ct);
+            return;
+        }
+
+        var letters = await context.Letters
+            .Where(l => l.ScriptId == request.ScriptId)
+            .OrderBy(l => l.Order)
+            .Select(l => new
+            {
+                l.Text,
+                l.Name,
+                l.Row,
+                IsLearned = context.LearnedLetters
+                    .Any(x => x.UserId == replyData.UserId && x.LetterId == l.Id && x.LearnedAt != null),
+            })
+            .ToArrayAsyncEF(ct);
+
+        // A rich message with a table, like the leaderboard: a row of the table is a row of the alphabet, shorter
+        // rows are filled up with empty cells.
+        var rows = letters.GroupBy(l => l.Row).Select(row => row.ToArray()).ToArray();
+        var columns = rows.Max(row => row.Length);
+        var tableRows = rows.Select(row =>
+            "<tr>" +
+            string.Concat(row.Select(l => l.IsLearned
+                ? $"<td align=\"center\"><b>{l.Text} {l.Name}</b></td>"
+                : $"<td align=\"center\">{l.Text} {l.Name}</td>")) +
+            string.Concat(Enumerable.Repeat("<td></td>", columns - row.Length)) +
+            "</tr>");
+
+        var learnedCount = letters.Count(l => l.IsLearned);
+
+        // The language's only alphabet is opened instead of the alphabet screen, so the table explains the quiz
+        // and goes back to the quiz screen.
+        var isOnlyScript = await context.Scripts.CountAsyncEF(s => s.LanguageId == script.LanguageId, ct) == 1;
+
+        var tmb = new TelegramMessageBuilder()
+            .AppendRow($"<h3>{string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name))}</h3>");
+
+        if (isOnlyScript)
+            tmb.AppendRow($"<p>{Resources.Alphabet.Intro}</p>");
+
+        tmb
+            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount))}</p>")
+            .AppendRow("<table bordered compact>")
+            .AppendRows(tableRows)
+            .AppendRow("</table>");
+
+        if (learnedCount > 0)
+            tmb.AppendRow($"<footer>{Resources.Alphabet.LearnedInBold}</footer>");
+
+        tmb
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)
+                    .WithQueryParameter(ParameterNames.ScriptId, request.ScriptId)
+                    .ToInlineKeyboardButton(Resources.Alphabet.StartQuiz)
+            ])
+            .AddBackMenuButton(new CallbackRoutePath(isOnlyScript ? TelegramRoutes.CurrentQuiz : TelegramRoutes.Alphabet)
+                .WithTranslationDirection(new SelectedTranslation(script.LanguageId)))
+            .AddMainMenuButton();
+
+        await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
     }
 
     public async Task StartQuizAsync(

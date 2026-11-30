@@ -63,4 +63,13 @@
     <data name="Script_georgian" xml:space="preserve">
         <value>الجورجية</value>
     </data>
+    <data name="StartQuiz" xml:space="preserve">
+        <value>▶️ ابدأ الاختبار</value>
+    </data>
+    <data name="LearnedInBold" xml:space="preserve">
+        <value>الحروف التي تعلّمتها مكتوبة بخط عريض.</value>
+    </data>
+    <data name="ScriptTitle" xml:space="preserve">
+        <value>🔤 {0}</value>
+    </data>
 </root>

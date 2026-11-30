@@ -45,19 +45,53 @@ public class QuizControllerTests : IntegrationTest
         request.CheckButtonsSequentially(assert =>
             assert
                 .HasButtonsRow(new ButtonAssert("English → Arabic", "quiz?lt=10"))
-                .HasButtonsRow(new ButtonAssert("English → German", "quiz?lt=6"))
-                .HasButtonsRow(new ButtonAssert("English → Spanish", "quiz?lt=5"))
-                .HasButtonsRow(new ButtonAssert("English → Persian", "quiz?lt=11"))
+                .HasButtonsRow(new ButtonAssert("English → Chinese", "quiz?lt=7"))
                 .HasButtonsRow(new ButtonAssert("English → French", "quiz?lt=3"))
+                .HasButtonsRow(new ButtonAssert("English → Georgian", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("English → German", "quiz?lt=6"))
                 .HasButtonsRow(new ButtonAssert("English → Hindi", "quiz?lt=8"))
                 .HasButtonsRow(new ButtonAssert("English → Japanese", "quiz?lt=4"))
-                .HasButtonsRow(new ButtonAssert("English → Georgian", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("English → Persian", "quiz?lt=11"))
                 .HasButtonsRow(new ButtonAssert("English → Russian", "quiz?lt=2"))
+                .HasButtonsRow(new ButtonAssert("English → Spanish", "quiz?lt=5"))
                 .HasButtonsRow(new ButtonAssert("English → Uzbek", "quiz?lt=9"))
-                .HasButtonsRow(new ButtonAssert("English → Chinese", "quiz?lt=7"))
                 .HasButtonsRow(new ButtonAssert("Menu", "m")));
     }
     
+    [Fact]
+    public async Task CurrentQuiz_ShouldNameAndSortPairsInTheInterfaceLanguage()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        // Without a default pair, so the pairs are listed.
+        telegramTestHost.InsertIntoDb(new User { TelegramId = DefaultUser.Id, TelegramLanguageCode = "ru" });
+
+        await telegramTestHost.SendUpdateAsync(new Update
+        {
+            CallbackQuery = new CallbackQuery
+            {
+                From = new global::Telegram.Bot.Types.User { Id = DefaultUser.Id, Username = DefaultUser.Username, LanguageCode = "ru" },
+                Data = TelegramRoutes.CurrentQuiz,
+                Message = new Message { Id = 1 },
+            },
+        });
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        request.CheckButtonsSequentially(assert =>
+            assert
+                .HasButtonsRow(new ButtonAssert("Английский → Арабский", "quiz?lt=10"))
+                .HasButtonsRow(new ButtonAssert("Английский → Грузинский", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("Английский → Испанский", "quiz?lt=5"))
+                .HasButtonsRow(new ButtonAssert("Английский → Китайский", "quiz?lt=7"))
+                .HasButtonsRow(new ButtonAssert("Английский → Немецкий", "quiz?lt=6"))
+                .HasButtonsRow(new ButtonAssert("Английский → Персидский", "quiz?lt=11"))
+                .HasButtonsRow(new ButtonAssert("Английский → Русский", "quiz?lt=2"))
+                .HasButtonsRow(new ButtonAssert("Английский → Узбекский", "quiz?lt=9"))
+                .HasButtonsRow(new ButtonAssert("Английский → Французский", "quiz?lt=3"))
+                .HasButtonsRow(new ButtonAssert("Английский → Хинди", "quiz?lt=8"))
+                .HasButtonsRow(new ButtonAssert("Английский → Японский", "quiz?lt=4"))
+                .HasButtonsRow(new ButtonAssert("Меню", "m")));
+    }
+
     [Fact]
     public async Task CurrentQuiz_ShouldOpenStartWindow_WhenLanguageSetInSettings()
     {

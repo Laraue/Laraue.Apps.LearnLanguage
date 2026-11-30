@@ -96,6 +96,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Learned letters are in bold..
+        /// </summary>
+        public static string LearnedInBold {
+            get {
+                return ResourceManager.GetString("LearnedInBold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 🔷 Letters learned: +{0}.
         /// </summary>
         public static string LearnedInSession {
@@ -114,11 +123,29 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 📖 {0}.
+        /// </summary>
+        public static string ScriptButton {
+            get {
+                return ResourceManager.GetString("ScriptButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0}: 🔷 &lt;b&gt;{1} / {2}&lt;/b&gt; learned.
         /// </summary>
         public static string ScriptProgress {
             get {
                 return ResourceManager.GetString("ScriptProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 🔤 {0}.
+        /// </summary>
+        public static string ScriptTitle {
+            get {
+                return ResourceManager.GetString("ScriptTitle", resourceCulture);
             }
         }
         
@@ -186,11 +213,11 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ▶️ {0}.
+        ///   Looks up a localized string similar to ▶️ Start quiz.
         /// </summary>
-        public static string StartButton {
+        public static string StartQuiz {
             get {
-                return ResourceManager.GetString("StartButton", resourceCulture);
+                return ResourceManager.GetString("StartQuiz", resourceCulture);
             }
         }
         

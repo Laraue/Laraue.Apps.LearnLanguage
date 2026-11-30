@@ -142,6 +142,19 @@
     "id": 2,
     "language": "ja",
     "name": "hiragana",
+    "rows": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3,
+      5,
+      2,
+      1
+    ],
     "letters": [
       {
         "text": "あ",
@@ -333,6 +346,19 @@
     "id": 3,
     "language": "ja",
     "name": "katakana",
+    "rows": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3,
+      5,
+      2,
+      1
+    ],
     "letters": [
       {
         "text": "ア",
@@ -524,6 +550,17 @@
     "id": 4,
     "language": "hi",
     "name": "devanagari",
+    "rows": [
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
     "letters": [
       {
         "text": "अ",

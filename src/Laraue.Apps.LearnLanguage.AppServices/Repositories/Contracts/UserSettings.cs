@@ -5,7 +5,6 @@ public record UserSettings(
     string? InterfaceLanguageCode,
     long? LanguageToLearnId,
     string? LanguageToLearnCode,
-    string? LanguageToLearnTitle,
     TimeOnly? ReminderTime,
     LeaderboardNameMode LeaderboardName,
     TelegramProfile Profile,

@@ -1,4 +1,4 @@
-using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
+﻿using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Telegram.NET.Abstractions.Request;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
@@ -8,6 +8,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 /// </summary>
 public record AlphabetRequest : WithSelectedTranslationRequest
 {
+}
+
+/// <summary>
+/// Open the table of a script's letters.
+/// </summary>
+public record AlphabetScriptRequest
+{
+    [FromQuery(ParameterNames.ScriptId)]
+    public long ScriptId { get; init; }
 }
 
 public record StartAlphabetQuizRequest

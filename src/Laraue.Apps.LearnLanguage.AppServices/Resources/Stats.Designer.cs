@@ -87,7 +87,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📊 My progress · English → {0}.
+        ///   Looks up a localized string similar to 📊 My progress · {0}.
         /// </summary>
         public static string Title {
             get {

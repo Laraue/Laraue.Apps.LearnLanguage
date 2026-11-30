@@ -435,7 +435,7 @@ public class QuizService(
         var cefrLevels = await repository.GetUserCefrLevelsAsync(replyData.UserId, ct);
         var cefrLevelIds = cefrLevels.Select(x => x.Id).ToArray();
         
-        var languageName = await repository.GetLanguageNameAsync(
+        var languageCode = await repository.GetLanguageCodeAsync(
             selectedTranslation.LanguageToLearnId!.Value,
             ct);
 
@@ -465,7 +465,7 @@ public class QuizService(
         tmb
             .AppendRow($"<b>{QuizMode.QuizReady}</b>")
             .AppendRow()
-            .AppendRow($"{QuizMode.LanguagePair}: <b>English → {languageName}</b>")
+            .AppendRow($"{QuizMode.LanguagePair}: <b>{LanguageNames.Pair(languageCode!)}</b>")
             .AppendRow($"{QuizMode.Topics}: <b>{topicNames}</b>")
             .AppendRow($"{QuizMode.CefrLevel}: <b>{cefrLevelNames}</b>")
             .AppendRow($"{QuizMode.QuestionsWillBeAsked}: <b>{questionsToAsk}</b>")
@@ -701,7 +701,7 @@ public class QuizService(
             long[] cefrLevelIds,
             CancellationToken ct = default);
         
-        Task<string?> GetLanguageNameAsync(long languageId, CancellationToken ct = default);
+        Task<string?> GetLanguageCodeAsync(long languageId, CancellationToken ct = default);
         Task<TopicItemDto[]> GetUserQuizTopicsAsync(
             Guid userId,
             CancellationToken ct = default);
@@ -1113,11 +1113,11 @@ public class QuizService(
             };
         }
 
-        public Task<string?> GetLanguageNameAsync(long languageId, CancellationToken ct = default)
+        public Task<string?> GetLanguageCodeAsync(long languageId, CancellationToken ct = default)
         {
             return context.Languages
                 .Where(x => x.Id == languageId)
-                .Select(x => x.Description)
+                .Select(x => x.Name)
                 .FirstOrDefaultAsyncEF(ct);
         }
 

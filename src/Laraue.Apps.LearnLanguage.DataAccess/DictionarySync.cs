@@ -73,7 +73,8 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                 script_id bigint NOT NULL,
                 text text NOT NULL,
                 name text NOT NULL,
-                "order" integer NOT NULL
+                "order" integer NOT NULL,
+                "row" integer NOT NULL
             ) ON COMMIT DROP;
             """, ct);
 
@@ -150,7 +151,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
         }
 
         await using (var import = await connection.BeginBinaryImportAsync(
-            "COPY sync_letters (id, script_id, text, name, \"order\") FROM STDIN (FORMAT BINARY)",
+            "COPY sync_letters (id, script_id, text, name, \"order\", \"row\") FROM STDIN (FORMAT BINARY)",
             ct))
         {
             foreach (var letter in scriptsData.Letters)
@@ -161,6 +162,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                 await import.WriteAsync(letter.Text, NpgsqlDbType.Text, ct);
                 await import.WriteAsync(letter.Name, NpgsqlDbType.Text, ct);
                 await import.WriteAsync(letter.Order, NpgsqlDbType.Integer, ct);
+                await import.WriteAsync(letter.Row, NpgsqlDbType.Integer, ct);
             }
 
             await import.CompleteAsync(ct);
@@ -242,15 +244,16 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             """, ct);
 
         var upsertedLetters = await ExecuteAsync(connection, """
-            INSERT INTO letters (id, script_id, text, name, "order")
-            SELECT id, script_id, text, name, "order" FROM sync_letters
+            INSERT INTO letters (id, script_id, text, name, "order", "row")
+            SELECT id, script_id, text, name, "order", "row" FROM sync_letters
             ON CONFLICT (id) DO UPDATE SET
                 script_id = EXCLUDED.script_id,
                 text = EXCLUDED.text,
                 name = EXCLUDED.name,
-                "order" = EXCLUDED."order"
-            WHERE (letters.script_id, letters.text, letters.name, letters."order")
-                IS DISTINCT FROM (EXCLUDED.script_id, EXCLUDED.text, EXCLUDED.name, EXCLUDED."order")
+                "order" = EXCLUDED."order",
+                "row" = EXCLUDED."row"
+            WHERE (letters.script_id, letters.text, letters.name, letters."order", letters."row")
+                IS DISTINCT FROM (EXCLUDED.script_id, EXCLUDED.text, EXCLUDED.name, EXCLUDED."order", EXCLUDED."row")
             """, ct);
 
         if (version is null)

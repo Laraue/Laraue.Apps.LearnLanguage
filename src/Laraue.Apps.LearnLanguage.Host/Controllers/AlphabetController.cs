@@ -1,4 +1,4 @@
-using Laraue.Apps.LearnLanguage.AppServices;
+﻿using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Telegram.NET.Abstractions.Request;
 using Laraue.Telegram.NET.Core.Routing;
@@ -15,6 +15,15 @@ public class AlphabetController(IAlphabetService service) : TelegramController
         CancellationToken ct)
     {
         return service.OpenAlphabetWindowAsync(ReplyData.FromRequest(context), request, ct);
+    }
+
+    [TelegramCallbackRoute(TelegramRoutes.AlphabetScript)]
+    public Task OpenScriptWindowAsync(
+        RequestContext context,
+        [FromQuery] AlphabetScriptRequest request,
+        CancellationToken ct)
+    {
+        return service.OpenScriptWindowAsync(ReplyData.FromRequest(context), request, ct);
     }
 
     [TelegramCallbackRoute(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)]

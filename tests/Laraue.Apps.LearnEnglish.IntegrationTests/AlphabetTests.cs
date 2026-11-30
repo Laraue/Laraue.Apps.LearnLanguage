@@ -1,4 +1,5 @@
-﻿using Laraue.Apps.LearnLanguage.AppServices;
+﻿using System.Text.RegularExpressions;
+using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -84,8 +85,8 @@ public class AlphabetTests : IntegrationTest
 
         Assert.Equal<(string, string?)[][]>(
             [
-                [("▶️ Hiragana", $"1 ab/s?sc={ScriptId("hiragana")}")],
-                [("▶️ Katakana", $"1 ab/s?sc={ScriptId("katakana")}")],
+                [("📖 Hiragana", $"ab/t?sc={ScriptId("hiragana")}")],
+                [("📖 Katakana", $"ab/t?sc={ScriptId("katakana")}")],
                 [("← Back", $"quiz?lt={JapaneseId}")],
                 [("Menu", "m")],
             ],
@@ -308,7 +309,7 @@ public class AlphabetTests : IntegrationTest
         // As if the file had the answers of the first two letters the other way round before.
         await telegramTestHost.ExecuteInDbAsync(async db =>
         {
-            await db.Database.ExecuteSqlRawAsync($"""
+            await db.Database.ExecuteSqlAsync($"""
                 UPDATE letters SET name = '#' || id WHERE script_id = {devanagariId} AND "order" IN (1, 2);
                 UPDATE letters SET name = CASE "order" WHEN 1 THEN 'aa' ELSE 'a' END
                 WHERE script_id = {devanagariId} AND "order" IN (1, 2);
@@ -324,6 +325,105 @@ public class AlphabetTests : IntegrationTest
             .ToArray());
         Assert.Equal(["a", "aa"], names);
     }
+
+    [Fact]
+    public async Task ScriptWindow_ShowsTheAlphabetAsATable_WithLearnedLettersInBold()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var hiraganaId = ScriptId("hiragana");
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        Assert.StartsWith(
+            "<h3>🔤 Hiragana</h3>\n<p>Hiragana: 🔷 <b>0 / 46</b> learned</p>\n<table bordered compact>",
+            Html(request));
+        Assert.Equal(
+            [
+                "あ a | い i | う u | え e | お o",
+                "か ka | き ki | く ku | け ke | こ ko",
+                "さ sa | し shi | す su | せ se | そ so",
+                "た ta | ち chi | つ tsu | て te | と to",
+                "な na | に ni | ぬ nu | ね ne | の no",
+                "は ha | ひ hi | ふ fu | へ he | ほ ho",
+                "ま ma | み mi | む mu | め me | も mo",
+                "や ya | ゆ yu | よ yo |  | ",
+                "ら ra | り ri | る ru | れ re | ろ ro",
+                "わ wa | を wo |  |  | ",
+                "ん n |  |  |  | ",
+            ],
+            Rows(request));
+        Assert.Equal<(string, string?)[][]>(
+            [
+                [("▶️ Start quiz", $"1 ab/s?sc={hiraganaId}")],
+                [("← Back", $"ab?lt={JapaneseId}")],
+                [("Menu", "m")],
+            ],
+            Buttons(request));
+
+        // Three rounds without mistakes learn the first ten letters.
+        for (var round = 0; round < 3; round++)
+        {
+            await telegramTestHost.SendUpdateAsync(StartCallback(hiraganaId));
+            var quizId = telegramTestHost.GetFromDb(db => db.LetterQuizzes.OrderByDescending(q => q.Id).First()).Id;
+            foreach (var question in QuestionsOf(telegramTestHost, quizId))
+            {
+                await telegramTestHost.SendUpdateAsync(AnswerCallback(question.Id, question.LetterId));
+            }
+        }
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
+
+        var learned = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Equal("<b>あ a</b> | <b>い i</b> | <b>う u</b> | <b>え e</b> | <b>お o</b>", Rows(learned)[0]);
+        Assert.StartsWith("さ sa | し shi", Rows(learned)[2]);
+        Assert.Contains("<p>Hiragana: 🔷 <b>10 / 46</b> learned</p>\n<table bordered compact>", Html(learned));
+        Assert.EndsWith("</table>\n<footer>Learned letters are in bold.</footer>", Html(learned).TrimEnd());
+    }
+
+    [Fact]
+    public async Task AlphabetWindow_OpensTheTable_WhenTheLanguageHasOneAlphabet()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var georgianId = DefaultContextData.GetWordLanguages().GetId("ka");
+
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Alphabet)
+            .WithTranslationDirection(new SelectedTranslation(georgianId))));
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        var html = Html(request);
+        Assert.StartsWith(
+            "<h3>🔤 Georgian</h3>\n<p>A letter is shown: pick how it is read. New letters come in the alphabet's order, " +
+            "3 correct answers in a row to learn one.</p>\n<p>Georgian: 🔷 <b>0 / 33</b> learned</p>\n" +
+            "<table bordered compact>",
+            html);
+        Assert.Equal("ა a | ბ b | გ g | დ d | ე e | ვ v", Rows(request)[0]);
+
+        // Back goes to the quiz screen: the alphabet screen would open this table again.
+        Assert.Equal<(string, string?)[][]>(
+            [
+                [("▶️ Start quiz", $"1 ab/s?sc={ScriptId("georgian")}")],
+                [("← Back", $"quiz?lt={georgianId}")],
+                [("Menu", "m")],
+            ],
+            Buttons(request));
+    }
+
+    [Fact]
+    public async Task ScriptWindow_UsesRowsOfSix_WhenTheScriptHasNoRows()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(ScriptId("cyrillic")));
+
+        var rows = Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>());
+        Assert.Equal(6, rows.Length);
+        Assert.Equal("А а a | Б б b | В в v | Г г g | Д д d | Е е ye", rows[0]);
+        Assert.Equal("Э э e | Ю ю yu | Я я ya |  |  | ", rows[5]);
+    }
+
+    private static Update ScriptCallback(long scriptId) => Callback(new CallbackRoutePath(TelegramRoutes.AlphabetScript)
+        .WithQueryParameter(ParameterNames.ScriptId, scriptId));
 
     private static LetterQuizQuestion[] QuestionsOf(AppTelegramTestHost telegramTestHost, long quizId) =>
         telegramTestHost.GetFromDb(db => db.LetterQuizQuestions
@@ -342,6 +442,19 @@ public class AlphabetTests : IntegrationTest
         new CallbackRoutePath(TelegramRoutes.SelectLetterAnswer, RouteMethod.Post)
             .WithQueryParameter(ParameterNames.QuestionId, questionId)
             .WithQueryParameter(ParameterNames.AnswerWordId, letterId));
+
+    private static string Html(EditMessageTextRequest request)
+    {
+        Assert.Null(request.Text);
+        return Assert.IsType<InputRichMessage>(request.RichMessage).Html!;
+    }
+
+    // Table rows as "cell | cell | …".
+    private static string[] Rows(EditMessageTextRequest request) =>
+        Regex.Matches(Html(request), "<tr>(.*?)</tr>")
+            .Select(row => string.Join(" | ", Regex.Matches(row.Groups[1].Value, "<td[^>]*>(.*?)</td>")
+                .Select(cell => cell.Groups[1].Value)))
+            .ToArray();
 
     private static (string, string?)[][] Buttons(EditMessageTextRequest request) =>
         ((InlineKeyboardMarkup)request.ReplyMarkup!).InlineKeyboard

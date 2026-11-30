@@ -27,7 +27,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
                 .Where(q => q.UserId == userId)
                 .Select(q => q.Script!.LanguageId))
             .Distinct()
-            .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Description))
+            .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
             .ToArrayAsync(ct);
 
         languageId ??= await context.Users
@@ -49,9 +49,9 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             return null;
         }
 
-        var languageTitle = await context.Languages
+        var languageCode = await context.Languages
             .Where(l => l.Id == lang)
-            .Select(l => l.Description)
+            .Select(l => l.Name)
             .FirstAsync(ct);
 
         var weekStart = now - Week;
@@ -98,7 +98,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
 
         return new ProgressStats(
             lang,
-            languageTitle,
+            languageCode,
             practicedPairs,
             await GetStreakAsync(userId, today, ct),
             weekQuizzes,

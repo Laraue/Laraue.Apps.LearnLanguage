@@ -17,7 +17,6 @@ public class UserRepository(DatabaseContext context) : IUserRepository
                 x.TelegramLanguageCode,
                 x.LanguageToLearnId,
                 x.LanguageToLearn.Name,
-                x.LanguageToLearn.Description,
                 x.ReminderTime,
                 x.LeaderboardName,
                 new TelegramProfile(x.TelegramUserName, x.TelegramFirstName, x.TelegramLastName),

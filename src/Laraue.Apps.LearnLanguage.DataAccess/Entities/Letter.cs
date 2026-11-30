@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Laraue.Apps.LearnLanguage.DataAccess.Entities;
 
@@ -27,4 +27,9 @@ public sealed class Letter : BaseEntity
     /// The place of the letter in the alphabet, from 1. New letters are asked in this order.
     /// </summary>
     public int Order { get; init; }
+
+    /// <summary>
+    /// The row of the alphabet's table the letter is shown in, from 1: e.g. か き く け こ for hiragana.
+    /// </summary>
+    public int Row { get; init; }
 }
