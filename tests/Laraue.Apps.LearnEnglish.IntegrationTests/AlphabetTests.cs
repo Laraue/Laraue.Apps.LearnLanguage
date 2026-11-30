@@ -33,11 +33,11 @@ public class AlphabetTests : IntegrationTest
     [InlineData("fa", "persian", 32)]
     public void Script_HasItsLetters_WithDifferentAnswers(string language, string script, int lettersCount)
     {
-        var (scripts, letters) = DefaultContextData.GetScripts();
-        var found = scripts.Single(s => s.Name == script);
+        var scriptsData = DefaultContextData.GetScripts();
+        var found = scriptsData.Scripts.Single(s => s.Name == script);
         Assert.Equal(DefaultContextData.GetWordLanguages().GetId(language), found.LanguageId);
 
-        var scriptLetters = letters.Where(l => l.ScriptId == found.Id).ToArray();
+        var scriptLetters = scriptsData.Letters.Where(l => l.ScriptId == found.Id).ToArray();
         Assert.Equal(lettersCount, scriptLetters.Length);
         Assert.Equal(lettersCount, scriptLetters.Select(l => l.Name).Distinct().Count());
         Assert.Equal(lettersCount, scriptLetters.Select(l => l.Text).Distinct().Count());

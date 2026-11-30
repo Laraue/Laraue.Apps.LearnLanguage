@@ -37,7 +37,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
         var partsOfSpeech = DefaultContextData.GetPartOfSpeeches();
         var topics = DefaultContextData.GetWordTopics();
         var languages = DefaultContextData.GetWordLanguages();
-        var (scripts, letters) = DefaultContextData.GetScripts();
+        var scriptsData = DefaultContextData.GetScripts();
 
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
         var connection = (NpgsqlConnection)context.Database.GetDbConnection();
@@ -138,7 +138,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             "COPY sync_scripts (id, name, language_id) FROM STDIN (FORMAT BINARY)",
             ct))
         {
-            foreach (var script in scripts)
+            foreach (var script in scriptsData.Scripts)
             {
                 await import.StartRowAsync(ct);
                 await import.WriteAsync(script.Id, NpgsqlDbType.Bigint, ct);
@@ -153,7 +153,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             "COPY sync_letters (id, script_id, text, name, \"order\") FROM STDIN (FORMAT BINARY)",
             ct))
         {
-            foreach (var letter in letters)
+            foreach (var letter in scriptsData.Letters)
             {
                 await import.StartRowAsync(ct);
                 await import.WriteAsync(letter.Id, NpgsqlDbType.Bigint, ct);
