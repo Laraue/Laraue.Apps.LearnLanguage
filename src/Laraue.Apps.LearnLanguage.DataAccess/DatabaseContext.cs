@@ -186,9 +186,6 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
         modelBuilder.Entity<Topic>().HasData(wordTopics.Items);
         modelBuilder.Entity<PartOfSpeech>().HasData(partsOfSpeech.Items);
 
-        // About 230 rows, small enough for HasData (unlike the words, see DictionarySync).
-        var (scripts, letters) = DefaultContextData.GetScripts();
-        modelBuilder.Entity<Script>().HasData(scripts);
-        modelBuilder.Entity<Letter>().HasData(letters);
+        // Scripts and letters come from letters.json through DictionarySync, like the words.
     }
 }
