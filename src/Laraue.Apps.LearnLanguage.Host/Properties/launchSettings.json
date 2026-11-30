@@ -5,7 +5,8 @@
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5004",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "MockExternalServices": "true"
       }
     },
     "Laraue.LearnLanguage.Host (prod)": {
