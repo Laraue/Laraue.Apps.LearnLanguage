@@ -52,6 +52,48 @@ public class DefaultContextData
         return GetJsonData<ImportingWord>("translations.json");
     }
 
+    /// <summary>
+    /// The alphabets and their letters from letters.json (MIN-66). A letter's id is its script's id * 100 plus its
+    /// place in the alphabet, so appending letters keeps the ids of the others (and the users' progress on them).
+    /// </summary>
+    public static ScriptsData GetScripts()
+    {
+        var languages = GetWordLanguages();
+        var importing = GetJsonData<ImportingScript>("letters.json");
+
+        var scripts = importing
+            .Select(s => new Script { Id = s.Id, Name = s.Name, LanguageId = languages.GetId(s.Language) })
+            .ToArray();
+
+        var letters = importing
+            .SelectMany(s => s.Letters.Select((letter, index) => new Letter
+            {
+                Id = s.Id * LettersPerScript + index + 1,
+                ScriptId = s.Id,
+                Text = letter.Text,
+                Name = letter.Name,
+                Order = index + 1,
+            }))
+            .ToArray();
+
+        return new ScriptsData { Scripts = scripts, Letters = letters };
+    }
+
+    /// <summary>
+    /// The contents of letters.json: the scripts and the letters of all of them.
+    /// </summary>
+    public sealed class ScriptsData
+    {
+        public required Script[] Scripts { get; init; }
+        public required Letter[] Letters { get; init; }
+    }
+
+    private const int LettersPerScript = 100;
+
+    private sealed record ImportingScript(long Id, string Language, string Name, ImportingLetter[] Letters);
+
+    private sealed record ImportingLetter(string Text, string Name);
+
     public sealed class DictionaryMap<TEntity> where TEntity : IDictionaryEntity
     {
         public TEntity[] Items { get; }

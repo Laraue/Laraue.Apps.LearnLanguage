@@ -1,4 +1,4 @@
-using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
+﻿using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.Contracts.Enums;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -19,9 +19,13 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
         DateTime now,
         CancellationToken ct = default)
     {
+        // Word quizzes and, since MIN-66, letter quizzes of the language's alphabets.
         var practicedPairs = await context.UserQuizzes
             .Where(q => q.UserId == userId)
             .Select(q => q.LanguageId)
+            .Union(context.LetterQuizzes
+                .Where(q => q.UserId == userId)
+                .Select(q => q.Script!.LanguageId))
             .Distinct()
             .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Description))
             .ToArrayAsync(ct);
@@ -34,6 +38,11 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             .Where(q => q.UserId == userId)
             .OrderByDescending(q => q.CreatedAt)
             .Select(q => (long?)q.LanguageId)
+            .FirstOrDefaultAsync(ct);
+        languageId ??= await context.LetterQuizzes
+            .Where(q => q.UserId == userId)
+            .OrderByDescending(q => q.CreatedAt)
+            .Select(q => (long?)q.Script!.LanguageId)
             .FirstOrDefaultAsync(ct);
         if (languageId is not { } lang)
         {
@@ -100,7 +109,31 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             total,
             levels,
             lastDays,
-            await GetMostMissedWordsAsync(userId, lang, MostMissedOnScreen, ct));
+            await GetMostMissedWordsAsync(userId, lang, MostMissedOnScreen, ct),
+            await GetAlphabetProgressAsync(userId, lang, ct));
+    }
+
+    /// <summary>
+    /// Every alphabet of the language once the user has had a letter quiz in one of them, none before.
+    /// </summary>
+    private async Task<AlphabetProgress[]> GetAlphabetProgressAsync(Guid userId, long languageId, CancellationToken ct)
+    {
+        var practised = await context.LetterQuizzes
+            .AnyAsync(q => q.UserId == userId && q.Script!.LanguageId == languageId, ct);
+        if (!practised)
+        {
+            return [];
+        }
+
+        return await context.Scripts
+            .Where(s => s.LanguageId == languageId)
+            .OrderBy(s => s.Id)
+            .Select(s => new AlphabetProgress(
+                s.Name,
+                context.LearnedLetters.Count(l =>
+                    l.UserId == userId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null),
+                s.Letters.Count))
+            .ToArrayAsync(ct);
     }
 
     public async Task<Leaderboard> GetLeaderboardAsync(
@@ -273,7 +306,23 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             .Select(x => x.AnsweredAt!.Value.Date)
             .Distinct()
             .ToListAsync(ct);
-        var days = quizDays.Concat(answerDays).Select(DateOnly.FromDateTime).ToHashSet();
+        // Practising letters keeps the streak too (MIN-66).
+        var letterQuizDays = await context.LetterQuizzes
+            .Where(q => q.UserId == userId && q.CreatedAt >= since)
+            .Select(q => q.CreatedAt.Date)
+            .Distinct()
+            .ToListAsync(ct);
+        var letterAnswerDays = await context.LetterQuizQuestions
+            .Where(x => x.Quiz!.UserId == userId && x.AnsweredAt >= since)
+            .Select(x => x.AnsweredAt!.Value.Date)
+            .Distinct()
+            .ToListAsync(ct);
+        var days = quizDays
+            .Concat(answerDays)
+            .Concat(letterQuizDays)
+            .Concat(letterAnswerDays)
+            .Select(DateOnly.FromDateTime)
+            .ToHashSet();
 
         var day = days.Contains(today) ? today : today.AddDays(-1);
         var streak = 0;

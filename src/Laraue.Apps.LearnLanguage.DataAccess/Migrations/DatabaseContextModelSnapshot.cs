@@ -138,6 +138,33 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.ToTable("dictionary_versions", (string)null);
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedLetter", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<long>("LetterId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("letter_id");
+
+                    b.Property<DateTime?>("LearnedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("learned_at");
+
+                    b.Property<int>("WinStreakCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("win_streak_count");
+
+                    b.HasKey("UserId", "LetterId")
+                        .HasName("pk_learned_letters");
+
+                    b.HasIndex("LetterId")
+                        .HasDatabaseName("ix_learned_letters_letter_id");
+
+                    b.ToTable("learned_letters", (string)null);
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedTranslation", b =>
                 {
                     b.Property<long>("WordId")
@@ -167,6 +194,128 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasDatabaseName("ix_learned_translations_user_id_learned_at");
 
                     b.ToTable("learned_translations", (string)null);
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Letter", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer")
+                        .HasColumnName("order");
+
+                    b.Property<long>("ScriptId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("script_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id")
+                        .HasName("pk_letters");
+
+                    b.HasIndex("ScriptId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_letters_script_id_name");
+
+                    b.ToTable("letters", (string)null);
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuiz", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("finished_at");
+
+                    b.Property<long>("ScriptId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("script_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_letter_quizzes");
+
+                    b.HasIndex("ScriptId")
+                        .HasDatabaseName("ix_letter_quizzes_script_id");
+
+                    b.HasIndex("UserId", "Status")
+                        .HasDatabaseName("ix_letter_quizzes_user_id_status");
+
+                    b.ToTable("letter_quizzes", (string)null);
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuizQuestion", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("answered_at");
+
+                    b.Property<long>("LetterId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("letter_id");
+
+                    b.PrimitiveCollection<long[]>("OptionIds")
+                        .IsRequired()
+                        .HasColumnType("bigint[]")
+                        .HasColumnName("option_ids");
+
+                    b.Property<long>("QuizId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("quiz_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_letter_quiz_questions");
+
+                    b.HasIndex("LetterId")
+                        .HasDatabaseName("ix_letter_quiz_questions_letter_id");
+
+                    b.HasIndex("QuizId")
+                        .HasDatabaseName("ix_letter_quiz_questions_quiz_id");
+
+                    b.ToTable("letter_quiz_questions", (string)null);
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.PartOfSpeech", b =>
@@ -305,6 +454,34 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasDatabaseName("ix_reminders_user_id_sent_at");
 
                     b.ToTable("reminders", (string)null);
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Script", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scripts");
+
+                    b.HasIndex("LanguageId")
+                        .HasDatabaseName("ix_scripts_language_id");
+
+                    b.ToTable("scripts", (string)null);
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Season", b =>
@@ -13581,6 +13758,27 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.ToTable("updates", (string)null);
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedLetter", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Letter", "Letter")
+                        .WithMany()
+                        .HasForeignKey("LetterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_learned_letters_letters_letter_id");
+
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_learned_letters_users_user_id");
+
+                    b.Navigation("Letter");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedTranslation", b =>
                 {
                     b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
@@ -13611,6 +13809,60 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.Navigation("Word");
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Letter", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Script", "Script")
+                        .WithMany("Letters")
+                        .HasForeignKey("ScriptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_letters_scripts_script_id");
+
+                    b.Navigation("Script");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuiz", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Script", "Script")
+                        .WithMany()
+                        .HasForeignKey("ScriptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_letter_quizzes_scripts_script_id");
+
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_letter_quizzes_users_user_id");
+
+                    b.Navigation("Script");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuizQuestion", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Letter", "Letter")
+                        .WithMany()
+                        .HasForeignKey("LetterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_letter_quiz_questions_letters_letter_id");
+
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuiz", "Quiz")
+                        .WithMany("Questions")
+                        .HasForeignKey("QuizId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_letter_quiz_questions_letter_quizzes_quiz_id");
+
+                    b.Navigation("Letter");
+
+                    b.Navigation("Quiz");
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Reminder", b =>
                 {
                     b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
@@ -13621,6 +13873,18 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasConstraintName("fk_reminders_users_user_id");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Script", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.WordLanguage", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scripts_languages_language_id");
+
+                    b.Navigation("Language");
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Translation", b =>
@@ -13816,6 +14080,16 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.Navigation("UserQuizCefrLevels");
 
                     b.Navigation("Words");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LetterQuiz", b =>
+                {
+                    b.Navigation("Questions");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Script", b =>
+                {
+                    b.Navigation("Letters");
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Season", b =>

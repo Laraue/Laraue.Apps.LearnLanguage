@@ -57,8 +57,6 @@ public class IntegrationTest
 
     private class DeterminedRandomizer : IRandomizer
     {
-        private int _nextRandomValue;
-        
         public IQueryable<NewQuestionDto> InRandomOrder(IQueryable<NewQuestionDto> queryable)
         {
             return queryable
@@ -71,19 +69,14 @@ public class IntegrationTest
             return InRandomOrder(enumerable.AsQueryable());
         }
 
-        public int NextRandomValue(int minValue, int maxValue)
+        // Keeps the order, so tests know what is asked.
+        public void Shuffle<T>(IList<T> items)
         {
-            if (_nextRandomValue < minValue)
-            {
-                _nextRandomValue = minValue;
-            }
+        }
 
-            if (_nextRandomValue > maxValue)
-            {
-                _nextRandomValue = minValue;
-            }
-            
-            return _nextRandomValue++;
+        public T[] Pick<T>(IReadOnlyList<T> items, int count)
+        {
+            return items.Take(count).ToArray();
         }
     }
 }

@@ -39,6 +39,16 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
     public DbSet<UserQuizQuestion> UserQuizQuestions { get; init; }
 
+    public DbSet<Script> Scripts { get; init; }
+
+    public DbSet<Letter> Letters { get; init; }
+
+    public DbSet<LetterQuiz> LetterQuizzes { get; init; }
+
+    public DbSet<LetterQuizQuestion> LetterQuizQuestions { get; init; }
+
+    public DbSet<LearnedLetter> LearnedLetters { get; init; }
+
     public DbSet<Update> Updates { get; set; }
     
     public DbSet<FailedUpdate> FailedUpdates { get; set; }
@@ -140,6 +150,22 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
         modelBuilder.Entity<JobStateEntity>()
             .HasKey(x => x.JobName);
 
+        modelBuilder.Entity<Script>()
+            .HasIndex(x => x.LanguageId);
+
+        modelBuilder.Entity<Letter>()
+            .HasIndex(x => new { x.ScriptId, x.Name })
+            .IsUnique();
+
+        modelBuilder.Entity<LetterQuiz>()
+            .HasIndex(x => new { x.UserId, x.Status });
+
+        modelBuilder.Entity<LetterQuizQuestion>()
+            .HasIndex(x => x.QuizId);
+
+        modelBuilder.Entity<LearnedLetter>()
+            .HasKey(x => new { x.UserId, x.LetterId });
+
         AddSeedData(modelBuilder);
     }
     
@@ -159,5 +185,7 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
         modelBuilder.Entity<CefrLevel>().HasData(DefaultContextData.CefrLevels.Items);
         modelBuilder.Entity<Topic>().HasData(wordTopics.Items);
         modelBuilder.Entity<PartOfSpeech>().HasData(partsOfSpeech.Items);
+
+        // Scripts and letters come from letters.json through DictionarySync, like the words.
     }
 }

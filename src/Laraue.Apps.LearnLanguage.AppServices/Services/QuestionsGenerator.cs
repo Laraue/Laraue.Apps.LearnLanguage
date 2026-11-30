@@ -182,41 +182,20 @@ public class QuestionsGenerator(
         
         foreach (var question in questions)
         {
-            var generatedOptions = new HashSet<long>
-            {
-                question.WordId, // the first option is the correct value
-            };
-
-            var usedTranslationHashes = new HashSet<int>
-            {
-                question.TranslationHashCode,
-            };
-            
-            // As default tries to generate options with the same part of speech
-            var partOfSpeechId = question.PartOfSpeechId;
-            var optionsLength = optionIdsByPartOfSpeechId[partOfSpeechId].Length;
-            var availableOptionIds = enrichCount > optionsLength
+            // Options of the same part of speech when there are enough of them. No two options have the same
+            // translation: two equal buttons would make the question ambiguous.
+            var pool = enrichCount > optionIdsByPartOfSpeechId[question.PartOfSpeechId].Length
                 ? allOptionIds
-                : optionIdsByPartOfSpeechId[partOfSpeechId];
-            
-            for (var i = 0; i < enrichCount - 1; i++)
-            {
-                while (true)
-                {
-                    var nextOptionIndex = randomizer.NextRandomValue(0, availableOptionIds.Length - 1);
-                    var option = availableOptionIds[nextOptionIndex];
+                : optionIdsByPartOfSpeechId[question.PartOfSpeechId];
 
-                    if (generatedOptions.Contains(option.WordId) || usedTranslationHashes.Contains(option.HashCode))
-                        continue;
-                    
-                    generatedOptions.Add(option.WordId);
-                    usedTranslationHashes.Add(option.HashCode);
-                        
-                    break;
-                }
-            }
+            var candidates = pool
+                .Where(x => x.WordId != question.WordId && x.HashCode != question.TranslationHashCode)
+                .DistinctBy(x => x.HashCode)
+                .Select(x => x.WordId)
+                .ToArray();
 
-            question.OptionIds = generatedOptions.ToArray();
+            // The first option is the correct one.
+            question.OptionIds = [question.WordId, ..randomizer.Pick(candidates, enrichCount - 1)];
         }
     }
 }

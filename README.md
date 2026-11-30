@@ -25,13 +25,12 @@ to learn preffered words first of all.
 2. Create file `appsettings.Development.json` in the project `Laraue.Apps.LearnLanguage.Host` and fill it with taken telegram token
 ```json
 {
-    "MockExternalServices": true,
     "Telegram": {
         "Token": "tg_token"
     }
 }
 ```
-`MockExternalServices` substitutes an in-process fake for Laraue.Apps.Identity (users get a random global id). Without it, set `IdentityOptions:GrpcUrl` to a running Identity instance.
+The `(dev)` launch profile sets `MockExternalServices=true`, which substitutes an in-process fake for Laraue.Apps.Identity (each Telegram user gets a random global id), so Identity doesn't have to run locally. To use a running Identity instance instead, set `MockExternalServices` to `false` in the launch profile (an environment variable wins over `appsettings.Development.json`) and `IdentityOptions:GrpcUrl` to its address. Without the launch profile (`dotnet run --no-launch-profile`), add `"MockExternalServices": true` to `appsettings.Development.json`.
 3. Run `Laraue.Apps.LearnLanguage.Host`. Write `/start` to your bot and wait for answer.
 
 ## License

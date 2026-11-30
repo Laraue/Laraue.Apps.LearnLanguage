@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+        <data name="ButtonName" xml:space="preserve">
+        <value>🔤 Alifbo</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>&lt;b&gt;🔤 Alifbo · {0}&lt;/b&gt;</value>
+    </data>
+    <data name="Intro" xml:space="preserve">
+        <value>Harf ko‘rsatiladi — uning qanday o‘qilishini tanlang. Yangi harflar alifbo tartibida keladi, harfni o‘rganish uchun ketma-ket 3 ta to‘g‘ri javob kerak.</value>
+    </data>
+    <data name="ScriptProgress" xml:space="preserve">
+        <value>{0}: 🔷 &lt;b&gt;{1} / {2}&lt;/b&gt; o‘rganilgan</value>
+    </data>
+    <data name="LearnedInSession" xml:space="preserve">
+        <value>🔷 O‘rganilgan harflar: +{0}</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 O‘rganilayotgan harflar: +{0} (o‘rganish uchun ketma-ket 3 ta to‘g‘ri javob)</value>
+    </data>
+    <data name="NextRound" xml:space="preserve">
+        <value>🔤 Yana bir raund</value>
+    </data>
+    <data name="BackToAlphabet" xml:space="preserve">
+        <value>← Alifbo</value>
+    </data>
+    <data name="Script_cyrillic" xml:space="preserve">
+        <value>Kirill</value>
+    </data>
+    <data name="Script_hiragana" xml:space="preserve">
+        <value>Hiragana</value>
+    </data>
+    <data name="Script_katakana" xml:space="preserve">
+        <value>Katakana</value>
+    </data>
+    <data name="Script_devanagari" xml:space="preserve">
+        <value>Devanagari</value>
+    </data>
+    <data name="Script_arabic" xml:space="preserve">
+        <value>Arab</value>
+    </data>
+    <data name="Script_persian" xml:space="preserve">
+        <value>Fors</value>
+    </data>
+</root>

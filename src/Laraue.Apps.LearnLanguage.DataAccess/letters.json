@@ -1,0 +1,960 @@
+[
+  {
+    "id": 1,
+    "language": "ru",
+    "name": "cyrillic",
+    "letters": [
+      {
+        "text": "А а",
+        "name": "a"
+      },
+      {
+        "text": "Б б",
+        "name": "b"
+      },
+      {
+        "text": "В в",
+        "name": "v"
+      },
+      {
+        "text": "Г г",
+        "name": "g"
+      },
+      {
+        "text": "Д д",
+        "name": "d"
+      },
+      {
+        "text": "Е е",
+        "name": "ye"
+      },
+      {
+        "text": "Ё ё",
+        "name": "yo"
+      },
+      {
+        "text": "Ж ж",
+        "name": "zh"
+      },
+      {
+        "text": "З з",
+        "name": "z"
+      },
+      {
+        "text": "И и",
+        "name": "i"
+      },
+      {
+        "text": "Й й",
+        "name": "j"
+      },
+      {
+        "text": "К к",
+        "name": "k"
+      },
+      {
+        "text": "Л л",
+        "name": "l"
+      },
+      {
+        "text": "М м",
+        "name": "m"
+      },
+      {
+        "text": "Н н",
+        "name": "n"
+      },
+      {
+        "text": "О о",
+        "name": "o"
+      },
+      {
+        "text": "П п",
+        "name": "p"
+      },
+      {
+        "text": "Р р",
+        "name": "r"
+      },
+      {
+        "text": "С с",
+        "name": "s"
+      },
+      {
+        "text": "Т т",
+        "name": "t"
+      },
+      {
+        "text": "У у",
+        "name": "u"
+      },
+      {
+        "text": "Ф ф",
+        "name": "f"
+      },
+      {
+        "text": "Х х",
+        "name": "kh"
+      },
+      {
+        "text": "Ц ц",
+        "name": "ts"
+      },
+      {
+        "text": "Ч ч",
+        "name": "ch"
+      },
+      {
+        "text": "Ш ш",
+        "name": "sh"
+      },
+      {
+        "text": "Щ щ",
+        "name": "shch"
+      },
+      {
+        "text": "Ъ ъ",
+        "name": "hard sign"
+      },
+      {
+        "text": "Ы ы",
+        "name": "y"
+      },
+      {
+        "text": "Ь ь",
+        "name": "soft sign"
+      },
+      {
+        "text": "Э э",
+        "name": "e"
+      },
+      {
+        "text": "Ю ю",
+        "name": "yu"
+      },
+      {
+        "text": "Я я",
+        "name": "ya"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "language": "ja",
+    "name": "hiragana",
+    "letters": [
+      {
+        "text": "あ",
+        "name": "a"
+      },
+      {
+        "text": "い",
+        "name": "i"
+      },
+      {
+        "text": "う",
+        "name": "u"
+      },
+      {
+        "text": "え",
+        "name": "e"
+      },
+      {
+        "text": "お",
+        "name": "o"
+      },
+      {
+        "text": "か",
+        "name": "ka"
+      },
+      {
+        "text": "き",
+        "name": "ki"
+      },
+      {
+        "text": "く",
+        "name": "ku"
+      },
+      {
+        "text": "け",
+        "name": "ke"
+      },
+      {
+        "text": "こ",
+        "name": "ko"
+      },
+      {
+        "text": "さ",
+        "name": "sa"
+      },
+      {
+        "text": "し",
+        "name": "shi"
+      },
+      {
+        "text": "す",
+        "name": "su"
+      },
+      {
+        "text": "せ",
+        "name": "se"
+      },
+      {
+        "text": "そ",
+        "name": "so"
+      },
+      {
+        "text": "た",
+        "name": "ta"
+      },
+      {
+        "text": "ち",
+        "name": "chi"
+      },
+      {
+        "text": "つ",
+        "name": "tsu"
+      },
+      {
+        "text": "て",
+        "name": "te"
+      },
+      {
+        "text": "と",
+        "name": "to"
+      },
+      {
+        "text": "な",
+        "name": "na"
+      },
+      {
+        "text": "に",
+        "name": "ni"
+      },
+      {
+        "text": "ぬ",
+        "name": "nu"
+      },
+      {
+        "text": "ね",
+        "name": "ne"
+      },
+      {
+        "text": "の",
+        "name": "no"
+      },
+      {
+        "text": "は",
+        "name": "ha"
+      },
+      {
+        "text": "ひ",
+        "name": "hi"
+      },
+      {
+        "text": "ふ",
+        "name": "fu"
+      },
+      {
+        "text": "へ",
+        "name": "he"
+      },
+      {
+        "text": "ほ",
+        "name": "ho"
+      },
+      {
+        "text": "ま",
+        "name": "ma"
+      },
+      {
+        "text": "み",
+        "name": "mi"
+      },
+      {
+        "text": "む",
+        "name": "mu"
+      },
+      {
+        "text": "め",
+        "name": "me"
+      },
+      {
+        "text": "も",
+        "name": "mo"
+      },
+      {
+        "text": "や",
+        "name": "ya"
+      },
+      {
+        "text": "ゆ",
+        "name": "yu"
+      },
+      {
+        "text": "よ",
+        "name": "yo"
+      },
+      {
+        "text": "ら",
+        "name": "ra"
+      },
+      {
+        "text": "り",
+        "name": "ri"
+      },
+      {
+        "text": "る",
+        "name": "ru"
+      },
+      {
+        "text": "れ",
+        "name": "re"
+      },
+      {
+        "text": "ろ",
+        "name": "ro"
+      },
+      {
+        "text": "わ",
+        "name": "wa"
+      },
+      {
+        "text": "を",
+        "name": "wo"
+      },
+      {
+        "text": "ん",
+        "name": "n"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "language": "ja",
+    "name": "katakana",
+    "letters": [
+      {
+        "text": "ア",
+        "name": "a"
+      },
+      {
+        "text": "イ",
+        "name": "i"
+      },
+      {
+        "text": "ウ",
+        "name": "u"
+      },
+      {
+        "text": "エ",
+        "name": "e"
+      },
+      {
+        "text": "オ",
+        "name": "o"
+      },
+      {
+        "text": "カ",
+        "name": "ka"
+      },
+      {
+        "text": "キ",
+        "name": "ki"
+      },
+      {
+        "text": "ク",
+        "name": "ku"
+      },
+      {
+        "text": "ケ",
+        "name": "ke"
+      },
+      {
+        "text": "コ",
+        "name": "ko"
+      },
+      {
+        "text": "サ",
+        "name": "sa"
+      },
+      {
+        "text": "シ",
+        "name": "shi"
+      },
+      {
+        "text": "ス",
+        "name": "su"
+      },
+      {
+        "text": "セ",
+        "name": "se"
+      },
+      {
+        "text": "ソ",
+        "name": "so"
+      },
+      {
+        "text": "タ",
+        "name": "ta"
+      },
+      {
+        "text": "チ",
+        "name": "chi"
+      },
+      {
+        "text": "ツ",
+        "name": "tsu"
+      },
+      {
+        "text": "テ",
+        "name": "te"
+      },
+      {
+        "text": "ト",
+        "name": "to"
+      },
+      {
+        "text": "ナ",
+        "name": "na"
+      },
+      {
+        "text": "ニ",
+        "name": "ni"
+      },
+      {
+        "text": "ヌ",
+        "name": "nu"
+      },
+      {
+        "text": "ネ",
+        "name": "ne"
+      },
+      {
+        "text": "ノ",
+        "name": "no"
+      },
+      {
+        "text": "ハ",
+        "name": "ha"
+      },
+      {
+        "text": "ヒ",
+        "name": "hi"
+      },
+      {
+        "text": "フ",
+        "name": "fu"
+      },
+      {
+        "text": "ヘ",
+        "name": "he"
+      },
+      {
+        "text": "ホ",
+        "name": "ho"
+      },
+      {
+        "text": "マ",
+        "name": "ma"
+      },
+      {
+        "text": "ミ",
+        "name": "mi"
+      },
+      {
+        "text": "ム",
+        "name": "mu"
+      },
+      {
+        "text": "メ",
+        "name": "me"
+      },
+      {
+        "text": "モ",
+        "name": "mo"
+      },
+      {
+        "text": "ヤ",
+        "name": "ya"
+      },
+      {
+        "text": "ユ",
+        "name": "yu"
+      },
+      {
+        "text": "ヨ",
+        "name": "yo"
+      },
+      {
+        "text": "ラ",
+        "name": "ra"
+      },
+      {
+        "text": "リ",
+        "name": "ri"
+      },
+      {
+        "text": "ル",
+        "name": "ru"
+      },
+      {
+        "text": "レ",
+        "name": "re"
+      },
+      {
+        "text": "ロ",
+        "name": "ro"
+      },
+      {
+        "text": "ワ",
+        "name": "wa"
+      },
+      {
+        "text": "ヲ",
+        "name": "wo"
+      },
+      {
+        "text": "ン",
+        "name": "n"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "language": "hi",
+    "name": "devanagari",
+    "letters": [
+      {
+        "text": "अ",
+        "name": "a"
+      },
+      {
+        "text": "आ",
+        "name": "aa"
+      },
+      {
+        "text": "इ",
+        "name": "i"
+      },
+      {
+        "text": "ई",
+        "name": "ee"
+      },
+      {
+        "text": "उ",
+        "name": "u"
+      },
+      {
+        "text": "ऊ",
+        "name": "oo"
+      },
+      {
+        "text": "ऋ",
+        "name": "ri"
+      },
+      {
+        "text": "ए",
+        "name": "e"
+      },
+      {
+        "text": "ऐ",
+        "name": "ai"
+      },
+      {
+        "text": "ओ",
+        "name": "o"
+      },
+      {
+        "text": "औ",
+        "name": "au"
+      },
+      {
+        "text": "क",
+        "name": "ka"
+      },
+      {
+        "text": "ख",
+        "name": "kha"
+      },
+      {
+        "text": "ग",
+        "name": "ga"
+      },
+      {
+        "text": "घ",
+        "name": "gha"
+      },
+      {
+        "text": "ङ",
+        "name": "nga"
+      },
+      {
+        "text": "च",
+        "name": "cha"
+      },
+      {
+        "text": "छ",
+        "name": "chha"
+      },
+      {
+        "text": "ज",
+        "name": "ja"
+      },
+      {
+        "text": "झ",
+        "name": "jha"
+      },
+      {
+        "text": "ञ",
+        "name": "nya"
+      },
+      {
+        "text": "ट",
+        "name": "ṭa"
+      },
+      {
+        "text": "ठ",
+        "name": "ṭha"
+      },
+      {
+        "text": "ड",
+        "name": "ḍa"
+      },
+      {
+        "text": "ढ",
+        "name": "ḍha"
+      },
+      {
+        "text": "ण",
+        "name": "ṇa"
+      },
+      {
+        "text": "त",
+        "name": "ta"
+      },
+      {
+        "text": "थ",
+        "name": "tha"
+      },
+      {
+        "text": "द",
+        "name": "da"
+      },
+      {
+        "text": "ध",
+        "name": "dha"
+      },
+      {
+        "text": "न",
+        "name": "na"
+      },
+      {
+        "text": "प",
+        "name": "pa"
+      },
+      {
+        "text": "फ",
+        "name": "pha"
+      },
+      {
+        "text": "ब",
+        "name": "ba"
+      },
+      {
+        "text": "भ",
+        "name": "bha"
+      },
+      {
+        "text": "म",
+        "name": "ma"
+      },
+      {
+        "text": "य",
+        "name": "ya"
+      },
+      {
+        "text": "र",
+        "name": "ra"
+      },
+      {
+        "text": "ल",
+        "name": "la"
+      },
+      {
+        "text": "व",
+        "name": "va"
+      },
+      {
+        "text": "श",
+        "name": "sha"
+      },
+      {
+        "text": "ष",
+        "name": "ṣha"
+      },
+      {
+        "text": "स",
+        "name": "sa"
+      },
+      {
+        "text": "ह",
+        "name": "ha"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "language": "ar",
+    "name": "arabic",
+    "letters": [
+      {
+        "text": "ا",
+        "name": "alif"
+      },
+      {
+        "text": "ب",
+        "name": "bāʾ"
+      },
+      {
+        "text": "ت",
+        "name": "tāʾ"
+      },
+      {
+        "text": "ث",
+        "name": "thāʾ"
+      },
+      {
+        "text": "ج",
+        "name": "jīm"
+      },
+      {
+        "text": "ح",
+        "name": "ḥāʾ"
+      },
+      {
+        "text": "خ",
+        "name": "khāʾ"
+      },
+      {
+        "text": "د",
+        "name": "dāl"
+      },
+      {
+        "text": "ذ",
+        "name": "dhāl"
+      },
+      {
+        "text": "ر",
+        "name": "rāʾ"
+      },
+      {
+        "text": "ز",
+        "name": "zāy"
+      },
+      {
+        "text": "س",
+        "name": "sīn"
+      },
+      {
+        "text": "ش",
+        "name": "shīn"
+      },
+      {
+        "text": "ص",
+        "name": "ṣād"
+      },
+      {
+        "text": "ض",
+        "name": "ḍād"
+      },
+      {
+        "text": "ط",
+        "name": "ṭāʾ"
+      },
+      {
+        "text": "ظ",
+        "name": "ẓāʾ"
+      },
+      {
+        "text": "ع",
+        "name": "ʿayn"
+      },
+      {
+        "text": "غ",
+        "name": "ghayn"
+      },
+      {
+        "text": "ف",
+        "name": "fāʾ"
+      },
+      {
+        "text": "ق",
+        "name": "qāf"
+      },
+      {
+        "text": "ك",
+        "name": "kāf"
+      },
+      {
+        "text": "ل",
+        "name": "lām"
+      },
+      {
+        "text": "م",
+        "name": "mīm"
+      },
+      {
+        "text": "ن",
+        "name": "nūn"
+      },
+      {
+        "text": "ه",
+        "name": "hāʾ"
+      },
+      {
+        "text": "و",
+        "name": "wāw"
+      },
+      {
+        "text": "ي",
+        "name": "yāʾ"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "language": "fa",
+    "name": "persian",
+    "letters": [
+      {
+        "text": "ا",
+        "name": "alef"
+      },
+      {
+        "text": "ب",
+        "name": "be"
+      },
+      {
+        "text": "پ",
+        "name": "pe"
+      },
+      {
+        "text": "ت",
+        "name": "te"
+      },
+      {
+        "text": "ث",
+        "name": "se"
+      },
+      {
+        "text": "ج",
+        "name": "jim"
+      },
+      {
+        "text": "چ",
+        "name": "che"
+      },
+      {
+        "text": "ح",
+        "name": "he-ye jimi"
+      },
+      {
+        "text": "خ",
+        "name": "khe"
+      },
+      {
+        "text": "د",
+        "name": "dal"
+      },
+      {
+        "text": "ذ",
+        "name": "zal"
+      },
+      {
+        "text": "ر",
+        "name": "re"
+      },
+      {
+        "text": "ز",
+        "name": "ze"
+      },
+      {
+        "text": "ژ",
+        "name": "zhe"
+      },
+      {
+        "text": "س",
+        "name": "sin"
+      },
+      {
+        "text": "ش",
+        "name": "shin"
+      },
+      {
+        "text": "ص",
+        "name": "sad"
+      },
+      {
+        "text": "ض",
+        "name": "zad"
+      },
+      {
+        "text": "ط",
+        "name": "ta"
+      },
+      {
+        "text": "ظ",
+        "name": "za"
+      },
+      {
+        "text": "ع",
+        "name": "eyn"
+      },
+      {
+        "text": "غ",
+        "name": "gheyn"
+      },
+      {
+        "text": "ف",
+        "name": "fe"
+      },
+      {
+        "text": "ق",
+        "name": "qaf"
+      },
+      {
+        "text": "ک",
+        "name": "kaf"
+      },
+      {
+        "text": "گ",
+        "name": "gaf"
+      },
+      {
+        "text": "ل",
+        "name": "lam"
+      },
+      {
+        "text": "م",
+        "name": "mim"
+      },
+      {
+        "text": "ن",
+        "name": "nun"
+      },
+      {
+        "text": "و",
+        "name": "vav"
+      },
+      {
+        "text": "ه",
+        "name": "he-ye do-cheshm"
+      },
+      {
+        "text": "ی",
+        "name": "ye"
+      }
+    ]
+  }
+]

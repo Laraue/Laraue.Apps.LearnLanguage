@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -8,10 +8,11 @@ using NpgsqlTypes;
 namespace Laraue.Apps.LearnLanguage.DataAccess;
 
 /// <summary>
-/// Applies translations.json to the words, translations and word_topics tables. The dictionary used to be
-/// seeded with HasData, which put it into every migration's model and made applying a migration need more
-/// memory than the production container has. Words, translations and topic links missing from the file are
-/// deleted, together with the users' history for them (the foreign keys cascade).
+/// Applies translations.json to the words, translations and word_topics tables, and letters.json to the scripts
+/// and letters tables (MIN-66). The dictionary used to be seeded with HasData, which put it into every
+/// migration's model and made applying a migration need more memory than the production container has. Words,
+/// translations, topic links, scripts and letters missing from the files are deleted, together with the users'
+/// history for them (the foreign keys cascade).
 /// </summary>
 public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySync> logger)
 {
@@ -19,7 +20,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
     /// Everything the synced rows are built from: the words file and the files its names are resolved against.
     /// </summary>
     private static readonly string[] SourceFiles =
-        ["translations.json", "topics.json", "languages.json", "partsOfSpeech.json"];
+        ["translations.json", "topics.json", "languages.json", "partsOfSpeech.json", "letters.json"];
 
     public async Task SyncAsync(CancellationToken ct = default)
     {
@@ -36,6 +37,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
         var partsOfSpeech = DefaultContextData.GetPartOfSpeeches();
         var topics = DefaultContextData.GetWordTopics();
         var languages = DefaultContextData.GetWordLanguages();
+        var scriptsData = DefaultContextData.GetScripts();
 
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
         var connection = (NpgsqlConnection)context.Database.GetDbConnection();
@@ -60,6 +62,18 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                 word_id bigint,
                 topic_id bigint,
                 PRIMARY KEY (word_id, topic_id)
+            ) ON COMMIT DROP;
+            CREATE TEMP TABLE sync_scripts (
+                id bigint PRIMARY KEY,
+                name text NOT NULL,
+                language_id bigint NOT NULL
+            ) ON COMMIT DROP;
+            CREATE TEMP TABLE sync_letters (
+                id bigint PRIMARY KEY,
+                script_id bigint NOT NULL,
+                text text NOT NULL,
+                name text NOT NULL,
+                "order" integer NOT NULL
             ) ON COMMIT DROP;
             """, ct);
 
@@ -120,6 +134,38 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             await import.CompleteAsync(ct);
         }
 
+        await using (var import = await connection.BeginBinaryImportAsync(
+            "COPY sync_scripts (id, name, language_id) FROM STDIN (FORMAT BINARY)",
+            ct))
+        {
+            foreach (var script in scriptsData.Scripts)
+            {
+                await import.StartRowAsync(ct);
+                await import.WriteAsync(script.Id, NpgsqlDbType.Bigint, ct);
+                await import.WriteAsync(script.Name, NpgsqlDbType.Text, ct);
+                await import.WriteAsync(script.LanguageId, NpgsqlDbType.Bigint, ct);
+            }
+
+            await import.CompleteAsync(ct);
+        }
+
+        await using (var import = await connection.BeginBinaryImportAsync(
+            "COPY sync_letters (id, script_id, text, name, \"order\") FROM STDIN (FORMAT BINARY)",
+            ct))
+        {
+            foreach (var letter in scriptsData.Letters)
+            {
+                await import.StartRowAsync(ct);
+                await import.WriteAsync(letter.Id, NpgsqlDbType.Bigint, ct);
+                await import.WriteAsync(letter.ScriptId, NpgsqlDbType.Bigint, ct);
+                await import.WriteAsync(letter.Text, NpgsqlDbType.Text, ct);
+                await import.WriteAsync(letter.Name, NpgsqlDbType.Text, ct);
+                await import.WriteAsync(letter.Order, NpgsqlDbType.Integer, ct);
+            }
+
+            await import.CompleteAsync(ct);
+        }
+
         var deletedWordTopics = await ExecuteAsync(connection, """
             DELETE FROM word_topics t
             WHERE NOT EXISTS (SELECT 1 FROM sync_word_topics s WHERE s.word_id = t.word_id AND s.topic_id = t.topic_id)
@@ -165,6 +211,48 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             ON CONFLICT DO NOTHING
             """, ct);
 
+        var deletedLetters = await ExecuteAsync(connection, """
+            DELETE FROM letters l
+            WHERE NOT EXISTS (SELECT 1 FROM sync_letters s WHERE s.id = l.id)
+            """, ct);
+
+        var deletedScripts = await ExecuteAsync(connection, """
+            DELETE FROM scripts c
+            WHERE NOT EXISTS (SELECT 1 FROM sync_scripts s WHERE s.id = c.id)
+            """, ct);
+
+        var upsertedScripts = await ExecuteAsync(connection, """
+            INSERT INTO scripts (id, name, language_id)
+            SELECT id, name, language_id FROM sync_scripts
+            ON CONFLICT (id) DO UPDATE SET
+                name = EXCLUDED.name,
+                language_id = EXCLUDED.language_id
+            WHERE (scripts.name, scripts.language_id) IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.language_id)
+            """, ct);
+
+        // A letter may take a name another letter of its script has now (two answers swapped, or one renamed to
+        // the old name of the next): the unique index on (script_id, name) is checked row by row, so the changed
+        // letters first get a temporary name of their own.
+        await ExecuteAsync(connection, """
+            UPDATE letters l
+            SET name = '#' || l.id
+            FROM sync_letters s
+            WHERE s.id = l.id
+                AND (l.script_id, l.name) IS DISTINCT FROM (s.script_id, s.name)
+            """, ct);
+
+        var upsertedLetters = await ExecuteAsync(connection, """
+            INSERT INTO letters (id, script_id, text, name, "order")
+            SELECT id, script_id, text, name, "order" FROM sync_letters
+            ON CONFLICT (id) DO UPDATE SET
+                script_id = EXCLUDED.script_id,
+                text = EXCLUDED.text,
+                name = EXCLUDED.name,
+                "order" = EXCLUDED."order"
+            WHERE (letters.script_id, letters.text, letters.name, letters."order")
+                IS DISTINCT FROM (EXCLUDED.script_id, EXCLUDED.text, EXCLUDED.name, EXCLUDED."order")
+            """, ct);
+
         if (version is null)
         {
             version = new DictionaryVersion { Id = DictionaryVersion.SingleRowId, Hash = hash };
@@ -183,14 +271,20 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
         logger.LogInformation(
             "Dictionary synced, hash {Hash}. Words: {UpsertedWords} inserted or updated, {DeletedWords} deleted. " +
             "Translations: {UpsertedTranslations} inserted or updated, {DeletedTranslations} deleted. " +
-            "Word topics: {InsertedWordTopics} inserted, {DeletedWordTopics} deleted",
+            "Word topics: {InsertedWordTopics} inserted, {DeletedWordTopics} deleted. " +
+            "Scripts: {UpsertedScripts} inserted or updated, {DeletedScripts} deleted. " +
+            "Letters: {UpsertedLetters} inserted or updated, {DeletedLetters} deleted",
             hash,
             upsertedWords,
             deletedWords,
             upsertedTranslations,
             deletedTranslations,
             insertedWordTopics,
-            deletedWordTopics);
+            deletedWordTopics,
+            upsertedScripts,
+            deletedScripts,
+            upsertedLetters,
+            deletedLetters);
     }
 
     private static string ComputeSourceHash()

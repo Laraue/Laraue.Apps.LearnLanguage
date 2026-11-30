@@ -16,6 +16,10 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Achievements.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Alphabet.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Alphabet.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Buttons.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Buttons.Designer.cs</LastGenOutput>
@@ -51,6 +55,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Achievements.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Alphabet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Alphabet.resx</DependentUpon>
     </Compile>
     <Compile Update="Resources\Buttons.Designer.cs">
       <DesignTime>True</DesignTime>
