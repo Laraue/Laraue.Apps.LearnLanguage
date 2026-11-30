@@ -32,6 +32,12 @@ public interface IAlphabetService
     Task OpenAlphabetWindowAsync(ReplyData replyData, AlphabetRequest request, CancellationToken ct = default);
 
     /// <summary>
+    /// The table of the script's letters with the learned ones marked, to look at before a quiz, or the current
+    /// question when an alphabet quiz is going on.
+    /// </summary>
+    Task OpenScriptWindowAsync(ReplyData replyData, AlphabetScriptRequest request, CancellationToken ct = default);
+
+    /// <summary>
     /// Start a quiz on the script and show its first question. An alphabet quiz already going on is resumed.
     /// </summary>
     Task StartQuizAsync(ReplyData replyData, StartAlphabetQuizRequest request, CancellationToken ct = default);
@@ -94,15 +100,81 @@ public sealed class AlphabetService(
         foreach (var script in scripts)
         {
             tmb.AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)
+                new CallbackRoutePath(TelegramRoutes.AlphabetScript)
                     .WithQueryParameter(ParameterNames.ScriptId, script.Id)
-                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.StartButton, GetScriptName(script.Name)))
+                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.ScriptButton, GetScriptName(script.Name)))
             ]);
         }
 
         tmb
             .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
                 .WithTranslationDirection(new SelectedTranslation(languageId)))
+            .AddMainMenuButton();
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    public async Task OpenScriptWindowAsync(
+        ReplyData replyData,
+        AlphabetScriptRequest request,
+        CancellationToken ct = default)
+    {
+        if (await GetActiveQuizAsync(replyData.UserId, ct) is not null)
+        {
+            await OpenNextQuestionWindowAsync(replyData, previousAnswer: null, ct);
+            return;
+        }
+
+        var script = await context.Scripts
+            .Where(s => s.Id == request.ScriptId)
+            .Select(s => new { s.Name, s.LanguageId })
+            .FirstOrDefaultAsyncEF(ct);
+        if (script is null)
+        {
+            await OpenAlphabetWindowAsync(replyData, new AlphabetRequest(), ct);
+            return;
+        }
+
+        var letters = await context.Letters
+            .Where(l => l.ScriptId == request.ScriptId)
+            .OrderBy(l => l.Order)
+            .Select(l => new
+            {
+                l.Text,
+                l.Name,
+                l.Row,
+                IsLearned = context.LearnedLetters
+                    .Any(x => x.UserId == replyData.UserId && x.LetterId == l.Id && x.LearnedAt != null),
+            })
+            .ToArrayAsyncEF(ct);
+
+        // Plain lines, not aligned columns: right-to-left scripts and letters of different widths break them.
+        var rows = letters
+            .GroupBy(l => l.Row)
+            .Select(row => string.Join(" · ", row.Select(l => l.IsLearned
+                ? $"<b>{l.Text} {l.Name}</b>"
+                : $"{l.Text} {l.Name}")));
+
+        var learnedCount = letters.Count(l => l.IsLearned);
+
+        var tmb = new TelegramMessageBuilder()
+            .AppendRow(string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name)))
+            .AppendRow()
+            .AppendRows(rows)
+            .AppendRow()
+            .Append(FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount)));
+
+        if (learnedCount > 0)
+            tmb.AppendRow().Append(Resources.Alphabet.LearnedInBold);
+
+        tmb
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)
+                    .WithQueryParameter(ParameterNames.ScriptId, request.ScriptId)
+                    .ToInlineKeyboardButton(Resources.Alphabet.StartQuiz)
+            ])
+            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.Alphabet)
+                .WithTranslationDirection(new SelectedTranslation(script.LanguageId)))
             .AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);

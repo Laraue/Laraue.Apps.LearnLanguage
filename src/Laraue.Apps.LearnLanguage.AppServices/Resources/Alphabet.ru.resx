@@ -63,4 +63,13 @@
     <data name="Script_georgian" xml:space="preserve">
         <value>Грузинский</value>
     </data>
+    <data name="StartQuiz" xml:space="preserve">
+        <value>▶️ Начать квиз</value>
+    </data>
+    <data name="LearnedInBold" xml:space="preserve">
+        <value>Выученные буквы выделены жирным.</value>
+    </data>
+    <data name="ScriptTitle" xml:space="preserve">
+        <value>&lt;b&gt;🔤 {0}&lt;/b&gt;</value>
+    </data>
 </root>

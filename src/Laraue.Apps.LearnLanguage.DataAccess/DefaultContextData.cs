@@ -66,14 +66,19 @@ public class DefaultContextData
             .ToArray();
 
         var letters = importing
-            .SelectMany(s => s.Letters.Select((letter, index) => new Letter
+            .SelectMany(s =>
             {
-                Id = s.Id * LettersPerScript + index + 1,
-                ScriptId = s.Id,
-                Text = letter.Text,
-                Name = letter.Name,
-                Order = index + 1,
-            }))
+                var rows = GetRows(s);
+                return s.Letters.Select((letter, index) => new Letter
+                {
+                    Id = s.Id * LettersPerScript + index + 1,
+                    ScriptId = s.Id,
+                    Text = letter.Text,
+                    Name = letter.Name,
+                    Order = index + 1,
+                    Row = rows[index],
+                });
+            })
             .ToArray();
 
         return new ScriptsData { Scripts = scripts, Letters = letters };
@@ -90,7 +95,34 @@ public class DefaultContextData
 
     private const int LettersPerScript = 100;
 
-    private sealed record ImportingScript(long Id, string Language, string Name, ImportingLetter[] Letters);
+    private const int DefaultRowLength = 6;
+
+    /// <summary>
+    /// The table row of each letter: by the script's "rows" (how many letters each row has, in order), or rows of
+    /// <see cref="DefaultRowLength"/> without them.
+    /// </summary>
+    private static int[] GetRows(ImportingScript script)
+    {
+        if (script.Rows is not { } lengths)
+        {
+            return Enumerable.Range(0, script.Letters.Length).Select(i => i / DefaultRowLength + 1).ToArray();
+        }
+
+        if (lengths.Sum() != script.Letters.Length)
+        {
+            throw new InvalidOperationException(
+                $"The rows of script {script.Name} have {lengths.Sum()} letters, the script has {script.Letters.Length}");
+        }
+
+        return lengths.SelectMany((length, row) => Enumerable.Repeat(row + 1, length)).ToArray();
+    }
+
+    private sealed record ImportingScript(
+        long Id,
+        string Language,
+        string Name,
+        ImportingLetter[] Letters,
+        int[]? Rows);
 
     private sealed record ImportingLetter(string Text, string Name);
 

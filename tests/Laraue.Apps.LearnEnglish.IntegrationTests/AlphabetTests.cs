@@ -84,8 +84,8 @@ public class AlphabetTests : IntegrationTest
 
         Assert.Equal<(string, string?)[][]>(
             [
-                [("▶️ Hiragana", $"1 ab/s?sc={ScriptId("hiragana")}")],
-                [("▶️ Katakana", $"1 ab/s?sc={ScriptId("katakana")}")],
+                [("📖 Hiragana", $"ab/t?sc={ScriptId("hiragana")}")],
+                [("📖 Katakana", $"ab/t?sc={ScriptId("katakana")}")],
                 [("← Back", $"quiz?lt={JapaneseId}")],
                 [("Menu", "m")],
             ],
@@ -324,6 +324,79 @@ public class AlphabetTests : IntegrationTest
             .ToArray());
         Assert.Equal(["a", "aa"], names);
     }
+
+    [Fact]
+    public async Task ScriptWindow_ShowsTheAlphabetInRows_WithLearnedLettersInBold()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var hiraganaId = ScriptId("hiragana");
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
+
+        var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
+        request.CheckMessage(
+            """
+            <b>🔤 Hiragana</b>
+
+            あ a · い i · う u · え e · お o
+            か ka · き ki · く ku · け ke · こ ko
+            さ sa · し shi · す su · せ se · そ so
+            た ta · ち chi · つ tsu · て te · と to
+            な na · に ni · ぬ nu · ね ne · の no
+            は ha · ひ hi · ふ fu · へ he · ほ ho
+            ま ma · み mi · む mu · め me · も mo
+            や ya · ゆ yu · よ yo
+            ら ra · り ri · る ru · れ re · ろ ro
+            わ wa · を wo
+            ん n
+
+            Hiragana: 🔷 <b>0 / 46</b> learned
+            """);
+        Assert.Equal<(string, string?)[][]>(
+            [
+                [("▶️ Start quiz", $"1 ab/s?sc={hiraganaId}")],
+                [("← Back", $"ab?lt={JapaneseId}")],
+                [("Menu", "m")],
+            ],
+            Buttons(request));
+
+        // Three rounds without mistakes learn the first ten letters.
+        for (var round = 0; round < 3; round++)
+        {
+            await telegramTestHost.SendUpdateAsync(StartCallback(hiraganaId));
+            var quizId = telegramTestHost.GetFromDb(db => db.LetterQuizzes.OrderByDescending(q => q.Id).First()).Id;
+            foreach (var question in QuestionsOf(telegramTestHost, quizId))
+            {
+                await telegramTestHost.SendUpdateAsync(AnswerCallback(question.Id, question.LetterId));
+            }
+        }
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(hiraganaId));
+
+        var text = telegramTestHost.Requests().Last<EditMessageTextRequest>().Text;
+        Assert.Contains("<b>あ a</b> · <b>い i</b> · <b>う u</b> · <b>え e</b> · <b>お o</b>", text);
+        Assert.Contains("さ sa · し shi", text);
+        Assert.EndsWith(
+            """
+            Hiragana: 🔷 <b>10 / 46</b> learned
+            Learned letters are in bold.
+            """,
+            text);
+    }
+
+    [Fact]
+    public async Task ScriptWindow_UsesRowsOfSix_WhenTheScriptHasNoRows()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(ScriptId("cyrillic")));
+
+        var text = telegramTestHost.Requests().Single<EditMessageTextRequest>().Text;
+        Assert.Contains("А а a · Б б b · В в v · Г г g · Д д d · Е е ye\nЁ ё yo", text);
+    }
+
+    private static Update ScriptCallback(long scriptId) => Callback(new CallbackRoutePath(TelegramRoutes.AlphabetScript)
+        .WithQueryParameter(ParameterNames.ScriptId, scriptId));
 
     private static LetterQuizQuestion[] QuestionsOf(AppTelegramTestHost telegramTestHost, long quizId) =>
         telegramTestHost.GetFromDb(db => db.LetterQuizQuestions

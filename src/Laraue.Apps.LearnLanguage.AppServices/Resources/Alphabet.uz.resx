@@ -63,4 +63,13 @@
     <data name="Script_georgian" xml:space="preserve">
         <value>Gruzin</value>
     </data>
+    <data name="StartQuiz" xml:space="preserve">
+        <value>▶️ Testni boshlash</value>
+    </data>
+    <data name="LearnedInBold" xml:space="preserve">
+        <value>O‘rganilgan harflar qalin bilan ajratilgan.</value>
+    </data>
+    <data name="ScriptTitle" xml:space="preserve">
+        <value>&lt;b&gt;🔤 {0}&lt;/b&gt;</value>
+    </data>
 </root>

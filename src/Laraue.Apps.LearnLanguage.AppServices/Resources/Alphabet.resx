@@ -30,8 +30,8 @@
     <data name="ScriptProgress" xml:space="preserve">
         <value>{0}: 🔷 &lt;b&gt;{1} / {2}&lt;/b&gt; learned</value>
     </data>
-    <data name="StartButton" xml:space="preserve">
-        <value>▶️ {0}</value>
+    <data name="ScriptButton" xml:space="preserve">
+        <value>📖 {0}</value>
     </data>
     <data name="LearnedInSession" xml:space="preserve">
         <value>🔷 Letters learned: +{0}</value>
@@ -65,5 +65,14 @@
     </data>
     <data name="Script_georgian" xml:space="preserve">
         <value>Georgian</value>
+    </data>
+    <data name="StartQuiz" xml:space="preserve">
+        <value>▶️ Start quiz</value>
+    </data>
+    <data name="LearnedInBold" xml:space="preserve">
+        <value>Learned letters are in bold.</value>
+    </data>
+    <data name="ScriptTitle" xml:space="preserve">
+        <value>&lt;b&gt;🔤 {0}&lt;/b&gt;</value>
     </data>
 </root>
