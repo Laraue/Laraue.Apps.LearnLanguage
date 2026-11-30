@@ -5,6 +5,8 @@ using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Telegram.Bot.Requests;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
@@ -290,6 +292,35 @@ public class AlphabetTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Stat)
             .WithTranslationDirection(new SelectedTranslation(DefaultContextData.GetWordLanguages().GetId("ru")))));
         Assert.DoesNotContain("🔤", telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
+    }
+
+    [Fact]
+    public async Task DictionarySync_AppliesSwappedLetterNames()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var devanagariId = ScriptId("devanagari");
+
+        // Opens the host, which syncs the dictionary.
+        await telegramTestHost.SendUpdateAsync(AlphabetCallback());
+
+        // As if the file had the answers of the first two letters the other way round before.
+        await telegramTestHost.ExecuteInDbAsync(async db =>
+        {
+            await db.Database.ExecuteSqlRawAsync($"""
+                UPDATE letters SET name = '#' || id WHERE script_id = {devanagariId} AND "order" IN (1, 2);
+                UPDATE letters SET name = CASE "order" WHEN 1 THEN 'aa' ELSE 'a' END
+                WHERE script_id = {devanagariId} AND "order" IN (1, 2);
+                DELETE FROM dictionary_versions;
+                """);
+            await new DictionarySync(db, NullLogger<DictionarySync>.Instance).SyncAsync();
+        });
+
+        var names = telegramTestHost.GetFromDb(db => db.Letters
+            .Where(l => l.ScriptId == devanagariId && l.Order <= 2)
+            .OrderBy(l => l.Order)
+            .Select(l => l.Name)
+            .ToArray());
+        Assert.Equal(["a", "aa"], names);
     }
 
     private static LetterQuizQuestion[] QuestionsOf(AppTelegramTestHost telegramTestHost, long quizId) =>

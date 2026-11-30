@@ -230,6 +230,17 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             WHERE (scripts.name, scripts.language_id) IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.language_id)
             """, ct);
 
+        // A letter may take a name another letter of its script has now (two answers swapped, or one renamed to
+        // the old name of the next): the unique index on (script_id, name) is checked row by row, so the changed
+        // letters first get a temporary name of their own.
+        await ExecuteAsync(connection, """
+            UPDATE letters l
+            SET name = '#' || l.id
+            FROM sync_letters s
+            WHERE s.id = l.id
+                AND (l.script_id, l.name) IS DISTINCT FROM (s.script_id, s.name)
+            """, ct);
+
         var upsertedLetters = await ExecuteAsync(connection, """
             INSERT INTO letters (id, script_id, text, name, "order")
             SELECT id, script_id, text, name, "order" FROM sync_letters
