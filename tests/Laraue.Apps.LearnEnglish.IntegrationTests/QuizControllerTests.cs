@@ -51,6 +51,7 @@ public class QuizControllerTests : IntegrationTest
                 .HasButtonsRow(new ButtonAssert("English → French", "quiz?lt=3"))
                 .HasButtonsRow(new ButtonAssert("English → Hindi", "quiz?lt=8"))
                 .HasButtonsRow(new ButtonAssert("English → Japanese", "quiz?lt=4"))
+                .HasButtonsRow(new ButtonAssert("English → Georgian", "quiz?lt=12"))
                 .HasButtonsRow(new ButtonAssert("English → Russian", "quiz?lt=2"))
                 .HasButtonsRow(new ButtonAssert("English → Uzbek", "quiz?lt=9"))
                 .HasButtonsRow(new ButtonAssert("English → Chinese", "quiz?lt=7"))

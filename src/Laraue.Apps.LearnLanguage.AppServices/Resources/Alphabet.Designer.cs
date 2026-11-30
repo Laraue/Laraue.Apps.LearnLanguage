@@ -150,6 +150,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Georgian.
+        /// </summary>
+        public static string Script_georgian {
+            get {
+                return ResourceManager.GetString("Script_georgian", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hiragana.
         /// </summary>
         public static string Script_hiragana {

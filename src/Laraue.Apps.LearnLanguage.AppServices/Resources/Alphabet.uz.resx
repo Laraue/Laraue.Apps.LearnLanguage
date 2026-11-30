@@ -60,4 +60,7 @@
     <data name="Script_persian" xml:space="preserve">
         <value>Fors</value>
     </data>
+    <data name="Script_georgian" xml:space="preserve">
+        <value>Gruzin</value>
+    </data>
 </root>

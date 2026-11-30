@@ -1,4 +1,4 @@
-using Laraue.Apps.LearnLanguage.AppServices;
+﻿using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
 using Laraue.Apps.LearnLanguage.DataAccess;
@@ -43,6 +43,7 @@ public class FirstQuizTests : IntegrationTest
     [InlineData("uz", "uz")]
     [InlineData("ar", "ar")]
     [InlineData("fa-IR", "fa")]
+    [InlineData("ka", "ka")]
     public async Task Start_ShouldOfferFirstQuiz_ForUzbekArabicAndPersianSpeakers(string languageCode, string pair)
     {
         using var telegramTestHost = GetTelegramTestHost();
@@ -80,6 +81,7 @@ public class FirstQuizTests : IntegrationTest
                 [("English → French", "1 sfq?lt=3")],
                 [("English → Hindi", "1 sfq?lt=8")],
                 [("English → Japanese", "1 sfq?lt=4")],
+                [("English → Georgian", "1 sfq?lt=12")],
                 [("English → Russian", "1 sfq?lt=2")],
                 [("English → Uzbek", "1 sfq?lt=9")],
                 [("English → Chinese", "1 sfq?lt=7")],
