@@ -61,13 +61,19 @@ public class SelectLanguageService(
     public async Task AppendLanguagePairButtonsAsync(
         TelegramMessageBuilder messageBuilder,
         CallbackRoutePath nextRoute,
+        Guid userId,
         CancellationToken ct)
     {
         var availablePairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
+        var practicedIds = await userRepository.GetPracticedLanguageIdsAsync(userId, ct);
 
         var immutableRoute = nextRoute.Freeze();
+
+        // Pairs the user has practised come first, then the rest, each group by name.
+        var orderedPairs = LanguageNames.OrderByName(availablePairs, p => p.LanguageToLearn.Code)
+            .OrderBy(p => practicedIds.Contains(p.LanguageToLearn.Id) ? 0 : 1);
         
-        foreach (var pair in LanguageNames.OrderByName(availablePairs, p => p.LanguageToLearn.Code))
+        foreach (var pair in orderedPairs)
         {
             var button = immutableRoute
                 .WithTranslationDirection(
@@ -78,11 +84,23 @@ public class SelectLanguageService(
             messageBuilder.AddInlineKeyboardButtons([button]);
         }
     }
-    
+
+    public Task ShowLanguageWindowAsync(
+        string languageWindowTitle,
+        string nextRoute,
+        ReplyData replyData,
+        CancellationToken ct = default)
+    {
+        return SendRequestLanguageWindowAsync(
+            languageWindowTitle,
+            replyData,
+            new CallbackRoutePath(nextRoute),
+            ct);
+    }
 
     private async Task SendRequestLanguageWindowAsync(
         string windowTitle,
-        TelegramMessageId replyData,
+        ReplyData replyData,
         CallbackRoutePath nextRoute,
         CancellationToken ct = default)
     {
@@ -91,7 +109,7 @@ public class SelectLanguageService(
             .AppendRow()
             .Append(Mode.SelectLanguage);
         
-        await AppendLanguagePairButtonsAsync(tmb, nextRoute, ct);
+        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, ct);
         
         tmb.AddMainMenuButton();
         

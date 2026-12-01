@@ -105,11 +105,11 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change language pair.
+        ///   Looks up a localized string similar to 🌐 Other languages….
         /// </summary>
-        public static string ChangeLanguagePair {
+        public static string OtherLanguagePairs {
             get {
-                return ResourceManager.GetString("ChangeLanguagePair", resourceCulture);
+                return ResourceManager.GetString("OtherLanguagePairs", resourceCulture);
             }
         }
         

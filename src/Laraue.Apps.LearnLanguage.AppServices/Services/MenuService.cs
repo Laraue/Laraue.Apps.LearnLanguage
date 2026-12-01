@@ -105,7 +105,7 @@ public class MenuService(
         else
         {
             tmb.AppendRow(string.Format(Menu.FirstQuizSelectLanguage, QuizService.FirstQuizQuestionsCount));
-            await selectLanguageService.AppendLanguagePairButtonsAsync(tmb, route, ct);
+            await selectLanguageService.AppendLanguagePairButtonsAsync(tmb, route, userId, ct);
         }
 
         tmb.AddMainMenuButton();

@@ -7,6 +7,13 @@ public interface IQuizService
         QuizRequest request,
         CancellationToken ct = default);
 
+    /// <summary>
+    /// The language pair list, to start a quiz in another pair even when the user has a default one.
+    /// </summary>
+    Task OpenLanguagePairsWindowAsync(
+        ReplyData replyData,
+        CancellationToken ct = default);
+
     Task OpenSelectTopicWindowAsync(
         ReplyData replyData,
         SelectTopicRequest request,

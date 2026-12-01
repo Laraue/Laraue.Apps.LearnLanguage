@@ -3,6 +3,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.Contracts.Enums;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using Laraue.Apps.LearnLanguage.DataAccess.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Repositories;
@@ -19,14 +20,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
         DateTime now,
         CancellationToken ct = default)
     {
-        // Word quizzes and, since MIN-66, letter quizzes of the language's alphabets.
-        var practicedPairs = await context.UserQuizzes
-            .Where(q => q.UserId == userId)
-            .Select(q => q.LanguageId)
-            .Union(context.LetterQuizzes
-                .Where(q => q.UserId == userId)
-                .Select(q => q.Script!.LanguageId))
-            .Distinct()
+        var practicedPairs = await context.PracticedLanguageIds(userId)
             .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
             .ToArrayAsync(ct);
 
