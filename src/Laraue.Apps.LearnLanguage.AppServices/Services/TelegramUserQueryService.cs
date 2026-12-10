@@ -43,19 +43,22 @@ public class TelegramUserQueryService(
         // unreachable, registration fails instead of creating a user without one.
         // Called on the user's first update; for a link like t.me/<bot>?start=source-share that's the /start
         // message, and its source label is where the user came from. No update (a direct call) = no source.
+        var startText = requestContext.Update?.Message?.Text;
         var globalUser = await identityClient.GetGlobalUserAsync(
             telegramData.Id,
             telegramData.Username,
             telegramData.FirstName,
             telegramData.LastName,
             telegramData.LanguageCode,
-            UtmLabels.ParseSource(requestContext.Update?.Message?.Text),
+            UtmLabels.ParseSource(startText),
             cancellationToken);
 
         var user = new User
         {
             GlobalUserId = globalUser.Id,
-            LanguageToLearnId = await FindLanguageToLearnIdAsync(telegramData.LanguageCode, cancellationToken),
+            // A pair in the link (a landing page made for a language) wins over the Telegram app's language.
+            LanguageToLearnId = await FindLanguageToLearnIdAsync(UtmLabels.ParsePair(startText), cancellationToken)
+                ?? await FindLanguageToLearnIdAsync(telegramData.LanguageCode, cancellationToken),
             TelegramId = telegramData.Id,
             TelegramUserName = telegramData.Username,
             TelegramLanguageCode = telegramData.LanguageCode,
@@ -73,13 +76,14 @@ public class TelegramUserQueryService(
     }
 
     /// <summary>
-    /// The default language pair for a new user: English → the language of their Telegram app, when we have
-    /// translations to it. English speakers and unknown languages choose the pair themselves.
+    /// The language pair for a new user: English → the given language (the pair label of the link, or the language
+    /// of their Telegram app), when we have translations to it. English and unknown languages give null, so the
+    /// user chooses the pair themselves.
     /// </summary>
-    private async Task<long?> FindLanguageToLearnIdAsync(string? telegramLanguageCode, CancellationToken ct)
+    private async Task<long?> FindLanguageToLearnIdAsync(string? languageCode, CancellationToken ct)
     {
         // An IETF tag like "pt-br" or "zh-hans"; only the language part matters here.
-        var code = telegramLanguageCode?.Split('-')[0].ToLowerInvariant();
+        var code = languageCode?.Split('-')[0].ToLowerInvariant();
         if (string.IsNullOrEmpty(code) || code == "en")
         {
             return null;

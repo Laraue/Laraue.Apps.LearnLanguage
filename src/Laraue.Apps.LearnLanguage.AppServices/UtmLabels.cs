@@ -3,8 +3,9 @@
 /// <summary>
 /// UTM labels passed in the /start parameter, e.g. "source-share_campaign-autumn": labels separated by
 /// <see cref="Separator"/>, each a name and a value separated by <see cref="NameValueSeparator"/>.
-/// Only the <see cref="Source"/> label is used: a new user's source goes to Laraue.Apps.Identity and is kept as
-/// <c>User.SignUpSource</c> (MIN-47). The format stays for links that were already shared.
+/// The <see cref="Source"/> label is used: a new user's source goes to Laraue.Apps.Identity and is kept as
+/// <c>User.SignUpSource</c> (MIN-47). The <see cref="Pair"/> label, e.g. "source-wordquiz_pair-ru", tells which
+/// translation language a new user starts with (MIN-79). The format stays for links that were already shared.
 /// </summary>
 public static class UtmLabels
 {
@@ -16,6 +17,12 @@ public static class UtmLabels
     /// </summary>
     public const string Source = "source";
 
+    /// <summary>
+    /// The translation language a link was made for, as a language code like "ru": the new user's language pair is
+    /// English → that language. Links from the wordquiz.laraue.com landing carry it.
+    /// </summary>
+    public const string Pair = "pair";
+
     private const string StartCommand = "/start";
 
     /// <summary>
@@ -24,7 +31,16 @@ public static class UtmLabels
     /// <see cref="NameValueSeparator"/>, so "source-krop-1" gives "krop-1". Null when the text isn't a /start
     /// command or its payload has no non-empty source label. The raw payload is never returned.
     /// </summary>
-    public static string? ParseSource(string? messageText)
+    public static string? ParseSource(string? messageText) => ParseLabel(messageText, Source);
+
+    /// <summary>
+    /// The value of the <see cref="Pair"/> label in a <c>/start &lt;payload&gt;</c> message, e.g. "ru" for
+    /// "/start source-wordquiz_pair-ru". Null when the text isn't a /start command or has no non-empty pair label.
+    /// The value is not checked here: only a language we have translations for is used.
+    /// </summary>
+    public static string? ParsePair(string? messageText) => ParseLabel(messageText, Pair);
+
+    private static string? ParseLabel(string? messageText, string name)
     {
         var payload = GetStartPayload(messageText);
         if (string.IsNullOrEmpty(payload))
@@ -36,7 +52,7 @@ public static class UtmLabels
         {
             var nameValue = label.Split(NameValueSeparator, 2);
             if (nameValue.Length == 2
-                && nameValue[0].Trim().Equals(Source, StringComparison.OrdinalIgnoreCase)
+                && nameValue[0].Trim().Equals(name, StringComparison.OrdinalIgnoreCase)
                 && nameValue[1].Trim() is { Length: > 0 } value)
             {
                 return value;

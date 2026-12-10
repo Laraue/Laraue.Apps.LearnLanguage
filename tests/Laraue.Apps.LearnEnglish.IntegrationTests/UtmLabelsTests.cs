@@ -33,4 +33,29 @@ public class UtmLabelsTests
     {
         Assert.Null(UtmLabels.ParseSource(text));
     }
+
+    [Theory]
+    [InlineData("/start source-wordquiz_pair-ru", "ru")]
+    [InlineData("/start pair-uz_source-wordquiz", "uz")]
+    [InlineData("/start source-wordquiz_pair-zh-hans", "zh-hans")]
+    [InlineData("/start Pair-AR", "AR")]
+    [InlineData("/start@learn_bot source-wordquiz_pair-fa", "fa")]
+    public void ParsePair_ShouldReturnPairLabelValue_WhenPayloadHasIt(string text, string expected)
+    {
+        Assert.Equal(expected, UtmLabels.ParsePair(text));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("/start")]
+    [InlineData("/start source-wordquiz")]
+    [InlineData("/start pair")]
+    [InlineData("/start pair-")]
+    [InlineData("/stats pair-ru")]
+    [InlineData("hello pair-ru")]
+    public void ParsePair_ShouldReturnNull_WhenTextHasNoPairLabel(string? text)
+    {
+        Assert.Null(UtmLabels.ParsePair(text));
+    }
 }
