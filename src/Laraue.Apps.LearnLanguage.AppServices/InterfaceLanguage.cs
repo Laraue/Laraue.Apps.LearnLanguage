@@ -10,10 +10,10 @@ public class InterfaceLanguage
     [
         new() { Code = "en", Title = "English" },
         new() { Code = "ru", Title = "Russian" },
-        // MIN-64: the two largest groups of users without a native interface. The titles are in the language
-        // itself, so a user who doesn't read English still finds theirs.
+        // Use native names so users can find their language in the settings menu.
         new() { Code = "uz", Title = "O‘zbekcha" },
         new() { Code = "ar", Title = "العربية" },
+        new() { Code = "fa", Title = "فارسی" },
     ];
 
     public static InterfaceLanguage Default => Available[0];

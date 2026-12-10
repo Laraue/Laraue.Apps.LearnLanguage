@@ -1,0 +1,314 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="WordsLearned" xml:space="preserve">
+        <value>کلمه‌های یادگرفته‌شده</value>
+    </data>
+    <data name="WordsLearned_1" xml:space="preserve">
+        <value>کتاب‌خوان</value>
+    </data>
+    <data name="WordsLearned_2" xml:space="preserve">
+        <value>کلمه‌جمع‌کن</value>
+    </data>
+    <data name="WordsLearned_3" xml:space="preserve">
+        <value>دانشمند</value>
+    </data>
+    <data name="WordsLearned_4" xml:space="preserve">
+        <value>فرهنگ لغت متحرک</value>
+    </data>
+    <data name="WordsLearned_5" xml:space="preserve">
+        <value>سرور کلمه‌ها</value>
+    </data>
+    <data name="QuizzesFinished" xml:space="preserve">
+        <value>آزمون‌های پایان‌یافته</value>
+    </data>
+    <data name="QuizzesFinished_1" xml:space="preserve">
+        <value>پشتکار</value>
+    </data>
+    <data name="QuizzesFinished_2" xml:space="preserve">
+        <value>اراده‌ٔ پولادین</value>
+    </data>
+    <data name="QuizzesFinished_3" xml:space="preserve">
+        <value>نیروی مهارنشدنی</value>
+    </data>
+    <data name="DaysInARow" xml:space="preserve">
+        <value>روزهای پیاپی</value>
+    </data>
+    <data name="DaysInARow_1" xml:space="preserve">
+        <value>جرقه</value>
+    </data>
+    <data name="DaysInARow_2" xml:space="preserve">
+        <value>شعله</value>
+    </data>
+    <data name="DaysInARow_3" xml:space="preserve">
+        <value>آتشفشان</value>
+    </data>
+    <data name="WithoutMistakes" xml:space="preserve">
+        <value>بدون اشتباه</value>
+    </data>
+    <data name="WithoutMistakes_1" xml:space="preserve">
+        <value>چشم تیزبین</value>
+    </data>
+    <data name="WithoutMistakes_2" xml:space="preserve">
+        <value>تک‌تیرانداز</value>
+    </data>
+    <data name="WithoutMistakes_3" xml:space="preserve">
+        <value>کمال‌گرا</value>
+    </data>
+    <data name="LanguagePairs" xml:space="preserve">
+        <value>جفت زبان‌ها</value>
+    </data>
+    <data name="LanguagePairs_1" xml:space="preserve">
+        <value>کاوشگر</value>
+    </data>
+    <data name="LanguagePairs_2" xml:space="preserve">
+        <value>چندزبانه</value>
+    </data>
+    <data name="LevelsCompleted" xml:space="preserve">
+        <value>سطح‌های کامل‌شده</value>
+    </data>
+    <data name="LevelsCompleted_1" xml:space="preserve">
+        <value>A1 مبتدی</value>
+    </data>
+    <data name="LevelsCompleted_2" xml:space="preserve">
+        <value>A2 پایه</value>
+    </data>
+    <data name="LevelsCompleted_3" xml:space="preserve">
+        <value>B1 متوسط</value>
+    </data>
+    <data name="LevelsCompleted_4" xml:space="preserve">
+        <value>B2 بالاتر از متوسط</value>
+    </data>
+    <data name="LevelsCompleted_5" xml:space="preserve">
+        <value>C1 پیشرفته</value>
+    </data>
+    <data name="FirstQuiz_1" xml:space="preserve">
+        <value>اولین قدم‌ها</value>
+    </data>
+    <data name="TenQuizzesInADay_1" xml:space="preserve">
+        <value>ماراتن</value>
+    </data>
+    <data name="TenQuizzesInADay" xml:space="preserve">
+        <value>آزمون در یک روز</value>
+    </data>
+    <data name="TenQuizzesInADay_2" xml:space="preserve">
+        <value>اولترا ماراتن</value>
+    </data>
+    <data name="TenQuizzesInADay_3" xml:space="preserve">
+        <value>مرد آهنین</value>
+    </data>
+    <data name="FirstC1Word_1" xml:space="preserve">
+        <value>پیشگام</value>
+    </data>
+    <data name="FirstC1Word" xml:space="preserve">
+        <value>کلمه‌های C1</value>
+    </data>
+    <data name="FirstC1Word_2" xml:space="preserve">
+        <value>راه‌گشا</value>
+    </data>
+    <data name="FirstC1Word_3" xml:space="preserve">
+        <value>فاتح</value>
+    </data>
+    <data name="WelcomeBack_1" xml:space="preserve">
+        <value>بازگشت</value>
+    </data>
+    <data name="AllWordsLearned_1" xml:space="preserve">
+        <value>استاد کلمه‌ها</value>
+    </data>
+    <data name="Rarity" xml:space="preserve">
+        <value>{0}٪ از بازیکنان آن را دارند</value>
+    </data>
+    <data name="RarityUnderOnePercent" xml:space="preserve">
+        <value>کمتر از ۱٪ از بازیکنان آن را دارند</value>
+    </data>
+    <data name="ShareText" xml:space="preserve">
+        <value>دستاورد تازهٔ من: {0}. {1}</value>
+    </data>
+    <data name="NobodyYet" xml:space="preserve">
+        <value>هنوز کسی آن را ندارد</value>
+    </data>
+    <data name="ScreenTitle" xml:space="preserve">
+        <value>🏅 دستاوردها · {0} از {1}</value>
+    </data>
+    <data name="NoTitles" xml:space="preserve">
+        <value>با کسب دستاوردها عنوان‌های تازه‌ای به دست می‌آورید. می‌توانید عنوان هر سطح را کنار نامتان در جدول رده‌بندی نمایش دهید.</value>
+    </data>
+    <data name="ChooseTitle" xml:space="preserve">
+        <value>عنوانی را که می‌خواهید در جدول رده‌بندی کنار نامتان نمایش داده شود انتخاب کنید:</value>
+    </data>
+    <data name="Trophy_Place_1" xml:space="preserve">
+        <value>🥇 رتبهٔ اول</value>
+    </data>
+    <data name="Trophy_Place_2" xml:space="preserve">
+        <value>🥈 رتبهٔ دوم</value>
+    </data>
+    <data name="Trophy_Place_3" xml:space="preserve">
+        <value>🥉 رتبهٔ سوم</value>
+    </data>
+    <data name="Trophy_Week" xml:space="preserve">
+        <value>هفتهٔ {0}</value>
+    </data>
+    <data name="Trophy_ShareText" xml:space="preserve">
+        <value>{0} با &#x2066;@{1}&#x2069;</value>
+    </data>
+    <data name="Trophies" xml:space="preserve">
+        <value>🏆 جام‌ها: {0}</value>
+    </data>
+    <data name="PendingMessage" xml:space="preserve">
+        <value>⏳ دستاوردهای تازه در راه‌اند: بعد از رسیدن پیام دربارهٔ آن‌ها دوباره این بخش را باز کنید.</value>
+    </data>
+    <data name="PendingRefresh" xml:space="preserve">
+        <value>⏳ دستاوردهای تازه در راه‌اند: چند ثانیهٔ دیگر دوباره این بخش را باز کنید.</value>
+    </data>
+    <data name="WordsLearned_Description_1" xml:space="preserve">
+        <value>یادگرفتن ۱۰۰ کلمه</value>
+    </data>
+    <data name="WordsLearned_Description_2" xml:space="preserve">
+        <value>یادگرفتن ۵۰۰ کلمه</value>
+    </data>
+    <data name="WordsLearned_Description_3" xml:space="preserve">
+        <value>یادگرفتن ۱٬۰۰۰ کلمه</value>
+    </data>
+    <data name="WordsLearned_Description_4" xml:space="preserve">
+        <value>یادگرفتن ۳٬۰۰۰ کلمه</value>
+    </data>
+    <data name="WordsLearned_Description_5" xml:space="preserve">
+        <value>یادگرفتن ۵٬۰۰۰ کلمه</value>
+    </data>
+    <data name="QuizzesFinished_Description_1" xml:space="preserve">
+        <value>پایان دادن به ۱۰۰ آزمون</value>
+    </data>
+    <data name="QuizzesFinished_Description_2" xml:space="preserve">
+        <value>پایان دادن به ۱٬۰۰۰ آزمون</value>
+    </data>
+    <data name="QuizzesFinished_Description_3" xml:space="preserve">
+        <value>پایان دادن به ۱۰٬۰۰۰ آزمون</value>
+    </data>
+    <data name="DaysInARow_Description_1" xml:space="preserve">
+        <value>هر روز یک آزمون، ۷ روز پیاپی</value>
+    </data>
+    <data name="DaysInARow_Description_2" xml:space="preserve">
+        <value>هر روز یک آزمون، ۳۰ روز پیاپی</value>
+    </data>
+    <data name="DaysInARow_Description_3" xml:space="preserve">
+        <value>هر روز یک آزمون، ۱۰۰ روز پیاپی</value>
+    </data>
+    <data name="WithoutMistakes_Description_1" xml:space="preserve">
+        <value>یک آزمون بدون اشتباه</value>
+    </data>
+    <data name="WithoutMistakes_Description_2" xml:space="preserve">
+        <value>۵ آزمون پیاپی بدون اشتباه</value>
+    </data>
+    <data name="WithoutMistakes_Description_3" xml:space="preserve">
+        <value>۲۰ آزمون پیاپی بدون اشتباه</value>
+    </data>
+    <data name="LevelsCompleted_Description_1" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های A1</value>
+    </data>
+    <data name="LevelsCompleted_Description_2" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های A1 تا A2</value>
+    </data>
+    <data name="LevelsCompleted_Description_3" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های A1 تا B1</value>
+    </data>
+    <data name="LevelsCompleted_Description_4" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های A1 تا B2</value>
+    </data>
+    <data name="LevelsCompleted_Description_5" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های A1 تا C1</value>
+    </data>
+    <data name="FirstQuiz_Description_1" xml:space="preserve">
+        <value>پایان دادن به اولین آزمون</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_1" xml:space="preserve">
+        <value>۱۰ آزمون در یک روز</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_2" xml:space="preserve">
+        <value>۲۵ آزمون در یک روز</value>
+    </data>
+    <data name="TenQuizzesInADay_Description_3" xml:space="preserve">
+        <value>۵۰ آزمون در یک روز</value>
+    </data>
+    <data name="TenQuizzesInADay_Progress" xml:space="preserve">
+        <value>{0} از {1} آزمون امروز</value>
+    </data>
+    <data name="FirstC1Word_Description_1" xml:space="preserve">
+        <value>یادگرفتن اولین کلمهٔ C1</value>
+    </data>
+    <data name="FirstC1Word_Description_2" xml:space="preserve">
+        <value>یادگرفتن ۱۰۰ کلمهٔ C1</value>
+    </data>
+    <data name="FirstC1Word_Description_3" xml:space="preserve">
+        <value>یادگرفتن ۵۰۰ کلمهٔ C1</value>
+    </data>
+    <data name="FirstC1Word_Progress" xml:space="preserve">
+        <value>{0} از {1} کلمهٔ C1</value>
+    </data>
+    <data name="WelcomeBack_Description_1" xml:space="preserve">
+        <value>بازگشت بعد از یک هفته دوری</value>
+    </data>
+    <data name="AllWordsLearned_Description_1" xml:space="preserve">
+        <value>یادگرفتن همهٔ کلمه‌های یک جفت زبان</value>
+    </data>
+    <data name="NewOne" xml:space="preserve">
+        <value>🎉 دستاورد تازه</value>
+    </data>
+    <data name="NewMany" xml:space="preserve">
+        <value>🎉 دستاوردهای تازه</value>
+    </data>
+    <data name="OnlyYou" xml:space="preserve">
+        <value>✨ فقط شما آن را دارید</value>
+    </data>
+    <data name="WordsLearned_Progress" xml:space="preserve">
+        <value>{0} از {1} کلمه</value>
+    </data>
+    <data name="QuizzesFinished_Progress" xml:space="preserve">
+        <value>{0} از {1} آزمون</value>
+    </data>
+    <data name="DaysInARow_Progress" xml:space="preserve">
+        <value>{0} از {1} روز پیاپی با آزمون</value>
+    </data>
+    <data name="WithoutMistakes_Progress" xml:space="preserve">
+        <value>{0} از {1} آزمون پیاپی بدون اشتباه</value>
+    </data>
+    <data name="WithoutMistakes_Progress_1" xml:space="preserve">
+        <value>{0} از ۱ آزمون بدون اشتباه</value>
+    </data>
+    <data name="LanguagePairs_Progress" xml:space="preserve">
+        <value>کلمه‌های یادگرفته‌شده با ترجمه به {0} زبان از {1} زبان</value>
+    </data>
+    <data name="LevelsCompleted_Progress" xml:space="preserve">
+        <value>همهٔ کلمه‌های {1} را یاد بگیرید</value>
+    </data>
+    <data name="LanguagePairs_Description_1" xml:space="preserve">
+        <value>کلمه‌های یادگرفته‌شده با ترجمه به ۲ زبان</value>
+    </data>
+    <data name="LanguagePairs_Description_2" xml:space="preserve">
+        <value>کلمه‌های یادگرفته‌شده با ترجمه به ۵ زبان</value>
+    </data>
+    <data name="Column_Achievement" xml:space="preserve">
+        <value>دستاورد</value>
+    </data>
+    <data name="Column_Level" xml:space="preserve">
+        <value>سطح</value>
+    </data>
+    <data name="Column_Next" xml:space="preserve">
+        <value>بعدی</value>
+    </data>
+    <data name="LockedCount" xml:space="preserve">
+        <value>🔒 هنوز قفل است: {0}</value>
+    </data>
+    <data name="LockedTitle" xml:space="preserve">
+        <value>🔒 دستاوردهای قفل‌شده</value>
+    </data>
+</root>

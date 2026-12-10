@@ -1,0 +1,110 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Menu" xml:space="preserve">
+        <value>منو</value>
+    </data>
+    <data name="RepeatQuiz" xml:space="preserve">
+        <value>🎯 آزمون جدید</value>
+    </data>
+    <data name="Stat" xml:space="preserve">
+        <value>📊 پیشرفت من</value>
+    </data>
+    <data name="ReleaseNotes" xml:space="preserve">
+        <value>📋 تازه‌ها</value>
+    </data>
+    <data name="Okay" xml:space="preserve">
+        <value>باشه</value>
+    </data>
+    <data name="Settings" xml:space="preserve">
+        <value>⚙️ تنظیمات</value>
+    </data>
+    <data name="Settings_Language" xml:space="preserve">
+        <value>🌐 زبان رابط</value>
+    </data>
+    <data name="Settings_LearnLanguage" xml:space="preserve">
+        <value>📚 جفت زبان</value>
+    </data>
+    <data name="Settings_BackButton" xml:space="preserve">
+        <value>🔙 تنظیمات</value>
+    </data>
+    <data name="Back" xml:space="preserve">
+        <value>→ بازگشت</value>
+    </data>
+    <data name="StartFirstQuiz" xml:space="preserve">
+        <value>▶️ شروع: {0} کلمهٔ آسان</value>
+    </data>
+    <data name="RemindMeDaily" xml:space="preserve">
+        <value>🔔 هر روز در همین ساعت یادآوری کن</value>
+    </data>
+    <data name="TurnOnReminders" xml:space="preserve">
+        <value>🔔 روشن کردن یادآوری</value>
+    </data>
+    <data name="TurnOffReminders" xml:space="preserve">
+        <value>🔕 خاموش کردن یادآوری</value>
+    </data>
+    <data name="ContinueQuiz" xml:space="preserve">
+        <value>▶️ ادامه</value>
+    </data>
+    <data name="ReviewMissed" xml:space="preserve">
+        <value>🎯 مرور اشتباه‌ها</value>
+    </data>
+    <data name="ShareProgress" xml:space="preserve">
+        <value>📤 اشتراک‌گذاری پیشرفت من</value>
+    </data>
+    <data name="Leaderboard" xml:space="preserve">
+        <value>🏆 جدول رده‌بندی</value>
+    </data>
+    <data name="Leaderboard_Week" xml:space="preserve">
+        <value>این هفته</value>
+    </data>
+    <data name="Leaderboard_Month" xml:space="preserve">
+        <value>این ماه</value>
+    </data>
+    <data name="Settings_LeaderboardName" xml:space="preserve">
+        <value>🏆 نام در جدول رده‌بندی</value>
+    </data>
+    <data name="LeaderboardName_Hidden" xml:space="preserve">
+        <value>🙈 پنهان</value>
+    </data>
+    <data name="Achievement_Ok" xml:space="preserve">
+        <value>👌 باشه</value>
+    </data>
+    <data name="Achievement_DontNotify" xml:space="preserve">
+        <value>🔕 اطلاع نده</value>
+    </data>
+    <data name="Settings_AchievementMessagesOn" xml:space="preserve">
+        <value>🔔 روشن کردن پیام‌های دستاورد</value>
+    </data>
+    <data name="Settings_AchievementMessagesOff" xml:space="preserve">
+        <value>🔕 خاموش کردن پیام‌های دستاورد</value>
+    </data>
+    <data name="Achievement_Share" xml:space="preserve">
+        <value>📤 اشتراک‌گذاری</value>
+    </data>
+    <data name="Achievements" xml:space="preserve">
+        <value>🏅 دستاوردها</value>
+    </data>
+    <data name="Achievements_Title" xml:space="preserve">
+        <value>🎖 عنوان: {0}</value>
+    </data>
+    <data name="Achievements_ChooseTitle" xml:space="preserve">
+        <value>🎖 انتخاب عنوان</value>
+    </data>
+    <data name="Achievements_NoTitle" xml:space="preserve">
+        <value>بدون عنوان</value>
+    </data>
+    <data name="Achievements_ShowLocked" xml:space="preserve">
+        <value>🔒 نمایش قفل‌شده‌ها</value>
+    </data>
+</root>
