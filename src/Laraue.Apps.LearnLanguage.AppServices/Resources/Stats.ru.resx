@@ -45,7 +45,7 @@
         <value>Выучено по дням</value>
     </data>
     <data name="MostMissed" xml:space="preserve">
-        <value>Чаще всего ошибки: {0}</value>
+        <value>Больше всего ошибок: {0}</value>
     </data>
     <data name="NoPractice" xml:space="preserve">
         <value>Тестов пока нет. Пройдите первый, и здесь появится прогресс.</value>
