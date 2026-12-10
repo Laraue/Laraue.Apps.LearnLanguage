@@ -57,7 +57,7 @@
         <value>▶️ Продолжить</value>
     </data>
     <data name="ReviewMissed" xml:space="preserve">
-        <value>🎯 Повторить ошибки</value>
+        <value>🎯 Работа над ошибками</value>
     </data>
     <data name="ShareProgress" xml:space="preserve">
         <value>📤 Поделиться прогрессом</value>
