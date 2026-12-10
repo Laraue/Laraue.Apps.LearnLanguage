@@ -1,0 +1,71 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ButtonName" xml:space="preserve">
+        <value>🔤 الفبا</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>&lt;b&gt;🔤 الفبا · {0}&lt;/b&gt;</value>
+    </data>
+    <data name="Intro" xml:space="preserve">
+        <value>یک حرف نمایش داده می‌شود: بگویید چطور خوانده می‌شود. حرف‌های تازه به ترتیب الفبا می‌آیند و برای یادگرفتن هر حرف ۳ پاسخ درست پیاپی لازم است.</value>
+    </data>
+    <data name="ScriptProgress" xml:space="preserve">
+        <value>{0}: 🔷 &lt;b&gt;{1} / {2}&lt;/b&gt; یادگرفته‌شده</value>
+    </data>
+    <data name="ScriptButton" xml:space="preserve">
+        <value>📖 {0}</value>
+    </data>
+    <data name="LearnedInSession" xml:space="preserve">
+        <value>🔷 حرف‌های یادگرفته‌شده: +{0}</value>
+    </data>
+    <data name="InProgress" xml:space="preserve">
+        <value>🔶 حرف‌های در حال یادگیری: +{0} (برای یادگرفتن ۳ پاسخ درست پیاپی)</value>
+    </data>
+    <data name="NextRound" xml:space="preserve">
+        <value>🔤 دور بعدی</value>
+    </data>
+    <data name="BackToAlphabet" xml:space="preserve">
+        <value>→ الفبا</value>
+    </data>
+    <data name="Script_cyrillic" xml:space="preserve">
+        <value>سیریلیک</value>
+    </data>
+    <data name="Script_hiragana" xml:space="preserve">
+        <value>هیراگانا</value>
+    </data>
+    <data name="Script_katakana" xml:space="preserve">
+        <value>کاتاکانا</value>
+    </data>
+    <data name="Script_devanagari" xml:space="preserve">
+        <value>دیوناگری</value>
+    </data>
+    <data name="Script_arabic" xml:space="preserve">
+        <value>عربی</value>
+    </data>
+    <data name="Script_persian" xml:space="preserve">
+        <value>فارسی</value>
+    </data>
+    <data name="Script_georgian" xml:space="preserve">
+        <value>گرجی</value>
+    </data>
+    <data name="StartQuiz" xml:space="preserve">
+        <value>▶️ شروع آزمون</value>
+    </data>
+    <data name="LearnedInBold" xml:space="preserve">
+        <value>حرف‌های یادگرفته‌شده پررنگ هستند.</value>
+    </data>
+    <data name="ScriptTitle" xml:space="preserve">
+        <value>🔤 {0}</value>
+    </data>
+</root>

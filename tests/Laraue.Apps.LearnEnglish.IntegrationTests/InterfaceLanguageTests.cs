@@ -14,7 +14,7 @@ using Xunit;
 namespace Laraue.Apps.LearnEnglish.IntegrationTests;
 
 /// <summary>
-/// Every interface language has every text, with the same placeholders as English (MIN-64: Uzbek and Arabic).
+/// Every interface language has every text, with the same placeholders as English.
 /// </summary>
 public class InterfaceLanguageTests : IntegrationTest
 {
@@ -69,6 +69,8 @@ public class InterfaceLanguageTests : IntegrationTest
     [InlineData("ar", "ar")]
     [InlineData("ar-SA", "ar")]
     [InlineData("AR", "ar")]
+    [InlineData("fa", "fa")]
+    [InlineData("fa-IR", "fa")]
     [InlineData("ru-RU", "ru")]
     [InlineData("de", "en")]
     [InlineData(null, "en")]
@@ -77,25 +79,30 @@ public class InterfaceLanguageTests : IntegrationTest
         Assert.Equal(expected, InterfaceLanguage.ForCode(telegramLanguageCode).Code);
     }
 
-    [Fact]
-    public async Task QuizQuestion_IsInUzbek_ForUzbekUser()
+    [Theory]
+    [InlineData("uz", "uz", "Savol 1/")]
+    [InlineData("fa-IR", "fa", "سؤال 1/")]
+    public async Task QuizQuestion_UsesTheTelegramInterfaceLanguage(
+        string telegramLanguageCode,
+        string pair,
+        string expectedQuestionPrefix)
     {
         using var telegramTestHost = GetTelegramTestHost();
-        var uzLanguageId = DefaultContextData.GetWordLanguages().GetId("uz");
+        var languageId = DefaultContextData.GetWordLanguages().GetId(pair);
 
         await telegramTestHost.SendUpdateAsync(new Update
         {
             CallbackQuery = new CallbackQuery
             {
-                From = new User { Id = DefaultUser.Id, Username = DefaultUser.Username, LanguageCode = "uz" },
+                From = new User { Id = DefaultUser.Id, Username = DefaultUser.Username, LanguageCode = telegramLanguageCode },
                 Data = new CallbackRoutePath(TelegramRoutes.StartFirstQuiz, RouteMethod.Post)
-                    .WithTranslationDirection(new SelectedTranslation(uzLanguageId)),
+                    .WithTranslationDirection(new SelectedTranslation(languageId)),
                 Message = new Message { Id = 1 },
             },
         });
 
         var text = telegramTestHost.Requests().Single<EditMessageTextRequest>().Text;
-        Assert.Contains("Savol 1/", text);
+        Assert.StartsWith(expectedQuestionPrefix, text);
     }
 
     private static Dictionary<string, string> Texts(ResourceManager manager, CultureInfo culture) =>
