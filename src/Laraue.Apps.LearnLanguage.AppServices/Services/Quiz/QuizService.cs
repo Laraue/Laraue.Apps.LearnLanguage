@@ -638,18 +638,15 @@ public class QuizService(
             tmb.Append($"{QuizMode.Learned}: {learnStat.Learned} / {learnStat.Total} {QuizMode.Meanings}");
             
         // After the first finished quiz the daily reminder is turned on for the user (MIN-81): nothing to ask,
-        // the first reminder carries the button to turn it off. Not for a user who has it, or who had it and
-        // turned it off before finishing a quiz.
+        // the first reminder carries the button to turn it off. Not for a user who already has it.
         var isFirstFinishedQuiz = await context.UserQuizzes
             .CountAsync(q => q.UserId == replyData.UserId && q.Status == UserQuizStatus.Finished, ct) == 1;
         if (isFirstFinishedQuiz)
         {
             var reminderTime = TimeOnly.FromDateTime(dateTimeProvider.UtcNow);
             var turnedOn = await context.Users
-                .Where(u => u.Id == replyData.UserId && u.ReminderTime == null && u.ReminderTurnedOffAt == null)
-                .ExecuteUpdateAsync(u => u
-                    .SetProperty(x => x.ReminderTime, reminderTime)
-                    .SetProperty(x => x.ReminderOnByDefault, true), ct);
+                .Where(u => u.Id == replyData.UserId && u.ReminderTime == null)
+                .ExecuteUpdateAsync(u => u.SetProperty(x => x.ReminderTime, reminderTime), ct);
             if (turnedOn > 0)
             {
                 tmb

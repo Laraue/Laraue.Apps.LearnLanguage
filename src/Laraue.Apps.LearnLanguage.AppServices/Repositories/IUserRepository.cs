@@ -9,11 +9,7 @@ public interface IUserRepository
     
     Task SetLanguageCodeAsync(Guid userId, string code, CancellationToken ct = default);
 
-    /// <summary>
-    /// The user turns the daily reminder on (a time) or off (null). Turning it on is also the user saying they
-    /// want messages from the bot again.
-    /// </summary>
-    Task SetReminderTimeAsync(Guid userId, TimeOnly? reminderTime, DateTime now, CancellationToken ct = default);
+    Task SetReminderTimeAsync(Guid userId, TimeOnly? reminderTime, CancellationToken ct = default);
 
     /// <summary>
     /// What of the user's names others see on the leaderboard.

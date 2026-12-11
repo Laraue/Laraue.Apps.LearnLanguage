@@ -200,8 +200,6 @@ public class FirstQuizTests : IntegrationTest
         var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
         Assert.NotNull(user.ReminderTime);
         Assert.InRange(user.ReminderTime.Value, before, TimeOnly.FromDateTime(DateTime.UtcNow));
-        Assert.True(user.ReminderOnByDefault);
-        Assert.Null(user.ReminderTurnedOffAt);
 
         // The results say so, and no longer offer the button.
         var results = telegramTestHost.Requests().Last<EditMessageTextRequest>();
@@ -228,26 +226,6 @@ public class FirstQuizTests : IntegrationTest
 
         var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
         Assert.Equal(new TimeOnly(7, 30), user.ReminderTime);
-        Assert.False(user.ReminderOnByDefault);
-        Assert.DoesNotContain("Tomorrow around", telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
-    }
-
-    [Fact]
-    public async Task FirstQuizResults_ShouldNotTurnTheReminderBackOn_WhenTheUserTurnedItOff()
-    {
-        using var telegramTestHost = GetTelegramTestHost();
-        telegramTestHost.InsertIntoDb(new User
-        {
-            TelegramId = DefaultUser.Id,
-            GlobalUserId = Guid.NewGuid(),
-            ReminderTurnedOffAt = DateTime.UtcNow.AddHours(-1),
-        });
-
-        await FinishFirstQuizAsync(telegramTestHost);
-
-        var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
-        Assert.Null(user.ReminderTime);
-        Assert.False(user.ReminderOnByDefault);
         Assert.DoesNotContain("Tomorrow around", telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
     }
 
@@ -270,7 +248,6 @@ public class FirstQuizTests : IntegrationTest
 
         var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
         Assert.Equal(afterFirst.ReminderTime, user.ReminderTime);
-        Assert.True(user.ReminderOnByDefault);
     }
 
     private async Task FinishFirstQuizAsync(AppTelegramTestHost telegramTestHost)
@@ -316,8 +293,6 @@ public class FirstQuizTests : IntegrationTest
         Assert.NotNull(user.ReminderTime);
         Assert.InRange(user.ReminderTime.Value, before, TimeOnly.FromDateTime(DateTime.UtcNow));
         Assert.Null(user.BotBlockedAt);
-        Assert.False(user.ReminderOnByDefault);
-        Assert.Null(user.ReminderTurnedOffAt);
 
         var settings = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.Contains($"🔔 Daily reminder: <b>on, around {user.ReminderTime.Value:HH:mm} UTC</b>", settings.Text);
@@ -328,43 +303,9 @@ public class FirstQuizTests : IntegrationTest
 
         var turnedOff = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
         Assert.Null(turnedOff.ReminderTime);
-        Assert.NotNull(turnedOff.ReminderTurnedOffAt);
         Assert.Contains(
             "🔔 Daily reminder: <b>off</b>",
             telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
-    }
-
-    [Fact]
-    public async Task RemindersSetting_ShouldRecordTurningOffAReminderTheBotTurnedOn()
-    {
-        using var telegramTestHost = GetTelegramTestHost();
-        telegramTestHost.InsertIntoDb(new User
-        {
-            TelegramId = DefaultUser.Id,
-            GlobalUserId = Guid.NewGuid(),
-            ReminderTime = new TimeOnly(9, 0),
-            ReminderOnByDefault = true,
-        });
-
-        await telegramTestHost.SendUpdateAsync(Callback(
-            new CallbackRoutePath(TelegramRoutes.RemindersSettings, RouteMethod.Post)
-                .WithQueryParameter(ParameterNames.Enable, false)));
-
-        // How it started stays, so the turn-off is counted against the default.
-        var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
-        Assert.Null(user.ReminderTime);
-        Assert.True(user.ReminderOnByDefault);
-        Assert.NotNull(user.ReminderTurnedOffAt);
-
-        // Turning it on again is the user's own choice.
-        await telegramTestHost.SendUpdateAsync(Callback(
-            new CallbackRoutePath(TelegramRoutes.RemindersSettings, RouteMethod.Post)
-                .WithQueryParameter(ParameterNames.Enable, true)));
-
-        user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
-        Assert.NotNull(user.ReminderTime);
-        Assert.False(user.ReminderOnByDefault);
-        Assert.Null(user.ReminderTurnedOffAt);
     }
 
     private static (string, string?)[][] Buttons(SendMessageRequest request) =>

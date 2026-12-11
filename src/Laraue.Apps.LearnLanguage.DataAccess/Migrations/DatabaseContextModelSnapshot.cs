@@ -13283,17 +13283,9 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("smallint")
                         .HasColumnName("leaderboard_name");
 
-                    b.Property<bool>("ReminderOnByDefault")
-                        .HasColumnType("boolean")
-                        .HasColumnName("reminder_on_by_default");
-
                     b.Property<TimeOnly?>("ReminderTime")
                         .HasColumnType("time without time zone")
                         .HasColumnName("reminder_time");
-
-                    b.Property<DateTime?>("ReminderTurnedOffAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("reminder_turned_off_at");
 
                     b.Property<byte>("ShowWordsMode")
                         .HasColumnType("smallint")

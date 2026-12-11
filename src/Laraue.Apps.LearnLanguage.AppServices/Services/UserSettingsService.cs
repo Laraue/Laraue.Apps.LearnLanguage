@@ -138,7 +138,7 @@ public class UserSettingsService(
             ? TimeOnly.FromDateTime(dateTimeProvider.UtcNow)
             : (TimeOnly?)null;
 
-        await repository.SetReminderTimeAsync(replyData.UserId, reminderTime, dateTimeProvider.UtcNow, ct);
+        await repository.SetReminderTimeAsync(replyData.UserId, reminderTime, ct);
         await HandleSettingsViewAsync(replyData, ct);
     }
 

@@ -25,16 +25,13 @@ public class UserRepository(DatabaseContext context) : IUserRepository
             .FirstAsyncEF(ct);
     }
 
-    public Task SetReminderTimeAsync(Guid userId, TimeOnly? reminderTime, DateTime now, CancellationToken ct = default)
+    public Task SetReminderTimeAsync(Guid userId, TimeOnly? reminderTime, CancellationToken ct = default)
     {
-        // Turning reminders on is also the user saying they want messages from the bot again. A reminder the
-        // user turns on is theirs (not the default); a turn-off keeps how it started, for the metrics.
+        // Turning reminders on is also the user saying they want messages from the bot again.
         return context.Users
             .Where(x => x.Id == userId)
             .ExecuteUpdateAsync(x => x
                 .SetProperty(u => u.ReminderTime, reminderTime)
-                .SetProperty(u => u.ReminderOnByDefault, u => reminderTime != null ? false : u.ReminderOnByDefault)
-                .SetProperty(u => u.ReminderTurnedOffAt, u => reminderTime != null ? null : now)
                 .SetProperty(u => u.BotBlockedAt, u => reminderTime != null ? null : u.BotBlockedAt), ct);
     }
 

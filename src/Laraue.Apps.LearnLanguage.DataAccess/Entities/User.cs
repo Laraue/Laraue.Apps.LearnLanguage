@@ -71,19 +71,6 @@ public sealed class User
     public TimeOnly? ReminderTime { get; set; }
 
     /// <summary>
-    /// The reminder was turned on by the bot after the user's first quiz (MIN-81), not by the user. Set with the
-    /// reminder time and kept when the user turns the reminder off, so a turn-off is counted against how the
-    /// reminder started. False for a reminder the user turned on, and for users who never had one.
-    /// </summary>
-    public bool ReminderOnByDefault { get; set; }
-
-    /// <summary>
-    /// When the user turned the reminder off. Cleared when it is turned on again. Also stops the bot from turning
-    /// it on by default for a user who had it and switched it off before finishing a first quiz.
-    /// </summary>
-    public DateTime? ReminderTurnedOffAt { get; set; }
-
-    /// <summary>
     /// When Telegram answered that the user blocked the bot. Nothing is sent on our own to such a user.
     /// </summary>
     public DateTime? BotBlockedAt { get; set; }

@@ -176,34 +176,6 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                 "and other.");
 
         meter.CreateObservableGauge(
-            "learnlanguage.reminder_subscribers_by_origin",
-            () => Measurements(_snapshot.ReminderOrigins.Subscribers),
-            description: "Users with the daily reminder on who haven't blocked the bot, by how it was turned on " +
-                "(MIN-81): chosen by the user, or default, turned on by the bot after the first quiz. The default " +
-                "ones did not ask for it, so reminder_subscribers no longer shows interest by itself.");
-
-        meter.CreateObservableGauge(
-            "learnlanguage.daily_reminders_by_origin_in_window",
-            () => Measurements(_snapshot.ReminderOrigins.Reminders),
-            description: "Daily reminders sent in the last 7 and 30 days, and how many were followed (outcome=" +
-                "followed) by a quiz started or a question answered within 24 hours, by origin (chosen or default) " +
-                "of the user's reminder. Users who did not choose reminders follow them less, so don't compare " +
-                "the default rate with reminders_in_window.");
-
-        meter.CreateObservableGauge(
-            "learnlanguage.users_blocked_bot_in_window",
-            () => Measurements(_snapshot.ReminderOrigins.Blocked),
-            description: "Users for whom Telegram answered that they blocked the bot in the last 7 and 30 days, by " +
-                "origin: default or chosen reminder, or none for users who never had one. The bot learns about a " +
-                "block only when a send fails, so it shows when it was noticed.");
-
-        meter.CreateObservableGauge(
-            "learnlanguage.reminders_turned_off_in_window",
-            () => Measurements(_snapshot.ReminderOrigins.TurnedOff),
-            description: "Users who turned the daily reminder off in the last 7 and 30 days, by how it was turned " +
-                "on: chosen or default. Only turn-offs since MIN-81 are recorded.");
-
-        meter.CreateObservableGauge(
             "learnlanguage.achievement_messages_off",
             () => new Measurement<long>(_snapshot.AchievementMessagesOff),
             description: "Users who turned off the messages about new achievements. They still earn them.");
@@ -321,8 +293,6 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             }
         }
 
-        var reminderOrigins = await GetReminderOriginsAsync(context, now, cancellationToken);
-
         var languages = await GetLanguageStatsAsync(context, now, cancellationToken);
 
         var achievementMessagesOff = await context.Users
@@ -343,88 +313,9 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             funnelByLanguage,
             reminderSubscribers,
             reminders,
-            reminderOrigins,
             languages,
             achievementMessagesOff,
             achievements);
-    }
-
-    private const string DefaultOrigin = "default";
-    private const string ChosenOrigin = "chosen";
-    private const string NoReminderOrigin = "none";
-
-    private static string Origin(bool onByDefault) => onByDefault ? DefaultOrigin : ChosenOrigin;
-
-    private static async Task<ReminderOriginStats> GetReminderOriginsAsync(
-        DatabaseContext context,
-        DateTime now,
-        CancellationToken cancellationToken)
-    {
-        var subscribers = (await context.Users
-                .Where(u => u.ReminderTime != null && u.BotBlockedAt == null)
-                .GroupBy(u => u.ReminderOnByDefault)
-                .Select(g => new { Default = g.Key, Count = g.LongCount() })
-                .ToListAsync(cancellationToken))
-            .ToDictionary(x => Origin(x.Default), x => x.Count);
-
-        var reminders = new List<LabeledValue>();
-        var blocked = new List<LabeledValue>();
-        var turnedOff = new List<LabeledValue>();
-        foreach (var (label, window) in FunnelWindows)
-        {
-            var since = now - window;
-
-            var sent = context.Reminders.Where(r => r.SentAt >= since && r.Kind == ReminderKind.Daily);
-            foreach (var onByDefault in new[] { false, true })
-            {
-                var sentToOrigin = sent.Where(r => r.User!.ReminderOnByDefault == onByDefault);
-                reminders.Add(LabeledValue.Of(
-                    await sentToOrigin.LongCountAsync(cancellationToken),
-                    ("window", label), ("outcome", "sent"), ("origin", Origin(onByDefault))));
-                reminders.Add(LabeledValue.Of(
-                    await sentToOrigin.LongCountAsync(r =>
-                        context.UserQuizzes.Any(q =>
-                            q.UserId == r.UserId
-                            && q.CreatedAt >= r.SentAt
-                            && q.CreatedAt < r.SentAt + ReminderFollowUp)
-                        || context.UserQuizQuestions.Any(q =>
-                            q.Quiz.UserId == r.UserId
-                            && q.AnsweredAt >= r.SentAt
-                            && q.AnsweredAt < r.SentAt + ReminderFollowUp),
-                        cancellationToken),
-                    ("window", label), ("outcome", "followed"), ("origin", Origin(onByDefault))));
-
-                turnedOff.Add(LabeledValue.Of(
-                    await context.Users.LongCountAsync(
-                        u => u.ReminderTurnedOffAt >= since && u.ReminderOnByDefault == onByDefault,
-                        cancellationToken),
-                    ("window", label), ("origin", Origin(onByDefault))));
-            }
-
-            var blockedUsers = context.Users.Where(u => u.BotBlockedAt >= since);
-            blocked.Add(LabeledValue.Of(
-                await blockedUsers.LongCountAsync(u => u.ReminderOnByDefault, cancellationToken),
-                ("window", label), ("origin", DefaultOrigin)));
-            blocked.Add(LabeledValue.Of(
-                await blockedUsers.LongCountAsync(
-                    u => !u.ReminderOnByDefault && (u.ReminderTime != null || u.ReminderTurnedOffAt != null),
-                    cancellationToken),
-                ("window", label), ("origin", ChosenOrigin)));
-            blocked.Add(LabeledValue.Of(
-                await blockedUsers.LongCountAsync(
-                    u => !u.ReminderOnByDefault && u.ReminderTime == null && u.ReminderTurnedOffAt == null,
-                    cancellationToken),
-                ("window", label), ("origin", NoReminderOrigin)));
-        }
-
-        return new ReminderOriginStats(
-            [
-                LabeledValue.Of(subscribers.GetValueOrDefault(ChosenOrigin), ("origin", ChosenOrigin)),
-                LabeledValue.Of(subscribers.GetValueOrDefault(DefaultOrigin), ("origin", DefaultOrigin)),
-            ],
-            reminders,
-            blocked,
-            turnedOff);
     }
 
     private static async Task<LabeledValue[]> GetAchievementsAsync(
@@ -695,15 +586,6 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             new(count, tags.Select(t => new KeyValuePair<string, object?>(t.Key, t.Value)).ToArray());
     }
 
-    private sealed record ReminderOriginStats(
-        IReadOnlyList<LabeledValue> Subscribers,
-        IReadOnlyList<LabeledValue> Reminders,
-        IReadOnlyList<LabeledValue> Blocked,
-        IReadOnlyList<LabeledValue> TurnedOff)
-    {
-        public static readonly ReminderOriginStats Empty = new([], [], [], []);
-    }
-
     private sealed record LanguageStats(
         IReadOnlyList<LabeledValue> ActiveUsers,
         IReadOnlyList<LabeledValue> QuizzesStarted,
@@ -738,7 +620,6 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
         IReadOnlyList<LabeledValue> FunnelByLanguage,
         long ReminderSubscribers,
         IReadOnlyList<ReminderMeasurement> Reminders,
-        ReminderOriginStats ReminderOrigins,
         LanguageStats Languages,
         long AchievementMessagesOff,
         IReadOnlyList<LabeledValue> Achievements)
@@ -754,7 +635,6 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             [],
             0,
             [],
-            ReminderOriginStats.Empty,
             LanguageStats.Empty,
             0,
             []);
