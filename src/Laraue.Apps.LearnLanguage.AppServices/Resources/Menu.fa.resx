@@ -31,4 +31,7 @@
     <data name="ReminderTimeForQuiz" xml:space="preserve">
         <value>🎯 یک آزمون سریع بدهیم؟ فقط چند دقیقه طول می‌کشد.</value>
     </data>
+    <data name="ReminderOnByDefault" xml:space="preserve">
+        <value>🔔 فردا حدود ساعت {0} UTC برای تمرین یادآوری می‌کنم، اگر تا آن موقع تمرین نکرده باشید. می‌توانید آن را در ⚙️ تنظیمات خاموش کنید.</value>
+    </data>
 </root>

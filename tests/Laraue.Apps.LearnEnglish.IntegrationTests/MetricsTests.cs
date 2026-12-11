@@ -326,6 +326,78 @@ public class MetricsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task StateMetrics_SplitReminderUsersByHowTheReminderStarted()
+    {
+        var now = DateTime.UtcNow;
+        using (var scope = _provider.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+            var language = await db.Languages.OrderBy(x => x.Id).FirstAsync();
+
+            // Turned the reminder on themselves, and followed one reminder with a quiz.
+            var chosen = NewUser(1, now.AddDays(-10));
+            chosen.ReminderTime = new TimeOnly(9, 0);
+            // The bot turned the reminder on, and the user ignored two.
+            var byDefault = NewUser(2, now.AddDays(-10));
+            byDefault.ReminderTime = new TimeOnly(9, 0);
+            byDefault.ReminderOnByDefault = true;
+            // The bot turned it on and the user turned it off two days ago.
+            var defaultTurnedOff = NewUser(3, now.AddDays(-10));
+            defaultTurnedOff.ReminderOnByDefault = true;
+            defaultTurnedOff.ReminderTurnedOffAt = now.AddDays(-2);
+            // Chose it and turned it off twenty days ago.
+            var chosenTurnedOff = NewUser(4, now.AddDays(-30));
+            chosenTurnedOff.ReminderTurnedOffAt = now.AddDays(-20);
+            // Blocked the bot: not a subscriber any more, counted by how the reminder started.
+            var blockedDefault = NewUser(5, now.AddDays(-10));
+            blockedDefault.ReminderTime = new TimeOnly(9, 0);
+            blockedDefault.ReminderOnByDefault = true;
+            blockedDefault.BotBlockedAt = now.AddDays(-1);
+            // Blocked the bot and never had a reminder.
+            var blockedNone = NewUser(6, now.AddDays(-10));
+            blockedNone.BotBlockedAt = now.AddDays(-1);
+            db.Users.AddRange(chosen, byDefault, defaultTurnedOff, chosenTurnedOff, blockedDefault, blockedNone);
+            await db.SaveChangesAsync();
+
+            db.Reminders.AddRange(
+                new Reminder { UserId = chosen.Id, Kind = ReminderKind.Daily, SentAt = now.AddDays(-3) },
+                new Reminder { UserId = byDefault.Id, Kind = ReminderKind.Daily, SentAt = now.AddDays(-3) },
+                new Reminder { UserId = byDefault.Id, Kind = ReminderKind.Daily, SentAt = now.AddDays(-2) });
+            db.UserQuizzes.Add(new UserQuiz
+            {
+                UserId = chosen.Id,
+                LanguageId = language.Id,
+                Status = UserQuizStatus.Finished,
+                CreatedAt = now.AddDays(-3).AddHours(1),
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var measurements = await CollectStateAsync();
+
+        var subscribers = measurements["learnlanguage.reminder_subscribers_by_origin"];
+        Assert.Equal(1, subscribers["chosen"]);
+        Assert.Equal(1, subscribers["default"]);
+
+        var reminders = measurements["learnlanguage.daily_reminders_by_origin_in_window"];
+        Assert.Equal(1, reminders["7d/sent/chosen"]);
+        Assert.Equal(1, reminders["7d/followed/chosen"]);
+        Assert.Equal(2, reminders["7d/sent/default"]);
+        Assert.Equal(0, reminders["7d/followed/default"]);
+
+        var blocked = measurements["learnlanguage.users_blocked_bot_in_window"];
+        Assert.Equal(1, blocked["7d/default"]);
+        Assert.Equal(0, blocked["7d/chosen"]);
+        Assert.Equal(1, blocked["7d/none"]);
+
+        var turnedOff = measurements["learnlanguage.reminders_turned_off_in_window"];
+        Assert.Equal(1, turnedOff["7d/default"]);
+        Assert.Equal(0, turnedOff["7d/chosen"]);
+        Assert.Equal(1, turnedOff["30d/default"]);
+        Assert.Equal(1, turnedOff["30d/chosen"]);
+    }
+
+    [Fact]
     public async Task StateMetrics_CountUsageAndSignUpsByLanguage()
     {
         var now = DateTime.UtcNow;

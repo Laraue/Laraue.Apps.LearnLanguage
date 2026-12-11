@@ -34,4 +34,7 @@
     <data name="ReminderTimeForQuiz" xml:space="preserve">
         <value>🎯 Пройдём короткий тест? Это займёт пару минут.</value>
     </data>
+    <data name="ReminderOnByDefault" xml:space="preserve">
+        <value>🔔 Завтра около {0} UTC я напомню позаниматься, если вы к этому времени ещё не занимались. Отключить напоминание можно в ⚙️ Настройках.</value>
+    </data>
 </root>
