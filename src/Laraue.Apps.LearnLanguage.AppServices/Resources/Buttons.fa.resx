@@ -20,9 +20,6 @@
     <data name="Stat" xml:space="preserve">
         <value>📊 پیشرفت من</value>
     </data>
-    <data name="ReleaseNotes" xml:space="preserve">
-        <value>📋 تازه‌ها</value>
-    </data>
     <data name="Okay" xml:space="preserve">
         <value>باشه</value>
     </data>

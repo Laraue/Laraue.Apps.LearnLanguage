@@ -87,15 +87,6 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📋 What&apos;s New.
-        /// </summary>
-        public static string ReleaseNotes {
-            get {
-                return ResourceManager.GetString("ReleaseNotes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 🎯 New Quiz.
         /// </summary>
         public static string RepeatQuiz {

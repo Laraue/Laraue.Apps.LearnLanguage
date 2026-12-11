@@ -27,9 +27,6 @@
     <data name="Stat" xml:space="preserve">
         <value>📊 My Progress</value>
     </data>
-    <data name="ReleaseNotes" xml:space="preserve">
-        <value>📋 What's New</value>
-    </data>
     <data name="Okay" xml:space="preserve">
         <value>Okay</value>
     </data>

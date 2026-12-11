@@ -20,9 +20,6 @@
     <data name="Stat" xml:space="preserve">
         <value>📊 Mening natijalarim</value>
     </data>
-    <data name="ReleaseNotes" xml:space="preserve">
-        <value>📋 Yangiliklar</value>
-    </data>
     <data name="Okay" xml:space="preserve">
         <value>Yaxshi</value>
     </data>
