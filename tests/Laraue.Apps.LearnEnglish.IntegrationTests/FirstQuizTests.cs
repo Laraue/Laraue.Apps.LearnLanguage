@@ -113,7 +113,6 @@ public class FirstQuizTests : IntegrationTest
                 [("📊 My Progress", "stat"), ("🏅 Achievements", "achs")],
                 [("🏆 Leaderboard", "lb")],
                 [("⚙️ Settings", "s")],
-                [("📋 What's New", null)],
             ],
             Buttons(request));
     }

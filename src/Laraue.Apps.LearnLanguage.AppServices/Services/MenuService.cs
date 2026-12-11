@@ -23,7 +23,6 @@ public class MenuService(
     IQuizService quizService)
     : IMenuService
 {
-    private const string ReleaseNotesUrl = "https://github.com/win7user10/Laraue.Apps.LearnLanguage/releases";
     
     public Task SendMenuAsync(ReplyData replyData, CancellationToken ct = default)
     {
@@ -130,10 +129,6 @@ public class MenuService(
             .AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(
                     Buttons.Settings, TelegramRoutes.Settings)
-            ])
-            .AddInlineKeyboardButtons([
-                InlineKeyboardButton.WithUrl(
-                    Buttons.ReleaseNotes, ReleaseNotesUrl)
             ]);
     }
 }
