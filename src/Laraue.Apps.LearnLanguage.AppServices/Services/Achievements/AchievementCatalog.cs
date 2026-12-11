@@ -117,7 +117,7 @@ public static class AchievementCatalog
         : All[achievement].Thresholds[level - 1].ToString("N0", System.Globalization.CultureInfo.CurrentUICulture);
 
     /// <summary>
-    /// How many players have a level: "4% of players have it", or that nobody (else) has it yet.
+    /// How many active players have a level: "4% of active players have it", or that nobody (else) has it yet.
     /// </summary>
     public static string Rarity(int holders, int players, bool held)
     {

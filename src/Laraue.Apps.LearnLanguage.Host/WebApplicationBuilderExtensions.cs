@@ -128,6 +128,7 @@ public static class WebApplicationBuilderExtensions
 
                 .AddScoped<IUserSettingsService, UserSettingsService>()
                 .AddScoped<ReminderSender>()
+                .AddSingleton<IActivePlayersStats, ActivePlayersStats>()
                 .AddScoped<IAchievementService, AchievementService>()
                 .AddScoped<IAchievementNotifier, AchievementNotifier>()
                 .AddScoped<IAchievementChecker, AchievementChecker>()

@@ -28,6 +28,7 @@ builder.Services.AddHealthChecks();
 builder.Services.AddHostedService<LearnLanguageStateMetrics>();
 builder.Services.AddHostedService<DictionarySyncService>();
 builder.Services.AddHostedService<ReminderService>();
+builder.Services.AddHostedService<ActivePlayersRefreshService>();
 builder.Services.AddBackgroundJob<SeasonJob, EmptyJobData>(SeasonJob.Name);
 builder.Services.AddHostedService<AchievementCheckService>();
 builder.Services.AddHostedService<BotProfileService>();
