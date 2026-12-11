@@ -42,7 +42,7 @@ public class AchievementsScreenTests : IntegrationTest
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         var html = Html(request);
-        Assert.StartsWith("<h3>🏅 Achievements · 6 of 30</h3>\n", html);
+        Assert.StartsWith("🏅 Achievements · 6 of 30\n", html);
         // The level held with what it means, then the next one's medal with the progress to it; achievements with
         // levels first, then the earned single ones.
         Assert.Equal(
@@ -80,7 +80,7 @@ public class AchievementsScreenTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.AchievementsLocked)));
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
-        Assert.StartsWith("<h3>🔒 Locked achievements</h3>\n", Html(request));
+        Assert.StartsWith("🔒 Locked achievements\n", Html(request));
         var rows = Rows(request);
         // Before a first level, what it takes.
         Assert.Contains("🧩 Quizzes finished | 🔒 100 quizzes finished | 🥉 1 / 100", rows);

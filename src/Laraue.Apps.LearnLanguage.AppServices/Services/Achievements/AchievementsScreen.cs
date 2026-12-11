@@ -29,7 +29,7 @@ public sealed class AchievementsScreen(
         var held = overview.Items.Sum(i => i.Level);
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow($"<h3>{string.Format(AchievementTexts.ScreenTitle, held, AchievementCatalog.LevelsCount)}</h3>");
+            .AppendRow(string.Format(AchievementTexts.ScreenTitle, held, AchievementCatalog.LevelsCount));
 
         // Seasonal trophies: won again and again, so not part of the count.
         var trophies = await context.UserTrophies
@@ -94,7 +94,7 @@ public sealed class AchievementsScreen(
     public async Task SendLockedAsync(ReplyData replyData, CancellationToken ct = default)
     {
         var overview = await achievementService.GetOverviewAsync(replyData.UserId, ct);
-        var tmb = new TelegramMessageBuilder().AppendRow($"<h3>{AchievementTexts.LockedTitle}</h3>");
+        var tmb = new TelegramMessageBuilder().AppendRow(AchievementTexts.LockedTitle);
         AppendTable(tmb, overview.Items.Where(i => i.Level == 0));
         tmb.AddBackMenuButton(TelegramRoutes.Achievements);
 
