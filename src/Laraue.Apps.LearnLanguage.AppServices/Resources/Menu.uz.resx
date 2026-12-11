@@ -33,4 +33,7 @@ ro‘yxatdan o‘tmasdan, istalgan qurilmada.</value>
     <data name="ReminderTimeForQuiz" xml:space="preserve">
         <value>🎯 Qisqa test qilamizmi? Bu bir-ikki daqiqa oladi.</value>
     </data>
+    <data name="ReminderOnByDefault" xml:space="preserve">
+        <value>🔔 Ertaga soat {0} (UTC) atrofida mashq qilishni eslataman, agar o‘sha vaqtgacha mashq qilmagan bo‘lsangiz. Buni ⚙️ Sozlamalarda o‘chirib qo‘yish mumkin.</value>
+    </data>
 </root>
