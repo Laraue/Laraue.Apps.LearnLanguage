@@ -126,10 +126,10 @@
         <value>استاد کلمه‌ها</value>
     </data>
     <data name="Rarity" xml:space="preserve">
-        <value>{0}٪ از بازیکنان آن را دارند</value>
+        <value>{0}٪ از بازیکنان فعال آن را دارند</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>کمتر از ۱٪ از بازیکنان آن را دارند</value>
+        <value>کمتر از ۱٪ از بازیکنان فعال آن را دارند</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>دستاورد تازهٔ من: {0}. {1}</value>

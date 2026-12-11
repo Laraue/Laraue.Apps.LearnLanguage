@@ -10,7 +10,8 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
 public sealed class AchievementService(
     DatabaseContext context,
     IStatsRepository statsRepository,
-    IDateTimeProvider dateTimeProvider)
+    IDateTimeProvider dateTimeProvider,
+    IActivePlayersStats activePlayersStats)
     : IAchievementService
 {
     private const string C1Level = "C1";
@@ -121,13 +122,9 @@ public sealed class AchievementService(
                 await progress[achievement]()));
         }
 
-        var holders = (await context.UserAchievements
-                .GroupBy(a => new { a.Achievement, a.Level })
-                .Select(g => new { g.Key.Achievement, g.Key.Level, Count = g.Count() })
-                .ToListAsync(ct))
-            .ToDictionary(x => new AchievementLevel(x.Achievement, x.Level), x => x.Count);
+        var active = await activePlayersStats.GetAsync(ct);
 
-        return new AchievementsOverview(items, holders, await CountPlayersAsync(ct));
+        return new AchievementsOverview(items, active.Holders, active.Players);
     }
 
     /// <inheritdoc />
@@ -150,12 +147,6 @@ public sealed class AchievementService(
                 .SetProperty(x => x.TitleLevel, achievement is null ? null : level), ct);
         return true;
     }
-
-    private Task<int> CountPlayersAsync(CancellationToken ct) => context.UserQuizzes
-        .Where(q => q.Status == UserQuizStatus.Finished)
-        .Select(q => q.UserId)
-        .Distinct()
-        .CountAsync(ct);
 
     private IQueryable<UserQuiz> AnsweredQuizzes(Guid userId) => context.UserQuizzes
         .Where(q => q.UserId == userId && q.Status == UserQuizStatus.Finished)
@@ -228,20 +219,16 @@ public sealed class AchievementService(
         IReadOnlyCollection<AchievementLevel> achievements,
         CancellationToken ct)
     {
-        var kinds = achievements.Select(a => a.Achievement).ToArray();
-        var holders = await context.UserAchievements
-            .Where(a => kinds.Contains(a.Achievement))
-            .GroupBy(a => new { a.Achievement, a.Level })
-            .Select(g => new { g.Key.Achievement, g.Key.Level, Count = g.Count() })
-            .ToListAsync(ct);
-        var players = await CountPlayersAsync(ct);
+        // The counts are from the job, a few minutes old: the user who just earned a level is active, so they
+        // count even when the last count missed them.
+        var active = await activePlayersStats.GetAsync(ct);
 
         return achievements
             .Select(a => new EarnedAchievement(
                 a.Achievement,
                 a.Level,
-                holders.FirstOrDefault(h => h.Achievement == a.Achievement && h.Level == a.Level)?.Count ?? 1,
-                players))
+                Math.Max(active.Holders.GetValueOrDefault(a, 0), 1),
+                active.Players))
             .ToArray();
     }
 }

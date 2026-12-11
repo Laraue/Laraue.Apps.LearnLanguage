@@ -126,10 +126,10 @@
         <value>Мастер слов</value>
     </data>
     <data name="Rarity" xml:space="preserve">
-        <value>Есть у {0}% игроков</value>
+        <value>Есть у {0}% активных игроков</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>Есть менее чем у 1% игроков</value>
+        <value>Есть менее чем у 1% активных игроков</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>Моё новое достижение: {0}. {1}</value>

@@ -126,10 +126,10 @@
         <value>أستاذ الكلمات</value>
     </data>
     <data name="Rarity" xml:space="preserve">
-        <value>يملكه {0}% من اللاعبين</value>
+        <value>يملكه {0}% من اللاعبين النشطين</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>يملكه أقل من 1% من اللاعبين</value>
+        <value>يملكه أقل من 1% من اللاعبين النشطين</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>إنجازي الجديد: {0}. {1}</value>

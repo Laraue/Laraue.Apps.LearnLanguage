@@ -33,8 +33,8 @@ public interface IAchievementService
 }
 
 /// <param name="Items">Each achievement, in the catalog's order.</param>
-/// <param name="Holders">How many players have each level.</param>
-/// <param name="Players">How many users have finished a quiz.</param>
+/// <param name="Holders">How many active players have each level.</param>
+/// <param name="Players">How many users are active (MIN-50).</param>
 public record AchievementsOverview(
     IReadOnlyList<AchievementProgress> Items,
     IReadOnlyDictionary<AchievementLevel, int> Holders,
@@ -47,6 +47,6 @@ public record AchievementProgress(Achievement Achievement, byte Level, int Value
 
 /// <param name="Achievement">The achievement.</param>
 /// <param name="Level">The level granted, 1 for bronze or a single-level achievement.</param>
-/// <param name="Holders">How many players have this level, including the user.</param>
-/// <param name="Players">How many users have finished a quiz.</param>
+/// <param name="Holders">How many active players have this level, the user included.</param>
+/// <param name="Players">How many users are active.</param>
 public record EarnedAchievement(Achievement Achievement, byte Level, int Holders, int Players);
