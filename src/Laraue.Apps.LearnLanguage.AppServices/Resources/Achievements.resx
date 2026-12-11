@@ -133,10 +133,10 @@
         <value>Word master</value>
     </data>
     <data name="Rarity" xml:space="preserve">
-        <value>{0}% of players have it</value>
+        <value>{0}% of active players have it</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>Less than 1% of players have it</value>
+        <value>Less than 1% of active players have it</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>My new achievement: {0}. {1}</value>

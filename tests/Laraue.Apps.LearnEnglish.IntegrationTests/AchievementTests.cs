@@ -1,5 +1,6 @@
 using Laraue.Apps.LearnLanguage.AppServices;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
+using AchievementTexts = Laraue.Apps.LearnLanguage.AppServices.Resources.Achievements;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
 using Laraue.Core.DateTime.Services.Abstractions;
 using Microsoft.EntityFrameworkCore;
@@ -134,9 +135,73 @@ public class AchievementTests : IntegrationTest
             <b>🎉 New achievement</b>
 
             <b>👣 First steps</b>
-            First quiz finished · 67% of players have it
+            First quiz finished · 67% of active players have it
             """.ReplaceLineEndings("\n"),
             telegramTestHost.Requests().Single<SendMessageRequest>().Text.TrimEnd());
+    }
+
+    [Fact]
+    public async Task Rarity_ShouldCountOnlyActivePlayers()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var me = AddUser(telegramTestHost, DefaultUser.Id);
+        // Anna is active and holds it; Boris holds it but left two months ago; Clara never came back.
+        var anna = AddUser(telegramTestHost, 2);
+        var boris = AddUser(telegramTestHost, 3);
+        var clara = AddUser(telegramTestHost, 4);
+        AddFinishedQuiz(telegramTestHost, anna, DateTime.UtcNow.AddDays(-5));
+        AddFinishedQuiz(telegramTestHost, boris, DateTime.UtcNow.AddDays(-60));
+        AddFinishedQuiz(telegramTestHost, clara, DateTime.UtcNow.AddDays(-90));
+        foreach (var holder in new[] { anna, boris })
+        {
+            telegramTestHost.InsertIntoDb(new UserAchievement
+            {
+                UserId = holder.Id, Achievement = Achievement.FirstQuiz, Level = 1, AchievedAt = DateTime.UtcNow,
+            });
+        }
+
+        await PlayQuizAsync(telegramTestHost, mistakes: 1);
+        await CheckAchievementsAsync(telegramTestHost);
+
+        // Me and Anna are active and both hold it: 2 of 2, not 3 of 4.
+        using var scope = telegramTestHost.CreateScope();
+        var active = await scope.ServiceProvider.GetRequiredService<IActivePlayersStats>().GetAsync();
+        Assert.Equal(2, active.Players);
+        Assert.Equal(2, active.Holders[new AchievementLevel(Achievement.FirstQuiz, 1)]);
+        Assert.Contains(
+            "First quiz finished · 100% of active players have it",
+            telegramTestHost.Requests().Single<SendMessageRequest>().Text);
+    }
+
+    [Fact]
+    public async Task Rarity_ShouldShowOnlyYou_WhenNoOneActiveHasIt_AndNeverExceedAHundredPercent()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        AddUser(telegramTestHost, DefaultUser.Id);
+
+        await PlayQuizAsync(telegramTestHost, mistakes: 1);
+        await CheckAchievementsAsync(telegramTestHost);
+
+        Assert.Contains("First quiz finished · ", telegramTestHost.Requests().Single<SendMessageRequest>().Text);
+        Assert.Contains(AchievementTexts.OnlyYou, telegramTestHost.Requests().Single<SendMessageRequest>().Text);
+
+        // The count is a few minutes old: more holders than players still reads as at most 100%.
+        Assert.Equal(AchievementCatalog.Rarity(5, 3, held: true), AchievementCatalog.Rarity(5, 5, held: true));
+        Assert.Contains("100%", AchievementCatalog.Rarity(5, 0, held: true));
+        Assert.Equal(AchievementTexts.NobodyYet, AchievementCatalog.Rarity(0, 0, held: false));
+    }
+
+    [Theory]
+    [InlineData("en", "active players")]
+    [InlineData("ru", "активных игроков")]
+    [InlineData("uz", "Faol o‘yinchilarning")]
+    [InlineData("ar", "اللاعبين النشطين")]
+    [InlineData("fa", "بازیکنان فعال")]
+    public void RarityTexts_ShouldSayActivePlayers_InEveryLanguage(string language, string expected)
+    {
+        var culture = System.Globalization.CultureInfo.GetCultureInfo(language);
+        Assert.Contains(expected, AchievementTexts.ResourceManager.GetString("Rarity", culture));
+        Assert.Contains(expected, AchievementTexts.ResourceManager.GetString("RarityUnderOnePercent", culture));
     }
 
     [Fact]

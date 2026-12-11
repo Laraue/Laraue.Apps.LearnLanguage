@@ -126,10 +126,10 @@
         <value>So‘z ustasi</value>
     </data>
     <data name="Rarity" xml:space="preserve">
-        <value>O‘yinchilarning {0}% ida bor</value>
+        <value>Faol o‘yinchilarning {0}% ida bor</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>O‘yinchilarning 1% dan kamida bor</value>
+        <value>Faol o‘yinchilarning 1% dan kamida bor</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>Mening yangi yutug‘im: {0}. {1}</value>
