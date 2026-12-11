@@ -31,7 +31,8 @@ public class QuizService(
     IQuestionsGenerator questionsGenerator,
     IStatsRepository statsRepository,
     LearnLanguageMetrics metrics,
-    IAchievementChecker achievementChecker)
+    IAchievementChecker achievementChecker,
+    IDateTimeProvider dateTimeProvider)
     : IQuizService
 {
     private const int MaxTopicsCount = 30;
@@ -636,17 +637,22 @@ public class QuizService(
         if (learnStat.Learned > 0)
             tmb.Append($"{QuizMode.Learned}: {learnStat.Learned} / {learnStat.Total} {QuizMode.Meanings}");
             
-        // Offer the daily reminder once, after the first finished quiz, to users who don't have it on.
+        // After the first finished quiz the daily reminder is turned on for the user (MIN-81): nothing to ask,
+        // the first reminder carries the button to turn it off. Not for a user who already has it.
         var isFirstFinishedQuiz = await context.UserQuizzes
             .CountAsync(q => q.UserId == replyData.UserId && q.Status == UserQuizStatus.Finished, ct) == 1;
-        if (isFirstFinishedQuiz && await context.Users
-                .AnyAsync(u => u.Id == replyData.UserId && u.ReminderTime == null, ct))
+        if (isFirstFinishedQuiz)
         {
-            tmb.AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.RemindersSettings, RouteMethod.Post)
-                    .WithQueryParameter(ParameterNames.Enable, true)
-                    .ToInlineKeyboardButton(Buttons.RemindMeDaily)
-            ]);
+            var reminderTime = TimeOnly.FromDateTime(dateTimeProvider.UtcNow);
+            var turnedOn = await context.Users
+                .Where(u => u.Id == replyData.UserId && u.ReminderTime == null)
+                .ExecuteUpdateAsync(u => u.SetProperty(x => x.ReminderTime, reminderTime), ct);
+            if (turnedOn > 0)
+            {
+                tmb
+                    .AppendRow()
+                    .AppendRow(string.Format(Menu.ReminderOnByDefault, reminderTime.ToString("HH:mm")));
+            }
         }
 
         tmb

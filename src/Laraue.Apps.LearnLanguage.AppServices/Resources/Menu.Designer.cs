@@ -116,5 +116,14 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("ReminderTimeForQuiz", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 🔔 Tomorrow around {0} UTC I'll remind you to practice, if you haven't by then. You can turn this off in ⚙️ Settings..
+        /// </summary>
+        public static string ReminderOnByDefault {
+            get {
+                return ResourceManager.GetString("ReminderOnByDefault", resourceCulture);
+            }
+        }
     }
 }

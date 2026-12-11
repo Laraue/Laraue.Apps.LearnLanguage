@@ -40,4 +40,7 @@ no signup, works on any device.</value>
     <data name="ReminderTimeForQuiz" xml:space="preserve">
         <value>🎯 Time for a quick quiz? It takes a couple of minutes.</value>
     </data>
+    <data name="ReminderOnByDefault" xml:space="preserve">
+        <value>🔔 Tomorrow around {0} UTC I'll remind you to practice, if you haven't by then. You can turn this off in ⚙️ Settings.</value>
+    </data>
 </root>

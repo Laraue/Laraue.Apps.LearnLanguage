@@ -177,11 +177,91 @@ public class FirstQuizTests : IntegrationTest
     public async Task FirstQuizResults_ShouldShowWordsInProgress()
     {
         using var telegramTestHost = GetTelegramTestHost();
+
+        await FinishFirstQuizAsync(telegramTestHost);
+
+        var results = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains("Quiz results", results.Text);
+        Assert.Contains(
+            "🔶 +6 words in progress (3 correct in a row to learn)",
+            results.Text);
+    }
+
+    [Fact]
+    public async Task FirstQuizResults_ShouldTurnDailyReminderOnByDefault()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+
+        var before = TimeOnly.FromDateTime(DateTime.UtcNow);
+        await FinishFirstQuizAsync(telegramTestHost);
+
+        // The reminder is on from the first quiz, at the time of day of the quiz, and marked as the bot's choice
+        // (MIN-81).
+        var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
+        Assert.NotNull(user.ReminderTime);
+        Assert.InRange(user.ReminderTime.Value, before, TimeOnly.FromDateTime(DateTime.UtcNow));
+
+        // The results say so, and no longer offer the button.
+        var results = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains(
+            $"🔔 Tomorrow around {user.ReminderTime.Value:HH:mm} UTC I'll remind you to practice",
+            results.Text);
+        Assert.DoesNotContain(
+            ((InlineKeyboardMarkup)results.ReplyMarkup!).InlineKeyboard.SelectMany(row => row),
+            button => button.CallbackData == "1 s/rem?e=true");
+    }
+
+    [Fact]
+    public async Task FirstQuizResults_ShouldKeepTheReminderTheUserChose()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        telegramTestHost.InsertIntoDb(new User
+        {
+            TelegramId = DefaultUser.Id,
+            GlobalUserId = Guid.NewGuid(),
+            ReminderTime = new TimeOnly(7, 30),
+        });
+
+        await FinishFirstQuizAsync(telegramTestHost);
+
+        var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
+        Assert.Equal(new TimeOnly(7, 30), user.ReminderTime);
+        Assert.DoesNotContain("Tomorrow around", telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
+    }
+
+    [Fact]
+    public async Task SecondQuizResults_ShouldNotChangeTheReminder()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var ruLanguageId = DefaultContextData.GetWordLanguages().GetId("ru");
+        await FinishFirstQuizAsync(telegramTestHost);
+        var afterFirst = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
+
+        await telegramTestHost.SendUpdateAsync(Callback(
+            new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
+                .WithTranslationDirection(new SelectedTranslation(ruLanguageId))));
+        await AnswerNewQuestionsAsync(telegramTestHost);
+
+        var results = telegramTestHost.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains("Quiz results", results.Text);
+        Assert.DoesNotContain("Tomorrow around", results.Text);
+
+        var user = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
+        Assert.Equal(afterFirst.ReminderTime, user.ReminderTime);
+    }
+
+    private async Task FinishFirstQuizAsync(AppTelegramTestHost telegramTestHost)
+    {
         var ruLanguageId = DefaultContextData.GetWordLanguages().GetId("ru");
 
         await telegramTestHost.SendUpdateAsync(StartFirstQuizCallback(ruLanguageId));
+        await AnswerNewQuestionsAsync(telegramTestHost);
+    }
 
+    private static async Task AnswerNewQuestionsAsync(AppTelegramTestHost telegramTestHost)
+    {
         var questions = telegramTestHost.GetFromDb(db => db.UserQuizQuestions
+            .Where(q => q.Status == UserQuizQuestionStatus.New)
             .OrderBy(q => q.Id)
             .ToArray());
         foreach (var question in questions)
@@ -191,16 +271,6 @@ public class FirstQuizTests : IntegrationTest
                     .WithQueryParameter(ParameterNames.QuestionId, question.Id)
                     .WithQueryParameter(ParameterNames.AnswerWordId, question.WordId)));
         }
-
-        var results = telegramTestHost.Requests().Last<EditMessageTextRequest>();
-        Assert.Contains("Quiz results", results.Text);
-        Assert.Contains(
-            "🔶 +6 words in progress (3 correct in a row to learn)",
-            results.Text);
-
-        // The first finished quiz offers the daily reminder (MIN-30).
-        var firstButton = ((InlineKeyboardMarkup)results.ReplyMarkup!).InlineKeyboard.First().First();
-        Assert.Equal(("🔔 Remind me daily at this time", "1 s/rem?e=true"), (firstButton.Text, firstButton.CallbackData));
     }
 
     [Fact]
@@ -231,7 +301,8 @@ public class FirstQuizTests : IntegrationTest
             new CallbackRoutePath(TelegramRoutes.RemindersSettings, RouteMethod.Post)
                 .WithQueryParameter(ParameterNames.Enable, false)));
 
-        Assert.Null(Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray())).ReminderTime);
+        var turnedOff = Assert.Single(telegramTestHost.GetFromDb(db => db.Users.ToArray()));
+        Assert.Null(turnedOff.ReminderTime);
         Assert.Contains(
             "🔔 Daily reminder: <b>off</b>",
             telegramTestHost.Requests().Last<EditMessageTextRequest>().Text);
