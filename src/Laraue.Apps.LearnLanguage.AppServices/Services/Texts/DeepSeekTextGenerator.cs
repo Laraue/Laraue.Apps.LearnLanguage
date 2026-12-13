@@ -94,8 +94,10 @@ public class DeepSeekTextGenerator(
         // DeepSeek's context cache can serve it at the cheaper rate.
         builder.AppendLine("I am learning English. Write the text in English for a beginner.");
         builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence.");
-        builder.AppendLine("Every other word, one that is not in the list, must be as easy as possible: the most common basic English words (A1 level), short and simple, no rare words, no idioms. Use only as many of them as the text needs to stay natural and readable.");
+        builder.AppendLine("Every other word, one that is not in the list, must be as easy as possible: the most common basic English words (A1 level), short and simple, no rare words. Use only as many of them as the text needs to stay natural and readable.");
         builder.AppendLine("Each word comes with its translation, which tells you the meaning to use.");
+        builder.AppendLine("Write in plain, literal language: no idioms, no metaphors, no figurative or poetic expressions. Every sentence must mean exactly what it says, so a learner can understand it without guessing.");
+        builder.AppendLine("Use a natural mix of tenses, not only the present simple: mostly the past simple for the events, and where it fits the past continuous, the present perfect, the future simple and the present tenses in dialogue. Keep the sentences short and the grammar clear.");
         builder.AppendLine("Wrap every word from the list, in the form you used it, in double asterisks, like **word**. Do not mark any other word.");
         builder.AppendLine("Answer with the text only: no title, no other markdown, no translations, no comments.");
         builder.AppendLine();

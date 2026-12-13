@@ -35,6 +35,9 @@ public class DeepSeekTextGeneratorTests
         Assert.Contains("cat — кошка", prompt);
         // Words outside the list must be as easy as possible.
         Assert.Contains("as easy as possible", prompt);
+        // Plain language and different tenses.
+        Assert.Contains("no idioms, no metaphors", prompt);
+        Assert.Contains("mix of tenses, not only the present simple", prompt);
         // The words from the list come back marked.
         Assert.Contains("**word**", prompt);
     }
