@@ -22,7 +22,7 @@ public class DeepSeekTextGeneratorTests
         var handler = new CapturingHandler();
 
         var text = await CreateGenerator(handler, Options())
-            .GenerateAsync(GeneratedTextKind.Story, "Russian", Words);
+            .GenerateAsync(GeneratedTextKind.Everyday, "Russian", Words);
 
         Assert.Equal("A story", text);
         var body = handler.Body;
@@ -45,7 +45,7 @@ public class DeepSeekTextGeneratorTests
         var handler = new CapturingHandler();
 
         await CreateGenerator(handler, Options(thinking: true))
-            .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words);
+            .GenerateAsync(GeneratedTextKind.Horror, "Russian", Words);
 
         Assert.Equal("enabled", handler.Body.GetProperty("thinking").GetProperty("type").GetString());
         Assert.Equal("low", handler.Body.GetProperty("reasoning_effort").GetString());
@@ -59,7 +59,7 @@ public class DeepSeekTextGeneratorTests
 
         await Assert.ThrowsAsync<AiTextGenerationException>(() =>
             CreateGenerator(handler, Options())
-                .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words));
+                .GenerateAsync(GeneratedTextKind.Horror, "Russian", Words));
     }
 
     // The values the Host's appsettings.json holds.

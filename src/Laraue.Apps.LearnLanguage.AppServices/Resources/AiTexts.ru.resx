@@ -25,21 +25,28 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ Повторить в тексте</value></data>
-  <data name="Title" xml:space="preserve"><value>Повторение слов с ИИ</value></data>
-  <data name="NotEnough" xml:space="preserve"><value>Чтобы получить текст, выучите или потренируйте хотя бы {0} слов за 24 часа. Сейчас: {1}.</value></data>
-  <data name="Header" xml:space="preserve"><value>Слова, которые вы выучили или встретили за последние 24 часа. Отметьте те, что нужны для текста.
-Выбрано: {0} (не больше {1}) из {2}.</value></data>
-  <data name="Limit" xml:space="preserve"><value>Пока один текст в день. Возвращайтесь завтра (UTC).</value></data>
-  <data name="Failed" xml:space="preserve"><value>Не удалось написать текст, попробуйте позже.</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ История из моих слов</value></data>
+  <data name="Title" xml:space="preserve"><value>Повторение слов в истории</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>Чтобы получить историю, нужно хотя бы {0} разных слов за последние 24 часа: выученных или встреченных в квизах. Сейчас их {1}. Пройдите ещё один квиз, чтобы набрать больше.</value></data>
+  <data name="Header" xml:space="preserve"><value>Слова за последние 24 часа: выученные или встреченные в квизах. Отметьте слова, которые должны попасть в историю.
+Выбрано: {0} из {2} (не больше {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>Пока можно получить одну историю в день. Приходите завтра (день меняется в 00:00 по UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не удалось написать историю. Попробуйте позже.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Отметьте хотя бы одно слово.</value></data>
-  <data name="Poem" xml:space="preserve"><value>🎭 Стихотворение</value></data>
-  <data name="Story" xml:space="preserve"><value>📖 Рассказ</value></data>
-  <data name="Writing" xml:space="preserve"><value>✍️ Пишу текст…</value></data>
-  <data name="Glossary" xml:space="preserve"><value>Слова</value></data>
-  <data name="MyTexts" xml:space="preserve"><value>📚 Мои тексты</value></data>
-  <data name="NoTexts" xml:space="preserve"><value>Текстов пока нет.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 выучено · ✓ верно · ✗ ошибки · ⏭ пропущено. Сначала слова с ошибками и пропусками.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Пишу вашу историю…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>Слова и переводы</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 Мои истории</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>Историй пока нет.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 выучено · ✓ верно · ✗ ошибки · ⏭ пропуски. Первыми отмечены слова, в которых вы чаще всего ошибались или которые чаще пропускали.</value></data>
   <data name="Previous" xml:space="preserve"><value>Назад ⬅</value></data>
-  <data name="Next" xml:space="preserve"><value>Вперёд ➡</value></data>
+  <data name="Next" xml:space="preserve"><value>Далее ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 Из жизни</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 Комедия</value></data>
+  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Приключения</value></data>
+  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Фэнтези</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 Детектив</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 Ужасы</value></data>
+  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Фантастика</value></data>
+  <data name="GenreRomance" xml:space="preserve"><value>💕 Любовная история</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Выберите жанр — получите историю с отмеченными словами.</value></data>
 </root>

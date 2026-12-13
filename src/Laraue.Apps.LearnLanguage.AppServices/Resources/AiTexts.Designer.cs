@@ -108,24 +108,6 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 🎭 Poem.
-        /// </summary>
-        public static string Poem {
-            get {
-                return ResourceManager.GetString("Poem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 📖 Story.
-        /// </summary>
-        public static string Story {
-            get {
-                return ResourceManager.GetString("Story", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to ✍️ Writing the text….
         /// </summary>
         public static string Writing {
@@ -185,6 +167,87 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         public static string Next {
             get {
                 return ResourceManager.GetString("Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Everyday genre button.
+        /// </summary>
+        public static string GenreEveryday {
+            get {
+                return ResourceManager.GetString("GenreEveryday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Comedy genre button.
+        /// </summary>
+        public static string GenreComedy {
+            get {
+                return ResourceManager.GetString("GenreComedy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Adventure genre button.
+        /// </summary>
+        public static string GenreAdventure {
+            get {
+                return ResourceManager.GetString("GenreAdventure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Fantasy genre button.
+        /// </summary>
+        public static string GenreFantasy {
+            get {
+                return ResourceManager.GetString("GenreFantasy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Detective genre button.
+        /// </summary>
+        public static string GenreDetective {
+            get {
+                return ResourceManager.GetString("GenreDetective", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Horror genre button.
+        /// </summary>
+        public static string GenreHorror {
+            get {
+                return ResourceManager.GetString("GenreHorror", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the SciFi genre button.
+        /// </summary>
+        public static string GenreSciFi {
+            get {
+                return ResourceManager.GetString("GenreSciFi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Romance genre button.
+        /// </summary>
+        public static string GenreRomance {
+            get {
+                return ResourceManager.GetString("GenreRomance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the hint genre button.
+        /// </summary>
+        public static string GenreHint {
+            get {
+                return ResourceManager.GetString("GenreHint", resourceCulture);
             }
         }
     }

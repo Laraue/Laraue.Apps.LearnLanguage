@@ -25,21 +25,28 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ Repeat with a text</value></data>
-  <data name="Title" xml:space="preserve"><value>Repeat words with AI</value></data>
-  <data name="NotEnough" xml:space="preserve"><value>Learn or practice at least {0} words within 24 hours to get a text. Now: {1}.</value></data>
-  <data name="Header" xml:space="preserve"><value>Words you learned or met in the last 24 hours. Tick the ones for the text.
-Selected: {0} (up to {1}) of {2}.</value></data>
-  <data name="Limit" xml:space="preserve"><value>One text a day for now. Come back tomorrow (UTC).</value></data>
-  <data name="Failed" xml:space="preserve"><value>Could not write the text, please try later.</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ Practice with a story</value></data>
+  <data name="Title" xml:space="preserve"><value>Practice words with a story</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>To get a story you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
+  <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your story.
+Selected: {0} of {2} (up to {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>For now you can get one story a day. Come back tomorrow (the day changes at 00:00 UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Couldn't write the story. Please try again later.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Tick at least one word.</value></data>
-  <data name="Poem" xml:space="preserve"><value>🎭 Poem</value></data>
-  <data name="Story" xml:space="preserve"><value>📖 Story</value></data>
-  <data name="Writing" xml:space="preserve"><value>✍️ Writing the text…</value></data>
-  <data name="Glossary" xml:space="preserve"><value>Words</value></data>
-  <data name="MyTexts" xml:space="preserve"><value>📚 My texts</value></data>
-  <data name="NoTexts" xml:space="preserve"><value>You have no texts yet.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 learned · ✓ correct · ✗ mistakes · ⏭ skipped. Words with mistakes and skips come first.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Writing your story…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>Words and translations</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 My stories</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>You don't have any stories yet.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 learned · ✓ correct · ✗ mistakes · ⏭ skipped. The words you missed or skipped most often are ticked first.</value></data>
   <data name="Previous" xml:space="preserve"><value>Previous ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Next ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 Everyday life</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 Comedy</value></data>
+  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Adventure</value></data>
+  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Fantasy</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 Detective</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 Horror</value></data>
+  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Sci-fi</value></data>
+  <data name="GenreRomance" xml:space="preserve"><value>💕 Romance</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Choose a genre to get a story with the ticked words.</value></data>
 </root>

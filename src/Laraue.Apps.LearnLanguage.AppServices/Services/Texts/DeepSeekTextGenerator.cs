@@ -70,14 +70,24 @@ public class DeepSeekTextGenerator(
         }
     }
 
+    private static string Describe(GeneratedTextKind kind) => kind switch
+    {
+        GeneratedTextKind.Comedy => "a funny story with a humorous twist",
+        GeneratedTextKind.Adventure => "an exciting adventure story",
+        GeneratedTextKind.Fantasy => "a fantasy story with magic and fantastic creatures",
+        GeneratedTextKind.Detective => "a detective story with a mystery and a clever solution",
+        GeneratedTextKind.Horror => "a scary horror story with suspense and a creepy atmosphere, without graphic violence",
+        GeneratedTextKind.SciFi => "a science fiction story set in the future or in space",
+        GeneratedTextKind.Romance => "a sweet romantic story",
+        _ => "a short story about everyday life",
+    };
+
     internal static string BuildPrompt(
         GeneratedTextKind kind,
         string translationLanguage,
         IReadOnlyList<TextWord> words)
     {
-        var form = kind == GeneratedTextKind.Poem
-            ? "a short rhyming poem of 8 to 16 lines"
-            : "a short story of 120 to 200 words";
+        var form = $"{Describe(kind)}, 120 to 200 words";
 
         var builder = new StringBuilder();
         // The fixed instructions go first and the words last, so the start of every request is the same and

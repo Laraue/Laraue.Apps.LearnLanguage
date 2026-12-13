@@ -25,21 +25,28 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ التكرار بنص</value></data>
-  <data name="Title" xml:space="preserve"><value>تكرار الكلمات بالذكاء الاصطناعي</value></data>
-  <data name="NotEnough" xml:space="preserve"><value>تعلّم أو تدرّب على {0} كلمات على الأقل خلال 24 ساعة للحصول على نص. الآن: {1}.</value></data>
-  <data name="Header" xml:space="preserve"><value>الكلمات التي تعلمتها أو صادفتها خلال آخر 24 ساعة. حدّد ما تريده للنص.
-المحدد: {0} (حتى {1}) من {2}.</value></data>
-  <data name="Limit" xml:space="preserve"><value>نص واحد في اليوم حالياً. عد غداً (UTC).</value></data>
-  <data name="Failed" xml:space="preserve"><value>تعذّرت كتابة النص، حاول لاحقاً.</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ تمرّن بقصة</value></data>
+  <data name="Title" xml:space="preserve"><value>تمرّن على الكلمات بقصة</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>للحصول على قصة تحتاج إلى {0} كلمات مختلفة على الأقل من آخر 24 ساعة، سواء تعلّمتها أو صادفتها في الاختبارات. لديك الآن {1}. أجرِ اختباراً آخر لإضافة المزيد.</value></data>
+  <data name="Header" xml:space="preserve"><value>كلمات آخر 24 ساعة التي تعلّمتها أو صادفتها في الاختبارات. حدّد الكلمات التي تريدها في قصتك.
+المحدد: {0} من {2} (الحد الأقصى {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>حالياً يمكنك الحصول على قصة واحدة في اليوم. عُد غداً (يتغيّر اليوم عند 00:00 بالتوقيت العالمي UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>تعذّرت كتابة القصة. حاول مرة أخرى لاحقاً.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>حدّد كلمة واحدة على الأقل.</value></data>
-  <data name="Poem" xml:space="preserve"><value>🎭 قصيدة</value></data>
-  <data name="Story" xml:space="preserve"><value>📖 قصة</value></data>
-  <data name="Writing" xml:space="preserve"><value>✍️ جارٍ كتابة النص…</value></data>
-  <data name="Glossary" xml:space="preserve"><value>الكلمات</value></data>
-  <data name="MyTexts" xml:space="preserve"><value>📚 نصوصي</value></data>
-  <data name="NoTexts" xml:space="preserve"><value>لا توجد نصوص بعد.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 تم تعلّمها · ✓ صحيح · ✗ أخطاء · ⏭ تم تخطّيها. الكلمات ذات الأخطاء والتخطي أولاً.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ جارٍ كتابة قصتك…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>الكلمات وترجماتها</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 قصصي</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>ليست لديك قصص بعد.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 تم تعلّمها · ✓ صحيحة · ✗ أخطاء · ⏭ تم تخطّيها. تُحدَّد أولاً الكلمات التي أخطأت فيها أو تخطّيتها أكثر.</value></data>
   <data name="Previous" xml:space="preserve"><value>السابق ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>التالي ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 من الحياة اليومية</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 كوميديا</value></data>
+  <data name="GenreAdventure" xml:space="preserve"><value>🗺 مغامرة</value></data>
+  <data name="GenreFantasy" xml:space="preserve"><value>🧙 فانتازيا</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 بوليسية</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 رعب</value></data>
+  <data name="GenreSciFi" xml:space="preserve"><value>🚀 خيال علمي</value></data>
+  <data name="GenreRomance" xml:space="preserve"><value>💕 رومانسية</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>اختر نوع القصة لتحصل على قصة بالكلمات المحددة.</value></data>
 </root>

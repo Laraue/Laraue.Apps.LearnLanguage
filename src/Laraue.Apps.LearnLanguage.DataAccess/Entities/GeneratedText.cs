@@ -26,8 +26,17 @@ public sealed class GeneratedText : BaseEntity
     public DateTime CreatedAt { get; set; }
 }
 
+/// <summary>
+/// The genre of the story. 0 was a poem, which was dropped, so it has no member.
+/// </summary>
 public enum GeneratedTextKind
 {
-    Poem,
-    Story,
+    Everyday = 1,
+    Comedy = 2,
+    Adventure = 3,
+    Fantasy = 4,
+    Detective = 5,
+    Horror = 6,
+    SciFi = 7,
+    Romance = 8,
 }

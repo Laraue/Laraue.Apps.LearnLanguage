@@ -31,9 +31,14 @@ public class TextsService(
     : ITextsService
 {
     /// <summary>
-    /// The words of the last 24 hours needed to open the screen, and how many are ticked by default.
+    /// The words of the last 24 hours needed to open the screen.
     /// </summary>
     public const int MinWords = 10;
+
+    /// <summary>
+    /// How many words are ticked when the screen is opened: the most useful ones to repeat.
+    /// </summary>
+    public const int DefaultSelectedWords = 20;
 
     public const int PageSize = 10;
 
@@ -77,6 +82,12 @@ public class TextsService(
     public async Task GenerateAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
     {
         var kind = (GeneratedTextKind)request.Kind;
+        if (!Enum.IsDefined(kind))
+        {
+            await RenderPickerAsync(replyData, request.Page, false, null, ct);
+            return;
+        }
+
         var pair = await GetPairAsync(replyData.UserId, ct);
         if (!options.Value.Enabled || pair is null)
         {
@@ -191,7 +202,7 @@ public class TextsService(
         CancellationToken ct)
     {
         var tmb = new TelegramMessageBuilder()
-            .AppendRow($"<b>{KindIcon(entity.Kind)} {KindName(entity.Kind)}</b>")
+            .AppendRow($"<b>{KindName(entity.Kind)}</b>")
             .AppendRow()
             .AppendRow(GeneratedTextFormatter.ToHtml(entity.Text))
             .AppendRow()
@@ -232,7 +243,7 @@ public class TextsService(
         long[] selected;
         if (resetSelection)
         {
-            selected = pool.Take(MinWords).ToArray();
+            selected = pool.Take(DefaultSelectedWords).ToArray();
             await SaveSelectionAsync(replyData.UserId, selected, ct);
         }
         else
@@ -240,10 +251,16 @@ public class TextsService(
             selected = await GetSelectionAsync(replyData.UserId, pool, ct);
         }
 
-        var lastPage = (pool.Count - 1) / PageSize;
+        // The list is alphabetical, what to repeat first is decided by the ticks.
+        var items = (await GetWordsWithIdsAsync(pool.ToArray(), pair.Value, ct))
+            .Select(x => new PickerItem(poolWords.First(w => w.WordId == x.Id), x.Word))
+            .OrderBy(x => x.Word.Word, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(x => x.Stats.WordId)
+            .ToList();
+
+        var lastPage = (items.Count - 1) / PageSize;
         page = Math.Clamp(page, 0, lastPage);
-        var pageIds = pool.Skip(page * PageSize).Take(PageSize).ToArray();
-        var pageWords = await GetWordsWithIdsAsync(pageIds, pair.Value, ct);
+        var pageItems = items.Skip(page * PageSize).Take(PageSize).ToList();
         var limitReached = await HasTextToday(replyData.UserId, ct);
 
         tmb.AppendRow()
@@ -254,16 +271,18 @@ public class TextsService(
             tmb.AppendRow().AppendRow($"<i>{notice}</i>");
         if (limitReached)
             tmb.AppendRow().AppendRow($"<i>{AiTexts.Limit}</i>");
+        else
+            tmb.AppendRow().AppendRow(AiTexts.GenreHint);
 
-        foreach (var (id, word) in pageWords)
+        foreach (var item in pageItems)
         {
-            var mark = selected.Contains(id) ? "✅" : "⬜";
+            var mark = selected.Contains(item.Stats.WordId) ? "✅" : "⬜";
             tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsToggle, RouteMethod.Post)
-                    .WithQueryParameter(ParameterNames.WordId, id)
+                    .WithQueryParameter(ParameterNames.WordId, item.Stats.WordId)
                     .WithQueryParameter(ParameterNames.Page, page)
                     .ToInlineKeyboardButton(
-                        $"{mark} {word.Word} — {word.Translation} · {poolWords.First(x => x.WordId == id).Stats()}"),
+                        $"{mark} {item.Word.Word} — {item.Word.Translation} · {item.Stats.Stats()}"),
             ]);
         }
 
@@ -273,14 +292,12 @@ public class TextsService(
             TelegramRoutes.TextsPage,
             page,
             pool.Count,
-            poolWords.Skip(page * PageSize).Take(PageSize).ToList());
+            pageItems);
 
         if (!limitReached)
         {
-            tmb.AddInlineKeyboardButtons([
-                GenerateButton(AiTexts.Poem, GeneratedTextKind.Poem, page),
-                GenerateButton(AiTexts.Story, GeneratedTextKind.Story, page),
-            ]);
+            foreach (var genres in Genres.Chunk(2))
+                tmb.AddInlineKeyboardButtons(genres.Select(x => GenerateButton(KindName(x), x, page)).ToArray());
         }
 
         tmb.AddInlineKeyboardButtons([
@@ -314,9 +331,29 @@ public class TextsService(
             ParameterNames.Page);
     }
 
-    private static string KindIcon(GeneratedTextKind kind) => kind == GeneratedTextKind.Poem ? "🎭" : "📖";
+    private static readonly GeneratedTextKind[] Genres = Enum.GetValues<GeneratedTextKind>();
 
-    private static string KindName(GeneratedTextKind kind) => kind == GeneratedTextKind.Poem ? AiTexts.Poem : AiTexts.Story;
+    /// <summary>
+    /// The genre's name with its icon in front of it. A text saved with an unknown genre is an everyday story.
+    /// </summary>
+    private static string KindName(GeneratedTextKind kind) => kind switch
+    {
+        GeneratedTextKind.Comedy => AiTexts.GenreComedy,
+        GeneratedTextKind.Adventure => AiTexts.GenreAdventure,
+        GeneratedTextKind.Fantasy => AiTexts.GenreFantasy,
+        GeneratedTextKind.Detective => AiTexts.GenreDetective,
+        GeneratedTextKind.Horror => AiTexts.GenreHorror,
+        GeneratedTextKind.SciFi => AiTexts.GenreSciFi,
+        GeneratedTextKind.Romance => AiTexts.GenreRomance,
+        _ => AiTexts.GenreEveryday,
+    };
+
+    private static string KindIcon(GeneratedTextKind kind) => KindName(kind).Split(' ')[0];
+
+    /// <summary>
+    /// A word of the picker: what happened to it and how it is shown.
+    /// </summary>
+    private sealed record PickerItem(PoolWord Stats, TextWord Word);
 
     private readonly record struct Pair(long LanguageId, string LanguageName);
 
@@ -420,7 +457,7 @@ public class TextsService(
     {
         var draft = await databaseContext.TextDrafts.FirstOrDefaultAsync(x => x.UserId == userId, ct);
         return draft is null
-            ? pool.Take(MinWords).ToArray()
+            ? pool.Take(DefaultSelectedWords).ToArray()
             : pool.Where(draft.WordIds.Contains).ToArray();
     }
 

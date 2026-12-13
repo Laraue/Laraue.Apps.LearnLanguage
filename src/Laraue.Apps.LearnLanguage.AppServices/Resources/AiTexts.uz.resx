@@ -25,21 +25,28 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ Matn bilan takrorlash</value></data>
-  <data name="Title" xml:space="preserve"><value>So‘zlarni AI bilan takrorlash</value></data>
-  <data name="NotEnough" xml:space="preserve"><value>Matn olish uchun 24 soat ichida kamida {0} ta so‘z o‘rganing yoki mashq qiling. Hozir: {1}.</value></data>
-  <data name="Header" xml:space="preserve"><value>So‘nggi 24 soatda o‘rgangan yoki uchratgan so‘zlaringiz. Matn uchun kerakli so‘zlarni belgilang.
-Tanlandi: {0} (ko‘pi bilan {1}), jami {2}.</value></data>
-  <data name="Limit" xml:space="preserve"><value>Hozircha kuniga bitta matn. Ertaga qaytib keling (UTC).</value></data>
-  <data name="Failed" xml:space="preserve"><value>Matnni yozib bo‘lmadi, keyinroq urinib ko‘ring.</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ Hikoya bilan mashq</value></data>
+  <data name="Title" xml:space="preserve"><value>So‘zlarni hikoya bilan takrorlash</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>Hikoya olish uchun so‘nggi 24 soatdan kamida {0} ta turli so‘z kerak: o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Hozir {1} ta. Ko‘proq so‘z to‘plash uchun yana bir test topshiring.</value></data>
+  <data name="Header" xml:space="preserve"><value>So‘nggi 24 soatda o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Hikoyada bo‘lishini istagan so‘zlarni belgilang.
+Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
+  <data name="Limit" xml:space="preserve"><value>Hozircha kuniga bitta hikoya olish mumkin. Ertaga qaytib keling (kun UTC bo‘yicha 00:00 da almashadi).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Hikoyani yozib bo‘lmadi. Iltimos, keyinroq urinib ko‘ring.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Kamida bitta so‘zni belgilang.</value></data>
-  <data name="Poem" xml:space="preserve"><value>🎭 She‘r</value></data>
-  <data name="Story" xml:space="preserve"><value>📖 Hikoya</value></data>
-  <data name="Writing" xml:space="preserve"><value>✍️ Matn yozilmoqda…</value></data>
-  <data name="Glossary" xml:space="preserve"><value>So‘zlar</value></data>
-  <data name="MyTexts" xml:space="preserve"><value>📚 Matnlarim</value></data>
-  <data name="NoTexts" xml:space="preserve"><value>Hali matnlar yo‘q.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 o‘rganildi · ✓ to‘g‘ri · ✗ xato · ⏭ o‘tkazib yuborildi. Xato va o‘tkazib yuborilgan so‘zlar birinchi.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Hikoyangiz yozilmoqda…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>So‘zlar va tarjimalari</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 Hikoyalarim</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>Sizda hali hikoyalar yo‘q.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 o‘rganilgan · ✓ to‘g‘ri · ✗ xato · ⏭ o‘tkazib yuborilgan. Ko‘proq xato qilgan yoki o‘tkazib yuborgan so‘zlaringiz birinchi belgilanadi.</value></data>
   <data name="Previous" xml:space="preserve"><value>Oldingi ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Keyingi ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 Kundalik hayot</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 Komediya</value></data>
+  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Sarguzasht</value></data>
+  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Fantaziya</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 Detektiv</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 Qo‘rqinchli</value></data>
+  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Ilmiy fantastika</value></data>
+  <data name="GenreRomance" xml:space="preserve"><value>💕 Romantika</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Janrni tanlang — belgilangan so‘zlar bilan hikoya olasiz.</value></data>
 </root>

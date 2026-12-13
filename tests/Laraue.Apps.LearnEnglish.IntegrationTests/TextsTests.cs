@@ -36,8 +36,8 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
         var request = host.Requests().Single<EditMessageTextRequest>();
-        Assert.Contains("at least 10 words", request.Text);
-        Assert.Contains("Now: 9", request.Text);
+        Assert.Contains("at least 10 different words", request.Text);
+        Assert.Contains("You have 9 so far", request.Text);
         Assert.DoesNotContain(Buttons(request).SelectMany(x => x), b => b.Item2!.StartsWith("1 tx/g"));
     }
 
@@ -64,32 +64,35 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
-    public async Task Open_ShouldTickTenNewestWordsAndPage_WhenThereAreMore()
+    public async Task Open_ShouldTickTwentyWordsAndPage_WhenThereAreMore()
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
-        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
 
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
         var request = host.Requests().Single<EditMessageTextRequest>();
-        Assert.Contains("Selected: 10", request.Text);
+        Assert.Contains("Selected: 20 of 25 (up to 20)", request.Text);
         var buttons = Buttons(request);
-        Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item1.StartsWith("✅ ")));
+        Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
+        Assert.Equal(20, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
         Assert.Contains(("Next ➡", "tx/p?pg=1"), buttons.SelectMany(x => x));
+        // Stories of eight genres, two buttons in a row.
         Assert.Equal(
-            ["🎭 Poem", "📖 Story"],
-            buttons.Single(r => r[0].Item2!.StartsWith("1 tx/g")).Select(b => b.Item1));
+            ["📖 Everyday life", "😂 Comedy", "🗺 Adventure", "🧙 Fantasy", "🔍 Detective", "😱 Horror", "🚀 Sci-fi", "💕 Romance"],
+            buttons.Where(r => r[0].Item2!.StartsWith("1 tx/g")).SelectMany(r => r).Select(b => b.Item1));
+        Assert.Equal(["1 tx/g?k=1&pg=0", "1 tx/g?k=2&pg=0"], buttons.First(r => r[0].Item2!.StartsWith("1 tx/g")).Select(b => b.Item2));
     }
 
     [Fact]
-    public async Task Open_ShouldPutWordsWithMistakesAndSkipsFirst_AndShowTheirStats()
+    public async Task Open_ShouldListWordsAlphabetically_TickWordsWithMistakes_AndShowStats()
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
-        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
         var ids = host.GetFromDb(db => db.Translations.Where(t => t.LanguageId == Ru)
-            .OrderBy(t => t.WordId).Select(t => t.WordId).Take(12).ToArray());
+            .OrderBy(t => t.WordId).Select(t => t.WordId).Take(25).ToArray());
         var at = DateTime.UtcNow.AddHours(-2);
         UserQuizQuestion Question(long wordId, UserQuizQuestionStatus status) =>
             new() { WordId = wordId, Status = status, AnsweredAt = at };
@@ -102,9 +105,9 @@ public class TextsTests : IntegrationTest
             FinishedAt = at,
             UserQuizQuestions =
             [
-                Question(ids[11], UserQuizQuestionStatus.Incorrect),
-                Question(ids[11], UserQuizQuestionStatus.Incorrect),
-                Question(ids[10], UserQuizQuestionStatus.Skipped),
+                Question(ids[24], UserQuizQuestionStatus.Incorrect),
+                Question(ids[24], UserQuizQuestionStatus.Incorrect),
+                Question(ids[23], UserQuizQuestionStatus.Skipped),
                 Question(ids[0], UserQuizQuestionStatus.Correct),
             ],
         });
@@ -113,16 +116,37 @@ public class TextsTests : IntegrationTest
 
         var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>());
         var words = buttons.SelectMany(x => x).Where(b => b.Item2!.StartsWith("1 tx/t")).ToArray();
-        // Twice wrong, then skipped, then the ones without mistakes by recency (the correct one among them).
-        Assert.EndsWith("· 🎓 ✗2", words[0].Item1);
-        Assert.EndsWith("· 🎓 ⏭1", words[1].Item1);
-        Assert.Contains(words, b => b.Item1.EndsWith("· 🎓 ✓1"));
-        Assert.Equal(10, words.Length);
-        Assert.All(words, w => Assert.StartsWith("✅ ", w.Item1));
 
-        // The pages are switched right under the words, then the kinds, My texts and the menu.
+        // The list is alphabetical.
+        var expected = host.GetFromDb(db => db.Words.Where(w => ids.Contains(w.Id)).Select(w => w.Text).ToArray())
+            .OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
+        Assert.Equal(expected.Take(10), words.Select(w => w.Item1.Split(' ')[1]));
+
+        // Stats are shown on every page: twice wrong, skipped, learned and correct.
+        var all = words.ToList();
+        foreach (var pageNumber in new[] { 1, 2 })
+        {
+            await host.SendUpdateAsync(Callback($"tx/p?pg={pageNumber}"));
+            all.AddRange(Buttons(host.Requests().Last<EditMessageTextRequest>())
+                .SelectMany(x => x).Where(b => b.Item2!.StartsWith("1 tx/t")));
+        }
+
+        Assert.Equal(expected, all.Select(w => w.Item1.Split(' ')[1]));
+        Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ✗2"));
+        Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ⏭1"));
+        Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ✓1"));
+
+        // What to repeat first is decided by the ticks: 20 words, the ones with mistakes and skips among them.
+        var draft = host.GetFromDb(db => db.TextDrafts.Single());
+        Assert.Equal(20, draft.WordIds.Length);
+        Assert.Contains(ids[24], draft.WordIds);
+        Assert.Contains(ids[23], draft.WordIds);
+
+        // The pages are switched right under the words, then the genres, My texts and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=0&pg=0", "tx/l", "m"], rows[^4..]);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^7..^5]);
+        Assert.Equal(["tx/l", "m"], rows[^2..]);
     }
 
     [Fact]
@@ -130,7 +154,7 @@ public class TextsTests : IntegrationTest
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
-        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
         var toggle = Buttons(host.Requests().Single<EditMessageTextRequest>())
             .SelectMany(x => x).First(b => b.Item1.StartsWith("✅ ")).Item2!;
@@ -138,8 +162,8 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(toggle));
 
         var request = host.Requests().Last<EditMessageTextRequest>();
-        Assert.Contains("Selected: 9", request.Text);
-        Assert.Equal(9, Buttons(request).SelectMany(x => x).Count(b => b.Item1.StartsWith("✅ ")));
+        Assert.Contains("Selected: 19 of 25", request.Text);
+        Assert.Equal(19, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
     }
 
     [Fact]
@@ -148,18 +172,19 @@ public class TextsTests : IntegrationTest
         var generator = new FakeGenerator();
         using var host = GetHost(generator);
         var user = AddUser(host);
-        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Poem)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Horror)));
 
         var call = Assert.Single(generator.Calls);
-        Assert.Equal(GeneratedTextKind.Poem, call.Kind);
-        Assert.Equal(10, call.Words.Count);
+        Assert.Equal(GeneratedTextKind.Horror, call.Kind);
+        Assert.Equal(GeneratedTextKind.Horror, host.GetFromDb(db => db.GeneratedTexts.Single()).Kind);
+        Assert.Equal(20, call.Words.Count);
         Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.Translation)));
         var stored = host.GetFromDb(db => db.GeneratedTexts.Single());
         Assert.Equal("A **poem** <b>x</b>", stored.Text);
-        Assert.Equal(10, stored.WordIds.Length);
+        Assert.Equal(20, stored.WordIds.Length);
         // The marked word is bold, other tags are escaped, the glossary is the app's.
         var shown = host.Requests().Last<EditMessageTextRequest>().Text!;
         Assert.Contains("A <b>poem</b> &lt;b&gt;x&lt;/b&gt;", shown);
@@ -174,13 +199,13 @@ public class TextsTests : IntegrationTest
         var user = AddUser(host);
         AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Poem)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Horror)));
 
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Story)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Everyday)));
 
         Assert.Single(generator.Calls);
         Assert.Single(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
-        Assert.Contains("One text a day", host.Requests().Last<EditMessageTextRequest>().Text);
+        Assert.Contains("one story a day", host.Requests().Last<EditMessageTextRequest>().Text);
     }
 
     [Fact]
@@ -194,8 +219,8 @@ public class TextsTests : IntegrationTest
         AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Poem)));
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Story)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Horror)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Everyday)));
 
         Assert.Equal(2, generator.Calls.Count);
         Assert.Equal(2, host.GetFromDb(db => db.GeneratedTexts.ToArray()).Length);
@@ -210,13 +235,13 @@ public class TextsTests : IntegrationTest
         AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Story)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Everyday)));
 
-        Assert.Contains("try later", host.Requests().Last<EditMessageTextRequest>().Text);
+        Assert.Contains("try again later", host.Requests().Last<EditMessageTextRequest>().Text);
         Assert.Empty(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
 
         generator.Fail = false;
-        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Story)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Everyday)));
 
         Assert.Single(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
     }
