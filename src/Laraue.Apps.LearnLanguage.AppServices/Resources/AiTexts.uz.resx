@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>Matn olish uchun so‘nggi 24 soatdan kamida {0} ta turli so‘z kerak: o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Hozir {1} ta. Ko‘proq so‘z to‘plash uchun yana bir test topshiring.</value></data>
   <data name="Header" xml:space="preserve"><value>So‘nggi 24 soatda o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Matnda bo‘lishini istagan so‘zlarni belgilang.
 Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
-  <data name="Limit" xml:space="preserve"><value>Bugunga matnlar tugadi. {0} dan keyin qaytib keling (soat 00:00 UTC).</value></data>
+  <data name="Limit" xml:space="preserve"><value>Bugunga matnlar tugadi. Keyingi matngacha: {0} (soat 00:00 UTC).</value></data>
   <data name="Failed" xml:space="preserve"><value>Matnni yozib bo‘lmadi. Iltimos, keyinroq urinib ko‘ring.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Kamida bitta so‘zni belgilang.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ Matningiz yozilmoqda…</value></data>
