@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Button" xml:space="preserve"><value>✍️ تکرار با متن</value></data>
+  <data name="Title" xml:space="preserve"><value>تکرار واژه‌ها با هوش مصنوعی</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>برای دریافت متن، دست‌کم {0} واژه را در ۲۴ ساعت یاد بگیرید یا تمرین کنید. اکنون: {1}.</value></data>
+  <data name="Header" xml:space="preserve"><value>واژه‌هایی که در ۲۴ ساعت گذشته یاد گرفتید یا دیدید. آن‌هایی را که برای متن می‌خواهید علامت بزنید.
+انتخاب‌شده: {0} (حداکثر {1}) از {2}.</value></data>
+  <data name="Limit" xml:space="preserve"><value>فعلاً روزی یک متن. فردا برگردید (UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>نوشتن متن ممکن نشد، لطفاً بعداً تلاش کنید.</value></data>
+  <data name="PickAtLeastOne" xml:space="preserve"><value>دست‌کم یک واژه را علامت بزنید.</value></data>
+  <data name="Poem" xml:space="preserve"><value>🎭 شعر</value></data>
+  <data name="Story" xml:space="preserve"><value>📖 داستان</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ در حال نوشتن متن…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>واژه‌ها</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 متن‌های من</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>هنوز متنی ندارید.</value></data>
+</root>

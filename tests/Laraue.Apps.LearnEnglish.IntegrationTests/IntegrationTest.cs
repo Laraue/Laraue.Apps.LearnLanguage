@@ -16,8 +16,10 @@ public class IntegrationTest
 {
     /// <param name="identityClient">The Identity client to use, e.g. a <see cref="RecordingIdentityClient"/> to
     /// check what was sent; a <see cref="FakeUserIdentityServiceClient"/> by default.</param>
+    /// <param name="configureServices">Replaces or adds services after the application's ones.</param>
     protected static AppTelegramTestHost GetTelegramTestHost(
-        UserIdentityService.UserIdentityServiceClient? identityClient = null)
+        UserIdentityService.UserIdentityServiceClient? identityClient = null,
+        Action<IServiceCollection>? configureServices = null)
     {
         var builder = WebApplication.CreateBuilder();
 
@@ -41,6 +43,8 @@ public class IntegrationTest
                     typeof(DeterminedRandomizer),
                     ServiceLifetime.Singleton));
         
+        configureServices?.Invoke(appServices);
+
         return new AppTelegramTestHost(appServices);
     }
 

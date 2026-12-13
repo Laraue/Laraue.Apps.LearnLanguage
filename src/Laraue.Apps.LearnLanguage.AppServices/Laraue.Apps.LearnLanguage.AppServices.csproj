@@ -16,6 +16,10 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Achievements.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\AiTexts.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AiTexts.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Alphabet.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Alphabet.Designer.cs</LastGenOutput>
@@ -59,6 +63,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Achievements.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\AiTexts.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AiTexts.resx</DependentUpon>
     </Compile>
     <Compile Update="Resources\Alphabet.Designer.cs">
       <DesignTime>True</DesignTime>

@@ -1,0 +1,418 @@
+using System.Net;
+using Laraue.Apps.LearnLanguage.AppServices.Extensions;
+using Laraue.Apps.LearnLanguage.AppServices.Options;
+using Laraue.Apps.LearnLanguage.AppServices.Resources;
+using Laraue.Apps.LearnLanguage.DataAccess;
+using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using Laraue.Core.DateTime.Services.Abstractions;
+using Laraue.Telegram.NET.Core.Extensions;
+using Laraue.Telegram.NET.Core.Routing;
+using Laraue.Telegram.NET.Core.Utils;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Telegram.Bot;
+using Telegram.Bot.Types.Enums;
+using Telegram.Bot.Types.ReplyMarkups;
+
+namespace Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
+
+/// <summary>
+/// The screens to pick recently learned or met words and have AI write a poem or a story with them (LAN-55).
+/// Days and the 24 hours of the word pool are counted in UTC.
+/// </summary>
+public class TextsService(
+    ITelegramBotClient client,
+    DatabaseContext databaseContext,
+    IAiTextGenerator generator,
+    IDateTimeProvider dateTimeProvider,
+    IOptions<DeepSeekOptions> options)
+    : ITextsService
+{
+    /// <summary>
+    /// The words of the last 24 hours needed to open the screen, and how many are ticked by default.
+    /// </summary>
+    public const int MinWords = 10;
+
+    public const int PageSize = 10;
+
+    /// <summary>
+    /// The words one text may ask for, so the message with the text and the glossary fits Telegram's limit.
+    /// </summary>
+    public const int MaxSelectedWords = 20;
+
+    private const int MaxTextLength = 3200;
+
+    public Task OpenAsync(ReplyData replyData, CancellationToken ct = default)
+    {
+        return RenderPickerAsync(replyData, page: 0, resetSelection: true, notice: null, ct);
+    }
+
+    public Task OpenPageAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        return RenderPickerAsync(replyData, request.Page, resetSelection: false, notice: null, ct);
+    }
+
+    public async Task ToggleWordAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        var pair = await GetPairAsync(replyData.UserId, ct);
+        if (pair is not null)
+        {
+            var pool = await GetPoolAsync(replyData.UserId, pair.Value, ct);
+            var selected = (await GetSelectionAsync(replyData.UserId, pool, ct)).ToList();
+
+            if (pool.Contains(request.WordId))
+            {
+                if (!selected.Remove(request.WordId) && selected.Count < MaxSelectedWords)
+                    selected.Add(request.WordId);
+
+                await SaveSelectionAsync(replyData.UserId, selected, ct);
+            }
+        }
+
+        await RenderPickerAsync(replyData, request.Page, resetSelection: false, notice: null, ct);
+    }
+
+    public async Task GenerateAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        var kind = (GeneratedTextKind)request.Kind;
+        var pair = await GetPairAsync(replyData.UserId, ct);
+        if (!options.Value.Enabled || pair is null)
+        {
+            await RenderPickerAsync(replyData, request.Page, false, null, ct);
+            return;
+        }
+
+        if (await HasTextToday(replyData.UserId, ct))
+        {
+            await RenderPickerAsync(replyData, request.Page, false, null, ct);
+            return;
+        }
+
+        var pool = await GetPoolAsync(replyData.UserId, pair.Value, ct);
+        var selected = await GetSelectionAsync(replyData.UserId, pool, ct);
+        if (selected.Length == 0)
+        {
+            await RenderPickerAsync(replyData, request.Page, false, AiTexts.PickAtLeastOne, ct);
+            return;
+        }
+
+        var words = await GetWordsAsync(selected, pair.Value, ct);
+
+        await client.EditMessageTextAsync(
+            replyData, new TelegramMessageBuilder().AppendRow(AiTexts.Writing), ParseMode.Html, cancellationToken: ct);
+
+        string text;
+        try
+        {
+            text = await generator.GenerateAsync(kind, pair.Value.LanguageName, words, ct);
+        }
+        catch (AiTextGenerationException)
+        {
+            // The day's text isn't spent: nothing is stored.
+            await RenderPickerAsync(replyData, request.Page, false, AiTexts.Failed, ct);
+            return;
+        }
+
+        if (text.Length > MaxTextLength)
+            text = text[..MaxTextLength].TrimEnd() + "…";
+
+        var entity = new GeneratedText
+        {
+            UserId = replyData.UserId,
+            Kind = kind,
+            LanguageId = pair.Value.LanguageId,
+            Text = text,
+            WordIds = selected,
+            CreatedAt = dateTimeProvider.UtcNow,
+        };
+        databaseContext.GeneratedTexts.Add(entity);
+        await databaseContext.SaveChangesAsync(ct);
+
+        await RenderTextAsync(replyData, entity, words, ct);
+    }
+
+    public async Task ListAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        var page = Math.Max(request.Page, 0);
+        var query = databaseContext.GeneratedTexts.Where(x => x.UserId == replyData.UserId);
+        var count = await query.CountAsync(ct);
+        var items = await query
+            .OrderByDescending(x => x.CreatedAt)
+            .ThenByDescending(x => x.Id)
+            .Skip(page * PageSize)
+            .Take(PageSize)
+            .Select(x => new { x.Id, x.Kind, x.CreatedAt, x.Text })
+            .ToListAsync(ct);
+
+        var tmb = new TelegramMessageBuilder().AppendRow($"<b>{AiTexts.MyTexts}</b>");
+        if (count == 0)
+            tmb.AppendRow().AppendRow(AiTexts.NoTexts);
+
+        foreach (var item in items)
+        {
+            var firstWords = string.Join(' ', item.Text.Split((char[]?)null, 5, StringSplitOptions.RemoveEmptyEntries).Take(4));
+            tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.TextsOpen)
+                    .WithQueryParameter(ParameterNames.TextId, item.Id)
+                    .ToInlineKeyboardButton($"{KindIcon(item.Kind)} {item.CreatedAt:dd.MM} {firstWords}…"),
+            ]);
+        }
+
+        AppendPaging(tmb, TelegramRoutes.TextsList, page, count);
+        tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    public async Task OpenTextAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        var entity = await databaseContext.GeneratedTexts
+            .FirstOrDefaultAsync(x => x.Id == request.TextId && x.UserId == replyData.UserId, ct);
+        if (entity is null)
+        {
+            await ListAsync(replyData, new TextsRequest(), ct);
+            return;
+        }
+
+        var words = await GetWordsAsync(
+            entity.WordIds,
+            new Pair(entity.LanguageId, await LanguageNameAsync(entity.LanguageId, ct)),
+            ct);
+
+        await RenderTextAsync(replyData, entity, words, ct);
+    }
+
+    private async Task RenderTextAsync(
+        ReplyData replyData,
+        GeneratedText entity,
+        IReadOnlyList<TextWord> words,
+        CancellationToken ct)
+    {
+        var tmb = new TelegramMessageBuilder()
+            .AppendRow($"<b>{KindIcon(entity.Kind)} {KindName(entity.Kind)}</b>")
+            .AppendRow()
+            .AppendRow(WebUtility.HtmlEncode(entity.Text))
+            .AppendRow()
+            .AppendRow($"<b>{AiTexts.Glossary}</b>");
+
+        // The translations come from the dictionary, not from the model.
+        foreach (var word in words)
+            tmb.AppendRow($"{WebUtility.HtmlEncode(word.Word)} — {WebUtility.HtmlEncode(word.Translation)}");
+
+        tmb.AddBackMenuButton(TelegramRoutes.TextsList)
+            .AddMainMenuButton();
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    private async Task RenderPickerAsync(
+        ReplyData replyData,
+        int page,
+        bool resetSelection,
+        string? notice,
+        CancellationToken ct)
+    {
+        var tmb = new TelegramMessageBuilder().AppendRow($"<b>{AiTexts.Title}</b>");
+        var pair = await GetPairAsync(replyData.UserId, ct);
+        var pool = pair is null ? [] : await GetPoolAsync(replyData.UserId, pair.Value, ct);
+
+        if (pair is null || pool.Count < MinWords)
+        {
+            tmb.AppendRow()
+                .AppendRow(string.Format(AiTexts.NotEnough, MinWords, pool.Count))
+                .AddMainMenuButton();
+
+            await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+            return;
+        }
+
+        long[] selected;
+        if (resetSelection)
+        {
+            selected = pool.Take(MinWords).ToArray();
+            await SaveSelectionAsync(replyData.UserId, selected, ct);
+        }
+        else
+        {
+            selected = await GetSelectionAsync(replyData.UserId, pool, ct);
+        }
+
+        var lastPage = (pool.Count - 1) / PageSize;
+        page = Math.Clamp(page, 0, lastPage);
+        var pageIds = pool.Skip(page * PageSize).Take(PageSize).ToArray();
+        var pageWords = await GetWordsWithIdsAsync(pageIds, pair.Value, ct);
+        var limitReached = await HasTextToday(replyData.UserId, ct);
+
+        tmb.AppendRow()
+            .AppendRow(string.Format(AiTexts.Header, selected.Length, MaxSelectedWords, pool.Count));
+        if (notice is not null)
+            tmb.AppendRow().AppendRow($"<i>{notice}</i>");
+        if (limitReached)
+            tmb.AppendRow().AppendRow($"<i>{AiTexts.Limit}</i>");
+
+        foreach (var (id, word) in pageWords)
+        {
+            var mark = selected.Contains(id) ? "✅" : "⬜";
+            tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.TextsToggle, RouteMethod.Post)
+                    .WithQueryParameter(ParameterNames.WordId, id)
+                    .WithQueryParameter(ParameterNames.Page, page)
+                    .ToInlineKeyboardButton($"{mark} {word.Word} — {word.Translation}"),
+            ]);
+        }
+
+        AppendPaging(tmb, TelegramRoutes.TextsPage, page, pool.Count);
+
+        if (!limitReached)
+        {
+            tmb.AddInlineKeyboardButtons([
+                GenerateButton(AiTexts.Poem, GeneratedTextKind.Poem, page),
+                GenerateButton(AiTexts.Story, GeneratedTextKind.Story, page),
+            ]);
+        }
+
+        tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
+            ])
+            .AddMainMenuButton();
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    private static InlineKeyboardButton GenerateButton(string title, GeneratedTextKind kind, int page)
+    {
+        return new CallbackRoutePath(TelegramRoutes.TextsGenerate, RouteMethod.Post)
+            .WithQueryParameter(ParameterNames.TextKind, (int)kind)
+            .WithQueryParameter(ParameterNames.Page, page)
+            .ToInlineKeyboardButton(title);
+    }
+
+    private static void AppendPaging(TelegramMessageBuilder tmb, string route, int page, int count)
+    {
+        var buttons = new List<InlineKeyboardButton>();
+        if (page > 0)
+            buttons.Add(new CallbackRoutePath(route)
+                .WithQueryParameter(ParameterNames.Page, page - 1)
+                .ToInlineKeyboardButton("‹"));
+
+        if ((page + 1) * PageSize < count)
+            buttons.Add(new CallbackRoutePath(route)
+                .WithQueryParameter(ParameterNames.Page, page + 1)
+                .ToInlineKeyboardButton("›"));
+
+        if (buttons.Count > 0)
+            tmb.AddInlineKeyboardButtons(buttons.ToArray());
+    }
+
+    private static string KindIcon(GeneratedTextKind kind) => kind == GeneratedTextKind.Poem ? "🎭" : "📖";
+
+    private static string KindName(GeneratedTextKind kind) => kind == GeneratedTextKind.Poem ? AiTexts.Poem : AiTexts.Story;
+
+    private readonly record struct Pair(long LanguageId, string LanguageName);
+
+    /// <summary>
+    /// The user's learning pair: the language of the translations shown next to the English words.
+    /// </summary>
+    private async Task<Pair?> GetPairAsync(Guid userId, CancellationToken ct)
+    {
+        var pair = await databaseContext.Users
+            .Where(x => x.Id == userId && x.LanguageToLearnId != null)
+            .Select(x => new { Id = x.LanguageToLearnId!.Value, x.LanguageToLearn.Description })
+            .FirstOrDefaultAsync(ct);
+
+        return pair is null ? null : new Pair(pair.Id, pair.Description);
+    }
+
+    private Task<string> LanguageNameAsync(long languageId, CancellationToken ct)
+    {
+        return databaseContext.Languages.Where(x => x.Id == languageId).Select(x => x.Description).FirstAsync(ct);
+    }
+
+    /// <summary>
+    /// The words the user learned or answered a quiz question about in the last 24 hours, the latest first.
+    /// </summary>
+    private async Task<List<long>> GetPoolAsync(Guid userId, Pair pair, CancellationToken ct)
+    {
+        var since = dateTimeProvider.UtcNow.AddHours(-24);
+
+        var learned = await databaseContext.LearnedTranslations
+            .Where(x => x.UserId == userId && x.LanguageId == pair.LanguageId && x.LearnedAt >= since)
+            .Select(x => new { x.WordId, At = x.LearnedAt!.Value })
+            .ToListAsync(ct);
+
+        var met = await databaseContext.UserQuizQuestions
+            .Where(x => x.Quiz.UserId == userId && x.Quiz.LanguageId == pair.LanguageId && x.AnsweredAt >= since)
+            .Select(x => new { x.WordId, At = x.AnsweredAt!.Value })
+            .ToListAsync(ct);
+
+        return learned.Concat(met)
+            .GroupBy(x => x.WordId)
+            .Select(g => new { WordId = g.Key, At = g.Max(x => x.At) })
+            .OrderByDescending(x => x.At)
+            .ThenBy(x => x.WordId)
+            .Select(x => x.WordId)
+            .ToList();
+    }
+
+    /// <summary>
+    /// The ticked words that are still in the pool, in the pool's order.
+    /// </summary>
+    private async Task<long[]> GetSelectionAsync(Guid userId, List<long> pool, CancellationToken ct)
+    {
+        var draft = await databaseContext.TextDrafts.FirstOrDefaultAsync(x => x.UserId == userId, ct);
+        return draft is null
+            ? pool.Take(MinWords).ToArray()
+            : pool.Where(draft.WordIds.Contains).ToArray();
+    }
+
+    private async Task SaveSelectionAsync(Guid userId, IEnumerable<long> wordIds, CancellationToken ct)
+    {
+        var draft = await databaseContext.TextDrafts.FirstOrDefaultAsync(x => x.UserId == userId, ct);
+        if (draft is null)
+        {
+            draft = new TextDraft { UserId = userId };
+            databaseContext.TextDrafts.Add(draft);
+        }
+
+        draft.WordIds = wordIds.ToArray();
+        draft.UpdatedAt = dateTimeProvider.UtcNow;
+        await databaseContext.SaveChangesAsync(ct);
+    }
+
+    private Task<bool> HasTextToday(Guid userId, CancellationToken ct)
+    {
+        var today = dateTimeProvider.UtcNow.Date;
+        return databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId && x.CreatedAt >= today, ct);
+    }
+
+    private async Task<List<(long Id, TextWord Word)>> GetWordsWithIdsAsync(
+        long[] wordIds,
+        Pair pair,
+        CancellationToken ct)
+    {
+        var rows = await databaseContext.Words
+            .Where(x => wordIds.Contains(x.Id))
+            .Select(x => new
+            {
+                x.Id,
+                x.Text,
+                Translation = x.Translations
+                    .Where(t => t.LanguageId == pair.LanguageId)
+                    .Select(t => t.Text)
+                    .FirstOrDefault(),
+            })
+            .ToListAsync(ct);
+
+        // Keep the order the ids came in.
+        return wordIds
+            .Select(id => rows.FirstOrDefault(r => r.Id == id))
+            .Where(r => r is not null)
+            .Select(r => (r!.Id, new TextWord(r.Text, r.Translation ?? string.Empty)))
+            .ToList();
+    }
+
+    private async Task<List<TextWord>> GetWordsAsync(long[] wordIds, Pair pair, CancellationToken ct)
+    {
+        return (await GetWordsWithIdsAsync(wordIds, pair, ct)).Select(x => x.Word).ToList();
+    }
+}

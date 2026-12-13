@@ -10,6 +10,7 @@ using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Core.Utils;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Telegram.Bot;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
@@ -20,7 +21,8 @@ public class MenuService(
     ITelegramBotClient client,
     DatabaseContext databaseContext,
     ISelectLanguageService selectLanguageService,
-    IQuizService quizService)
+    IQuizService quizService,
+    IOptions<DeepSeekOptions> deepSeekOptions)
     : IMenuService
 {
     
@@ -110,12 +112,22 @@ public class MenuService(
         tmb.AddMainMenuButton();
     }
 
-    private static void AppendMainMenuButtons(TelegramMessageBuilder telegramMessageBuilder)
+    private void AppendMainMenuButtons(TelegramMessageBuilder telegramMessageBuilder)
     {
         telegramMessageBuilder.AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(
                     QuizMode.ButtonName, TelegramRoutes.CurrentQuiz)
-            ])
+            ]);
+
+        if (deepSeekOptions.Value.Enabled)
+        {
+            telegramMessageBuilder.AddInlineKeyboardButtons([
+                InlineKeyboardButton.WithCallbackData(
+                    AiTexts.Button, TelegramRoutes.Texts)
+            ]);
+        }
+
+        telegramMessageBuilder
             .AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(
                     Buttons.Stat, TelegramRoutes.Stat),

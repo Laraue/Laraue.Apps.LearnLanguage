@@ -13,6 +13,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 using Laraue.Apps.LearnLanguage.AppServices.Services.BotProfile;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Reminders;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Core.DataAccess.Linq2DB.Extensions;
@@ -149,7 +150,17 @@ public static class WebApplicationBuilderExtensions
                 .AddScoped<IQuizService, QuizService>()
                 .AddScoped<QuizService.IRepository, QuizService.Repository>()
                 .AddScoped<IQuestionsGenerator, QuestionsGenerator>()
-                .AddScoped<IAlphabetService, AlphabetService>();
+                .AddScoped<IAlphabetService, AlphabetService>()
+                .AddScoped<ITextsService, TextsService>()
+                .Configure<DeepSeekOptions>(builder.Configuration.GetSection("DeepSeek"));
+
+            builder.Services
+                .AddHttpClient<IAiTextGenerator, DeepSeekTextGenerator>((provider, httpClient) =>
+                {
+                    var deepSeek = provider.GetRequiredService<IOptions<DeepSeekOptions>>().Value;
+                    httpClient.BaseAddress = new Uri(deepSeek.BaseUrl.TrimEnd('/') + "/");
+                    httpClient.Timeout = TimeSpan.FromSeconds(deepSeek.TimeoutSeconds);
+                });
 
             builder.Services.AddControllers();
 
