@@ -61,11 +61,11 @@ public class LeaderboardTests : IntegrationTest
             🏆 Leaderboard · this week
             <p>+3 for a right answer, −1 for a wrong one</p>
             <table bordered compact>
-            <tr><th>#</th><th>Player</th><th align="right">Points</th><th align="right">Correct</th></tr>
-            <tr><td align="center">🥇</td><td>Alice</td><td align="right">15</td><td align="right">100%</td></tr>
-            <tr><td align="center">🥈</td><td>*******</td><td align="right">12</td><td align="right">50%</td></tr>
-            <tr><td align="center">🥉</td><td>******* <b>(you)</b></td><td align="right">8</td><td align="right">75%</td></tr>
-            <tr><td align="center">4</td><td>*******</td><td align="right">-2</td><td align="right">17%</td></tr>
+            <tr><th align="left">#</th><th>Player</th><th align="right">Points</th><th align="right">Correct</th></tr>
+            <tr><td align="left">🥇</td><td>Alice</td><td align="right">15</td><td align="right">100%</td></tr>
+            <tr><td align="left">🥈</td><td>*******</td><td align="right">12</td><td align="right">50%</td></tr>
+            <tr><td align="left">🥉</td><td>******* <b>(you)</b></td><td align="right">8</td><td align="right">75%</td></tr>
+            <tr><td align="left">4</td><td>*******</td><td align="right">-2</td><td align="right">17%</td></tr>
             </table>
             <footer>🙈 Your name is hidden from others. You can show it in ⚙️ Settings.</footer>
             """.ReplaceLineEndings("\n"),
