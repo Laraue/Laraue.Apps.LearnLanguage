@@ -208,8 +208,8 @@ public class TextsService(
             .AppendRow()
             .AppendRow($"<b>{AiTexts.Glossary}</b>");
 
-        // The translations come from the dictionary, not from the model.
-        foreach (var word in words)
+        // The translations come from the dictionary, not from the model. The words are alphabetical.
+        foreach (var word in words.OrderBy(x => x.Word, StringComparer.CurrentCultureIgnoreCase))
             tmb.AppendRow($"{WebUtility.HtmlEncode(word.Word)} — {WebUtility.HtmlEncode(word.Translation)}");
 
         tmb.AddBackMenuButton(TelegramRoutes.TextsList)

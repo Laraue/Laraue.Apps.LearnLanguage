@@ -189,6 +189,15 @@ public class TextsTests : IntegrationTest
         var shown = host.Requests().Last<EditMessageTextRequest>().Text!;
         Assert.Contains("A <b>poem</b> &lt;b&gt;x&lt;/b&gt;", shown);
         Assert.Contains($"{call.Words[0].Word} — {call.Words[0].Translation}", shown);
+
+        // The words under the story are alphabetical.
+        var glossary = shown[(shown.IndexOf("Words and translations", StringComparison.Ordinal) + 22)..]
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Where(x => x.Contains(" — "))
+            .Select(x => x.Split(" — ")[0].Trim())
+            .ToArray();
+        Assert.Equal(20, glossary.Length);
+        Assert.Equal(glossary.OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase), glossary);
     }
 
     [Fact]
