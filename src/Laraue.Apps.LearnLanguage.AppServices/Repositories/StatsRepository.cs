@@ -167,7 +167,7 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
         }
 
         var userIds = ranks.Keys.Append(userId).ToArray();
-        var previousRanks = await GetPreviousRanksAsync(userIds, since, today, ct);
+        var previousRanks = await GetPreviousRanksAsync(since, today, ct);
         var users = await context.Users
             .Where(u => userIds.Contains(u.Id))
             .Select(u => new
@@ -202,12 +202,11 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
     }
 
     /// <summary>
-    /// The places the users had before <paramref name="today"/> in the period starting at <paramref name="since"/>:
-    /// one plus the number of players ahead, so tied players share a place. Users who weren't on the board then
-    /// are missing. Null when nobody was on it, as on the first day of a period.
+    /// The places the users had before <paramref name="today"/> in the period starting at <paramref name="since"/>,
+    /// numbered in row order like the board itself, ties included. Users who weren't on the board then are
+    /// missing. Null when nobody was on it, as on the first day of a period.
     /// </summary>
     private async Task<Dictionary<Guid, int>?> GetPreviousRanksAsync(
-        Guid[] userIds,
         DateTime since,
         DateTime today,
         CancellationToken ct)
@@ -217,23 +216,17 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             return null;
         }
 
-        var before = context.UserQuizQuestions.Where(x => x.AnsweredAt < today);
-        var scores = GetScores(before, since);
-        if (!await scores.AnyAsync(ct))
-        {
-            return null;
-        }
+        // One query for the whole previous board: the places of the shown users are found in it.
+        var board = await GetScores(context.UserQuizQuestions.Where(x => x.AnsweredAt < today), since)
+            .OrderByDescending(x => x.Points)
+            .ThenByDescending(x => x.Correct)
+            .ThenBy(x => x.UserId)
+            .Select(x => x.UserId)
+            .ToListAsync(ct);
 
-        var shown = await GetScores(before.Where(x => userIds.Contains(x.Quiz.UserId)), since).ToListAsync(ct);
-        var ranks = new Dictionary<Guid, int>();
-        foreach (var score in shown)
-        {
-            var (points, correct) = (score.Points, score.Correct);
-            ranks[score.UserId] = 1 + await scores.CountAsync(
-                x => x.Points > points || (x.Points == points && x.Correct > correct), ct);
-        }
-
-        return ranks;
+        return board.Count == 0
+            ? null
+            : board.Select((id, i) => (id, Place: i + 1)).ToDictionary(x => x.id, x => x.Place);
     }
 
     public async Task<SeasonTop> GetSeasonTopAsync(
