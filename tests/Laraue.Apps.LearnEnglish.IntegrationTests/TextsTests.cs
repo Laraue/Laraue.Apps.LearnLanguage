@@ -189,6 +189,13 @@ public class TextsTests : IntegrationTest
         Assert.Contains("A <b>poem</b> &lt;b&gt;x&lt;/b&gt;", shown);
         Assert.Contains($"{call.Words[0].Word} — {call.Words[0].Translation}", shown);
 
+        // Every story can be shared: the plain story, then a link to the bot tracked as the story source.
+        var share = ((InlineKeyboardMarkup)host.Requests().Last<EditMessageTextRequest>().ReplyMarkup!)
+            .InlineKeyboard.SelectMany(r => r).Single(b => b.Url is not null);
+        Assert.Equal("📤 Share", share.Text);
+        var shared = Uri.UnescapeDataString(share.Url!["https://t.me/share/url?url=".Length..]);
+        Assert.Equal("😱 Horror\n\nA poem <b>x</b>\nhttps://t.me/TestBot?start=source-story", shared);
+
         // The words under the story are alphabetical.
         var glossary = shown[(shown.IndexOf("Words and translations", StringComparison.Ordinal) + 22)..]
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)

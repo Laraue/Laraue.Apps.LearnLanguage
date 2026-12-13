@@ -49,4 +49,5 @@
   <data name="GenreSciFi" xml:space="preserve"><value>🚀 خيال علمي</value></data>
   <data name="GenreRomance" xml:space="preserve"><value>💕 رومانسية</value></data>
   <data name="GenreHint" xml:space="preserve"><value>اختر نوع القصة لتحصل على قصة بالكلمات المحددة.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 مشاركة</value></data>
 </root>

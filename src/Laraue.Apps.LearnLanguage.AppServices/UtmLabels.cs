@@ -97,4 +97,7 @@ public static class UtmSources
 
     /// <summary>Share under a trophy.</summary>
     public const string Trophy = "trophy";
+
+    /// <summary>Share under a story (LAN-55).</summary>
+    public const string Story = "story";
 }

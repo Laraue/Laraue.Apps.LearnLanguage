@@ -49,4 +49,5 @@
   <data name="GenreSciFi" xml:space="preserve"><value>🚀 علمی‌تخیلی</value></data>
   <data name="GenreRomance" xml:space="preserve"><value>💕 عاشقانه</value></data>
   <data name="GenreHint" xml:space="preserve"><value>یک ژانر انتخاب کنید تا داستانی با واژه‌های علامت‌خورده بگیرید.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 اشتراک‌گذاری</value></data>
 </root>

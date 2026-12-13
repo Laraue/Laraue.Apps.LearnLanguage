@@ -250,5 +250,14 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("GenreHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string for the share button.
+        /// </summary>
+        public static string Share {
+            get {
+                return ResourceManager.GetString("Share", resourceCulture);
+            }
+        }
     }
 }

@@ -49,4 +49,5 @@ Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
   <data name="GenreSciFi" xml:space="preserve"><value>🚀 Ilmiy fantastika</value></data>
   <data name="GenreRomance" xml:space="preserve"><value>💕 Romantika</value></data>
   <data name="GenreHint" xml:space="preserve"><value>Janrni tanlang — belgilangan so‘zlar bilan hikoya olasiz.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 Ulashish</value></data>
 </root>

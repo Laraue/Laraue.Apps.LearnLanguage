@@ -27,7 +27,8 @@ public class TextsService(
     DatabaseContext databaseContext,
     IAiTextGenerator generator,
     IDateTimeProvider dateTimeProvider,
-    IOptions<DeepSeekOptions> options)
+    IOptions<DeepSeekOptions> options,
+    IBotUsernameProvider botUsernameProvider)
     : ITextsService
 {
     /// <summary>
@@ -213,10 +214,28 @@ public class TextsService(
         foreach (var word in words.OrderBy(x => x.Word, StringComparer.CurrentCultureIgnoreCase))
             tmb.AppendRow($"{WebUtility.HtmlEncode(word.Word)} — {WebUtility.HtmlEncode(word.Translation)}");
 
+        // Under every story: share it with a link to the bot.
+        if (await botUsernameProvider.GetUsernameAsync(ct) is { } botUsername)
+        {
+            tmb.AddInlineKeyboardButtons([
+                InlineKeyboardButton.WithUrl(AiTexts.Share, GetShareUrl(entity, botUsername)),
+            ]);
+        }
+
         tmb.AddBackMenuButton(TelegramRoutes.TextsList)
             .AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// A Telegram share link: the genre and the story as plain text, then a link to the bot tracked as
+    /// <see cref="UtmSources.Story"/>.
+    /// </summary>
+    private static string GetShareUrl(GeneratedText entity, string botUsername)
+    {
+        var story = entity.Text.Replace("**", string.Empty);
+        return ShareLinks.CreateWithLinkAtEnd(botUsername, UtmSources.Story, $"{KindName(entity.Kind)}\n\n{story}");
     }
 
     private async Task RenderPickerAsync(
