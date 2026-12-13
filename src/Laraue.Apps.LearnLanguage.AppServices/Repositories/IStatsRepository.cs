@@ -18,9 +18,15 @@ public interface IStatsRepository
 
     /// <summary>
     /// Users ranked by points for answers given since <paramref name="since"/>, all language pairs together:
-    /// the first <paramref name="count"/> of them and the viewer's own row.
+    /// the first <paramref name="count"/> of them and the viewer's own row. Rows also carry the place the user had
+    /// with only the answers before <paramref name="today"/> (LAN-56).
     /// </summary>
-    Task<Leaderboard> GetLeaderboardAsync(Guid userId, DateTime since, int count, CancellationToken ct = default);
+    Task<Leaderboard> GetLeaderboardAsync(
+        Guid userId,
+        DateTime since,
+        DateTime today,
+        int count,
+        CancellationToken ct = default);
 
     /// <summary>
     /// Days in a row with a quiz started or a question answered (UTC), up to today. A streak that ended yesterday
