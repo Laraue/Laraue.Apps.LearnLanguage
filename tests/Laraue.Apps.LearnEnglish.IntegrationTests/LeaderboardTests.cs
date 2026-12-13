@@ -61,11 +61,11 @@ public class LeaderboardTests : IntegrationTest
             🏆 Leaderboard · this week
             <p>+3 for a right answer, −1 for a wrong one</p>
             <table bordered compact>
-            <tr><th align="left">#</th><th>Player</th><th align="right">Points</th><th align="right">Correct</th></tr>
-            <tr><td align="left">🥇</td><td>Alice</td><td align="right">15</td><td align="right">100%</td></tr>
-            <tr><td align="left">🥈</td><td>*******</td><td align="right">12</td><td align="right">50%</td></tr>
-            <tr><td align="left">🥉</td><td>******* <b>(you)</b></td><td align="right">8</td><td align="right">75%</td></tr>
-            <tr><td align="left">4</td><td>*******</td><td align="right">-2</td><td align="right">17%</td></tr>
+            <tr><th>#</th><th>Δ</th><th>Player</th><th align="right">Points</th><th align="right">Correct</th></tr>
+            <tr><td align="center">🥇</td><td align="center"></td><td>Alice</td><td align="right">15</td><td align="right">100%</td></tr>
+            <tr><td align="center">🥈</td><td align="center"></td><td>*******</td><td align="right">12</td><td align="right">50%</td></tr>
+            <tr><td align="center">🥉</td><td align="center"></td><td>******* <b>(you)</b></td><td align="right">8</td><td align="right">75%</td></tr>
+            <tr><td align="center">4</td><td align="center"></td><td>*******</td><td align="right">-2</td><td align="right">17%</td></tr>
             </table>
             <footer>🙈 Your name is hidden from others. You can show it in ⚙️ Settings.</footer>
             """.ReplaceLineEndings("\n"),
@@ -98,13 +98,13 @@ public class LeaderboardTests : IntegrationTest
         Assert.StartsWith("🏆 Leaderboard · this month", Html(request));
         // The first player had answers before today, the other two are new on the board (LAN-56); on the 1st
         // of the month there is no board before today to compare with.
-        var newMark = Now.Day > 1 ? "<br>🆕" : "";
+        var newMark = Now.Day > 1 ? "🆕" : "";
         Assert.Equal(
             [
-                "# | Player | Points | Correct",
-                "🥇 | ******* | 6 | 100%",
-                $"🥈{newMark} | ******* | 3 | 100%",
-                $"🥉{newMark} | ******* | 2 | 50%",
+                "# | Δ | Player | Points | Correct",
+                "🥇 |  | ******* | 6 | 100%",
+                $"🥈 | {newMark} | ******* | 3 | 100%",
+                $"🥉 | {newMark} | ******* | 2 | 50%",
             ],
             Rows(request));
         // The viewer hasn't played: no own row, no hint about the name.
@@ -129,10 +129,10 @@ public class LeaderboardTests : IntegrationTest
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         var rows = Rows(request);
-        Assert.Contains("🥇 | ******* | 36 | 100%", rows);
-        Assert.Contains("10 | ******* | 9 | 100%", rows);
+        Assert.Contains("🥇 |  | ******* | 36 | 100%", rows);
+        Assert.Contains("10 |  | ******* | 9 | 100%", rows);
         Assert.DoesNotContain(rows, r => r.StartsWith("11 "));
-        Assert.Equal(["…", "12 | Me <b>(you)</b> | 3 | 100%"], rows[^2..]);
+        Assert.Equal(["…", "12 |  | Me <b>(you)</b> | 3 | 100%"], rows[^2..]);
         // The name is shown, so no hint about hiding it.
         Assert.DoesNotContain("🙈", Html(request));
     }
@@ -157,8 +157,8 @@ public class LeaderboardTests : IntegrationTest
         Assert.Equal(
             ["🥇", "🥈", "🥉", "4", "5", "6", "7", "8", "9", "10", "…", "11"],
             rows.Skip(1).Select(r => r.Split(" | ")[0]));
-        Assert.Equal("10 | ******* | 3 | 100%", rows[10]);
-        Assert.Equal("11 | Me <b>(you)</b> | 3 | 100%", rows[^1]);
+        Assert.Equal("10 |  | ******* | 3 | 100%", rows[10]);
+        Assert.Equal("11 |  | Me <b>(you)</b> | 3 | 100%", rows[^1]);
     }
 
     [Fact]
@@ -183,12 +183,12 @@ public class LeaderboardTests : IntegrationTest
 
         Assert.Equal(
             [
-                "# | Player | Points | Correct",
-                "🥇<br>(↑2) | Me <b>(you)</b> | 33 | 100%",
+                "# | Δ | Player | Points | Correct",
+                "🥇 | ↑2 | Me <b>(you)</b> | 33 | 100%",
                 // Alice was 2nd before as well: nothing to show.
-                "🥈 | ******* | 24 | 100%",
-                "🥉<br>(↓2) | ******* | 15 | 100%",
-                "4<br>🆕 | ******* | 3 | 100%",
+                "🥈 |  | ******* | 24 | 100%",
+                "🥉 | ↓2 | ******* | 15 | 100%",
+                "4 | 🆕 | ******* | 3 | 100%",
             ],
             Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>()));
     }
@@ -228,9 +228,9 @@ public class LeaderboardTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Leaderboard)));
 
         var rows = Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>());
-        Assert.Contains("🥇 | Me <b>(you)</b> | 623 | 99%", rows);
-        Assert.Contains("🥈 | Perfect | 15 | 100%", rows);
-        Assert.Contains("🥉 | Low | -246 | 1%", rows);
+        Assert.Contains("🥇 |  | Me <b>(you)</b> | 623 | 99%", rows);
+        Assert.Contains("🥈 |  | Perfect | 15 | 100%", rows);
+        Assert.Contains("🥉 |  | Low | -246 | 1%", rows);
     }
 
     [Fact]
@@ -247,7 +247,7 @@ public class LeaderboardTests : IntegrationTest
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         Assert.Contains("<p>Hardly anyone has played yet. Answer a few questions and take the lead!</p>", Html(request));
         // Only the viewer's own row, not the leader's.
-        Assert.Equal(["# | Player | Points | Correct", "🥈 | ******* <b>(you)</b> | 6 | 100%"], Rows(request));
+        Assert.Equal(["# | Δ | Player | Points | Correct", "🥈 |  | ******* <b>(you)</b> | 6 | 100%"], Rows(request));
     }
 
     [Fact]
@@ -395,7 +395,7 @@ public class LeaderboardTests : IntegrationTest
         return Assert.IsType<InputRichMessage>(request.RichMessage).Html!;
     }
 
-    // Table rows as "place | name | points | percent"; the row separating the viewer from the top is "…".
+    // Table rows as "place | change | name | points | percent"; the row separating the viewer from the top is "…".
     private static string[] Rows(EditMessageTextRequest request) =>
         Regex.Matches(Html(request), "<tr>(.*?)</tr>")
             .Select(row => string.Join(" | ", Regex.Matches(row.Groups[1].Value, "<t[dh][^>]*>(.*?)</t[dh]>")

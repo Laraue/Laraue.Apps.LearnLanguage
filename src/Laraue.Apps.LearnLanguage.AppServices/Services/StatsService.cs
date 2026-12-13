@@ -198,7 +198,7 @@ public class StatsService(
             // Below the shown rows, or tied with the last of them but listed after.
             if (board.Me is { } me && board.Top.All(r => r.UserId != me.UserId))
             {
-                rows.Add("<tr><td colspan=\"4\" align=\"center\">…</td></tr>");
+                rows.Add("<tr><td colspan=\"5\" align=\"center\">…</td></tr>");
                 rows.Add(LeaderboardRow(me, replyData.UserId));
             }
         }
@@ -206,7 +206,7 @@ public class StatsService(
         if (rows.Count > 0)
         {
             tmb.AppendRow("<table bordered compact>")
-                .AppendRow($"<tr><th align=\"left\">#</th><th>{Stats.Leaderboard_Player}</th>" +
+                .AppendRow($"<tr><th>#</th><th>Δ</th><th>{Stats.Leaderboard_Player}</th>" +
                            $"<th align=\"right\">{Stats.Leaderboard_Points}</th>" +
                            $"<th align=\"right\">{Stats.Leaderboard_Correct}</th></tr>")
                 .AppendRows(rows)
@@ -250,18 +250,16 @@ public class StatsService(
         if (row.Title is { } title)
             name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
 
-        // The column is left-aligned: Telegram keeps the lines of a two-line cell at one left edge, so centred
-        // one-line places would sit off them.
         // Moves since yesterday (LAN-56): places gained or lost, a new icon for a player who wasn't on the board.
-        // On a line of its own: a space would wrap on mobile and shift the place off the centre.
-        if (row.IsNew)
-            place += "<br>🆕";
-        else if (row.PreviousRank is { } previous && previous != row.Rank)
-            place += previous > row.Rank
-                ? $"<br>(↑{previous - row.Rank})"
-                : $"<br>(↓{row.Rank - previous})";
+        // A column of its own (the header is the delta sign, no translation): on mobile a change after the place
+        // wraps and the two lines don't align.
+        var change = row.IsNew
+            ? "🆕"
+            : row.PreviousRank is { } previous && previous != row.Rank
+                ? previous > row.Rank ? $"↑{previous - row.Rank}" : $"↓{row.Rank - previous}"
+                : "";
 
-        return $"<tr><td align=\"left\">{place}</td><td>{name}</td>" +
+        return $"<tr><td align=\"center\">{place}</td><td align=\"center\">{change}</td><td>{name}</td>" +
                $"<td align=\"right\">{Number(row.Points)}</td>" +
                $"<td align=\"right\">{Percent(row.Correct, row.Answers)}%</td></tr>";
     }
