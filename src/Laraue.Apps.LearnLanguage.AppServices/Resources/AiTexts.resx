@@ -40,4 +40,6 @@ Selected: {0} (up to {1}) of {2}.</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 My texts</value></data>
   <data name="NoTexts" xml:space="preserve"><value>You have no texts yet.</value></data>
   <data name="Legend" xml:space="preserve"><value>🎓 learned · ✓ correct · ✗ mistakes · ⏭ skipped. Words with mistakes and skips come first.</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>Next ➡</value></data>
 </root>

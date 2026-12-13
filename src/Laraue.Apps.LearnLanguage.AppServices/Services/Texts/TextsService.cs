@@ -4,10 +4,12 @@ using Laraue.Apps.LearnLanguage.AppServices.Options;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using Laraue.Core.DataAccess.Contracts;
 using Laraue.Core.DateTime.Services.Abstractions;
 using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Core.Utils;
+using Laraue.Telegram.NET.DataAccess.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Telegram.Bot;
@@ -158,7 +160,7 @@ public class TextsService(
             ]);
         }
 
-        AppendPaging(tmb, TelegramRoutes.TextsList, page, count);
+        AppendPaging(tmb, TelegramRoutes.TextsList, page, count, items);
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
@@ -278,7 +280,12 @@ public class TextsService(
             ]);
 
         // The pages are switched under "My texts".
-        AppendPaging(tmb, TelegramRoutes.TextsPage, page, pool.Count);
+        AppendPaging(
+            tmb,
+            TelegramRoutes.TextsPage,
+            page,
+            pool.Count,
+            poolWords.Skip(page * PageSize).Take(PageSize).ToList());
 
         tmb.AddMainMenuButton();
 
@@ -293,21 +300,18 @@ public class TextsService(
             .ToInlineKeyboardButton(title);
     }
 
-    private static void AppendPaging(TelegramMessageBuilder tmb, string route, int page, int count)
+    /// <summary>
+    /// The library's previous and next page buttons.
+    /// </summary>
+    private static void AppendPaging<T>(TelegramMessageBuilder tmb, string route, int page, int count, IList<T> pageData)
+        where T : class
     {
-        var buttons = new List<InlineKeyboardButton>();
-        if (page > 0)
-            buttons.Add(new CallbackRoutePath(route)
-                .WithQueryParameter(ParameterNames.Page, page - 1)
-                .ToInlineKeyboardButton("‹"));
-
-        if ((page + 1) * PageSize < count)
-            buttons.Add(new CallbackRoutePath(route)
-                .WithQueryParameter(ParameterNames.Page, page + 1)
-                .ToInlineKeyboardButton("›"));
-
-        if (buttons.Count > 0)
-            tmb.AddInlineKeyboardButtons(buttons.ToArray());
+        tmb.AddPaginationButtons(
+            new ShortPaginatedResult<T>(page, PageSize, (page + 1) * PageSize < count, pageData),
+            new CallbackRoutePath(route),
+            AiTexts.Previous,
+            AiTexts.Next,
+            ParameterNames.Page);
     }
 
     private static string KindIcon(GeneratedTextKind kind) => kind == GeneratedTextKind.Poem ? "🎭" : "📖";

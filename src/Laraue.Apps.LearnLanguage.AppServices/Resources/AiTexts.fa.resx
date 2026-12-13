@@ -40,4 +40,6 @@
   <data name="MyTexts" xml:space="preserve"><value>📚 متن‌های من</value></data>
   <data name="NoTexts" xml:space="preserve"><value>هنوز متنی ندارید.</value></data>
   <data name="Legend" xml:space="preserve"><value>🎓 یاد گرفته‌شده · ✓ درست · ✗ اشتباه · ⏭ ردشده. واژه‌های دارای اشتباه و ردشده اول می‌آیند.</value></data>
+  <data name="Previous" xml:space="preserve"><value>قبلی ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>بعدی ➡</value></data>
 </root>

@@ -76,7 +76,7 @@ public class TextsTests : IntegrationTest
         Assert.Contains("Selected: 10", request.Text);
         var buttons = Buttons(request);
         Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item1.StartsWith("✅ ")));
-        Assert.Contains(("›", "tx/p?pg=1"), buttons.SelectMany(x => x));
+        Assert.Contains(("Next ➡", "tx/p?pg=1"), buttons.SelectMany(x => x));
         Assert.Equal(
             ["🎭 Poem", "📖 Story"],
             buttons.Single(r => r[0].Item2!.StartsWith("1 tx/g")).Select(b => b.Item1));

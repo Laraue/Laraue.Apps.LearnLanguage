@@ -40,4 +40,6 @@
   <data name="MyTexts" xml:space="preserve"><value>📚 نصوصي</value></data>
   <data name="NoTexts" xml:space="preserve"><value>لا توجد نصوص بعد.</value></data>
   <data name="Legend" xml:space="preserve"><value>🎓 تم تعلّمها · ✓ صحيح · ✗ أخطاء · ⏭ تم تخطّيها. الكلمات ذات الأخطاء والتخطي أولاً.</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي ➡</value></data>
 </root>
