@@ -20,8 +20,14 @@ public sealed class Word : BaseEntity
     [MaxLength(100)]
     public string? Transcription { get; init; }
     
-    [MaxLength(200)]
+    /// <summary>
+    /// The English definition of the word, from translations.json (cut to <see cref="MeaningMaxLength"/>). It tells
+    /// the meaning of a word that has several, e.g. the AI stories use it (LAN-55).
+    /// </summary>
+    [MaxLength(MeaningMaxLength)]
     public string? Meaning { get; init; }
+
+    public const int MeaningMaxLength = 200;
     
     /// <summary>
     /// The reference to <see cref="CefrLevel"/>.

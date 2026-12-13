@@ -63,13 +63,13 @@
         <value>Mergan</value>
     </data>
     <data name="WithoutMistakes_3" xml:space="preserve">
-        <value>Benuqson</value>
+        <value>Mukammallik ishqibozi</value>
     </data>
     <data name="LanguagePairs" xml:space="preserve">
         <value>Til juftliklari</value>
     </data>
     <data name="LanguagePairs_1" xml:space="preserve">
-        <value>Kashfiyotchi</value>
+        <value>Tadqiqotchi</value>
     </data>
     <data name="LanguagePairs_2" xml:space="preserve">
         <value>Poliglot</value>
@@ -129,7 +129,7 @@
         <value>Faol o‘yinchilarning {0}% ida bor</value>
     </data>
     <data name="RarityUnderOnePercent" xml:space="preserve">
-        <value>Faol o‘yinchilarning 1% dan kamida bor</value>
+        <value>Faol o‘yinchilarning 1% idan kami unga ega</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>Mening yangi yutug‘im: {0}. {1}</value>

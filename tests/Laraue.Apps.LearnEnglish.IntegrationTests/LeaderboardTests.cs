@@ -58,7 +58,7 @@ public class LeaderboardTests : IntegrationTest
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         Assert.Equal(
             """
-            <h3>🏆 Leaderboard · this week</h3>
+            🏆 Leaderboard · this week
             <p>+3 for a right answer, −1 for a wrong one</p>
             <table bordered compact>
             <tr><th>#</th><th>Player</th><th align="right">Points</th><th align="right">Correct</th></tr>
@@ -95,7 +95,7 @@ public class LeaderboardTests : IntegrationTest
         await telegramTestHost.SendUpdateAsync(Callback(monthCallback));
 
         var request = telegramTestHost.Requests().Last<EditMessageTextRequest>();
-        Assert.StartsWith("<h3>🏆 Leaderboard · this month</h3>", Html(request));
+        Assert.StartsWith("🏆 Leaderboard · this month", Html(request));
         Assert.Equal(
             ["# | Player | Points | Correct", "🥇 | ******* | 6 | 100%", "🥈 | ******* | 3 | 100%", "🥉 | ******* | 2 | 50%"],
             Rows(request));

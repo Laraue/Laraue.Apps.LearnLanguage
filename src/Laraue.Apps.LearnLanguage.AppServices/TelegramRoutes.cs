@@ -18,6 +18,14 @@ public static class TelegramRoutes
     public const string SelectLetterAnswer = "ab/a";
     public const string FinishAlphabetQuiz = "ab/f";
 
+    // AI texts to repeat recently learned words (LAN-55)
+    public const string Texts = "tx";
+    public const string TextsPage = "tx/p";
+    public const string TextsToggle = "tx/t";
+    public const string TextsGenerate = "tx/g";
+    public const string TextsList = "tx/l";
+    public const string TextsOpen = "tx/o";
+
     public const string Stat = "stat";
     public const string Leaderboard = "lb";
     public const string Achievements = "achs";

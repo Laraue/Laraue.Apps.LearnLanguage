@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Button" xml:space="preserve"><value>✍️ O‘rganilayotgan so‘zlardan AI matni</value></data>
+  <data name="Title" xml:space="preserve"><value>O‘rganilayotgan so‘zlardan AI matni</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>Matn olish uchun so‘nggi 24 soatdan kamida {0} ta turli so‘z kerak: o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Hozir {1} ta. Ko‘proq so‘z to‘plash uchun yana bir test topshiring.</value></data>
+  <data name="Header" xml:space="preserve"><value>So‘nggi 24 soatda o‘rgangan yoki testlarda uchratgan so‘zlaringiz. Matnda bo‘lishini istagan so‘zlarni belgilang.
+Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
+  <data name="Limit" xml:space="preserve"><value>Hozircha kuniga bitta matn olish mumkin. Ertaga qaytib keling (kun UTC bo‘yicha 00:00 da almashadi).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Matnni yozib bo‘lmadi. Iltimos, keyinroq urinib ko‘ring.</value></data>
+  <data name="PickAtLeastOne" xml:space="preserve"><value>Kamida bitta so‘zni belgilang.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Matningiz yozilmoqda…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>So‘zlar va tarjimalari</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 Matnlarim</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>Sizda hali matnlar yo‘q.</value></data>
+  <data name="Legend" xml:space="preserve"><value>Belgilar:
+🎓 o‘rganilgan
+✓ to‘g‘ri
+✗ xato
+⏭ o‘tkazib yuborilgan
+
+Ko‘proq xato qilgan yoki o‘tkazib yuborgan so‘zlaringiz tepada turadi va oldindan belgilanadi.</value></data>
+  <data name="Previous" xml:space="preserve"><value>Oldingi ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>Keyingi ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 Kundalik hayot</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 Komediya</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 Detektiv</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 Qo‘rqinchli</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Janrni tanlang, sun’iy intellekt belgilangan so‘zlar bilan matn yozadi.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 Ulashish</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ Matnlarni sun’iy intellekt yozadi, shuning uchun xatolar bo‘lishi mumkin. Bu funksiya alfa bosqichida: u o‘zgarishi yoki olib tashlanishi mumkin.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Sun’iy intellekt yozgan, xatolar bo‘lishi mumkin.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ Yangi: o‘rganayotgan so‘zlaringizdan AI matni (alfa). So‘nggi 24 soatdagi so‘zlarni tanlang va ular bilan qisqa matn oling.</value></data>
+</root>

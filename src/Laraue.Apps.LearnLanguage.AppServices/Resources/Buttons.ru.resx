@@ -30,13 +30,13 @@
         <value>Настройки 🔙</value>
     </data>
     <data name="Settings_LearnLanguage" xml:space="preserve">
-        <value>📚 Язык для изучения</value>
+        <value>📚 Языковая пара</value>
     </data>
     <data name="Back" xml:space="preserve">
         <value>← Назад</value>
     </data>
     <data name="RepeatQuiz" xml:space="preserve">
-        <value>🎯 Повторить квиз</value>
+        <value>🎯 Новый квиз</value>
     </data>
     <data name="StartFirstQuiz" xml:space="preserve">
         <value>▶️ Начать: {0} простых слов</value>

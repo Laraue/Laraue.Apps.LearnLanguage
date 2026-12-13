@@ -66,9 +66,9 @@ public class StatsTests : IntegrationTest
         var (total, a1Total) = (counts.Total, counts.A1);
 
         Assert.Contains("<b>📊 My progress · English → Russian</b>", text);
-        Assert.Contains("🔥 3 days in a row", text);
+        Assert.Contains("🔥 Days in a row: 3", text);
         // The German quiz is outside the pair; the skip isn't an answer.
-        Assert.Contains("📅 This week: 3 quizzes · 4 answers · 25% correct", text);
+        Assert.Contains("📅 This week — quizzes: 3 · answers: 4 · correct: 25%", text);
         Assert.Contains("🔷 Learned: 1", text);
         Assert.Contains("🔶 In progress: 1", text);
         Assert.Contains($"📚 Not started yet: {total - 2:N0}", text);
@@ -89,7 +89,7 @@ public class StatsTests : IntegrationTest
         var query = System.Web.HttpUtility.ParseQueryString(new Uri(shareUrl).Query);
         Assert.StartsWith("https://t.me/share/url?", shareUrl);
         Assert.Equal("https://t.me/TestBot?start=source-share", query["url"]);
-        Assert.Equal("I've learned my first English word with @TestBot · 🔥 3 days in a row", query["text"]);
+        Assert.Equal("I've learned my first English word with @TestBot · 🔥 days in a row: 3", query["text"]);
     }
 
     [Fact]

@@ -294,7 +294,7 @@ public class AchievementTests : IntegrationTest
         await CheckAchievementsAsync(telegramTestHost);
 
         Assert.Contains(
-            "<b>👣 Первые шаги</b>\nПервый тест пройден",
+            "<b>👣 Первые шаги</b>\nПервый квиз пройден",
             telegramTestHost.Requests().Single<SendMessageRequest>().Text);
     }
 

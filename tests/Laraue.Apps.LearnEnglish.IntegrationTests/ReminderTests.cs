@@ -113,7 +113,7 @@ public class ReminderTests : IAsyncLifetime
         await SendDueAsync();
 
         var message = Assert.Single(_bot.Sent);
-        Assert.Equal("🎯 Пройдём короткий тест? Это займёт пару минут.", message.Text.Trim());
+        Assert.Equal("🎯 Пройдём короткий квиз? Это займёт пару минут.", message.Text.Trim());
     }
 
     [Fact]

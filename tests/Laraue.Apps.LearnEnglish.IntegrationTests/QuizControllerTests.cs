@@ -129,7 +129,7 @@ Topics: <b>All</b>
 CEFR Levels: <b>All (A1-C1)</b>
 Questions: <b>10</b>
 
-You progress for these settings
+Your progress for these settings
 ✅ Correct: <b>0</b>
 ❌ Incorrect: <b>0</b>
 ⏭ Skipped: <b>0</b>

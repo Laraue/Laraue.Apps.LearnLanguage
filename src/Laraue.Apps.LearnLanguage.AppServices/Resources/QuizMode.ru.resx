@@ -31,7 +31,7 @@
         <value>Результаты квиза</value>
     </data>
     <data name="Perfect" xml:space="preserve">
-        <value>* Отличный раунд! Все ответы правильные!</value>
+        <value>Отличный раунд! Все ответы правильные!</value>
     </data>
     <data name="TotalStat" xml:space="preserve">
         <value>Общая статистика</value>
@@ -82,13 +82,13 @@
         <value>❌ Неправильных</value>
     </data>
     <data name="CorrectAnswers" xml:space="preserve">
-        <value>✅ Правильных ответов</value>
+        <value>✅ Правильных</value>
     </data>
     <data name="CefrLevelWithIcon" xml:space="preserve">
         <value>🎓 Уровни CEFR</value>
     </data>
     <data name="AndMore" xml:space="preserve">
-        <value>и еще {0}</value>
+        <value>и ещё {0}</value>
     </data>
     <data name="Meanings" xml:space="preserve">
         <value>значений</value>
@@ -103,10 +103,10 @@
         <value>Все</value>
     </data>
     <data name="TopicsWithIcon" xml:space="preserve">
-        <value>🏷 Топики</value>
+        <value>🏷 Темы</value>
     </data>
     <data name="Topics" xml:space="preserve">
-        <value>Топики</value>
+        <value>Темы</value>
     </data>
     <data name="CefrLevel" xml:space="preserve">
         <value>Уровни CEFR</value>

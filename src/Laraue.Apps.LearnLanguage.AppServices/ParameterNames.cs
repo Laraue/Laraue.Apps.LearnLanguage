@@ -14,4 +14,9 @@ public static class ParameterNames
     public const string ScriptId = "sc";
     
     public const string LanguageToLearn = "lt";
+
+    public const string Page = "pg";
+    public const string WordId = "w";
+    public const string TextKind = "k";
+    public const string TextId = "tid";
 }

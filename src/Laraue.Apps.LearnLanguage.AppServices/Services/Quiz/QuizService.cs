@@ -6,6 +6,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Extensions;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
@@ -32,7 +33,8 @@ public class QuizService(
     IStatsRepository statsRepository,
     LearnLanguageMetrics metrics,
     IAchievementChecker achievementChecker,
-    IDateTimeProvider dateTimeProvider)
+    IDateTimeProvider dateTimeProvider,
+    ITextsService textsService)
     : IQuizService
 {
     private const int MaxTopicsCount = 30;
@@ -562,9 +564,8 @@ public class QuizService(
                 previousAnswerResult.Status,
                 question.Word,
                 question.Translation,
-                previousAnswerResult.Status == UserQuizQuestionStatus.Correct
-                    ? null
-                    : $"[{question.Transcription}] {PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}");
+                // The transcription, part of speech and level are shown after every answer, not only a wrong one.
+                $"[{question.Transcription}] {PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}");
         }
 
         var stats = await repository.GetCurrentQuizStatsAsync(replyData.UserId, ct);
@@ -621,7 +622,7 @@ public class QuizService(
                 .Select(q => new QuizMessages.ResultRow(q.Status, q.Word, q.Translation))
                 .ToArray(),
             learnedInSessionCount > 0
-                ? $"{QuizMode.Learned}: +{learnedInSessionCount} {QuizMode.Meanings}"
+                ? $"{QuizMode.Learned}: +{learnedInSessionCount}"
                 : null,
             inProgressInSessionCount > 0
                 ? string.Format(QuizMode.InProgress, inProgressInSessionCount)
@@ -655,14 +656,22 @@ public class QuizService(
             }
         }
 
-        tmb
-            .AddInlineKeyboardButtons([
-                InlineKeyboardButton.WithCallbackData(
-                    Buttons.RepeatQuiz,
-                    new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
-                        .WithTranslationDirection(new SelectedTranslation(languageId)))
-            ])
-            .AddMainMenuButton();
+        // The words of the second quiz are enough for an AI text from them: tell about it (LAN-55).
+        var announceTexts = await textsService.ShouldAnnounceAsync(replyData.UserId, ct);
+        if (announceTexts)
+            tmb.AppendRow().AppendRow(AiTexts.Announce);
+
+        tmb.AddInlineKeyboardButtons([
+            InlineKeyboardButton.WithCallbackData(
+                Buttons.RepeatQuiz,
+                new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
+                    .WithTranslationDirection(new SelectedTranslation(languageId)))
+        ]);
+
+        if (announceTexts)
+            tmb.AddInlineKeyboardButtons([InlineKeyboardButton.WithCallbackData(AiTexts.Button, TelegramRoutes.Texts)]);
+
+        tmb.AddMainMenuButton();
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
 

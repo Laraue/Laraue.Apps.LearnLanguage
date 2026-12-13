@@ -57,6 +57,10 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
     public DbSet<Reminder> Reminders { get; init; }
 
+    public DbSet<GeneratedText> GeneratedTexts { get; init; }
+
+    public DbSet<TextDraft> TextDrafts { get; init; }
+
     public DbSet<BotProfileState> BotProfileStates { get; init; }
 
     public DbSet<UserAchievement> UserAchievements { get; init; }
@@ -124,6 +128,17 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
         
         modelBuilder.Entity<Reminder>()
             .HasIndex(x => new { x.UserId, x.SentAt });
+
+        modelBuilder.Entity<GeneratedText>()
+            .HasIndex(x => new { x.UserId, x.CreatedAt });
+
+        modelBuilder.Entity<TextDraft>()
+            .HasKey(x => x.UserId);
+
+        modelBuilder.Entity<TextDraft>()
+            .HasOne<User>()
+            .WithMany()
+            .HasForeignKey(x => x.UserId);
 
         modelBuilder.Entity<UserAchievement>()
             .HasKey(x => new { x.UserId, x.Achievement, x.Level });

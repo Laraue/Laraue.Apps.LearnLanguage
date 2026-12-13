@@ -31,10 +31,10 @@
         <value>📊 My progress · {0}</value>
     </data>
     <data name="Streak" xml:space="preserve">
-        <value>🔥 {0} days in a row</value>
+        <value>🔥 Days in a row: {0}</value>
     </data>
     <data name="Week" xml:space="preserve">
-        <value>📅 This week: {0} quizzes · {1} answers · {2}% correct</value>
+        <value>📅 This week — quizzes: {0} · answers: {1} · correct: {2}%</value>
     </data>
     <data name="Learned" xml:space="preserve">
         <value>🔷 Learned: {0}</value>
@@ -64,7 +64,7 @@
         <value>I'm learning English words with @{0}</value>
     </data>
     <data name="ShareStreak" xml:space="preserve">
-        <value> · 🔥 {0} days in a row</value>
+        <value> · 🔥 days in a row: {0}</value>
     </data>
     <data name="ShareTextFirstWord" xml:space="preserve">
         <value>I've learned my first English word with @{0}</value>

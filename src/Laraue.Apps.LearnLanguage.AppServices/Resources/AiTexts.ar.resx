@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Button" xml:space="preserve"><value>✍️ نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها</value></data>
+  <data name="Title" xml:space="preserve"><value>نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>للحصول على نص تحتاج إلى {0} كلمات مختلفة على الأقل من آخر 24 ساعة، سواء تعلّمتها أو صادفتها في الاختبارات. لديك الآن {1}. أجرِ اختباراً آخر لإضافة المزيد.</value></data>
+  <data name="Header" xml:space="preserve"><value>كلمات آخر 24 ساعة التي تعلّمتها أو صادفتها في الاختبارات. حدّد الكلمات التي تريدها في نصك.
+المحدد: {0} من {2} (الحد الأقصى {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>حالياً يمكنك الحصول على نص واحد في اليوم. عُد غداً (يتغيّر اليوم عند 00:00 بالتوقيت العالمي UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>تعذّرت كتابة النص. حاول مرة أخرى لاحقاً.</value></data>
+  <data name="PickAtLeastOne" xml:space="preserve"><value>حدّد كلمة واحدة على الأقل.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ جارٍ كتابة نصك…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>الكلمات وترجماتها</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 نصوصي</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>ليست لديك نصوص بعد.</value></data>
+  <data name="Legend" xml:space="preserve"><value>الرموز:
+🎓 تم تعلّمها
+✓ صحيحة
+✗ أخطاء
+⏭ تم تخطّيها
+
+الكلمات التي أخطأت فيها أو تخطّيتها أكثر تظهر في الأعلى وتكون محددة مسبقاً.</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 من الحياة اليومية</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 كوميديا</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 بوليسية</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 رعب</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>اختر النوع، وسيكتب الذكاء الاصطناعي نصاً بالكلمات المحددة.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 مشاركة</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ النصوص يكتبها الذكاء الاصطناعي، لذا قد تحتوي على أخطاء. هذه الميزة في مرحلة ألفا: قد تتغيّر أو تُحذف.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ كتبها الذكاء الاصطناعي وقد تحتوي على أخطاء.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ جديد: نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها (ألفا). اختر كلمات من آخر 24 ساعة واحصل على نص قصير بها.</value></data>
+</root>

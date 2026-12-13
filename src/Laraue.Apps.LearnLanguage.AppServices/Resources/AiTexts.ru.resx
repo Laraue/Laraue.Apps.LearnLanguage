@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Button" xml:space="preserve"><value>✍️ ИИ-текст из изучаемых слов</value></data>
+  <data name="Title" xml:space="preserve"><value>ИИ-текст из изучаемых слов</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>Чтобы получить текст, нужно хотя бы {0} разных слов за последние 24 часа: выученных или попавшихся в квизах. Сейчас их {1}. Пройдите ещё один квиз, чтобы набрать больше.</value></data>
+  <data name="Header" xml:space="preserve"><value>Слова за последние 24 часа: выученные или попавшиеся в квизах. Отметьте слова, которые должны попасть в текст.
+Выбрано: {0} из {2} (максимум — {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>Пока можно получить один текст в день. Приходите завтра (день меняется в 00:00 по UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не удалось написать текст. Попробуйте позже.</value></data>
+  <data name="PickAtLeastOne" xml:space="preserve"><value>Отметьте хотя бы одно слово.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Пишу ваш текст…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>Слова и переводы</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 Мои тексты</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>Текстов пока нет.</value></data>
+  <data name="Legend" xml:space="preserve"><value>Обозначения:
+🎓 выучено
+✓ верно
+✗ ошибки
+⏭ пропуски
+
+Слова, в которых вы чаще ошибались или которые чаще пропускали, стоят сверху и уже отмечены.</value></data>
+  <data name="Previous" xml:space="preserve"><value>Назад ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>Далее ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 Из жизни</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 Комедия</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 Детектив</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 Ужасы</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Выберите жанр, и ИИ напишет текст с отмеченными словами.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 Поделиться</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ Тексты пишет ИИ, поэтому в них могут быть ошибки. Функция в альфа-версии: она может измениться или быть удалена.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Написано ИИ, возможны ошибки.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ Новое: ИИ-текст из слов, которые вы учите (альфа). Выберите слова за последние 24 часа и получите с ними короткий текст.</value></data>
+</root>

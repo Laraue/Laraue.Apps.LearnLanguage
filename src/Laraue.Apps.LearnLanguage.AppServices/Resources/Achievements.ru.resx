@@ -30,7 +30,7 @@
         <value>Повелитель слов</value>
     </data>
     <data name="QuizzesFinished" xml:space="preserve">
-        <value>Пройдено тестов</value>
+        <value>Пройдено квизов</value>
     </data>
     <data name="QuizzesFinished_1" xml:space="preserve">
         <value>Упорство</value>
@@ -99,7 +99,7 @@
         <value>Марафон</value>
     </data>
     <data name="TenQuizzesInADay" xml:space="preserve">
-        <value>Тестов за день</value>
+        <value>Квизов за день</value>
     </data>
     <data name="TenQuizzesInADay_2" xml:space="preserve">
         <value>Ультрамарафон</value>
@@ -186,31 +186,31 @@
         <value>5 000 выученных слов</value>
     </data>
     <data name="QuizzesFinished_Description_1" xml:space="preserve">
-        <value>100 пройденных тестов</value>
+        <value>100 пройденных квизов</value>
     </data>
     <data name="QuizzesFinished_Description_2" xml:space="preserve">
-        <value>1 000 пройденных тестов</value>
+        <value>1 000 пройденных квизов</value>
     </data>
     <data name="QuizzesFinished_Description_3" xml:space="preserve">
-        <value>10 000 пройденных тестов</value>
+        <value>10 000 пройденных квизов</value>
     </data>
     <data name="DaysInARow_Description_1" xml:space="preserve">
-        <value>Тест каждый день, 7 дней подряд</value>
+        <value>Квиз каждый день, 7 дней подряд</value>
     </data>
     <data name="DaysInARow_Description_2" xml:space="preserve">
-        <value>Тест каждый день, 30 дней подряд</value>
+        <value>Квиз каждый день, 30 дней подряд</value>
     </data>
     <data name="DaysInARow_Description_3" xml:space="preserve">
-        <value>Тест каждый день, 100 дней подряд</value>
+        <value>Квиз каждый день, 100 дней подряд</value>
     </data>
     <data name="WithoutMistakes_Description_1" xml:space="preserve">
-        <value>Тест без ошибок</value>
+        <value>Квиз без ошибок</value>
     </data>
     <data name="WithoutMistakes_Description_2" xml:space="preserve">
-        <value>5 тестов подряд без ошибок</value>
+        <value>5 квизов подряд без ошибок</value>
     </data>
     <data name="WithoutMistakes_Description_3" xml:space="preserve">
-        <value>20 тестов подряд без ошибок</value>
+        <value>20 квизов подряд без ошибок</value>
     </data>
     <data name="LevelsCompleted_Description_1" xml:space="preserve">
         <value>Выучены все слова уровня A1</value>
@@ -228,19 +228,19 @@
         <value>Выучены все слова уровней A1–C1</value>
     </data>
     <data name="FirstQuiz_Description_1" xml:space="preserve">
-        <value>Первый тест пройден</value>
+        <value>Первый квиз пройден</value>
     </data>
     <data name="TenQuizzesInADay_Description_1" xml:space="preserve">
-        <value>10 тестов за один день</value>
+        <value>10 квизов за один день</value>
     </data>
     <data name="TenQuizzesInADay_Description_2" xml:space="preserve">
-        <value>25 тестов за один день</value>
+        <value>25 квизов за один день</value>
     </data>
     <data name="TenQuizzesInADay_Description_3" xml:space="preserve">
-        <value>50 тестов за один день</value>
+        <value>50 квизов за один день</value>
     </data>
     <data name="TenQuizzesInADay_Progress" xml:space="preserve">
-        <value>{0} из {1} тестов за сегодня</value>
+        <value>{0} из {1} квизов за сегодня</value>
     </data>
     <data name="FirstC1Word_Description_1" xml:space="preserve">
         <value>Выучено первое слово уровня C1</value>
@@ -273,16 +273,16 @@
         <value>{0} из {1} слов</value>
     </data>
     <data name="QuizzesFinished_Progress" xml:space="preserve">
-        <value>{0} из {1} тестов</value>
+        <value>{0} из {1} квизов</value>
     </data>
     <data name="DaysInARow_Progress" xml:space="preserve">
-        <value>{0} из {1} дней подряд с тестом</value>
+        <value>{0} из {1} дней подряд с квизом</value>
     </data>
     <data name="WithoutMistakes_Progress" xml:space="preserve">
-        <value>{0} из {1} тестов подряд без ошибок</value>
+        <value>{0} из {1} квизов подряд без ошибок</value>
     </data>
     <data name="WithoutMistakes_Progress_1" xml:space="preserve">
-        <value>{0} из 1 теста без ошибок</value>
+        <value>{0} из 1 квиза без ошибок</value>
     </data>
     <data name="LanguagePairs_Progress" xml:space="preserve">
         <value>слова выучены с переводом на {0} из {1} языков</value>

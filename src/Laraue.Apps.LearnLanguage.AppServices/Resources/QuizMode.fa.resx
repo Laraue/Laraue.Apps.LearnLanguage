@@ -36,7 +36,7 @@
         <value>✅ درست</value>
     </data>
     <data name="IncorrectAnswers" xml:space="preserve">
-        <value>❌ غلط</value>
+        <value>❌ اشتباه</value>
     </data>
     <data name="SkippedAnswers" xml:space="preserve">
         <value>⏭ ردشده</value>
@@ -45,7 +45,7 @@
         <value>نتیجهٔ آزمون</value>
     </data>
     <data name="Perfect" xml:space="preserve">
-        <value>* دور بی‌نقص! همهٔ پاسخ‌ها درست بود!</value>
+        <value>دور بی‌نقص! همهٔ پاسخ‌ها درست بود!</value>
     </data>
     <data name="ThisSession" xml:space="preserve">
         <value>این دور</value>

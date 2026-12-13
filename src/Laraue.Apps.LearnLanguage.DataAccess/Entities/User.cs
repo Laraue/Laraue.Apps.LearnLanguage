@@ -86,6 +86,13 @@ public sealed class User
     public bool AchievementMessagesOff { get; set; }
 
     /// <summary>
+    /// When the AI texts became available to the user (they had the words for one, or already had a text): from
+    /// then on the menu offers them for good, even when the words of the last 24 hours are gone (LAN-55). Null
+    /// until then.
+    /// </summary>
+    public DateTime? TextsUnlockedAt { get; set; }
+
+    /// <summary>
     /// When the user last finished a quiz whose achievements haven't been checked yet. The achievements job
     /// checks the user and clears it, unless another quiz moved it meanwhile.
     /// </summary>

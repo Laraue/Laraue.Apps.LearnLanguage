@@ -138,6 +138,50 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.ToTable("dictionary_versions", (string)null);
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.GeneratedText", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer")
+                        .HasColumnName("kind");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.PrimitiveCollection<long[]>("WordIds")
+                        .IsRequired()
+                        .HasColumnType("bigint[]")
+                        .HasColumnName("word_ids");
+
+                    b.HasKey("Id")
+                        .HasName("pk_generated_texts");
+
+                    b.HasIndex("UserId", "CreatedAt")
+                        .HasDatabaseName("ix_generated_texts_user_id_created_at");
+
+                    b.ToTable("generated_texts", (string)null);
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedLetter", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -521,6 +565,27 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasDatabaseName("ix_seasons_type_starts_at");
 
                     b.ToTable("seasons", (string)null);
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.TextDraft", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.PrimitiveCollection<long[]>("WordIds")
+                        .IsRequired()
+                        .HasColumnType("bigint[]")
+                        .HasColumnName("word_ids");
+
+                    b.HasKey("UserId")
+                        .HasName("pk_text_drafts");
+
+                    b.ToTable("text_drafts", (string)null);
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Topic", b =>
@@ -13320,6 +13385,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("character varying(32)")
                         .HasColumnName("telegram_user_name");
 
+                    b.Property<DateTime?>("TextsUnlockedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("texts_unlocked_at");
+
                     b.Property<byte?>("TitleAchievement")
                         .HasColumnType("smallint")
                         .HasColumnName("title_achievement");
@@ -13768,6 +13837,18 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.ToTable("updates", (string)null);
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.GeneratedText", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_generated_texts_users_user_id");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.LearnedLetter", b =>
                 {
                     b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Letter", "Letter")
@@ -13895,6 +13976,16 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasConstraintName("fk_scripts_languages_language_id");
 
                     b.Navigation("Language");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.TextDraft", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_text_drafts_users_user_id");
                 });
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.Translation", b =>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Button" xml:space="preserve"><value>✍️ متن هوش مصنوعی از واژه‌های در حال یادگیری</value></data>
+  <data name="Title" xml:space="preserve"><value>متن هوش مصنوعی از واژه‌های در حال یادگیری</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>برای دریافت متن دست‌کم به {0} واژهٔ متفاوت از ۲۴ ساعت گذشته نیاز دارید؛ واژه‌هایی که یاد گرفته‌اید یا در آزمون‌ها دیده‌اید. فعلاً {1} واژه دارید. برای افزودن واژه‌های بیشتر یک آزمون دیگر بدهید.</value></data>
+  <data name="Header" xml:space="preserve"><value>واژه‌های ۲۴ ساعت گذشته که یاد گرفته‌اید یا در آزمون‌ها دیده‌اید. واژه‌هایی را که می‌خواهید در متن باشند علامت بزنید.
+انتخاب‌شده: {0} از {2} (حداکثر {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>فعلاً می‌توانید روزی یک متن بگیرید. فردا دوباره بیایید (روز در ساعت ۰۰:۰۰ به وقت UTC عوض می‌شود).</value></data>
+  <data name="Failed" xml:space="preserve"><value>نوشتن متن ممکن نشد. لطفاً بعداً دوباره تلاش کنید.</value></data>
+  <data name="PickAtLeastOne" xml:space="preserve"><value>دست‌کم یک واژه را علامت بزنید.</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ در حال نوشتن متن شما…</value></data>
+  <data name="Glossary" xml:space="preserve"><value>واژه‌ها و ترجمه‌ها</value></data>
+  <data name="MyTexts" xml:space="preserve"><value>📚 متن‌های من</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>هنوز متنی ندارید.</value></data>
+  <data name="Legend" xml:space="preserve"><value>راهنما:
+🎓 یادگرفته‌شده
+✓ درست
+✗ اشتباه
+⏭ ردشده
+
+واژه‌هایی که بیشتر در آن‌ها اشتباه کرده‌اید یا ردشان کرده‌اید بالای فهرست‌اند و از پیش علامت خورده‌اند.</value></data>
+  <data name="Previous" xml:space="preserve"><value>قبلی ⬅</value></data>
+  <data name="Next" xml:space="preserve"><value>بعدی ➡</value></data>
+  <data name="GenreEveryday" xml:space="preserve"><value>📖 زندگی روزمره</value></data>
+  <data name="GenreComedy" xml:space="preserve"><value>😂 کمدی</value></data>
+  <data name="GenreDetective" xml:space="preserve"><value>🔍 کارآگاهی</value></data>
+  <data name="GenreHorror" xml:space="preserve"><value>😱 ترسناک</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>یک ژانر انتخاب کنید تا هوش مصنوعی متنی با واژه‌های علامت‌خورده بنویسد.</value></data>
+  <data name="Share" xml:space="preserve"><value>📤 اشتراک‌گذاری</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ متن‌ها را هوش مصنوعی می‌نویسد، پس ممکن است اشتباه داشته باشند. این قابلیت در مرحلهٔ آلفا است و ممکن است تغییر کند یا حذف شود.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ نوشتهٔ هوش مصنوعی؛ ممکن است اشتباه داشته باشد.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ تازه: متن هوش مصنوعی از واژه‌هایی که یاد می‌گیرید (آلفا). واژه‌های ۲۴ ساعت گذشته را انتخاب کنید و متنی کوتاه با آن‌ها بگیرید.</value></data>
+</root>

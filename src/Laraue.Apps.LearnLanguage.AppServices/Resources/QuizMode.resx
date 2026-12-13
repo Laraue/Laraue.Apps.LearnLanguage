@@ -52,7 +52,7 @@
         <value>Quiz results</value>
     </data>
     <data name="Perfect" xml:space="preserve">
-        <value>* Perfect round! All answers correct!</value>
+        <value>Perfect round! All answers correct!</value>
     </data>
     <data name="ThisSession" xml:space="preserve">
         <value>This session</value>
@@ -61,7 +61,7 @@
         <value>Overall progress</value>
     </data>
     <data name="TotalStat" xml:space="preserve">
-        <value>Total stat</value>
+        <value>Total stats</value>
     </data>
     <data name="TranslateWord" xml:space="preserve">
         <value>Select the translation for</value>
@@ -100,7 +100,7 @@
         <value>Questions</value>
     </data>
     <data name="TotalQuestionsByCriteria" xml:space="preserve">
-        <value>You progress for these settings</value>
+        <value>Your progress for these settings</value>
     </data>
     <data name="QuestionOptionsCount" xml:space="preserve">
         <value>Question options count</value>
