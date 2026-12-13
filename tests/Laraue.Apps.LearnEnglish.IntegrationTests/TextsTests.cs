@@ -158,11 +158,11 @@ public class TextsTests : IntegrationTest
         Assert.Equal(10, call.Words.Count);
         Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.Translation)));
         var stored = host.GetFromDb(db => db.GeneratedTexts.Single());
-        Assert.Equal("A <b>poem</b>", stored.Text);
+        Assert.Equal("A **poem** <b>x</b>", stored.Text);
         Assert.Equal(10, stored.WordIds.Length);
-        // The text is escaped, the glossary is the app's.
+        // The marked word is bold, other tags are escaped, the glossary is the app's.
         var shown = host.Requests().Last<EditMessageTextRequest>().Text!;
-        Assert.Contains("A &lt;b&gt;poem&lt;/b&gt;", shown);
+        Assert.Contains("A <b>poem</b> &lt;b&gt;x&lt;/b&gt;", shown);
         Assert.Contains($"{call.Words[0].Word} — {call.Words[0].Translation}", shown);
     }
 
@@ -291,7 +291,7 @@ public class TextsTests : IntegrationTest
                 throw new AiTextGenerationException("fail");
 
             Calls.Add((kind, words));
-            return Task.FromResult("A <b>poem</b>");
+            return Task.FromResult("A **poem** <b>x</b>");
         }
     }
 }

@@ -35,6 +35,8 @@ public class DeepSeekTextGeneratorTests
         Assert.Contains("cat — кошка", prompt);
         // Words outside the list must be as easy as possible.
         Assert.Contains("as easy as possible", prompt);
+        // The words from the list come back marked.
+        Assert.Contains("**word**", prompt);
     }
 
     [Fact]

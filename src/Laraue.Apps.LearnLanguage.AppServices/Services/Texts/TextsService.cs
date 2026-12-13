@@ -193,7 +193,7 @@ public class TextsService(
         var tmb = new TelegramMessageBuilder()
             .AppendRow($"<b>{KindIcon(entity.Kind)} {KindName(entity.Kind)}</b>")
             .AppendRow()
-            .AppendRow(WebUtility.HtmlEncode(entity.Text))
+            .AppendRow(GeneratedTextFormatter.ToHtml(entity.Text))
             .AppendRow()
             .AppendRow($"<b>{AiTexts.Glossary}</b>");
 

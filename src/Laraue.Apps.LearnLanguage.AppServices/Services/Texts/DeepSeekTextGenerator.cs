@@ -86,7 +86,8 @@ public class DeepSeekTextGenerator(
         builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence.");
         builder.AppendLine("Every other word, one that is not in the list, must be as easy as possible: the most common basic English words (A1 level), short and simple, no rare words, no idioms. Use only as many of them as the text needs to stay natural and readable.");
         builder.AppendLine("Each word comes with its translation, which tells you the meaning to use.");
-        builder.AppendLine("Answer with the text only: plain text, no title, no markdown, no translations, no comments.");
+        builder.AppendLine("Wrap every word from the list, in the form you used it, in double asterisks, like **word**. Do not mark any other word.");
+        builder.AppendLine("Answer with the text only: no title, no other markdown, no translations, no comments.");
         builder.AppendLine();
         builder.AppendLine($"Kind of text: {form}.");
         builder.AppendLine($"Translation language: {translationLanguage}.");
