@@ -150,7 +150,10 @@ public class DeepSeekTextGeneratorTests
     [Theory]
     [InlineData("""{"choices":[{"message":{"content":"A story that was cut o"},"finish_reason":"length"}]}""", AiTextFailureReason.Truncated)]
     [InlineData("""{"choices":[{"message":{"content":"  "},"finish_reason":"stop"}]}""", AiTextFailureReason.Empty)]
-    [InlineData("""{"choices":[]}""", AiTextFailureReason.Request)]
+    [InlineData("""{"choices":[]}""", AiTextFailureReason.Empty)]
+    [InlineData("""{"usage":{}}""", AiTextFailureReason.Empty)]
+    [InlineData("""{"choices":[{"message":null}]}""", AiTextFailureReason.Empty)]
+    [InlineData("""{"choices":"nope"}""", AiTextFailureReason.Request)]
     [InlineData("not json", AiTextFailureReason.Request)]
     public async Task Generate_ShouldFailWithTheReason_WhenTheAnswerIsNotAUsableText(string response, AiTextFailureReason reason)
     {

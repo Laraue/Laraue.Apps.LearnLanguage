@@ -1,6 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Microsoft.Extensions.Logging;
@@ -51,17 +52,17 @@ public class DeepSeekTextGenerator(
             using var response = await httpClient.SendAsync(request, ct);
             response.EnsureSuccessStatusCode();
 
-            var json = await response.Content.ReadFromJsonAsync<JsonElement>(ct);
-            var usage = json.TryGetProperty("usage", out var u) ? u.ToString() : "?";
+            var completion = await response.Content.ReadFromJsonAsync<ChatCompletion>(ct);
+            var usage = completion?.Usage?.ToString() ?? "?";
             logger.LogInformation("DeepSeek text generated, model {Model}, usage {Usage}", settings.Model, usage);
 
-            var choice = json.GetProperty("choices")[0];
-            var text = choice.GetProperty("message").GetProperty("content").GetString();
+            var choice = completion?.Choices?.FirstOrDefault();
+            var text = choice?.Message?.Content;
             if (string.IsNullOrWhiteSpace(text))
                 throw new AiTextGenerationException(AiTextFailureReason.Empty, "DeepSeek answered with an empty text.");
 
             // The model hit max_tokens: the text ends mid-sentence, so it is not used.
-            if (choice.TryGetProperty("finish_reason", out var finish) && finish.GetString() == "length")
+            if (choice!.FinishReason == "length")
             {
                 logger.LogWarning("DeepSeek text was cut off at the token limit, usage {Usage}", usage);
                 throw new AiTextGenerationException(
@@ -70,14 +71,24 @@ public class DeepSeekTextGenerator(
 
             return text.Trim();
         }
-        catch (Exception e) when (e is HttpRequestException or JsonException or KeyNotFoundException
-                                      or InvalidOperationException or IndexOutOfRangeException or TaskCanceledException
+        catch (Exception e) when (e is HttpRequestException or JsonException or TaskCanceledException
                                   && !ct.IsCancellationRequested)
         {
             logger.LogError(e, "DeepSeek request failed");
             throw new AiTextGenerationException(AiTextFailureReason.Request, "DeepSeek request failed.", e);
         }
     }
+
+    // The part of the chat completions answer that is read. A missing property is null, a wrong shape is a JsonException.
+    private sealed record ChatCompletion(
+        [property: JsonPropertyName("choices")] List<Choice>? Choices,
+        [property: JsonPropertyName("usage")] JsonElement? Usage);
+
+    private sealed record Choice(
+        [property: JsonPropertyName("message")] Message? Message,
+        [property: JsonPropertyName("finish_reason")] string? FinishReason);
+
+    private sealed record Message([property: JsonPropertyName("content")] string? Content);
 
     private static string Genre(GeneratedTextKind kind) => kind switch
     {
