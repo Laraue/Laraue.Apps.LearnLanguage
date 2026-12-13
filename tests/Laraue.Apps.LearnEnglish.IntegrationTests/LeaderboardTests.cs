@@ -98,7 +98,7 @@ public class LeaderboardTests : IntegrationTest
         Assert.StartsWith("🏆 Leaderboard · this month", Html(request));
         // The first player had answers before today, the other two are new on the board (LAN-56); on the 1st
         // of the month there is no board before today to compare with.
-        var newMark = Now.Day > 1 ? " 🆕" : "";
+        var newMark = Now.Day > 1 ? "<br>🆕" : "";
         Assert.Equal(
             [
                 "# | Player | Points | Correct",
@@ -184,11 +184,11 @@ public class LeaderboardTests : IntegrationTest
         Assert.Equal(
             [
                 "# | Player | Points | Correct",
-                "🥇 (↑2) | Me <b>(you)</b> | 33 | 100%",
+                "🥇<br>(↑2) | Me <b>(you)</b> | 33 | 100%",
                 // Alice was 2nd before as well: nothing to show.
                 "🥈 | ******* | 24 | 100%",
-                "🥉 (↓2) | ******* | 15 | 100%",
-                "4 🆕 | ******* | 3 | 100%",
+                "🥉<br>(↓2) | ******* | 15 | 100%",
+                "4<br>🆕 | ******* | 3 | 100%",
             ],
             Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>()));
     }

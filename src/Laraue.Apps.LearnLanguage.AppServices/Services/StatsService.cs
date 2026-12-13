@@ -251,12 +251,13 @@ public class StatsService(
             name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
 
         // Moves since yesterday (LAN-56): places gained or lost, a new icon for a player who wasn't on the board.
+        // On a line of its own: a space would wrap on mobile and shift the place off the centre.
         if (row.IsNew)
-            place += " 🆕";
+            place += "<br>🆕";
         else if (row.PreviousRank is { } previous && previous != row.Rank)
             place += previous > row.Rank
-                ? $" (↑{previous - row.Rank})"
-                : $" (↓{row.Rank - previous})";
+                ? $"<br>(↑{previous - row.Rank})"
+                : $"<br>(↓{row.Rank - previous})";
 
         return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
                $"<td align=\"right\">{Number(row.Points)}</td>" +
