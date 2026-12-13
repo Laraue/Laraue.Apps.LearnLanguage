@@ -26,7 +26,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Button" xml:space="preserve"><value>✍️ ИИ-текст из изучаемых слов</value></data>
-  <data name="Title" xml:space="preserve"><value>ИИ-текст из изучаемых слов α</value></data>
+  <data name="Title" xml:space="preserve"><value>ИИ-текст из изучаемых слов</value></data>
   <data name="NotEnough" xml:space="preserve"><value>Чтобы получить историю, нужно хотя бы {0} разных слов за последние 24 часа: выученных или встреченных в квизах. Сейчас их {1}. Пройдите ещё один квиз, чтобы набрать больше.</value></data>
   <data name="Header" xml:space="preserve"><value>Слова за последние 24 часа: выученные или встреченные в квизах. Отметьте слова, которые должны попасть в историю.
 Выбрано: {0} из {2} (не больше {1}).</value></data>
