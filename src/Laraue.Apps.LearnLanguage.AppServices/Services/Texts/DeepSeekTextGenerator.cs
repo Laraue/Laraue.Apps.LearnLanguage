@@ -29,13 +29,22 @@ public class DeepSeekTextGenerator(
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "chat/completions");
         request.Headers.Authorization = new("Bearer", settings.ApiKey);
-        request.Content = JsonContent.Create(new
+        var body = new Dictionary<string, object>
         {
-            model = settings.Model,
-            max_tokens = settings.MaxTokens,
-            stream = false,
-            messages = new[] { new { role = "user", content = BuildPrompt(kind, translationLanguage, words) } },
-        });
+            ["model"] = settings.Model,
+            ["max_tokens"] = settings.MaxTokens,
+            ["stream"] = false,
+            ["messages"] = new[] { new { role = "user", content = BuildPrompt(kind, translationLanguage, words) } },
+            // DeepSeek thinks unless told not to.
+            ["thinking"] = new { type = settings.Thinking ? "enabled" : "disabled" },
+        };
+
+        if (settings.Thinking)
+            body["reasoning_effort"] = settings.ReasoningEffort;
+        else
+            body["temperature"] = settings.Temperature;
+
+        request.Content = JsonContent.Create(body);
 
         try
         {
@@ -71,11 +80,15 @@ public class DeepSeekTextGenerator(
             : "a short story of 120 to 200 words";
 
         var builder = new StringBuilder();
-        builder.AppendLine($"I am learning English. Write {form} in English for a learner of A2-B1 level.");
-        builder.AppendLine("Use every word from the list below, in a form that fits the sentence. You may add other simple words to keep the text natural and readable.");
-        builder.AppendLine($"Each word comes with its {translationLanguage} translation, which tells you the meaning to use.");
+        // The fixed instructions go first and the words last, so the start of every request is the same and
+        // DeepSeek's context cache can serve it at the cheaper rate.
+        builder.AppendLine("I am learning English. Write the text in English for a learner of A2-B1 level.");
+        builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence. You may add other simple words to keep the text natural and readable.");
+        builder.AppendLine("Each word comes with its translation, which tells you the meaning to use.");
         builder.AppendLine("Answer with the text only: plain text, no title, no markdown, no translations, no comments.");
         builder.AppendLine();
+        builder.AppendLine($"Kind of text: {form}.");
+        builder.AppendLine($"Translation language: {translationLanguage}.");
         builder.AppendLine("Words:");
         foreach (var word in words)
             builder.AppendLine($"- {word.Word} — {word.Translation}");

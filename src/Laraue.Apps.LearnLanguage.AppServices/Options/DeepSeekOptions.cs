@@ -18,14 +18,30 @@ public class DeepSeekOptions
     public string BaseUrl { get; set; } = "https://api.deepseek.com";
 
     /// <summary>
-    /// The strongest DeepSeek model to ask. Check the id against DeepSeek's model list when changing it.
+    /// The model id: "deepseek-flash" locally, "deepseek-v4-pro" in production.
     /// </summary>
-    public string Model { get; set; } = "deepseek-reasoner";
+    public string Model { get; set; } = "deepseek-flash";
 
     /// <summary>
-    /// The upper bound of tokens of one answer, a reasoning model spends part of them on thinking.
+    /// Let the model think before it writes. Off by default: a poem or a story gains little from it, and it costs
+    /// seconds of waiting and many output tokens. DeepSeek thinks by default, so the request disables it explicitly.
     /// </summary>
-    public int MaxTokens { get; set; } = 4000;
+    public bool Thinking { get; set; }
 
-    public int TimeoutSeconds { get; set; } = 120;
+    /// <summary>
+    /// The thinking effort when <see cref="Thinking"/> is on: low, high or max.
+    /// </summary>
+    public string ReasoningEffort { get; set; } = "low";
+
+    /// <summary>
+    /// The randomness of the text. DeepSeek ignores it in thinking mode, so it's sent only when thinking is off.
+    /// </summary>
+    public double Temperature { get; set; } = 1.2;
+
+    /// <summary>
+    /// The upper bound of tokens of one answer. Raise it with <see cref="Thinking"/>, it spends tokens too.
+    /// </summary>
+    public int MaxTokens { get; set; } = 1000;
+
+    public int TimeoutSeconds { get; set; } = 60;
 }

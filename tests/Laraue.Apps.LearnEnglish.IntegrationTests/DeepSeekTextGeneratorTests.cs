@@ -1,0 +1,90 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using Laraue.Apps.LearnLanguage.AppServices.Options;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
+using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace Laraue.Apps.LearnEnglish.IntegrationTests;
+
+/// <summary>
+/// What is sent to DeepSeek (LAN-55).
+/// </summary>
+public class DeepSeekTextGeneratorTests
+{
+    private static readonly TextWord[] Words = [new("cat", "кошка")];
+
+    [Fact]
+    public async Task Generate_ShouldDisableThinkingAndSetTemperature_ByDefault()
+    {
+        var handler = new CapturingHandler();
+
+        var text = await CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key" })
+            .GenerateAsync(GeneratedTextKind.Story, "Russian", Words);
+
+        Assert.Equal("A story", text);
+        var body = handler.Body;
+        Assert.Equal("deepseek-flash", body.GetProperty("model").GetString());
+        Assert.Equal("disabled", body.GetProperty("thinking").GetProperty("type").GetString());
+        Assert.Equal(1.2, body.GetProperty("temperature").GetDouble());
+        Assert.False(body.TryGetProperty("reasoning_effort", out _));
+        Assert.Equal("Bearer key", handler.Authorization);
+        Assert.Contains("cat — кошка", body.GetProperty("messages")[0].GetProperty("content").GetString());
+    }
+
+    [Fact]
+    public async Task Generate_ShouldSendEffortWithoutTemperature_WhenThinkingIsOn()
+    {
+        var handler = new CapturingHandler();
+
+        await CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key", Thinking = true })
+            .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words);
+
+        Assert.Equal("enabled", handler.Body.GetProperty("thinking").GetProperty("type").GetString());
+        Assert.Equal("low", handler.Body.GetProperty("reasoning_effort").GetString());
+        Assert.False(handler.Body.TryGetProperty("temperature", out _));
+    }
+
+    [Fact]
+    public async Task Generate_ShouldThrow_WhenApiFails()
+    {
+        var handler = new CapturingHandler { Status = HttpStatusCode.InternalServerError };
+
+        await Assert.ThrowsAsync<AiTextGenerationException>(() =>
+            CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key" })
+                .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words));
+    }
+
+    private static DeepSeekTextGenerator CreateGenerator(CapturingHandler handler, DeepSeekOptions options) =>
+        new(
+            new HttpClient(handler) { BaseAddress = new Uri("https://api.example.test/") },
+            Microsoft.Extensions.Options.Options.Create(options),
+            NullLogger<DeepSeekTextGenerator>.Instance);
+
+    private sealed class CapturingHandler : HttpMessageHandler
+    {
+        public HttpStatusCode Status { get; init; } = HttpStatusCode.OK;
+
+        public JsonElement Body { get; private set; }
+
+        public string? Authorization { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            Authorization = request.Headers.Authorization?.ToString();
+            Body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken)).RootElement.Clone();
+
+            return new HttpResponseMessage(Status)
+            {
+                Content = new StringContent(
+                    """{"choices":[{"message":{"content":"A story"}}],"usage":{"total_tokens":10}}""",
+                    Encoding.UTF8,
+                    "application/json"),
+            };
+        }
+    }
+}
