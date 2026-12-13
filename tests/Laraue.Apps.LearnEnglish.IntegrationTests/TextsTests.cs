@@ -364,7 +364,30 @@ public class TextsTests : IntegrationTest
 
         Assert.Single(generator.Calls);
         Assert.Single(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
-        Assert.Contains("one text a day", host.Requests().Last<EditMessageTextRequest>().Text);
+        // A clean screen: when the next text is possible, no words and no genres. Only My texts and the menu.
+        var limit = host.Requests().Last<EditMessageTextRequest>();
+        Assert.Matches(@"No more texts today\. Come back in (\d+ h \d+ min|\d+ min), at 00:00 UTC\.", limit.Text);
+        Assert.DoesNotContain("Selected:", limit.Text);
+        Assert.DoesNotContain("Key:", limit.Text);
+        Assert.Equal(["tx/l", "m"], Buttons(limit).Select(r => r.Single().Item2!));
+    }
+
+    [Fact]
+    public async Task Open_ShouldShowOnlyTheLimit_WhenTodaysTextIsWritten()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        host.InsertIntoDb(new GeneratedText
+        {
+            UserId = user.Id, Kind = GeneratedTextKind.Horror, LanguageId = Ru, Text = "A story", CreatedAt = DateTime.UtcNow,
+        });
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        var screen = host.Requests().Single<EditMessageTextRequest>();
+        Assert.StartsWith("<b>AI text from learning words</b>\n\nNo more texts today.", screen.Text);
+        Assert.Equal(2, Buttons(screen).Length);
     }
 
     [Fact]

@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>To get a text you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
   <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your text.
 Selected: {0} of {2} (maximum {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>For now you can get one text a day. Come back tomorrow (the day changes at 00:00 UTC).</value></data>
+  <data name="Limit" xml:space="preserve"><value>No more texts today. Come back in {0}, at 00:00 UTC.</value></data>
   <data name="Failed" xml:space="preserve"><value>Couldn't write the text. Please try again later.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Tick at least one word.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ Writing your text…</value></data>
@@ -55,4 +55,6 @@ Words you made mistakes in or skipped most often are at the top and already tick
   <data name="Notice" xml:space="preserve"><value>ℹ️ The texts are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Written by AI, it can contain mistakes.</value></data>
   <data name="Announce" xml:space="preserve"><value>✨ New: AI text from the words you are learning (alpha). Choose words from the last 24 hours and get a short text with them.</value></data>
+  <data name="TimeLeft" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="TimeLeftMinutes" xml:space="preserve"><value>{0} min</value></data>
 </root>
