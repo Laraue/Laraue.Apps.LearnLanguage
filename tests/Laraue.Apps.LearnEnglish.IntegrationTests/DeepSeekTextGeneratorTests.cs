@@ -28,7 +28,7 @@ public class DeepSeekTextGeneratorTests
         var body = handler.Body;
         Assert.Equal("deepseek-flash", body.GetProperty("model").GetString());
         Assert.Equal("disabled", body.GetProperty("thinking").GetProperty("type").GetString());
-        Assert.Equal(0.4, body.GetProperty("temperature").GetDouble());
+        Assert.Equal(0.6, body.GetProperty("temperature").GetDouble());
         Assert.False(body.TryGetProperty("reasoning_effort", out _));
         Assert.Equal("Bearer key", handler.Authorization);
         var prompt = body.GetProperty("messages")[0].GetProperty("content").GetString();
@@ -73,7 +73,7 @@ public class DeepSeekTextGeneratorTests
         Model = "deepseek-flash",
         Thinking = thinking,
         ReasoningEffort = "low",
-        Temperature = 0.4,
+        Temperature = 0.6,
         MaxTokens = 1000,
         TimeoutSeconds = 60,
     };
