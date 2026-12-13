@@ -245,20 +245,13 @@ public class StatsService(
         var name = LeaderboardNames.Format(row.NameMode, row.Profile);
         if (row.UserId == viewerId)
             name += $" <b>{Stats.Leaderboard_You}</b>";
-        var points = Number(row.Points);
-        var percent = $"{Percent(row.Correct, row.Answers)}%";
-        if (row.Title is not { } title)
-        {
-            return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
-                   $"<td align=\"right\">{points}</td><td align=\"right\">{percent}</td></tr>";
-        }
+        // The title is on the next line under the name, in the same cell and so in the same table row.
+        if (row.Title is { } title)
+            name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
 
-        // The title is on the next line under the name. A table cell takes inline formatting only (no <br>), so
-        // the row is two table rows, and the place, points and percent span both of them.
-        return $"<tr><td rowspan=\"2\" align=\"center\" valign=\"middle\">{place}</td><td>{name}</td>" +
-               $"<td rowspan=\"2\" align=\"right\" valign=\"middle\">{points}</td>" +
-               $"<td rowspan=\"2\" align=\"right\" valign=\"middle\">{percent}</td></tr>" +
-               $"<tr><td>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}</td></tr>";
+        return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
+               $"<td align=\"right\">{Number(row.Points)}</td>" +
+               $"<td align=\"right\">{Percent(row.Correct, row.Answers)}%</td></tr>";
     }
 
     private static string Selected(string title, bool selected) => selected ? $"✅ {title}" : title;
