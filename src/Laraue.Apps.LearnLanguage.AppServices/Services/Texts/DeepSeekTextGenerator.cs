@@ -25,7 +25,7 @@ public class DeepSeekTextGenerator(
     {
         var settings = options.Value;
         if (string.IsNullOrWhiteSpace(settings.ApiKey))
-            throw new AiTextGenerationException("The DeepSeek API key is not set.");
+            throw new AiTextGenerationException(AiTextFailureReason.NotConfigured, "The DeepSeek API key is not set.");
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "chat/completions");
         request.Headers.Authorization = new("Bearer", settings.ApiKey);
@@ -55,18 +55,27 @@ public class DeepSeekTextGenerator(
             var usage = json.TryGetProperty("usage", out var u) ? u.ToString() : "?";
             logger.LogInformation("DeepSeek text generated, model {Model}, usage {Usage}", settings.Model, usage);
 
-            var text = json.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
+            var choice = json.GetProperty("choices")[0];
+            var text = choice.GetProperty("message").GetProperty("content").GetString();
             if (string.IsNullOrWhiteSpace(text))
-                throw new AiTextGenerationException("DeepSeek answered with an empty text.");
+                throw new AiTextGenerationException(AiTextFailureReason.Empty, "DeepSeek answered with an empty text.");
+
+            // The model hit max_tokens: the text ends mid-sentence, so it is not used.
+            if (choice.TryGetProperty("finish_reason", out var finish) && finish.GetString() == "length")
+            {
+                logger.LogWarning("DeepSeek text was cut off at the token limit, usage {Usage}", usage);
+                throw new AiTextGenerationException(
+                    AiTextFailureReason.Truncated, "DeepSeek stopped at the token limit, the text is cut off.");
+            }
 
             return text.Trim();
         }
         catch (Exception e) when (e is HttpRequestException or JsonException or KeyNotFoundException
-                                      or InvalidOperationException or TaskCanceledException
+                                      or InvalidOperationException or IndexOutOfRangeException or TaskCanceledException
                                   && !ct.IsCancellationRequested)
         {
             logger.LogError(e, "DeepSeek request failed");
-            throw new AiTextGenerationException("DeepSeek request failed.", e);
+            throw new AiTextGenerationException(AiTextFailureReason.Request, "DeepSeek request failed.", e);
         }
     }
 

@@ -147,6 +147,34 @@ public class DeepSeekTextGeneratorTests
         TimeoutSeconds = 60,
     };
 
+    [Theory]
+    [InlineData("""{"choices":[{"message":{"content":"A story that was cut o"},"finish_reason":"length"}]}""", AiTextFailureReason.Truncated)]
+    [InlineData("""{"choices":[{"message":{"content":"  "},"finish_reason":"stop"}]}""", AiTextFailureReason.Empty)]
+    [InlineData("""{"choices":[]}""", AiTextFailureReason.Request)]
+    [InlineData("not json", AiTextFailureReason.Request)]
+    public async Task Generate_ShouldFailWithTheReason_WhenTheAnswerIsNotAUsableText(string response, AiTextFailureReason reason)
+    {
+        var generator = CreateGenerator(new CapturingHandler { Response = response }, Options());
+
+        var exception = await Assert.ThrowsAsync<AiTextGenerationException>(() =>
+            generator.GenerateAsync(GeneratedTextKind.Everyday, "Russian", [new("cat", "кошка")]));
+
+        Assert.Equal(reason, exception.Reason);
+    }
+
+    [Fact]
+    public async Task Generate_ShouldFailAsNotConfigured_WhenThereIsNoKey()
+    {
+        var options = Options();
+        options.ApiKey = "";
+        var generator = CreateGenerator(new CapturingHandler(), options);
+
+        var exception = await Assert.ThrowsAsync<AiTextGenerationException>(() =>
+            generator.GenerateAsync(GeneratedTextKind.Everyday, "Russian", [new("cat", "кошка")]));
+
+        Assert.Equal(AiTextFailureReason.NotConfigured, exception.Reason);
+    }
+
     private static DeepSeekTextGenerator CreateGenerator(CapturingHandler handler, DeepSeekOptions options) =>
         new(
             new HttpClient(handler) { BaseAddress = new Uri("https://api.example.test/") },
@@ -156,6 +184,9 @@ public class DeepSeekTextGeneratorTests
     private sealed class CapturingHandler : HttpMessageHandler
     {
         public HttpStatusCode Status { get; init; } = HttpStatusCode.OK;
+
+        public string Response { get; init; } =
+            """{"choices":[{"message":{"content":"A story"},"finish_reason":"stop"}],"usage":{"total_tokens":10}}""";
 
         public JsonElement Body { get; private set; }
 
@@ -171,7 +202,7 @@ public class DeepSeekTextGeneratorTests
             return new HttpResponseMessage(Status)
             {
                 Content = new StringContent(
-                    """{"choices":[{"message":{"content":"A story"}}],"usage":{"total_tokens":10}}""",
+                    Response,
                     Encoding.UTF8,
                     "application/json"),
             };

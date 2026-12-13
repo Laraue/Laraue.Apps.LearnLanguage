@@ -489,7 +489,7 @@ public class TextsTests : IntegrationTest
             CancellationToken ct = default)
         {
             if (Fail)
-                throw new AiTextGenerationException("fail");
+                throw new AiTextGenerationException(AiTextFailureReason.Request, "fail");
 
             Calls.Add((kind, words));
             return Task.FromResult("A **poem** <b>x</b>");

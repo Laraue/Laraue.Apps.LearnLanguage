@@ -174,8 +174,9 @@ public class TextsService(
         {
             text = await generator.GenerateAsync(kind, pair.Value.LanguageName, words, ct);
         }
-        catch (AiTextGenerationException)
+        catch (AiTextGenerationException e)
         {
+            metrics.RecordTextFailed(e.Reason);
             // The day's text isn't spent: nothing is stored.
             await RenderPickerAsync(replyData, request.Page, false, AiTexts.Failed, ct);
             return;

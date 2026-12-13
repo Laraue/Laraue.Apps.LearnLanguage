@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.Metrics;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Metrics;
@@ -18,6 +19,7 @@ public sealed class LearnLanguageMetrics
     private readonly Counter<long> _quizAnswers;
     private readonly Counter<long> _remindersSent;
     private readonly Counter<long> _textsGenerated;
+    private readonly Counter<long> _textsFailed;
 
     public LearnLanguageMetrics(IMeterFactory meterFactory)
     {
@@ -42,7 +44,15 @@ public sealed class LearnLanguageMetrics
         _textsGenerated = meter.CreateCounter<long>(
             "learnlanguage.texts.generated",
             description: "AI texts generated from the learning words (LAN-55), by genre.");
+
+        _textsFailed = meter.CreateCounter<long>(
+            "learnlanguage.texts.failed",
+            description: "AI texts that were not generated (LAN-55), by reason: notconfigured, request, empty, " +
+                "truncated (the model stopped at the token limit).");
     }
+
+    public void RecordTextFailed(AiTextFailureReason reason) =>
+        _textsFailed.Add(1, new KeyValuePair<string, object?>("reason", reason.ToString().ToLowerInvariant()));
 
     public void RecordTextGenerated(GeneratedTextKind kind) =>
         _textsGenerated.Add(1, new KeyValuePair<string, object?>("genre", kind.ToString().ToLowerInvariant()));

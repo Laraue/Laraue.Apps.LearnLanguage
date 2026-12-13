@@ -21,4 +21,26 @@ public interface IAiTextGenerator
         CancellationToken ct = default);
 }
 
-public class AiTextGenerationException(string message, Exception? inner = null) : Exception(message, inner);
+/// <summary>
+/// Why a text wasn't generated. A label of the failed-texts metric, so keep the values few.
+/// </summary>
+public enum AiTextFailureReason
+{
+    /// <summary>The API key is not set.</summary>
+    NotConfigured = 1,
+
+    /// <summary>The request failed: network, timeout, an error status or an unreadable answer.</summary>
+    Request = 2,
+
+    /// <summary>The model answered with no text.</summary>
+    Empty = 3,
+
+    /// <summary>The model stopped at the token limit, so the text is cut off.</summary>
+    Truncated = 4,
+}
+
+public class AiTextGenerationException(AiTextFailureReason reason, string message, Exception? inner = null)
+    : Exception(message, inner)
+{
+    public AiTextFailureReason Reason { get; } = reason;
+}
