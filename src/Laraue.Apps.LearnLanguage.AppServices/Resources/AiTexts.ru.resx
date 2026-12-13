@@ -37,7 +37,12 @@
   <data name="Glossary" xml:space="preserve"><value>Слова и переводы</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 Мои истории</value></data>
   <data name="NoTexts" xml:space="preserve"><value>Историй пока нет.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 выучено · ✓ верно · ✗ ошибки · ⏭ пропуски. Сверху и отмечены слова, в которых вы чаще всего ошибались или которые чаще пропускали.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 выучено
+✓ верно
+✗ ошибки
+⏭ пропуски
+
+Сверху и отмечены слова, в которых вы чаще всего ошибались или которые чаще пропускали.</value></data>
   <data name="Previous" xml:space="preserve"><value>Назад ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Далее ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Из жизни</value></data>

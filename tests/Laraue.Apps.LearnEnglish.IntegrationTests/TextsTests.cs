@@ -74,6 +74,8 @@ public class TextsTests : IntegrationTest
 
         var request = host.Requests().Single<EditMessageTextRequest>();
         Assert.Contains("Selected: 10 of 25 (up to 10)", request.Text);
+        // Each label of the legend is in its own row.
+        Assert.Contains("🎓 learned\n✓ correct\n✗ mistakes\n⏭ skipped\n\nThe words you missed", request.Text);
         var buttons = Buttons(request);
         Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
         Assert.Equal(10, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
