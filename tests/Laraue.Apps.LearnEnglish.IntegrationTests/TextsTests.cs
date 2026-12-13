@@ -120,9 +120,9 @@ public class TextsTests : IntegrationTest
         Assert.Equal(10, words.Length);
         Assert.All(words, w => Assert.StartsWith("✅ ", w.Item1));
 
-        // The pages are switched under "My texts".
+        // The pages are switched right under the words, then the kinds, My texts and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/l", "tx/p?pg=1", "m"], rows[^3..]);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=0&pg=0", "tx/l", "m"], rows[^4..]);
     }
 
     [Fact]

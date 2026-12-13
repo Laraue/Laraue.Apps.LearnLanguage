@@ -267,6 +267,14 @@ public class TextsService(
             ]);
         }
 
+        // The pages are switched right under the words.
+        AppendPaging(
+            tmb,
+            TelegramRoutes.TextsPage,
+            page,
+            pool.Count,
+            poolWords.Skip(page * PageSize).Take(PageSize).ToList());
+
         if (!limitReached)
         {
             tmb.AddInlineKeyboardButtons([
@@ -278,14 +286,6 @@ public class TextsService(
         tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
             ]);
-
-        // The pages are switched under "My texts".
-        AppendPaging(
-            tmb,
-            TelegramRoutes.TextsPage,
-            page,
-            pool.Count,
-            poolWords.Skip(page * PageSize).Take(PageSize).ToList());
 
         tmb.AddMainMenuButton();
 
