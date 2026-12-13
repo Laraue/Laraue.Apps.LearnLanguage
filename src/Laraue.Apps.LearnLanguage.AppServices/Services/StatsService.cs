@@ -206,7 +206,7 @@ public class StatsService(
         if (rows.Count > 0)
         {
             tmb.AppendRow("<table bordered compact>")
-                .AppendRow($"<tr><th>#</th><th>{Stats.Leaderboard_Player}</th>" +
+                .AppendRow($"<tr><th align=\"left\">#</th><th>{Stats.Leaderboard_Player}</th>" +
                            $"<th align=\"right\">{Stats.Leaderboard_Points}</th>" +
                            $"<th align=\"right\">{Stats.Leaderboard_Correct}</th></tr>")
                 .AppendRows(rows)
@@ -250,6 +250,8 @@ public class StatsService(
         if (row.Title is { } title)
             name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
 
+        // The column is left-aligned: Telegram keeps the lines of a two-line cell at one left edge, so centred
+        // one-line places would sit off them.
         // Moves since yesterday (LAN-56): places gained or lost, a new icon for a player who wasn't on the board.
         if (row.IsNew)
             place += " 🆕";
@@ -258,7 +260,7 @@ public class StatsService(
                 ? $" (↑{previous - row.Rank})"
                 : $" (↓{row.Rank - previous})";
 
-        return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
+        return $"<tr><td align=\"left\">{place}</td><td>{name}</td>" +
                $"<td align=\"right\">{Number(row.Points)}</td>" +
                $"<td align=\"right\">{Percent(row.Correct, row.Answers)}%</td></tr>";
     }
