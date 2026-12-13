@@ -214,6 +214,8 @@ public class TextsService(
         foreach (var word in words.OrderBy(x => x.Word, StringComparer.CurrentCultureIgnoreCase))
             tmb.AppendRow($"{WebUtility.HtmlEncode(word.Word)} — {WebUtility.HtmlEncode(word.Translation)}");
 
+        tmb.AppendRow().AppendRow($"<i>{AiTexts.StoryNotice}</i>");
+
         // Under every story: share it with a link to the bot.
         if (await botUsernameProvider.GetUsernameAsync(ct) is { } botUsername)
         {
@@ -254,6 +256,8 @@ public class TextsService(
         {
             tmb.AppendRow()
                 .AppendRow(string.Format(AiTexts.NotEnough, MinWords, pool.Count))
+                .AppendRow()
+                .AppendRow($"<i>{AiTexts.Notice}</i>")
                 .AddMainMenuButton();
 
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
@@ -291,6 +295,9 @@ public class TextsService(
             tmb.AppendRow().AppendRow($"<i>{AiTexts.Limit}</i>");
         else
             tmb.AppendRow().AppendRow(AiTexts.GenreHint);
+
+        // It is AI, and it is alpha.
+        tmb.AppendRow().AppendRow($"<i>{AiTexts.Notice}</i>");
 
         foreach (var item in pageItems)
         {

@@ -25,8 +25,8 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ Practice with a story</value></data>
-  <data name="Title" xml:space="preserve"><value>Practice words with a story</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ AI text from learning words α</value></data>
+  <data name="Title" xml:space="preserve"><value>AI text from learning words α</value></data>
   <data name="NotEnough" xml:space="preserve"><value>To get a story you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
   <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your story.
 Selected: {0} of {2} (up to {1}).</value></data>
@@ -51,4 +51,6 @@ The words you missed or skipped most often are at the top and ticked.</value></d
   <data name="GenreHorror" xml:space="preserve"><value>😱 Horror</value></data>
   <data name="GenreHint" xml:space="preserve"><value>Choose a genre to get a story with the ticked words.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 Share</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ The stories are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Written by AI, it can contain mistakes.</value></data>
 </root>

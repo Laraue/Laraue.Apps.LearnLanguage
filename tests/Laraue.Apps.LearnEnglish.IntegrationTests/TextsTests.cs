@@ -24,6 +24,18 @@ public class TextsTests : IntegrationTest
     private static readonly long Ru = DefaultContextData.GetWordLanguages().GetId("ru");
 
     [Fact]
+    public async Task Menu_ShouldOfferTheAlphaFeature_WhenEnabled()
+    {
+        using var host = GetHost(new FakeGenerator());
+        AddUser(host);
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+
+        var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x);
+        Assert.Contains(("✍️ AI text from learning words α", "tx"), buttons);
+    }
+
+    [Fact]
     public async Task Open_ShouldExplainWhatIsMissing_WhenThereAreFewWords()
     {
         var generator = new FakeGenerator();
@@ -38,6 +50,7 @@ public class TextsTests : IntegrationTest
         var request = host.Requests().Single<EditMessageTextRequest>();
         Assert.Contains("at least 10 different words", request.Text);
         Assert.Contains("You have 9 so far", request.Text);
+        Assert.Contains("written by AI, so they can contain mistakes. This feature is in alpha", request.Text);
         Assert.DoesNotContain(Buttons(request).SelectMany(x => x), b => b.Item2!.StartsWith("1 tx/g"));
     }
 
@@ -74,6 +87,7 @@ public class TextsTests : IntegrationTest
 
         var request = host.Requests().Single<EditMessageTextRequest>();
         Assert.Contains("Selected: 10 of 25 (up to 10)", request.Text);
+        Assert.Contains("ℹ️ The stories are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.", request.Text);
         // Each label of the legend is in its own row.
         Assert.Contains("🎓 learned\n✓ correct\n✗ mistakes\n⏭ skipped\n\nThe words you missed", request.Text);
         var buttons = Buttons(request);
@@ -200,6 +214,8 @@ public class TextsTests : IntegrationTest
         Assert.Equal("📤 Share", share.Text);
         var shared = Uri.UnescapeDataString(share.Url!["https://t.me/share/url?url=".Length..]);
         Assert.Equal("😱 Horror\n\nA poem <b>x</b>\nhttps://t.me/TestBot?start=source-story", shared);
+
+        Assert.Contains("ℹ️ Written by AI, it can contain mistakes.", shown);
 
         // The words under the story are alphabetical.
         var glossary = shown[(shown.IndexOf("Words and translations", StringComparison.Ordinal) + 22)..]

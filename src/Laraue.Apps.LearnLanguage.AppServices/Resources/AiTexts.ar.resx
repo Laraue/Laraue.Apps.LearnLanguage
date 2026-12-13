@@ -25,8 +25,8 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Button" xml:space="preserve"><value>✍️ تمرّن بقصة</value></data>
-  <data name="Title" xml:space="preserve"><value>تمرّن على الكلمات بقصة</value></data>
+  <data name="Button" xml:space="preserve"><value>✍️ نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها α</value></data>
+  <data name="Title" xml:space="preserve"><value>نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها α</value></data>
   <data name="NotEnough" xml:space="preserve"><value>للحصول على قصة تحتاج إلى {0} كلمات مختلفة على الأقل من آخر 24 ساعة، سواء تعلّمتها أو صادفتها في الاختبارات. لديك الآن {1}. أجرِ اختباراً آخر لإضافة المزيد.</value></data>
   <data name="Header" xml:space="preserve"><value>كلمات آخر 24 ساعة التي تعلّمتها أو صادفتها في الاختبارات. حدّد الكلمات التي تريدها في قصتك.
 المحدد: {0} من {2} (الحد الأقصى {1}).</value></data>
@@ -51,4 +51,6 @@
   <data name="GenreHorror" xml:space="preserve"><value>😱 رعب</value></data>
   <data name="GenreHint" xml:space="preserve"><value>اختر نوع القصة لتحصل على قصة بالكلمات المحددة.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 مشاركة</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ القصص يكتبها الذكاء الاصطناعي، لذا قد تحتوي على أخطاء. هذه الميزة في مرحلة ألفا: قد تتغيّر أو تُحذف.</value></data>
+  <data name="StoryNotice" xml:space="preserve"><value>ℹ️ كتبها الذكاء الاصطناعي وقد تحتوي على أخطاء.</value></data>
 </root>

@@ -223,5 +223,23 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("Share", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string for the Notice text.
+        /// </summary>
+        public static string Notice {
+            get {
+                return ResourceManager.GetString("Notice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the StoryNotice text.
+        /// </summary>
+        public static string StoryNotice {
+            get {
+                return ResourceManager.GetString("StoryNotice", resourceCulture);
+            }
+        }
     }
 }
