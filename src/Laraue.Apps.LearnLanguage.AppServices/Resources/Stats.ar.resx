@@ -24,10 +24,10 @@
         <value>📊 تقدّمي · {0}</value>
     </data>
     <data name="Streak" xml:space="preserve">
-        <value>🔥 {0} أيام متتالية</value>
+        <value>🔥 أيام متتالية: {0}</value>
     </data>
     <data name="Week" xml:space="preserve">
-        <value>📅 هذا الأسبوع: {0} اختبارات · {1} إجابات · {2}% صحيحة</value>
+        <value>📅 هذا الأسبوع — اختبارات: {0} · إجابات: {1} · صحيحة: {2}%</value>
     </data>
     <data name="Learned" xml:space="preserve">
         <value>🔷 تم تعلُّمها: {0}</value>
@@ -57,7 +57,7 @@
         <value>أتعلّم الكلمات الإنجليزية مع @{0}</value>
     </data>
     <data name="ShareStreak" xml:space="preserve">
-        <value> · 🔥 {0} أيام متتالية</value>
+        <value> · 🔥 أيام متتالية: {0}</value>
     </data>
     <data name="ShareTextFirstWord" xml:space="preserve">
         <value>تعلّمت أول كلمة إنجليزية مع @{0}</value>

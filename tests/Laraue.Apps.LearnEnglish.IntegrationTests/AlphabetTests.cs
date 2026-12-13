@@ -279,7 +279,7 @@ public class AlphabetTests : IntegrationTest
         // Only letters practised: the screen is for Japanese, not "no practice yet".
         var stats = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.Contains("Japanese", stats.Text);
-        Assert.Contains("🔥 1 ", stats.Text);
+        Assert.Contains("🔥 Days in a row: 1", stats.Text);
         Assert.Contains(
             """
             🔤 Alphabet

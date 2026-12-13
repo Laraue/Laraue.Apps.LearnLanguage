@@ -12,7 +12,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="CurrentLanguage" xml:space="preserve">
-        <value>Текущий язык: {0}</value>
+        <value>🌐 Язык интерфейса: {0}</value>
     </data>
     <data name="Edit" xml:space="preserve">
         <value>Редактировать:</value>
@@ -24,13 +24,13 @@
         <value>Выберите язык интерфейса</value>
     </data>
     <data name="CurrentLearnLanguage" xml:space="preserve">
-        <value>Текущий язык для изучения: {0}</value>
+        <value>📚 Языковая пара: {0}</value>
     </data>
     <data name="SelectLearnLanguage" xml:space="preserve">
-        <value>Выберите языковую пару для изучения. Когда пара выбрана, она будет использована автоматически во всех режимах. Когда не выбрана - будет запрашиваться каждый раз при входе в режим изучения слов.</value>
+        <value>Выберите языковую пару для изучения. Если пара выбрана, она будет использоваться автоматически во всех режимах. Если не выбрана, пара будет запрашиваться каждый раз при входе в режим изучения слов.</value>
     </data>
     <data name="NotSet" xml:space="preserve">
-        <value>Не задан(ы)</value>
+        <value>Не задано</value>
     </data>
     <data name="Reminders" xml:space="preserve">
         <value>🔔 Ежедневное напоминание: {0}</value>

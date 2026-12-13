@@ -14,9 +14,7 @@
     <data name="Start" xml:space="preserve">
         <value>👋 Vocabulary Bot’ga xush kelibsiz!
 
-Eng ko‘p ishlatiladigan inglizcha so‘zlarni 
-qisqa kunlik testlar orqali o‘rganing — bepul, 
-ro‘yxatdan o‘tmasdan, istalgan qurilmada.</value>
+Eng ko‘p ishlatiladigan inglizcha so‘zlarni qisqa kunlik testlar orqali o‘rganing — bepul, ro‘yxatdan o‘tmasdan, istalgan qurilmada.</value>
     </data>
     <data name="FirstQuizOffer" xml:space="preserve">
         <value>Darhol boshlaymiz: {0} ta oson so‘z. Har biri uchun to‘g‘ri tarjimani tanlang.</value>

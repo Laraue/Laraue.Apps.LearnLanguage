@@ -27,7 +27,7 @@
         <value>🔥 Дней подряд: {0}</value>
     </data>
     <data name="Week" xml:space="preserve">
-        <value>📅 За неделю: тестов {0} · ответов {1} · верно {2}%</value>
+        <value>📅 За неделю: квизов {0} · ответов {1} · верно {2}%</value>
     </data>
     <data name="Learned" xml:space="preserve">
         <value>🔷 Выучено: {0}</value>
@@ -48,7 +48,7 @@
         <value>Больше всего ошибок: {0}</value>
     </data>
     <data name="NoPractice" xml:space="preserve">
-        <value>Тестов пока нет. Пройдите первый, и здесь появится прогресс.</value>
+        <value>Квизов пока нет. Пройдите первый, и здесь появится прогресс.</value>
     </data>
     <data name="ShareText" xml:space="preserve">
         <value>Выучено английских слов: {0} · учу с @{1}</value>

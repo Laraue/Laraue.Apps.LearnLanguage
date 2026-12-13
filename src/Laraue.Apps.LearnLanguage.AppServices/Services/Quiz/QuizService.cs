@@ -623,7 +623,7 @@ public class QuizService(
                 .Select(q => new QuizMessages.ResultRow(q.Status, q.Word, q.Translation))
                 .ToArray(),
             learnedInSessionCount > 0
-                ? $"{QuizMode.Learned}: +{learnedInSessionCount} {QuizMode.Meanings}"
+                ? $"{QuizMode.Learned}: +{learnedInSessionCount}"
                 : null,
             inProgressInSessionCount > 0
                 ? string.Format(QuizMode.InProgress, inProgressInSessionCount)

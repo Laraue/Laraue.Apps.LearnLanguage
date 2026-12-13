@@ -45,7 +45,7 @@
         <value>نتائج الاختبار</value>
     </data>
     <data name="Perfect" xml:space="preserve">
-        <value>* جولة مثالية! كل الإجابات صحيحة!</value>
+        <value>جولة مثالية! كل الإجابات صحيحة!</value>
     </data>
     <data name="ThisSession" xml:space="preserve">
         <value>هذه الجلسة</value>
