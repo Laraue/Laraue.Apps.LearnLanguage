@@ -155,7 +155,8 @@ public class TextsTests : IntegrationTest
         // Each label of the legend is in its own row.
         Assert.Contains("🎓 learned\n✓ correct\n✗ mistakes\n⏭ skipped\n\nThe words you missed", request.Text);
         var buttons = Buttons(request);
-        Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
+        // A page lists 5 words, the 10 ticked ones are on the first two pages.
+        Assert.Equal(5, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
         Assert.Equal(10, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
         Assert.Contains(("Next ➡", "tx/p?pg=1"), buttons.SelectMany(x => x));
         // Stories of four genres, two buttons in a row.
@@ -200,13 +201,13 @@ public class TextsTests : IntegrationTest
         // The words most worth repeating are on top: twice wrong, then skipped, then the rest by recency.
         var texts = host.GetFromDb(db => db.Words.Where(w => ids.Contains(w.Id)).ToDictionary(w => w.Id, w => w.Text));
         var expected = new[] { ids[24], ids[23] }.Concat(ids.Take(23)).Select(id => texts[id]).ToArray();
-        Assert.Equal(expected.Take(10), words.Select(w => w.Item1.Split(' ')[1]));
+        Assert.Equal(expected.Take(5), words.Select(w => w.Item1.Split(' ')[1]));
         Assert.EndsWith("· 🎓 ✗2", words[0].Item1);
         Assert.EndsWith("· 🎓 ⏭1", words[1].Item1);
 
         // Stats are shown on every page.
         var all = words.ToList();
-        foreach (var pageNumber in new[] { 1, 2 })
+        foreach (var pageNumber in new[] { 1, 2, 3, 4 })
         {
             await host.SendUpdateAsync(Callback($"tx/p?pg={pageNumber}"));
             all.AddRange(Buttons(host.Requests().Last<EditMessageTextRequest>())

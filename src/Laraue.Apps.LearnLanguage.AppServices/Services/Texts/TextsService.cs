@@ -43,7 +43,7 @@ public class TextsService(
     /// </summary>
     public const int DefaultSelectedWords = MaxSelectedWords;
 
-    public const int PageSize = 10;
+    public const int PageSize = 5;
 
     /// <summary>
     /// The words one story may ask for. With more of them the story gets hard to connect and the model starts to
