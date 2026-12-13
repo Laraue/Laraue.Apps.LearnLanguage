@@ -83,6 +83,49 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
+    public async Task Open_ShouldPutWordsWithMistakesAndSkipsFirst_AndShowTheirStats()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        var ids = host.GetFromDb(db => db.Translations.Where(t => t.LanguageId == Ru)
+            .OrderBy(t => t.WordId).Select(t => t.WordId).Take(12).ToArray());
+        var at = DateTime.UtcNow.AddHours(-2);
+        UserQuizQuestion Question(long wordId, UserQuizQuestionStatus status) =>
+            new() { WordId = wordId, Status = status, AnsweredAt = at };
+        host.InsertIntoDb(new UserQuiz
+        {
+            UserId = user.Id,
+            LanguageId = Ru,
+            Status = UserQuizStatus.Finished,
+            CreatedAt = at,
+            FinishedAt = at,
+            UserQuizQuestions =
+            [
+                Question(ids[11], UserQuizQuestionStatus.Incorrect),
+                Question(ids[11], UserQuizQuestionStatus.Incorrect),
+                Question(ids[10], UserQuizQuestionStatus.Skipped),
+                Question(ids[0], UserQuizQuestionStatus.Correct),
+            ],
+        });
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>());
+        var words = buttons.SelectMany(x => x).Where(b => b.Item2!.StartsWith("1 tx/t")).ToArray();
+        // Twice wrong, then skipped, then the ones without mistakes by recency (the correct one among them).
+        Assert.EndsWith("· 🎓 ✗2", words[0].Item1);
+        Assert.EndsWith("· 🎓 ⏭1", words[1].Item1);
+        Assert.Contains(words, b => b.Item1.EndsWith("· 🎓 ✓1"));
+        Assert.Equal(10, words.Length);
+        Assert.All(words, w => Assert.StartsWith("✅ ", w.Item1));
+
+        // The pages are switched under "My texts".
+        var rows = buttons.Select(r => r[0].Item2!).ToArray();
+        Assert.Equal(["tx/l", "tx/p?pg=1", "m"], rows[^3..]);
+    }
+
+    [Fact]
     public async Task Toggle_ShouldUntickWord()
     {
         using var host = GetHost(new FakeGenerator());

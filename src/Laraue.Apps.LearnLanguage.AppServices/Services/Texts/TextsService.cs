@@ -214,7 +214,8 @@ public class TextsService(
     {
         var tmb = new TelegramMessageBuilder().AppendRow($"<b>{AiTexts.Title}</b>");
         var pair = await GetPairAsync(replyData.UserId, ct);
-        var pool = pair is null ? [] : await GetPoolAsync(replyData.UserId, pair.Value, ct);
+        var poolWords = pair is null ? [] : await GetPoolWordsAsync(replyData.UserId, pair.Value, ct);
+        var pool = poolWords.Select(x => x.WordId).ToList();
 
         if (pair is null || pool.Count < MinWords)
         {
@@ -244,7 +245,9 @@ public class TextsService(
         var limitReached = await HasTextToday(replyData.UserId, ct);
 
         tmb.AppendRow()
-            .AppendRow(string.Format(AiTexts.Header, selected.Length, MaxSelectedWords, pool.Count));
+            .AppendRow(string.Format(AiTexts.Header, selected.Length, MaxSelectedWords, pool.Count))
+            .AppendRow()
+            .AppendRow(AiTexts.Legend);
         if (notice is not null)
             tmb.AppendRow().AppendRow($"<i>{notice}</i>");
         if (limitReached)
@@ -257,11 +260,10 @@ public class TextsService(
                 new CallbackRoutePath(TelegramRoutes.TextsToggle, RouteMethod.Post)
                     .WithQueryParameter(ParameterNames.WordId, id)
                     .WithQueryParameter(ParameterNames.Page, page)
-                    .ToInlineKeyboardButton($"{mark} {word.Word} — {word.Translation}"),
+                    .ToInlineKeyboardButton(
+                        $"{mark} {word.Word} — {word.Translation} · {poolWords.First(x => x.WordId == id).Stats()}"),
             ]);
         }
-
-        AppendPaging(tmb, TelegramRoutes.TextsPage, page, pool.Count);
 
         if (!limitReached)
         {
@@ -273,8 +275,12 @@ public class TextsService(
 
         tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
-            ])
-            .AddMainMenuButton();
+            ]);
+
+        // The pages are switched under "My texts".
+        AppendPaging(tmb, TelegramRoutes.TextsPage, page, pool.Count);
+
+        tmb.AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -335,10 +341,17 @@ public class TextsService(
         return databaseContext.Languages.Where(x => x.Id == languageId).Select(x => x.Description).FirstAsync(ct);
     }
 
-    /// <summary>
-    /// The words the user learned or answered a quiz question about in the last 24 hours, the latest first.
-    /// </summary>
     private async Task<List<long>> GetPoolAsync(Guid userId, Pair pair, CancellationToken ct)
+    {
+        return (await GetPoolWordsAsync(userId, pair, ct)).Select(x => x.WordId).ToList();
+    }
+
+    /// <summary>
+    /// The words the user learned or answered a quiz question about in the last 24 hours, with what happened to
+    /// them. The words worth repeating come first: those with mistakes or skips, the most of them first, then the
+    /// rest. Within the same count the latest come first.
+    /// </summary>
+    private async Task<List<PoolWord>> GetPoolWordsAsync(Guid userId, Pair pair, CancellationToken ct)
     {
         var since = dateTimeProvider.UtcNow.AddHours(-24);
 
@@ -349,16 +362,51 @@ public class TextsService(
 
         var met = await databaseContext.UserQuizQuestions
             .Where(x => x.Quiz.UserId == userId && x.Quiz.LanguageId == pair.LanguageId && x.AnsweredAt >= since)
-            .Select(x => new { x.WordId, At = x.AnsweredAt!.Value })
+            .Select(x => new { x.WordId, x.Status, At = x.AnsweredAt!.Value })
             .ToListAsync(ct);
 
-        return learned.Concat(met)
+        var learnedIds = learned.Select(x => x.WordId).ToHashSet();
+
+        return learned.Select(x => (x.WordId, x.At))
+            .Concat(met.Select(x => (x.WordId, x.At)))
             .GroupBy(x => x.WordId)
-            .Select(g => new { WordId = g.Key, At = g.Max(x => x.At) })
-            .OrderByDescending(x => x.At)
+            .Select(g => new PoolWord(
+                g.Key,
+                learnedIds.Contains(g.Key),
+                met.Count(x => x.WordId == g.Key && x.Status == UserQuizQuestionStatus.Correct),
+                met.Count(x => x.WordId == g.Key && x.Status == UserQuizQuestionStatus.Incorrect),
+                met.Count(x => x.WordId == g.Key && x.Status == UserQuizQuestionStatus.Skipped),
+                g.Max(x => x.At)))
+            .OrderByDescending(x => x.Problems)
+            .ThenByDescending(x => x.LastAt)
             .ThenBy(x => x.WordId)
-            .Select(x => x.WordId)
             .ToList();
+    }
+
+    /// <summary>
+    /// A word of the pool and why it is there: learned in the period, answered right, wrong or skipped.
+    /// </summary>
+    private sealed record PoolWord(long WordId, bool Learned, int Correct, int Incorrect, int Skipped, DateTime LastAt)
+    {
+        public int Problems => Incorrect + Skipped;
+
+        /// <summary>
+        /// "🎓 ✓2 ✗1 ⏭1": only what happened.
+        /// </summary>
+        public string Stats()
+        {
+            var parts = new List<string>();
+            if (Learned)
+                parts.Add("🎓");
+            if (Correct > 0)
+                parts.Add($"✓{Correct}");
+            if (Incorrect > 0)
+                parts.Add($"✗{Incorrect}");
+            if (Skipped > 0)
+                parts.Add($"⏭{Skipped}");
+
+            return string.Join(' ', parts);
+        }
     }
 
     /// <summary>

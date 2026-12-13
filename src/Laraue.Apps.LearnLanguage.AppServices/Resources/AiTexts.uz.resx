@@ -39,4 +39,5 @@ Tanlandi: {0} (ko‘pi bilan {1}), jami {2}.</value></data>
   <data name="Glossary" xml:space="preserve"><value>So‘zlar</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 Matnlarim</value></data>
   <data name="NoTexts" xml:space="preserve"><value>Hali matnlar yo‘q.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 o‘rganildi · ✓ to‘g‘ri · ✗ xato · ⏭ o‘tkazib yuborildi. Xato va o‘tkazib yuborilgan so‘zlar birinchi.</value></data>
 </root>

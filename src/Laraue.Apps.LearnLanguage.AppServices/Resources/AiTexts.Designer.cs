@@ -160,5 +160,14 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("NoTexts", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the legend of the word statistics.
+        /// </summary>
+        public static string Legend {
+            get {
+                return ResourceManager.GetString("Legend", resourceCulture);
+            }
+        }
     }
 }
