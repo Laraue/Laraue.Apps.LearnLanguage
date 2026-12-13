@@ -184,6 +184,24 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
+    public async Task Generate_ShouldAllowManyTextsADay_WhenUnlimited()
+    {
+        var generator = new FakeGenerator();
+        using var host = GetTelegramTestHost(configureServices: services => services
+            .Configure<DeepSeekOptions>(o => { o.Enabled = true; o.UnlimitedTexts = true; })
+            .AddSingleton<IAiTextGenerator>(generator));
+        var user = AddUser(host);
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Poem)));
+        await host.SendUpdateAsync(Callback(Generate(GeneratedTextKind.Story)));
+
+        Assert.Equal(2, generator.Calls.Count);
+        Assert.Equal(2, host.GetFromDb(db => db.GeneratedTexts.ToArray()).Length);
+    }
+
+    [Fact]
     public async Task Generate_ShouldNotSpendTheDay_WhenModelFails()
     {
         var generator = new FakeGenerator { Fail = true };

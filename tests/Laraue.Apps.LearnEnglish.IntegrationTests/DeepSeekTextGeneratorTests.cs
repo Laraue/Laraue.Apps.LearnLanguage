@@ -31,7 +31,10 @@ public class DeepSeekTextGeneratorTests
         Assert.Equal(1.2, body.GetProperty("temperature").GetDouble());
         Assert.False(body.TryGetProperty("reasoning_effort", out _));
         Assert.Equal("Bearer key", handler.Authorization);
-        Assert.Contains("cat — кошка", body.GetProperty("messages")[0].GetProperty("content").GetString());
+        var prompt = body.GetProperty("messages")[0].GetProperty("content").GetString();
+        Assert.Contains("cat — кошка", prompt);
+        // Words outside the list must be as easy as possible.
+        Assert.Contains("as easy as possible", prompt);
     }
 
     [Fact]

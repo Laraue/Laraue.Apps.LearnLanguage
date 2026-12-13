@@ -438,10 +438,13 @@ public class TextsService(
         await databaseContext.SaveChangesAsync(ct);
     }
 
-    private Task<bool> HasTextToday(Guid userId, CancellationToken ct)
+    private async Task<bool> HasTextToday(Guid userId, CancellationToken ct)
     {
+        if (options.Value.UnlimitedTexts)
+            return false;
+
         var today = dateTimeProvider.UtcNow.Date;
-        return databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId && x.CreatedAt >= today, ct);
+        return await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId && x.CreatedAt >= today, ct);
     }
 
     private async Task<List<(long Id, TextWord Word)>> GetWordsWithIdsAsync(

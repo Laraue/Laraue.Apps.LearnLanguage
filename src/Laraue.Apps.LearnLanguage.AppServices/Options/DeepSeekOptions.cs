@@ -12,6 +12,11 @@ public class DeepSeekOptions
     public bool Enabled { get; set; }
 
     /// <summary>
+    /// For development: no limit of one text a day.
+    /// </summary>
+    public bool UnlimitedTexts { get; set; }
+
+    /// <summary>
     /// The API key. Taken from the environment or secrets, never committed.
     /// </summary>
     public string ApiKey { get; set; } = string.Empty;

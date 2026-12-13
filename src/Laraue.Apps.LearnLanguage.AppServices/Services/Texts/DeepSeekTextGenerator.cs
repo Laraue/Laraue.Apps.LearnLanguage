@@ -82,8 +82,9 @@ public class DeepSeekTextGenerator(
         var builder = new StringBuilder();
         // The fixed instructions go first and the words last, so the start of every request is the same and
         // DeepSeek's context cache can serve it at the cheaper rate.
-        builder.AppendLine("I am learning English. Write the text in English for a learner of A2-B1 level.");
-        builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence. You may add other simple words to keep the text natural and readable.");
+        builder.AppendLine("I am learning English. Write the text in English for a beginner.");
+        builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence.");
+        builder.AppendLine("Every other word, one that is not in the list, must be as easy as possible: the most common basic English words (A1 level), short and simple, no rare words, no idioms. Use only as many of them as the text needs to stay natural and readable.");
         builder.AppendLine("Each word comes with its translation, which tells you the meaning to use.");
         builder.AppendLine("Answer with the text only: plain text, no title, no markdown, no translations, no comments.");
         builder.AppendLine();
