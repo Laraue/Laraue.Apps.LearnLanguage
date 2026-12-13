@@ -509,6 +509,8 @@ public class TextsService(
             {
                 x.Id,
                 x.Text,
+                x.Meaning,
+                PartOfSpeech = x.PartOfSpeech!.Name,
                 Translation = x.Translations
                     .Where(t => t.LanguageId == pair.LanguageId)
                     .Select(t => t.Text)
@@ -520,7 +522,7 @@ public class TextsService(
         return wordIds
             .Select(id => rows.FirstOrDefault(r => r.Id == id))
             .Where(r => r is not null)
-            .Select(r => (r!.Id, new TextWord(r.Text, r.Translation ?? string.Empty)))
+            .Select(r => (r!.Id, new TextWord(r.Text, r.Translation ?? string.Empty, r.PartOfSpeech, r.Meaning)))
             .ToList();
     }
 

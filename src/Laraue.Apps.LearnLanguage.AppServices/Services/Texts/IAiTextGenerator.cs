@@ -3,9 +3,10 @@ using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 namespace Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 
 /// <summary>
-/// A word to repeat with its translation from the dictionary, so the model doesn't have to guess the meaning.
+/// A word to repeat with its part of speech, English meaning and translation from the dictionary, so the model
+/// doesn't have to guess which of the word's meanings is meant.
 /// </summary>
-public record TextWord(string Word, string Translation);
+public record TextWord(string Word, string Translation, string? PartOfSpeech = null, string? Meaning = null);
 
 public interface IAiTextGenerator
 {

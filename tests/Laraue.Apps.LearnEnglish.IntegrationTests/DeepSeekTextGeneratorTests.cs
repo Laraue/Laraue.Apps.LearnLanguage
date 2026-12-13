@@ -91,6 +91,27 @@ public class DeepSeekTextGeneratorTests
     }
 
     [Fact]
+    public async Task Generate_ShouldPassPartOfSpeechAndMeaningOfEveryWord()
+    {
+        var handler = new CapturingHandler();
+        TextWord[] words =
+        [
+            new("coach", "тренировать", "verb", "To train someone, especially an athlete."),
+            new("coach", "тренер", "noun", "A person who trains a person or team."),
+            new("cat", "кошка"),
+        ];
+
+        await CreateGenerator(handler, Options()).GenerateAsync(GeneratedTextKind.Everyday, "Russian", words);
+
+        var prompt = handler.Body.GetProperty("messages")[0].GetProperty("content").GetString()!;
+        Assert.Contains("- coach (verb) — тренировать. Meaning: To train someone, especially an athlete.\n", prompt);
+        Assert.Contains("- coach (noun) — тренер. Meaning: A person who trains a person or team.\n", prompt);
+        // A word without them is still listed.
+        Assert.Contains("- cat — кошка\n", prompt);
+        Assert.Contains("Use every word only in that meaning and as that part of speech", prompt);
+    }
+
+    [Fact]
     public async Task Generate_ShouldSendEffortWithoutTemperature_WhenThinkingIsOn()
     {
         var handler = new CapturingHandler();

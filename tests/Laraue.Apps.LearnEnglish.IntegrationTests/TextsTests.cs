@@ -183,6 +183,9 @@ public class TextsTests : IntegrationTest
         Assert.Equal(GeneratedTextKind.Horror, host.GetFromDb(db => db.GeneratedTexts.Single()).Kind);
         Assert.Equal(10, call.Words.Count);
         Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.Translation)));
+        // The dictionary's part of speech and English meaning go to the model too.
+        Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.PartOfSpeech)));
+        Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.Meaning)));
         var stored = host.GetFromDb(db => db.GeneratedTexts.Single());
         Assert.Equal("A **poem** <b>x</b>", stored.Text);
         Assert.Equal(10, stored.WordIds.Length);

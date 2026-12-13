@@ -22,6 +22,12 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
     private static readonly string[] SourceFiles =
         ["translations.json", "topics.json", "languages.json", "partsOfSpeech.json", "letters.json"];
 
+    /// <summary>
+    /// The version of what the sync writes, a part of the hash: raise it when the sync starts to write more
+    /// columns, so a dictionary file that didn't change is synced again. 2: words.meaning (LAN-55).
+    /// </summary>
+    private const int SyncFormat = 2;
+
     public async Task SyncAsync(CancellationToken ct = default)
     {
         var hash = ComputeSourceHash();
@@ -49,7 +55,8 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                 text text NOT NULL,
                 transcription text,
                 cefr_level_id bigint,
-                part_of_speech_id bigint NOT NULL
+                part_of_speech_id bigint NOT NULL,
+                meaning text
             ) ON COMMIT DROP;
             CREATE TEMP TABLE sync_translations (
                 word_id bigint,
@@ -79,7 +86,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             """, ct);
 
         await using (var import = await connection.BeginBinaryImportAsync(
-            "COPY sync_words (id, text, transcription, cefr_level_id, part_of_speech_id) FROM STDIN (FORMAT BINARY)",
+            "COPY sync_words (id, text, transcription, cefr_level_id, part_of_speech_id, meaning) FROM STDIN (FORMAT BINARY)",
             ct))
         {
             foreach (var word in words)
@@ -94,6 +101,7 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                     NpgsqlDbType.Bigint,
                     ct);
                 await import.WriteAsync(partsOfSpeech.GetId(word.PartOfSpeech), NpgsqlDbType.Bigint, ct);
+                await WriteNullableAsync(import, CutMeaning(word.Meaning), NpgsqlDbType.Text, ct);
             }
 
             await import.CompleteAsync(ct);
@@ -183,18 +191,19 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             WHERE NOT EXISTS (SELECT 1 FROM sync_words s WHERE s.id = w.id)
             """, ct);
 
-        // Only the columns that come from the file are written, so meaning and the computed translation
-        // columns (average_attempts, difficulty) keep their values. Unchanged rows are not touched.
+        // Only the columns that come from the file are written, so the computed translation columns
+        // (average_attempts, difficulty) keep their values. Unchanged rows are not touched.
         var upsertedWords = await ExecuteAsync(connection, """
-            INSERT INTO words (id, text, transcription, cefr_level_id, part_of_speech_id)
-            SELECT id, text, transcription, cefr_level_id, part_of_speech_id FROM sync_words
+            INSERT INTO words (id, text, transcription, cefr_level_id, part_of_speech_id, meaning)
+            SELECT id, text, transcription, cefr_level_id, part_of_speech_id, meaning FROM sync_words
             ON CONFLICT (id) DO UPDATE SET
                 text = EXCLUDED.text,
                 transcription = EXCLUDED.transcription,
                 cefr_level_id = EXCLUDED.cefr_level_id,
-                part_of_speech_id = EXCLUDED.part_of_speech_id
-            WHERE (words.text, words.transcription, words.cefr_level_id, words.part_of_speech_id)
-                IS DISTINCT FROM (EXCLUDED.text, EXCLUDED.transcription, EXCLUDED.cefr_level_id, EXCLUDED.part_of_speech_id)
+                part_of_speech_id = EXCLUDED.part_of_speech_id,
+                meaning = EXCLUDED.meaning
+            WHERE (words.text, words.transcription, words.cefr_level_id, words.part_of_speech_id, words.meaning)
+                IS DISTINCT FROM (EXCLUDED.text, EXCLUDED.transcription, EXCLUDED.cefr_level_id, EXCLUDED.part_of_speech_id, EXCLUDED.meaning)
             """, ct);
 
         var upsertedTranslations = await ExecuteAsync(connection, """
@@ -290,9 +299,18 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             deletedLetters);
     }
 
+    /// <summary>
+    /// The meaning as the column takes it: a longer one is cut.
+    /// </summary>
+    private static string? CutMeaning(string? meaning) =>
+        string.IsNullOrWhiteSpace(meaning)
+            ? null
+            : meaning.Length <= Word.MeaningMaxLength ? meaning : meaning[..Word.MeaningMaxLength];
+
     private static string ComputeSourceHash()
     {
         using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        sha.AppendData(BitConverter.GetBytes(SyncFormat));
         foreach (var file in SourceFiles)
         {
             sha.AppendData(File.ReadAllBytes(DefaultContextData.GetJsonFilePath(file)));
