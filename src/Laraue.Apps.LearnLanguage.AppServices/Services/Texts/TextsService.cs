@@ -53,15 +53,29 @@ public class TextsService(
 
     private const int MaxTextLength = 3300;
 
-    public async Task<bool> ShouldAnnounceAsync(Guid userId, CancellationToken ct = default)
+    public async Task<bool> IsAvailableAsync(Guid userId, CancellationToken ct = default)
     {
-        if (!options.Value.Enabled || await GetPairAsync(userId, ct) is not { } pair)
+        if (!options.Value.Enabled)
             return false;
 
         if (await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct))
+            return true;
+
+        return await HasEnoughWordsAsync(userId, ct);
+    }
+
+    public async Task<bool> ShouldAnnounceAsync(Guid userId, CancellationToken ct = default)
+    {
+        if (!options.Value.Enabled || await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct))
             return false;
 
-        return (await GetPoolAsync(userId, pair, ct)).Count >= MinWords;
+        return await HasEnoughWordsAsync(userId, ct);
+    }
+
+    private async Task<bool> HasEnoughWordsAsync(Guid userId, CancellationToken ct)
+    {
+        return await GetPairAsync(userId, ct) is { } pair
+               && (await GetPoolAsync(userId, pair, ct)).Count >= MinWords;
     }
 
     public Task OpenAsync(ReplyData replyData, CancellationToken ct = default)

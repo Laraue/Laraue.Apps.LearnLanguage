@@ -23,16 +23,57 @@ public class TextsTests : IntegrationTest
 {
     private static readonly long Ru = DefaultContextData.GetWordLanguages().GetId("ru");
 
+    private static readonly (string, string) TextsButton = ("✍️ AI text from learning words", "tx");
+
     [Fact]
-    public async Task Menu_ShouldOfferTheAlphaFeature_WhenEnabled()
+    public async Task Menu_ShouldOfferTexts_WhenThereAreEnoughWordsForOne()
     {
         using var host = GetHost(new FakeGenerator());
-        AddUser(host);
+        var user = AddUser(host);
+        AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
 
         await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
 
-        var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x);
-        Assert.Contains(("✍️ AI text from learning words", "tx"), buttons);
+        Assert.Contains(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
+    }
+
+    [Fact]
+    public async Task Menu_ShouldOfferTexts_WhenUserHasAStory_EvenWithoutNewWords()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        host.InsertIntoDb(new GeneratedText
+        {
+            UserId = user.Id, Kind = GeneratedTextKind.Horror, LanguageId = Ru, Text = "A story", CreatedAt = DateTime.UtcNow.AddDays(-3),
+        });
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+
+        Assert.Contains(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
+    }
+
+    [Fact]
+    public async Task Menu_ShouldNotOfferTexts_WhenThereAreFewWordsAndNoStory()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 9, DateTime.UtcNow.AddHours(-1));
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+
+        Assert.DoesNotContain(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
+    }
+
+    [Fact]
+    public async Task Menu_ShouldNotOfferTexts_WhenTheFeatureIsOff()
+    {
+        using var host = GetTelegramTestHost();
+        var user = AddUser(host);
+        AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+
+        Assert.DoesNotContain(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
     }
 
     [Fact]

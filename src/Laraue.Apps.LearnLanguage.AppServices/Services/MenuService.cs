@@ -1,16 +1,15 @@
 ﻿using Laraue.Apps.LearnLanguage.AppServices.Extensions;
-using Laraue.Apps.LearnLanguage.AppServices.Options;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.AppServices.Services.Quiz;
+using Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Core.Utils;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Telegram.Bot;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
@@ -22,18 +21,18 @@ public class MenuService(
     DatabaseContext databaseContext,
     ISelectLanguageService selectLanguageService,
     IQuizService quizService,
-    IOptions<DeepSeekOptions> deepSeekOptions)
+    ITextsService textsService)
     : IMenuService
 {
     
-    public Task SendMenuAsync(ReplyData replyData, CancellationToken ct = default)
+    public async Task SendMenuAsync(ReplyData replyData, CancellationToken ct = default)
     {
         var tmb = new TelegramMessageBuilder()
             .AppendRow(Mode.SelectMode);
         
-        AppendMainMenuButtons(tmb);
+        await AppendMainMenuButtonsAsync(tmb, replyData.UserId, ct);
 
-        return client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
 
     public async Task StartAsync(
@@ -52,7 +51,7 @@ public class MenuService(
         }
         else
         {
-            AppendMainMenuButtons(tmb);
+            await AppendMainMenuButtonsAsync(tmb, userId, ct);
         }
 
         await client.SendTextMessageAsync(
@@ -112,14 +111,18 @@ public class MenuService(
         tmb.AddMainMenuButton();
     }
 
-    private void AppendMainMenuButtons(TelegramMessageBuilder telegramMessageBuilder)
+    private async Task AppendMainMenuButtonsAsync(
+        TelegramMessageBuilder telegramMessageBuilder,
+        Guid userId,
+        CancellationToken ct)
     {
         telegramMessageBuilder.AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(
                     QuizMode.ButtonName, TelegramRoutes.CurrentQuiz)
             ]);
 
-        if (deepSeekOptions.Value.Enabled)
+        // The AI texts are offered to who has written one or has the words for one (LAN-55).
+        if (await textsService.IsAvailableAsync(userId, ct))
         {
             telegramMessageBuilder.AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(

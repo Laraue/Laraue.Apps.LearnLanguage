@@ -3,8 +3,13 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Services.Texts;
 public interface ITextsService
 {
     /// <summary>
-    /// Whether to tell the user the texts are available now: the feature is on, the user has the words for it (10 in
-    /// the last 24 hours, which the second quiz brings) and hasn't written a story yet. Used on the quiz results.
+    /// Whether the menu offers the texts: the feature is on and the user either has written texts or has the words
+    /// for one (10 in the last 24 hours, which the second quiz brings).
+    /// </summary>
+    Task<bool> IsAvailableAsync(Guid userId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Whether to tell the user the texts are available now: <see cref="IsAvailableAsync"/> and no story written yet.
     /// </summary>
     Task<bool> ShouldAnnounceAsync(Guid userId, CancellationToken ct = default);
 
