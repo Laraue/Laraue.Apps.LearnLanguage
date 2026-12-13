@@ -311,16 +311,23 @@ public class TextsService(
     private readonly record struct Pair(long LanguageId, string LanguageName);
 
     /// <summary>
-    /// The user's learning pair: the language of the translations shown next to the English words.
+    /// The user's learning pair: the language of the translations shown next to the English words. It's the saved
+    /// one, or, for a user who never saved a pair, the pair of their latest quiz.
     /// </summary>
     private async Task<Pair?> GetPairAsync(Guid userId, CancellationToken ct)
     {
-        var pair = await databaseContext.Users
-            .Where(x => x.Id == userId && x.LanguageToLearnId != null)
-            .Select(x => new { Id = x.LanguageToLearnId!.Value, x.LanguageToLearn.Description })
+        var languageId = await databaseContext.Users
+            .Where(x => x.Id == userId)
+            .Select(x => x.LanguageToLearnId)
             .FirstOrDefaultAsync(ct);
 
-        return pair is null ? null : new Pair(pair.Id, pair.Description);
+        languageId ??= await databaseContext.UserQuizzes
+            .Where(x => x.UserId == userId)
+            .OrderByDescending(x => x.Id)
+            .Select(x => (long?)x.LanguageId)
+            .FirstOrDefaultAsync(ct);
+
+        return languageId is null ? null : new Pair(languageId.Value, await LanguageNameAsync(languageId.Value, ct));
     }
 
     private Task<string> LanguageNameAsync(long languageId, CancellationToken ct)

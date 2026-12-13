@@ -42,6 +42,28 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
+    public async Task Open_ShouldUseLatestQuizPair_WhenUserSavedNoPair()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        host.ExecuteInDbAsync(db => db.Users.Where(u => u.Id == user.Id)
+            .ExecuteUpdateAsync(u => u.SetProperty(x => x.LanguageToLearnId, (long?)null))).GetAwaiter().GetResult();
+        host.InsertIntoDb(new UserQuiz
+        {
+            UserId = user.Id,
+            LanguageId = Ru,
+            Status = UserQuizStatus.Finished,
+            CreatedAt = DateTime.UtcNow,
+            FinishedAt = DateTime.UtcNow,
+        });
+        AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        Assert.Contains("Selected: 10", host.Requests().Single<EditMessageTextRequest>().Text);
+    }
+
+    [Fact]
     public async Task Open_ShouldTickTenNewestWordsAndPage_WhenThereAreMore()
     {
         using var host = GetHost(new FakeGenerator());
