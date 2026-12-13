@@ -96,8 +96,16 @@ public class LeaderboardTests : IntegrationTest
 
         var request = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.StartsWith("🏆 Leaderboard · this month", Html(request));
+        // The first player had answers before today, the other two are new on the board (LAN-56); on the 1st
+        // of the month there is no board before today to compare with.
+        var newMark = Now.Day > 1 ? " 🆕" : "";
         Assert.Equal(
-            ["# | Player | Points | Correct", "🥇 | ******* | 6 | 100%", "🥈 | ******* | 3 | 100%", "🥉 | ******* | 2 | 50%"],
+            [
+                "# | Player | Points | Correct",
+                "🥇 | ******* | 6 | 100%",
+                $"🥈{newMark} | ******* | 3 | 100%",
+                $"🥉{newMark} | ******* | 2 | 50%",
+            ],
             Rows(request));
         // The viewer hasn't played: no own row, no hint about the name.
         Assert.DoesNotContain("(you)", Html(request));
@@ -152,6 +160,59 @@ public class LeaderboardTests : IntegrationTest
         Assert.Equal("10 | ******* | 3 | 100%", rows[10]);
         Assert.Equal("11 | Me <b>(you)</b> | 3 | 100%", rows[^1]);
     }
+
+    [Fact]
+    public async Task Leaderboard_ShouldShowPlaceChangesSinceYesterday_AndMarkNewPlayers()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var me = AddUser(telegramTestHost, DefaultUser.Id, "Me", nameMode: LeaderboardNameMode.FirstName);
+        var alice = AddUser(telegramTestHost, 2, "Alice");
+        var bob = AddUser(telegramTestHost, 3, "Bob");
+        var carl = AddUser(telegramTestHost, 4, "Carl");
+        // Before today, in a period that has such a day: Bob 15, Alice 9, Me 3, so 1st, 2nd and 3rd.
+        var yesterday = DateOnly.FromDateTime(Now).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddMinutes(-1);
+        AddAnswers(telegramTestHost, bob, yesterday, correct: 5, wrong: 0);
+        AddAnswers(telegramTestHost, alice, yesterday, correct: 3, wrong: 0);
+        AddAnswers(telegramTestHost, me, yesterday, correct: 1, wrong: 0);
+        // Today: Me 33, Alice 24, Bob 15 (as before), Carl 3 who wasn't there yesterday.
+        AddAnswers(telegramTestHost, me, Now, correct: 10, wrong: 0);
+        AddAnswers(telegramTestHost, alice, Now, correct: 5, wrong: 0);
+        AddAnswers(telegramTestHost, carl, Now, correct: 1, wrong: 0);
+
+        await telegramTestHost.SendUpdateAsync(Callback(PeriodWithYesterday()));
+
+        Assert.Equal(
+            [
+                "# | Player | Points | Correct",
+                "🥇 (↑2) | Me <b>(you)</b> | 33 | 100%",
+                // Alice was 2nd before as well: nothing to show.
+                "🥈 | ******* | 24 | 100%",
+                "🥉 (↓2) | ******* | 15 | 100%",
+                "4 🆕 | ******* | 3 | 100%",
+            ],
+            Rows(telegramTestHost.Requests().Single<EditMessageTextRequest>()));
+    }
+
+    [Fact]
+    public async Task Leaderboard_ShouldShowNoMoves_WhenNobodyPlayedBeforeToday()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        for (var id = 2; id <= 4; id++)
+            AddAnswers(telegramTestHost, AddUser(telegramTestHost, id, $"User{id}"), Now, correct: id, wrong: 0);
+
+        await telegramTestHost.SendUpdateAsync(Callback(PeriodWithYesterday()));
+
+        var html = Html(telegramTestHost.Requests().Single<EditMessageTextRequest>());
+        Assert.DoesNotContain("🆕", html);
+        Assert.DoesNotContain("↑", html);
+        Assert.DoesNotContain("↓", html);
+    }
+
+    // The board whose period includes yesterday: the week, except on Monday, then the month (not on the 1st of it).
+    private static string PeriodWithYesterday() =>
+        new CallbackRoutePath(TelegramRoutes.Leaderboard)
+            .WithQueryParameter(ParameterNames.Month, Now.DayOfWeek == DayOfWeek.Monday)
+            .ToString();
 
     [Fact]
     public async Task Leaderboard_ShouldShow100Percent_OnlyWithoutWrongAnswers()

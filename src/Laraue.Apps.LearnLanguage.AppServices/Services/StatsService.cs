@@ -173,6 +173,7 @@ public class StatsService(
         var board = await statsRepository.GetLeaderboardAsync(
             replyData.UserId,
             since.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
+            today.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc),
             LeaderboardSize,
             ct);
 
@@ -248,6 +249,14 @@ public class StatsService(
         // The title is on the next line under the name, in the same cell and so in the same table row.
         if (row.Title is { } title)
             name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
+
+        // Moves since yesterday (LAN-56): places gained or lost, a new icon for a player who wasn't on the board.
+        if (row.IsNew)
+            place += " 🆕";
+        else if (row.PreviousRank is { } previous && previous != row.Rank)
+            place += previous > row.Rank
+                ? $" (↑{previous - row.Rank})"
+                : $" (↓{row.Rank - previous})";
 
         return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
                $"<td align=\"right\">{Number(row.Points)}</td>" +

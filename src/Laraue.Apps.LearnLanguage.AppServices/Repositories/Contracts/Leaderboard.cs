@@ -21,6 +21,8 @@ public record Leaderboard(
 /// <param name="Title">The achievement level the user shows next to their name, if any.</param>
 /// <param name="Correct">Right answers in the period.</param>
 /// <param name="Wrong">Wrong answers in the period; skipped questions aren't answers.</param>
+/// <param name="PreviousRank">The place before today (LAN-56); null when the user wasn't on the board then.</param>
+/// <param name="IsNew">True when the board had players before today and the user wasn't one of them.</param>
 public record LeaderboardRow(
     int Rank,
     Guid UserId,
@@ -28,7 +30,9 @@ public record LeaderboardRow(
     LeaderboardNameMode NameMode,
     AchievementLevel? Title,
     int Correct,
-    int Wrong)
+    int Wrong,
+    int? PreviousRank = null,
+    bool IsNew = false)
 {
     /// <summary>
     /// Points for a right answer. With 4 options, random clicking gets 1 right per 3 wrong and averages 0.
