@@ -64,7 +64,7 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
-    public async Task Open_ShouldTickTwentyWordsAndPage_WhenThereAreMore()
+    public async Task Open_ShouldTickTenWordsAndPage_WhenThereAreMore()
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
@@ -73,10 +73,10 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
         var request = host.Requests().Single<EditMessageTextRequest>();
-        Assert.Contains("Selected: 20 of 25 (up to 20)", request.Text);
+        Assert.Contains("Selected: 10 of 25 (up to 10)", request.Text);
         var buttons = Buttons(request);
         Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
-        Assert.Equal(20, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
+        Assert.Equal(10, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
         Assert.Contains(("Next ➡", "tx/p?pg=1"), buttons.SelectMany(x => x));
         // Stories of eight genres, two buttons in a row.
         Assert.Equal(
@@ -136,9 +136,9 @@ public class TextsTests : IntegrationTest
         Assert.Equal(expected, all.Select(w => w.Item1.Split(' ')[1]));
         Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ✓1"));
 
-        // The 20 ticked words, the ones with mistakes and skips among them.
+        // The 10 ticked words, the ones with mistakes and skips among them.
         var draft = host.GetFromDb(db => db.TextDrafts.Single());
-        Assert.Equal(20, draft.WordIds.Length);
+        Assert.Equal(10, draft.WordIds.Length);
         Assert.Contains(ids[24], draft.WordIds);
         Assert.Contains(ids[23], draft.WordIds);
 
@@ -161,8 +161,8 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(toggle));
 
         var request = host.Requests().Last<EditMessageTextRequest>();
-        Assert.Contains("Selected: 19 of 25", request.Text);
-        Assert.Equal(19, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
+        Assert.Contains("Selected: 9 of 25", request.Text);
+        Assert.Equal(9, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
     }
 
     [Fact]
@@ -179,11 +179,11 @@ public class TextsTests : IntegrationTest
         var call = Assert.Single(generator.Calls);
         Assert.Equal(GeneratedTextKind.Horror, call.Kind);
         Assert.Equal(GeneratedTextKind.Horror, host.GetFromDb(db => db.GeneratedTexts.Single()).Kind);
-        Assert.Equal(20, call.Words.Count);
+        Assert.Equal(10, call.Words.Count);
         Assert.All(call.Words, w => Assert.False(string.IsNullOrEmpty(w.Translation)));
         var stored = host.GetFromDb(db => db.GeneratedTexts.Single());
         Assert.Equal("A **poem** <b>x</b>", stored.Text);
-        Assert.Equal(20, stored.WordIds.Length);
+        Assert.Equal(10, stored.WordIds.Length);
         // The marked word is bold, other tags are escaped, the glossary is the app's.
         var shown = host.Requests().Last<EditMessageTextRequest>().Text!;
         Assert.Contains("A <b>poem</b> &lt;b&gt;x&lt;/b&gt;", shown);
@@ -195,7 +195,7 @@ public class TextsTests : IntegrationTest
             .Where(x => x.Contains(" — "))
             .Select(x => x.Split(" — ")[0].Trim())
             .ToArray();
-        Assert.Equal(20, glossary.Length);
+        Assert.Equal(10, glossary.Length);
         Assert.Equal(glossary.OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase), glossary);
     }
 

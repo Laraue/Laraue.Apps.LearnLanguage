@@ -38,14 +38,15 @@ public class TextsService(
     /// <summary>
     /// How many words are ticked when the screen is opened: the most useful ones to repeat.
     /// </summary>
-    public const int DefaultSelectedWords = 20;
+    public const int DefaultSelectedWords = MaxSelectedWords;
 
     public const int PageSize = 10;
 
     /// <summary>
-    /// The words one text may ask for, so the message with the text and the glossary fits Telegram's limit.
+    /// The words one story may ask for. With more of them the story gets hard to connect and the model starts to
+    /// invent. It is also what is ticked by default.
     /// </summary>
-    public const int MaxSelectedWords = 20;
+    public const int MaxSelectedWords = 10;
 
     private const int MaxTextLength = 3200;
 
