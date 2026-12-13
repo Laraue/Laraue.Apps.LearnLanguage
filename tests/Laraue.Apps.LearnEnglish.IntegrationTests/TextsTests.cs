@@ -86,7 +86,7 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
-    public async Task Open_ShouldListWordsAlphabetically_TickWordsWithMistakes_AndShowStats()
+    public async Task Open_ShouldPutWordsWorthRepeatingFirst_TickThem_AndShowStats()
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
@@ -117,13 +117,14 @@ public class TextsTests : IntegrationTest
         var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>());
         var words = buttons.SelectMany(x => x).Where(b => b.Item2!.StartsWith("1 tx/t")).ToArray();
 
-        // The list is alphabetical.
-        var expected = host.GetFromDb(db => db.Words.Where(w => ids.Contains(w.Id)).Select(w => w.Text).ToArray())
-            .OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase)
-            .ToArray();
+        // The words most worth repeating are on top: twice wrong, then skipped, then the rest by recency.
+        var texts = host.GetFromDb(db => db.Words.Where(w => ids.Contains(w.Id)).ToDictionary(w => w.Id, w => w.Text));
+        var expected = new[] { ids[24], ids[23] }.Concat(ids.Take(23)).Select(id => texts[id]).ToArray();
         Assert.Equal(expected.Take(10), words.Select(w => w.Item1.Split(' ')[1]));
+        Assert.EndsWith("· 🎓 ✗2", words[0].Item1);
+        Assert.EndsWith("· 🎓 ⏭1", words[1].Item1);
 
-        // Stats are shown on every page: twice wrong, skipped, learned and correct.
+        // Stats are shown on every page.
         var all = words.ToList();
         foreach (var pageNumber in new[] { 1, 2 })
         {
@@ -133,11 +134,9 @@ public class TextsTests : IntegrationTest
         }
 
         Assert.Equal(expected, all.Select(w => w.Item1.Split(' ')[1]));
-        Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ✗2"));
-        Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ⏭1"));
         Assert.Contains(all, b => b.Item1.EndsWith("· 🎓 ✓1"));
 
-        // What to repeat first is decided by the ticks: 20 words, the ones with mistakes and skips among them.
+        // The 20 ticked words, the ones with mistakes and skips among them.
         var draft = host.GetFromDb(db => db.TextDrafts.Single());
         Assert.Equal(20, draft.WordIds.Length);
         Assert.Contains(ids[24], draft.WordIds);

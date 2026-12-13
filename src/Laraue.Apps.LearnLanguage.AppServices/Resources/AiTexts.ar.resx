@@ -37,7 +37,7 @@
   <data name="Glossary" xml:space="preserve"><value>الكلمات وترجماتها</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 قصصي</value></data>
   <data name="NoTexts" xml:space="preserve"><value>ليست لديك قصص بعد.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 تم تعلّمها · ✓ صحيحة · ✗ أخطاء · ⏭ تم تخطّيها. تُحدَّد أولاً الكلمات التي أخطأت فيها أو تخطّيتها أكثر.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 تم تعلّمها · ✓ صحيحة · ✗ أخطاء · ⏭ تم تخطّيها. الكلمات التي أخطأت فيها أو تخطّيتها أكثر تظهر في الأعلى وتكون محددة.</value></data>
   <data name="Previous" xml:space="preserve"><value>السابق ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>التالي ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 من الحياة اليومية</value></data>

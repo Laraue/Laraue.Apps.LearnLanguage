@@ -37,7 +37,7 @@
   <data name="Glossary" xml:space="preserve"><value>واژه‌ها و ترجمه‌ها</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 داستان‌های من</value></data>
   <data name="NoTexts" xml:space="preserve"><value>هنوز داستانی ندارید.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 یادگرفته‌شده · ✓ درست · ✗ اشتباه · ⏭ ردشده. واژه‌هایی که بیشتر در آن‌ها اشتباه کرده‌اید یا ردشان کرده‌اید اول علامت می‌خورند.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 یادگرفته‌شده · ✓ درست · ✗ اشتباه · ⏭ ردشده. واژه‌هایی که بیشتر در آن‌ها اشتباه کرده‌اید یا ردشان کرده‌اید بالای فهرست‌اند و علامت خورده‌اند.</value></data>
   <data name="Previous" xml:space="preserve"><value>قبلی ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>بعدی ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 زندگی روزمره</value></data>

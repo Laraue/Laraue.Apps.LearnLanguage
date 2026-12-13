@@ -251,11 +251,9 @@ public class TextsService(
             selected = await GetSelectionAsync(replyData.UserId, pool, ct);
         }
 
-        // The list is alphabetical, what to repeat first is decided by the ticks.
+        // The words most worth repeating are on top: the pool's order.
         var items = (await GetWordsWithIdsAsync(pool.ToArray(), pair.Value, ct))
             .Select(x => new PickerItem(poolWords.First(w => w.WordId == x.Id), x.Word))
-            .OrderBy(x => x.Word.Word, StringComparer.CurrentCultureIgnoreCase)
-            .ThenBy(x => x.Stats.WordId)
             .ToList();
 
         var lastPage = (items.Count - 1) / PageSize;

@@ -37,7 +37,7 @@ Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
   <data name="Glossary" xml:space="preserve"><value>So‘zlar va tarjimalari</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 Hikoyalarim</value></data>
   <data name="NoTexts" xml:space="preserve"><value>Sizda hali hikoyalar yo‘q.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 o‘rganilgan · ✓ to‘g‘ri · ✗ xato · ⏭ o‘tkazib yuborilgan. Ko‘proq xato qilgan yoki o‘tkazib yuborgan so‘zlaringiz birinchi belgilanadi.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 o‘rganilgan · ✓ to‘g‘ri · ✗ xato · ⏭ o‘tkazib yuborilgan. Ko‘proq xato qilgan yoki o‘tkazib yuborgan so‘zlaringiz tepada turadi va belgilanadi.</value></data>
   <data name="Previous" xml:space="preserve"><value>Oldingi ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Keyingi ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Kundalik hayot</value></data>

@@ -37,7 +37,7 @@ Selected: {0} of {2} (up to {1}).</value></data>
   <data name="Glossary" xml:space="preserve"><value>Words and translations</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 My stories</value></data>
   <data name="NoTexts" xml:space="preserve"><value>You don't have any stories yet.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 learned · ✓ correct · ✗ mistakes · ⏭ skipped. The words you missed or skipped most often are ticked first.</value></data>
+  <data name="Legend" xml:space="preserve"><value>🎓 learned · ✓ correct · ✗ mistakes · ⏭ skipped. The words you missed or skipped most often are at the top and ticked.</value></data>
   <data name="Previous" xml:space="preserve"><value>Previous ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Next ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Everyday life</value></data>
