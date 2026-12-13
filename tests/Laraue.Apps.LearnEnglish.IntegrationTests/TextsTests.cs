@@ -32,7 +32,7 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
 
         var buttons = Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x);
-        Assert.Contains(("✍️ AI text from learning words α", "tx"), buttons);
+        Assert.Contains(("✍️ AI text from learning words", "tx"), buttons);
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public class TextsTests : IntegrationTest
         Assert.Equal(
             ["1 sq?lt=" + Ru, "tx", "m"],
             Buttons(results).Select(r => r[0].Item2!));
-        Assert.Equal("✍️ AI text from learning words α", Buttons(results)[1][0].Item1);
+        Assert.Equal("✍️ AI text from learning words", Buttons(results)[1][0].Item1);
     }
 
     [Fact]
