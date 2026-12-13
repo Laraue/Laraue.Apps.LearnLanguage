@@ -250,5 +250,23 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("Announce", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string for the time left until the next text.
+        /// </summary>
+        public static string TimeLeft {
+            get {
+                return ResourceManager.GetString("TimeLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for the time left until the next text.
+        /// </summary>
+        public static string TimeLeftMinutes {
+            get {
+                return ResourceManager.GetString("TimeLeftMinutes", resourceCulture);
+            }
+        }
     }
 }

@@ -303,6 +303,22 @@ public class TextsService(
         CancellationToken ct)
     {
         var tmb = new TelegramMessageBuilder().AppendRow($"<b>{AiTexts.Title}</b>");
+
+        // Today's text is written: no words and no genres, only when the next one is possible (the day is UTC).
+        if (await HasTextToday(replyData.UserId, ct))
+        {
+            var now = dateTimeProvider.UtcNow;
+            tmb.AppendRow()
+                .AppendRow(string.Format(AiTexts.Limit, FormatTimeLeft(now.Date.AddDays(1) - now)))
+                .AddInlineKeyboardButtons([
+                    new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
+                ])
+                .AddMainMenuButton();
+
+            await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+            return;
+        }
+
         var pair = await GetPairAsync(replyData.UserId, ct);
         var poolWords = pair is null ? [] : await GetPoolWordsAsync(replyData.UserId, pair.Value, ct);
         var pool = poolWords.Select(x => x.WordId).ToList();
@@ -338,7 +354,6 @@ public class TextsService(
         var lastPage = (items.Count - 1) / PageSize;
         page = Math.Clamp(page, 0, lastPage);
         var pageItems = items.Skip(page * PageSize).Take(PageSize).ToList();
-        var limitReached = await HasTextToday(replyData.UserId, ct);
 
         tmb.AppendRow()
             .AppendRow(string.Format(AiTexts.Header, selected.Length, MaxSelectedWords, pool.Count))
@@ -346,10 +361,7 @@ public class TextsService(
             .AppendRow(AiTexts.Legend);
         if (notice is not null)
             tmb.AppendRow().AppendRow($"<i>{notice}</i>");
-        if (limitReached)
-            tmb.AppendRow().AppendRow($"<i>{AiTexts.Limit}</i>");
-        else
-            tmb.AppendRow().AppendRow(AiTexts.GenreHint);
+        tmb.AppendRow().AppendRow(AiTexts.GenreHint);
 
         // It is AI, and it is alpha.
         tmb.AppendRow().AppendRow($"<i>{AiTexts.Notice}</i>");
@@ -374,11 +386,8 @@ public class TextsService(
             pool.Count,
             pageItems);
 
-        if (!limitReached)
-        {
-            foreach (var genres in Genres.Chunk(2))
-                tmb.AddInlineKeyboardButtons(genres.Select(x => GenerateButton(KindName(x), x, page)).ToArray());
-        }
+        foreach (var genres in Genres.Chunk(2))
+            tmb.AddInlineKeyboardButtons(genres.Select(x => GenerateButton(KindName(x), x, page)).ToArray());
 
         tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
@@ -387,6 +396,17 @@ public class TextsService(
         tmb.AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// "5 h 12 min", or "40 min" under an hour; at least a minute.
+    /// </summary>
+    private static string FormatTimeLeft(TimeSpan left)
+    {
+        var minutes = Math.Max(1, (int)Math.Ceiling(left.TotalMinutes));
+        return minutes < 60
+            ? string.Format(AiTexts.TimeLeftMinutes, minutes)
+            : string.Format(AiTexts.TimeLeft, minutes / 60, minutes % 60);
     }
 
     private static InlineKeyboardButton GenerateButton(string title, GeneratedTextKind kind, int page)

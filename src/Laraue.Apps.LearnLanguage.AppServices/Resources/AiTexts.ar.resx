@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>للحصول على نص تحتاج إلى {0} كلمات مختلفة على الأقل من آخر 24 ساعة، سواء تعلّمتها أو صادفتها في الاختبارات. لديك الآن {1}. أجرِ اختباراً آخر لإضافة المزيد.</value></data>
   <data name="Header" xml:space="preserve"><value>كلمات آخر 24 ساعة التي تعلّمتها أو صادفتها في الاختبارات. حدّد الكلمات التي تريدها في نصك.
 المحدد: {0} من {2} (الحد الأقصى {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>حالياً يمكنك الحصول على نص واحد في اليوم. عُد غداً (يتغيّر اليوم عند 00:00 بالتوقيت العالمي UTC).</value></data>
+  <data name="Limit" xml:space="preserve"><value>لا مزيد من النصوص اليوم. عُد بعد {0}، عند 00:00 بالتوقيت العالمي UTC.</value></data>
   <data name="Failed" xml:space="preserve"><value>تعذّرت كتابة النص. حاول مرة أخرى لاحقاً.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>حدّد كلمة واحدة على الأقل.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ جارٍ كتابة نصك…</value></data>
@@ -55,4 +55,6 @@
   <data name="Notice" xml:space="preserve"><value>ℹ️ النصوص يكتبها الذكاء الاصطناعي، لذا قد تحتوي على أخطاء. هذه الميزة في مرحلة ألفا: قد تتغيّر أو تُحذف.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ كتبها الذكاء الاصطناعي وقد تحتوي على أخطاء.</value></data>
   <data name="Announce" xml:space="preserve"><value>✨ جديد: نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها (ألفا). اختر كلمات من آخر 24 ساعة واحصل على نص قصير بها.</value></data>
+  <data name="TimeLeft" xml:space="preserve"><value>{0} س {1} د</value></data>
+  <data name="TimeLeftMinutes" xml:space="preserve"><value>{0} د</value></data>
 </root>

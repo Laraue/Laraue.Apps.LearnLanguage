@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>برای دریافت متن دست‌کم به {0} واژهٔ متفاوت از ۲۴ ساعت گذشته نیاز دارید؛ واژه‌هایی که یاد گرفته‌اید یا در آزمون‌ها دیده‌اید. فعلاً {1} واژه دارید. برای افزودن واژه‌های بیشتر یک آزمون دیگر بدهید.</value></data>
   <data name="Header" xml:space="preserve"><value>واژه‌های ۲۴ ساعت گذشته که یاد گرفته‌اید یا در آزمون‌ها دیده‌اید. واژه‌هایی را که می‌خواهید در متن باشند علامت بزنید.
 انتخاب‌شده: {0} از {2} (حداکثر {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>فعلاً می‌توانید روزی یک متن بگیرید. فردا دوباره بیایید (روز در ساعت ۰۰:۰۰ به وقت UTC عوض می‌شود).</value></data>
+  <data name="Limit" xml:space="preserve"><value>امروز دیگر متنی نمی‌توانید بگیرید. بعد از {0} دوباره بیایید (ساعت ۰۰:۰۰ به وقت UTC).</value></data>
   <data name="Failed" xml:space="preserve"><value>نوشتن متن ممکن نشد. لطفاً بعداً دوباره تلاش کنید.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>دست‌کم یک واژه را علامت بزنید.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ در حال نوشتن متن شما…</value></data>
@@ -55,4 +55,6 @@
   <data name="Notice" xml:space="preserve"><value>ℹ️ متن‌ها را هوش مصنوعی می‌نویسد، پس ممکن است اشتباه داشته باشند. این قابلیت در مرحلهٔ آلفا است و ممکن است تغییر کند یا حذف شود.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ نوشتهٔ هوش مصنوعی؛ ممکن است اشتباه داشته باشد.</value></data>
   <data name="Announce" xml:space="preserve"><value>✨ تازه: متن هوش مصنوعی از واژه‌هایی که یاد می‌گیرید (آلفا). واژه‌های ۲۴ ساعت گذشته را انتخاب کنید و متنی کوتاه با آن‌ها بگیرید.</value></data>
+  <data name="TimeLeft" xml:space="preserve"><value>{0} ساعت و {1} دقیقه</value></data>
+  <data name="TimeLeftMinutes" xml:space="preserve"><value>{0} دقیقه</value></data>
 </root>
