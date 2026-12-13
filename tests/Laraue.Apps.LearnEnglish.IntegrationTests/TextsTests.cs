@@ -366,7 +366,7 @@ public class TextsTests : IntegrationTest
         Assert.Single(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
         // A clean screen: when the next text is possible, no words and no genres. Only My texts and the menu.
         var limit = host.Requests().Last<EditMessageTextRequest>();
-        Assert.Matches(@"No more texts today\. Come back in (\d+ h \d+ min|\d+ min), at 00:00 UTC\.", limit.Text);
+        Assert.Matches(@"No more texts today\. Come back in (\d+ h \d+ min|\d+ min) \(at 00:00 UTC\)\.", limit.Text);
         Assert.DoesNotContain("Selected:", limit.Text);
         Assert.DoesNotContain("Key:", limit.Text);
         Assert.Equal(["tx/l", "m"], Buttons(limit).Select(r => r.Single().Item2!));

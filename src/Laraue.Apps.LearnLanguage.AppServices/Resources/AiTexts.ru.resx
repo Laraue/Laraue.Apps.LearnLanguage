@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>Чтобы получить текст, нужно хотя бы {0} разных слов за последние 24 часа: выученных или попавшихся в квизах. Сейчас их {1}. Пройдите ещё один квиз, чтобы набрать больше.</value></data>
   <data name="Header" xml:space="preserve"><value>Слова за последние 24 часа: выученные или попавшиеся в квизах. Отметьте слова, которые должны попасть в текст.
 Выбрано: {0} из {2} (максимум — {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>На сегодня текстов больше нет. Возвращайтесь через {0}, в 00:00 по UTC.</value></data>
+  <data name="Limit" xml:space="preserve"><value>Сегодняшний текст уже написан. Следующий можно получить через {0} (в 00:00 по UTC).</value></data>
   <data name="Failed" xml:space="preserve"><value>Не удалось написать текст. Попробуйте позже.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Отметьте хотя бы одно слово.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ Пишу ваш текст…</value></data>

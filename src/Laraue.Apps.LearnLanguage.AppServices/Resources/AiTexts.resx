@@ -30,7 +30,7 @@
   <data name="NotEnough" xml:space="preserve"><value>To get a text you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
   <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your text.
 Selected: {0} of {2} (maximum {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>No more texts today. Come back in {0}, at 00:00 UTC.</value></data>
+  <data name="Limit" xml:space="preserve"><value>No more texts today. Come back in {0} (at 00:00 UTC).</value></data>
   <data name="Failed" xml:space="preserve"><value>Couldn't write the text. Please try again later.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Tick at least one word.</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ Writing your text…</value></data>
