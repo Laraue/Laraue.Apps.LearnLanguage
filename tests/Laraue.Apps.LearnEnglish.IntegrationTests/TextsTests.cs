@@ -150,10 +150,10 @@ public class TextsTests : IntegrationTest
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
 
         var request = host.Requests().Single<EditMessageTextRequest>();
-        Assert.Contains("Selected: 10 of 25 (up to 10)", request.Text);
-        Assert.Contains("ℹ️ The stories are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.", request.Text);
+        Assert.Contains("Selected: 10 of 25 (maximum 10)", request.Text);
+        Assert.Contains("ℹ️ The texts are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.", request.Text);
         // Each label of the legend is in its own row.
-        Assert.Contains("🎓 learned\n✓ correct\n✗ mistakes\n⏭ skipped\n\nThe words you missed", request.Text);
+        Assert.Contains("Key:\n🎓 learned\n✓ correct\n✗ mistakes\n⏭ skipped\n\nWords you made mistakes in", request.Text);
         var buttons = Buttons(request);
         // A page lists 5 words, the 10 ticked ones are on the first two pages.
         Assert.Equal(5, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
@@ -306,7 +306,7 @@ public class TextsTests : IntegrationTest
 
         Assert.Single(generator.Calls);
         Assert.Single(host.GetFromDb(db => db.GeneratedTexts.ToArray()));
-        Assert.Contains("one story a day", host.Requests().Last<EditMessageTextRequest>().Text);
+        Assert.Contains("one text a day", host.Requests().Last<EditMessageTextRequest>().Text);
     }
 
     [Fact]

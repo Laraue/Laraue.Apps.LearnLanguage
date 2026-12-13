@@ -27,31 +27,32 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Button" xml:space="preserve"><value>✍️ AI text from learning words</value></data>
   <data name="Title" xml:space="preserve"><value>AI text from learning words</value></data>
-  <data name="NotEnough" xml:space="preserve"><value>To get a story you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
-  <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your story.
-Selected: {0} of {2} (up to {1}).</value></data>
-  <data name="Limit" xml:space="preserve"><value>For now you can get one story a day. Come back tomorrow (the day changes at 00:00 UTC).</value></data>
-  <data name="Failed" xml:space="preserve"><value>Couldn't write the story. Please try again later.</value></data>
+  <data name="NotEnough" xml:space="preserve"><value>To get a text you need at least {0} different words from the last 24 hours: learned or seen in quizzes. You have {1} so far. Take another quiz to add more.</value></data>
+  <data name="Header" xml:space="preserve"><value>Words from the last 24 hours, learned or seen in quizzes. Tick the words you want in your text.
+Selected: {0} of {2} (maximum {1}).</value></data>
+  <data name="Limit" xml:space="preserve"><value>For now you can get one text a day. Come back tomorrow (the day changes at 00:00 UTC).</value></data>
+  <data name="Failed" xml:space="preserve"><value>Couldn't write the text. Please try again later.</value></data>
   <data name="PickAtLeastOne" xml:space="preserve"><value>Tick at least one word.</value></data>
-  <data name="Writing" xml:space="preserve"><value>✍️ Writing your story…</value></data>
+  <data name="Writing" xml:space="preserve"><value>✍️ Writing your text…</value></data>
   <data name="Glossary" xml:space="preserve"><value>Words and translations</value></data>
-  <data name="MyTexts" xml:space="preserve"><value>📚 My stories</value></data>
-  <data name="NoTexts" xml:space="preserve"><value>You don't have any stories yet.</value></data>
-  <data name="Legend" xml:space="preserve"><value>🎓 learned
+  <data name="MyTexts" xml:space="preserve"><value>📚 My texts</value></data>
+  <data name="NoTexts" xml:space="preserve"><value>You don't have any texts yet.</value></data>
+  <data name="Legend" xml:space="preserve"><value>Key:
+🎓 learned
 ✓ correct
 ✗ mistakes
 ⏭ skipped
 
-The words you missed or skipped most often are at the top and ticked.</value></data>
+Words you made mistakes in or skipped most often are at the top and already ticked.</value></data>
   <data name="Previous" xml:space="preserve"><value>Previous ⬅</value></data>
   <data name="Next" xml:space="preserve"><value>Next ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Everyday life</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 Comedy</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 Detective</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 Horror</value></data>
-  <data name="GenreHint" xml:space="preserve"><value>Choose a genre to get a story with the ticked words.</value></data>
+  <data name="GenreHint" xml:space="preserve"><value>Choose a genre, and AI will write a text with the ticked words.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 Share</value></data>
-  <data name="Notice" xml:space="preserve"><value>ℹ️ The stories are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.</value></data>
+  <data name="Notice" xml:space="preserve"><value>ℹ️ The texts are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Written by AI, it can contain mistakes.</value></data>
-  <data name="Announce" xml:space="preserve"><value>✨ New: AI text from the words you are learning (alpha). Choose words from the last 24 hours and get a short story with them.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ New: AI text from the words you are learning (alpha). Choose words from the last 24 hours and get a short text with them.</value></data>
 </root>
