@@ -38,6 +38,23 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
+    public async Task Menu_ShouldKeepOfferingTexts_WhenTheWordsAreGone()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+        Assert.NotNull(host.GetFromDb(db => db.Users.Single(u => u.Id == user.Id)).TextsUnlockedAt);
+
+        // A day later the words are out of the 24 hours.
+        await host.ExecuteInDbAsync(db => db.Set<LearnedTranslation>()
+            .ExecuteUpdateAsync(x => x.SetProperty(t => t.LearnedAt, DateTime.UtcNow.AddDays(-3))));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+
+        Assert.Contains(TextsButton, Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x));
+    }
+
+    [Fact]
     public async Task Menu_ShouldOfferTexts_WhenUserHasAStory_EvenWithoutNewWords()
     {
         using var host = GetHost(new FakeGenerator());

@@ -13385,6 +13385,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("character varying(32)")
                         .HasColumnName("telegram_user_name");
 
+                    b.Property<DateTime?>("TextsUnlockedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("texts_unlocked_at");
+
                     b.Property<byte?>("TitleAchievement")
                         .HasColumnType("smallint")
                         .HasColumnName("title_achievement");

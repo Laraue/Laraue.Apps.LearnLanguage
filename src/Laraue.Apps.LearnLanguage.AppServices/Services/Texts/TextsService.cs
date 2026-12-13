@@ -58,18 +58,44 @@ public class TextsService(
         if (!options.Value.Enabled)
             return false;
 
-        if (await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct))
+        // Once available, always available: the flag is a single column read, the check below runs only until then.
+        if (await IsUnlockedAsync(userId, ct))
             return true;
 
-        return await HasEnoughWordsAsync(userId, ct);
+        if (await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct)
+            || await HasEnoughWordsAsync(userId, ct))
+        {
+            await UnlockAsync(userId, ct);
+            return true;
+        }
+
+        return false;
     }
 
     public async Task<bool> ShouldAnnounceAsync(Guid userId, CancellationToken ct = default)
     {
-        if (!options.Value.Enabled || await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct))
+        if (!options.Value.Enabled
+            || await IsUnlockedAsync(userId, ct)
+            || await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct)
+            || !await HasEnoughWordsAsync(userId, ct))
+        {
             return false;
+        }
 
-        return await HasEnoughWordsAsync(userId, ct);
+        // The announcement is made once: from now on the menu offers the texts.
+        await UnlockAsync(userId, ct);
+        return true;
+    }
+
+    private Task<bool> IsUnlockedAsync(Guid userId, CancellationToken ct) =>
+        databaseContext.Users.AnyAsync(x => x.Id == userId && x.TextsUnlockedAt != null, ct);
+
+    private Task UnlockAsync(Guid userId, CancellationToken ct)
+    {
+        var now = dateTimeProvider.UtcNow;
+        return databaseContext.Users
+            .Where(x => x.Id == userId && x.TextsUnlockedAt == null)
+            .ExecuteUpdateAsync(x => x.SetProperty(u => u.TextsUnlockedAt, now), ct);
     }
 
     private async Task<bool> HasEnoughWordsAsync(Guid userId, CancellationToken ct)
