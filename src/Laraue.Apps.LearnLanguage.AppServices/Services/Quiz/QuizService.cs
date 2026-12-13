@@ -564,9 +564,8 @@ public class QuizService(
                 previousAnswerResult.Status,
                 question.Word,
                 question.Translation,
-                previousAnswerResult.Status == UserQuizQuestionStatus.Correct
-                    ? null
-                    : $"[{question.Transcription}] {PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}");
+                // The transcription, part of speech and level are shown after every answer, not only a wrong one.
+                $"[{question.Transcription}] {PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}");
         }
 
         var stats = await repository.GetCurrentQuizStatsAsync(replyData.UserId, ct);

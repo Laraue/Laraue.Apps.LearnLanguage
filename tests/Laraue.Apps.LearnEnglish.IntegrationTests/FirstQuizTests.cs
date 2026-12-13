@@ -249,6 +249,26 @@ public class FirstQuizTests : IntegrationTest
         Assert.Equal(afterFirst.ReminderTime, user.ReminderTime);
     }
 
+    [Fact]
+    public async Task CorrectAnswer_ShouldShowTranscriptionAndLevel_LikeAWrongOne()
+    {
+        using var telegramTestHost = GetTelegramTestHost();
+        var ruLanguageId = DefaultContextData.GetWordLanguages().GetId("ru");
+        await telegramTestHost.SendUpdateAsync(StartFirstQuizCallback(ruLanguageId));
+        var question = telegramTestHost.GetFromDb(db => db.UserQuizQuestions.OrderBy(q => q.Id).First());
+
+        await telegramTestHost.SendUpdateAsync(Callback(
+            new CallbackRoutePath(TelegramRoutes.SelectQuizAnswer, RouteMethod.Post)
+                .WithQueryParameter(ParameterNames.QuestionId, question.Id)
+                .WithQueryParameter(ParameterNames.AnswerWordId, question.WordId)));
+
+        var text = telegramTestHost.Requests().Last<EditMessageTextRequest>().Text;
+        var lines = text.Split('\n');
+        Assert.StartsWith("✅ ", lines[0]);
+        // The line under the answer: [transcription] part of speech · level.
+        Assert.Matches(@"^\[.*\] .+ · [ABC][12]$", lines[1]);
+    }
+
     private async Task FinishFirstQuizAsync(AppTelegramTestHost telegramTestHost)
     {
         var ruLanguageId = DefaultContextData.GetWordLanguages().GetId("ru");

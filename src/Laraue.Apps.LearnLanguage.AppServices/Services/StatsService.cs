@@ -178,9 +178,10 @@ public class StatsService(
 
         // A rich message (MIN-49): the board is a table, so places, points and percents line up in columns.
         var tmb = new TelegramMessageBuilder();
-        tmb.AppendRow($"<h3>{string.Format(
+        // The title is plain text, like on the achievements screen.
+        tmb.AppendRow(string.Format(
                 Stats.Leaderboard_Title,
-                request.Month ? Stats.Leaderboard_Month : Stats.Leaderboard_Week)}</h3>")
+                request.Month ? Stats.Leaderboard_Month : Stats.Leaderboard_Week))
             .AppendRow($"<p>{Stats.Leaderboard_Scoring}</p>");
 
         var rows = new List<string>();
@@ -244,11 +245,20 @@ public class StatsService(
         var name = LeaderboardNames.Format(row.NameMode, row.Profile);
         if (row.UserId == viewerId)
             name += $" <b>{Stats.Leaderboard_You}</b>";
-        if (row.Title is { } title)
-            name += $" · {AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
-        return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
-               $"<td align=\"right\">{Number(row.Points)}</td>" +
-               $"<td align=\"right\">{Percent(row.Correct, row.Answers)}%</td></tr>";
+        var points = Number(row.Points);
+        var percent = $"{Percent(row.Correct, row.Answers)}%";
+        if (row.Title is not { } title)
+        {
+            return $"<tr><td align=\"center\">{place}</td><td>{name}</td>" +
+                   $"<td align=\"right\">{points}</td><td align=\"right\">{percent}</td></tr>";
+        }
+
+        // The title is on the next line under the name. A table cell takes inline formatting only (no <br>), so
+        // the row is two table rows, and the place, points and percent span both of them.
+        return $"<tr><td rowspan=\"2\" align=\"center\" valign=\"middle\">{place}</td><td>{name}</td>" +
+               $"<td rowspan=\"2\" align=\"right\" valign=\"middle\">{points}</td>" +
+               $"<td rowspan=\"2\" align=\"right\" valign=\"middle\">{percent}</td></tr>" +
+               $"<tr><td>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}</td></tr>";
     }
 
     private static string Selected(string title, bool selected) => selected ? $"✅ {title}" : title;
