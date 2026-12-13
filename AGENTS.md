@@ -35,7 +35,8 @@
 - Use the library's paging (`AddPaginationButtons`) with translated "Previous" and "Next" captions.
 - Rich messages (`EditRichMessageAsync`, the leaderboard, achievements, alphabet) take Telegram's rich HTML. Only
   the tags in the Bot API's "Rich HTML style" list work. A table cell takes inline formatting only, so there is
-  no `<br>` or `<p>` in it: a second line in a cell is a second table row with `rowspan` on the other cells.
+  no `<p>` in it. `<br>` is not in the list either, but the leaderboard puts a player's title on a second line of
+  the name cell with it (check how Telegram renders it before using it elsewhere).
   Screen titles are plain text, not `<h3>`.
 
 ## Translations

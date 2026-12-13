@@ -144,11 +144,10 @@ public class AchievementsScreenTests : IntegrationTest
             b => b.Item1 == "🎖 Title: 🔥 Flame");
 
         await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Leaderboard)));
-        // The leaderboard is a rich message with a table (MIN-49): the title is on the next line under the name,
-        // so the row is two table rows and the place, points and percent span both.
-        Assert.Contains("<tr><td>🔥 Flame</td></tr>", telegramTestHost.Requests().Last<EditMessageTextRequest>().RichMessage!.Html);
+        // The leaderboard is a rich message with a table (MIN-49): the title is on the next line under the name, in
+        // the same cell and the same table row.
         Assert.Contains(
-            "<td>Me <b>(you)</b></td><td rowspan=\"2\" align=\"right\" valign=\"middle\">3</td>",
+            "<td>Me <b>(you)</b><br>🔥 Flame</td><td align=\"right\">3</td>",
             telegramTestHost.Requests().Last<EditMessageTextRequest>().RichMessage!.Html);
     }
 
