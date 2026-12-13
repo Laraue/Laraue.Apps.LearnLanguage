@@ -158,8 +158,13 @@ public static class WebApplicationBuilderExtensions
                 .AddHttpClient<IAiTextGenerator, DeepSeekTextGenerator>((provider, httpClient) =>
                 {
                     var deepSeek = provider.GetRequiredService<IOptions<DeepSeekOptions>>().Value;
-                    httpClient.BaseAddress = new Uri(deepSeek.BaseUrl.TrimEnd('/') + "/");
-                    httpClient.Timeout = TimeSpan.FromSeconds(deepSeek.TimeoutSeconds);
+                    // The generator is built for every host (the quiz results ask whether texts are available),
+                    // also for one with no DeepSeek section: it is never called while the feature is off.
+                    if (!string.IsNullOrWhiteSpace(deepSeek.BaseUrl))
+                        httpClient.BaseAddress = new Uri(deepSeek.BaseUrl.TrimEnd('/') + "/");
+
+                    if (deepSeek.TimeoutSeconds > 0)
+                        httpClient.Timeout = TimeSpan.FromSeconds(deepSeek.TimeoutSeconds);
                 });
 
             builder.Services.AddControllers();

@@ -241,5 +241,14 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("StoryNotice", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string for the announcement on the quiz results.
+        /// </summary>
+        public static string Announce {
+            get {
+                return ResourceManager.GetString("Announce", resourceCulture);
+            }
+        }
     }
 }

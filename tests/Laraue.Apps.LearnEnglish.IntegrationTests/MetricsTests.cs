@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.Metrics;
+using System.Diagnostics.Metrics;
 using Laraue.Apps.LearnLanguage.AppServices.Identity;
 using Laraue.Apps.LearnLanguage.AppServices.Metrics;
 using Laraue.Apps.LearnLanguage.Contracts.Enums;
@@ -395,6 +395,32 @@ public class MetricsTests : IAsyncLifetime
         Assert.DoesNotContain("7d/de/true", byTelegram.Keys);
         Assert.Equal(1, byTelegram["30d/de/true"]);
         Assert.Equal(1, byTelegram["30d/unknown/unknown"]);
+    }
+
+    [Fact]
+    public async Task StateMetrics_CountGeneratedTextsAndTheirUsers()
+    {
+        var now = DateTime.UtcNow;
+        using (var scope = _provider.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+            var writer = NewUser(1, now.AddDays(-10));
+            var other = NewUser(2, now.AddDays(-10));
+            var idle = NewUser(3, now.AddDays(-10));
+            db.Users.AddRange(writer, other, idle);
+            await db.SaveChangesAsync();
+
+            db.GeneratedTexts.AddRange(
+                new GeneratedText { UserId = writer.Id, Kind = GeneratedTextKind.Horror, LanguageId = DefaultContextData.GetWordLanguages().GetId("ru"), Text = "a", CreatedAt = now },
+                new GeneratedText { UserId = writer.Id, Kind = GeneratedTextKind.Comedy, LanguageId = DefaultContextData.GetWordLanguages().GetId("ru"), Text = "b", CreatedAt = now.AddDays(-1) },
+                new GeneratedText { UserId = other.Id, Kind = GeneratedTextKind.Detective, LanguageId = DefaultContextData.GetWordLanguages().GetId("ru"), Text = "c", CreatedAt = now });
+            await db.SaveChangesAsync();
+        }
+
+        var measurements = await CollectStateAsync();
+
+        Assert.Equal(3, measurements["learnlanguage.generated_texts"][""]);
+        Assert.Equal(2, measurements["learnlanguage.generated_texts_users"][""]);
     }
 
     [Fact]

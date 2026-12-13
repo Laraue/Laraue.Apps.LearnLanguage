@@ -53,4 +53,5 @@ Ko‘proq xato qilgan yoki o‘tkazib yuborgan so‘zlaringiz tepada turadi va b
   <data name="Share" xml:space="preserve"><value>📤 Ulashish</value></data>
   <data name="Notice" xml:space="preserve"><value>ℹ️ Hikoyalarni sun’iy intellekt yozadi, shuning uchun xatolar bo‘lishi mumkin. Bu funksiya alfa bosqichida: u o‘zgarishi yoki olib tashlanishi mumkin.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Sun’iy intellekt yozgan, xatolar bo‘lishi mumkin.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ Yangi: o‘rganayotgan so‘zlaringizdan AI matni (alfa). So‘nggi 24 soatdagi so‘zlarni tanlang va ular bilan qisqa hikoya oling.</value></data>
 </root>

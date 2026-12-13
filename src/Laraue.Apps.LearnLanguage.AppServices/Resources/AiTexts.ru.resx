@@ -53,4 +53,5 @@
   <data name="Share" xml:space="preserve"><value>📤 Поделиться</value></data>
   <data name="Notice" xml:space="preserve"><value>ℹ️ Истории пишет ИИ, поэтому в них могут быть ошибки. Функция в альфа-версии: она может измениться или быть удалена.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Написано ИИ, возможны ошибки.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ Новое: ИИ-текст из слов, которые вы учите (альфа). Выберите слова за последние 24 часа и получите с ними короткую историю.</value></data>
 </root>

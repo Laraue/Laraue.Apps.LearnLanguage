@@ -53,4 +53,5 @@ The words you missed or skipped most often are at the top and ticked.</value></d
   <data name="Share" xml:space="preserve"><value>📤 Share</value></data>
   <data name="Notice" xml:space="preserve"><value>ℹ️ The stories are written by AI, so they can contain mistakes. This feature is in alpha: it may change or be removed.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ Written by AI, it can contain mistakes.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ New: AI text from the words you are learning (alpha). Choose words from the last 24 hours and get a short story with them.</value></data>
 </root>

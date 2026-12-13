@@ -53,4 +53,5 @@
   <data name="Share" xml:space="preserve"><value>📤 مشاركة</value></data>
   <data name="Notice" xml:space="preserve"><value>ℹ️ القصص يكتبها الذكاء الاصطناعي، لذا قد تحتوي على أخطاء. هذه الميزة في مرحلة ألفا: قد تتغيّر أو تُحذف.</value></data>
   <data name="StoryNotice" xml:space="preserve"><value>ℹ️ كتبها الذكاء الاصطناعي وقد تحتوي على أخطاء.</value></data>
+  <data name="Announce" xml:space="preserve"><value>✨ جديد: نص بالذكاء الاصطناعي من الكلمات التي تتعلّمها (ألفا). اختر كلمات من آخر 24 ساعة واحصل على قصة قصيرة بها.</value></data>
 </root>

@@ -36,6 +36,70 @@ public class TextsTests : IntegrationTest
     }
 
     [Fact]
+    public async Task QuizResults_ShouldAnnounceTexts_WhenTheQuizBroughtEnoughWords()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddActiveQuiz(host, user, 10);
+
+        await host.SendUpdateAsync(Callback("1 " + TelegramRoutes.FinishQuiz));
+
+        var results = host.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains("✨ New: AI text from the words you are learning (alpha).", results.Text);
+        // The button to it is between the next quiz and the menu.
+        Assert.Equal(
+            ["1 sq?lt=" + Ru, "tx", "m"],
+            Buttons(results).Select(r => r[0].Item2!));
+        Assert.Equal("✍️ AI text from learning words α", Buttons(results)[1][0].Item1);
+    }
+
+    [Fact]
+    public async Task QuizResults_ShouldNotAnnounceTexts_WhenThereAreFewWords()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddActiveQuiz(host, user, 6);
+
+        await host.SendUpdateAsync(Callback("1 " + TelegramRoutes.FinishQuiz));
+
+        var results = host.Requests().Last<EditMessageTextRequest>();
+        Assert.DoesNotContain("AI text", results.Text);
+        Assert.DoesNotContain(Buttons(results).SelectMany(x => x), b => b.Item2 == "tx");
+    }
+
+    [Fact]
+    public async Task QuizResults_ShouldNotAnnounceTexts_WhenUserHasWrittenAStory()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        host.InsertIntoDb(new GeneratedText
+        {
+            UserId = user.Id, Kind = GeneratedTextKind.Horror, LanguageId = Ru, Text = "A story", CreatedAt = DateTime.UtcNow,
+        });
+        AddActiveQuiz(host, user, 10);
+
+        await host.SendUpdateAsync(Callback("1 " + TelegramRoutes.FinishQuiz));
+
+        var results = host.Requests().Last<EditMessageTextRequest>();
+        Assert.DoesNotContain("AI text", results.Text);
+        Assert.DoesNotContain(Buttons(results).SelectMany(x => x), b => b.Item2 == "tx");
+    }
+
+    [Fact]
+    public async Task QuizResults_ShouldNotAnnounceTexts_WhenTheFeatureIsOff()
+    {
+        using var host = GetTelegramTestHost();
+        var user = AddUser(host);
+        AddActiveQuiz(host, user, 10);
+
+        await host.SendUpdateAsync(Callback("1 " + TelegramRoutes.FinishQuiz));
+
+        var results = host.Requests().Last<EditMessageTextRequest>();
+        Assert.DoesNotContain("AI text", results.Text);
+        Assert.DoesNotContain(Buttons(results).SelectMany(x => x), b => b.Item2 == "tx");
+    }
+
+    [Fact]
     public async Task Open_ShouldExplainWhatIsMissing_WhenThereAreFewWords()
     {
         var generator = new FakeGenerator();
@@ -304,6 +368,23 @@ public class TextsTests : IntegrationTest
         };
         host.InsertIntoDb(user);
         return user;
+    }
+
+    // A quiz of questions on the first words of the dictionary, finished by the "fq" callback.
+    private static void AddActiveQuiz(AppTelegramTestHost host, User user, int questions)
+    {
+        var wordIds = host.GetFromDb(db => db.Translations.Where(t => t.LanguageId == Ru)
+            .OrderBy(t => t.WordId).Select(t => t.WordId).Take(questions).ToArray());
+        host.InsertIntoDb(new UserQuiz
+        {
+            UserId = user.Id,
+            LanguageId = Ru,
+            Status = UserQuizStatus.Active,
+            CreatedAt = DateTime.UtcNow,
+            UserQuizQuestions = wordIds
+                .Select(id => new UserQuizQuestion { WordId = id, Status = UserQuizQuestionStatus.New, OptionIds = [id] })
+                .ToList(),
+        });
     }
 
     private static void AddLearned(AppTelegramTestHost host, User user, int count, DateTime at, int skip = 0)

@@ -17,6 +17,7 @@ public sealed class LearnLanguageMetrics
     private readonly Counter<long> _quizzesFinished;
     private readonly Counter<long> _quizAnswers;
     private readonly Counter<long> _remindersSent;
+    private readonly Counter<long> _textsGenerated;
 
     public LearnLanguageMetrics(IMeterFactory meterFactory)
     {
@@ -37,7 +38,14 @@ public sealed class LearnLanguageMetrics
         _remindersSent = meter.CreateCounter<long>(
             "learnlanguage.reminders.sent",
             description: "Reminders sent, by kind (daily, abandonedquiz).");
+
+        _textsGenerated = meter.CreateCounter<long>(
+            "learnlanguage.texts.generated",
+            description: "AI texts generated from the learning words (LAN-55), by genre.");
     }
+
+    public void RecordTextGenerated(GeneratedTextKind kind) =>
+        _textsGenerated.Add(1, new KeyValuePair<string, object?>("genre", kind.ToString().ToLowerInvariant()));
 
     public void RecordQuizStarted() => _quizzesStarted.Add(1);
 

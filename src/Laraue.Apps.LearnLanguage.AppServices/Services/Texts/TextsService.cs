@@ -1,3 +1,4 @@
+using Laraue.Apps.LearnLanguage.AppServices.Metrics;
 using System.Net;
 using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
@@ -28,6 +29,7 @@ public class TextsService(
     IAiTextGenerator generator,
     IDateTimeProvider dateTimeProvider,
     IOptions<DeepSeekOptions> options,
+    LearnLanguageMetrics metrics,
     IBotUsernameProvider botUsernameProvider)
     : ITextsService
 {
@@ -50,6 +52,17 @@ public class TextsService(
     public const int MaxSelectedWords = 10;
 
     private const int MaxTextLength = 3300;
+
+    public async Task<bool> ShouldAnnounceAsync(Guid userId, CancellationToken ct = default)
+    {
+        if (!options.Value.Enabled || await GetPairAsync(userId, ct) is not { } pair)
+            return false;
+
+        if (await databaseContext.GeneratedTexts.AnyAsync(x => x.UserId == userId, ct))
+            return false;
+
+        return (await GetPoolAsync(userId, pair, ct)).Count >= MinWords;
+    }
 
     public Task OpenAsync(ReplyData replyData, CancellationToken ct = default)
     {
@@ -142,6 +155,7 @@ public class TextsService(
         };
         databaseContext.GeneratedTexts.Add(entity);
         await databaseContext.SaveChangesAsync(ct);
+        metrics.RecordTextGenerated(entity.Kind);
 
         await RenderTextAsync(replyData, entity, words, ct);
     }

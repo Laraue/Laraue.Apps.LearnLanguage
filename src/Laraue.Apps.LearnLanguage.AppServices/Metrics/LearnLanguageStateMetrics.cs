@@ -176,6 +176,16 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
                 "and other.");
 
         meter.CreateObservableGauge(
+            "learnlanguage.generated_texts",
+            () => new Measurement<long>(_snapshot.GeneratedTexts),
+            description: "AI texts generated from the learning words (LAN-55), all time.");
+
+        meter.CreateObservableGauge(
+            "learnlanguage.generated_texts_users",
+            () => new Measurement<long>(_snapshot.GeneratedTextsUsers),
+            description: "Distinct users who generated at least one AI text (LAN-55), all time.");
+
+        meter.CreateObservableGauge(
             "learnlanguage.achievement_messages_off",
             () => new Measurement<long>(_snapshot.AchievementMessagesOff),
             description: "Users who turned off the messages about new achievements. They still earn them.");
@@ -300,6 +310,10 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
 
         var achievements = await GetAchievementsAsync(context, cancellationToken);
 
+        var generatedTexts = await context.GeneratedTexts.LongCountAsync(cancellationToken);
+        var generatedTextsUsers = await context.GeneratedTexts
+            .Select(t => t.UserId).Distinct().LongCountAsync(cancellationToken);
+
         _snapshot = new Snapshot(
             users,
             activeUsers,
@@ -315,7 +329,9 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             reminders,
             languages,
             achievementMessagesOff,
-            achievements);
+            achievements,
+            generatedTexts,
+            generatedTextsUsers);
     }
 
     private static async Task<LabeledValue[]> GetAchievementsAsync(
@@ -622,7 +638,9 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
         IReadOnlyList<ReminderMeasurement> Reminders,
         LanguageStats Languages,
         long AchievementMessagesOff,
-        IReadOnlyList<LabeledValue> Achievements)
+        IReadOnlyList<LabeledValue> Achievements,
+        long GeneratedTexts,
+        long GeneratedTextsUsers)
     {
         public static readonly Snapshot Empty = new(
             0,
@@ -637,6 +655,8 @@ public sealed class LearnLanguageStateMetrics : BackgroundService
             [],
             LanguageStats.Empty,
             0,
-            []);
+            [],
+            0,
+            0);
     }
 }
