@@ -27,16 +27,13 @@ public sealed class GeneratedText : BaseEntity
 }
 
 /// <summary>
-/// The genre of the story. 0 was a poem, which was dropped, so it has no member.
+/// The genre of the story. The numbers are stored: 0 was a poem and 3, 4, 7, 8 were other genres, all dropped, so
+/// they have no member. A story saved with one of them is shown as an everyday story.
 /// </summary>
 public enum GeneratedTextKind
 {
     Everyday = 1,
     Comedy = 2,
-    Adventure = 3,
-    Fantasy = 4,
     Detective = 5,
     Horror = 6,
-    SciFi = 7,
-    Romance = 8,
 }

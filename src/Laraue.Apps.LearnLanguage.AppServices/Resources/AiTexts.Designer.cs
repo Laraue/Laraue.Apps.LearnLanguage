@@ -189,24 +189,6 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string for the Adventure genre button.
-        /// </summary>
-        public static string GenreAdventure {
-            get {
-                return ResourceManager.GetString("GenreAdventure", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string for the Fantasy genre button.
-        /// </summary>
-        public static string GenreFantasy {
-            get {
-                return ResourceManager.GetString("GenreFantasy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string for the Detective genre button.
         /// </summary>
         public static string GenreDetective {
@@ -221,24 +203,6 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         public static string GenreHorror {
             get {
                 return ResourceManager.GetString("GenreHorror", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string for the SciFi genre button.
-        /// </summary>
-        public static string GenreSciFi {
-            get {
-                return ResourceManager.GetString("GenreSciFi", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string for the Romance genre button.
-        /// </summary>
-        public static string GenreRomance {
-            get {
-                return ResourceManager.GetString("GenreRomance", resourceCulture);
             }
         }
         

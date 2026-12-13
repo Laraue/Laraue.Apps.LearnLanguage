@@ -1,4 +1,4 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
@@ -70,16 +70,59 @@ public class DeepSeekTextGenerator(
         }
     }
 
-    private static string Describe(GeneratedTextKind kind) => kind switch
+    private static string Genre(GeneratedTextKind kind) => kind switch
     {
-        GeneratedTextKind.Comedy => "a funny story with a humorous twist",
-        GeneratedTextKind.Adventure => "an exciting adventure story",
-        GeneratedTextKind.Fantasy => "a fantasy story with magic and fantastic creatures",
-        GeneratedTextKind.Detective => "a detective story with a mystery and a clever solution",
-        GeneratedTextKind.Horror => "a scary horror story with suspense and a creepy atmosphere, without graphic violence",
-        GeneratedTextKind.SciFi => "a science fiction story set in the future or in space",
-        GeneratedTextKind.Romance => "a sweet romantic story",
-        _ => "a short story about everyday life",
+        GeneratedTextKind.Comedy => "a funny story",
+        GeneratedTextKind.Detective => "a detective story with a crime, a killer and an investigation",
+        GeneratedTextKind.Horror => "a scary horror story",
+        _ => "a story about everyday life",
+    };
+
+    /// <summary>
+    /// How long the story is, in words. A plot with several steps needs room: in too short a text the model
+    /// crams everything in and rushes.
+    /// </summary>
+    private static string Length(GeneratedTextKind kind) => kind switch
+    {
+        GeneratedTextKind.Detective => "300 to 450",
+        GeneratedTextKind.Comedy or GeneratedTextKind.Horror => "250 to 350",
+        _ => "200 to 300",
+    };
+
+    /// <summary>
+    /// The plan the story follows, so each genre has the shape readers expect from it.
+    /// </summary>
+    private static string[] Structure(GeneratedTextKind kind) => kind switch
+    {
+        GeneratedTextKind.Comedy =>
+        [
+            "Introduce a funny main character with a simple goal.",
+            "A misunderstanding or a silly mistake starts a chain of problems.",
+            "Every attempt to fix it makes things worse, and the situation becomes more and more absurd.",
+            "End with a surprising, funny twist, a punchline. The humor comes from the situations and the dialogue, not from wordplay.",
+        ],
+        GeneratedTextKind.Detective =>
+        [
+            "Introduce the detective and the place, for example a house, a hotel or a small town.",
+            "A real crime happens: a murder, described without graphic details. Show who was killed and when.",
+            "The detective questions three or four suspects. Each of them has a motive and says something suspicious, and the detective finds one or two clues.",
+            "At the end the detective gathers everyone and reveals who the killer is, explains how the crime was done and which clues proved it. The killer must be one of the suspects introduced earlier, and is named only in this final scene.",
+        ],
+        GeneratedTextKind.Horror =>
+        [
+            "Start calmly: a normal person in a normal place.",
+            "Something strange begins to happen: a sound, a shadow, a cold wind, a door that opens by itself.",
+            "The fear grows with small scary details, and the character understands that they are not alone.",
+            "A frightening discovery or a sudden scare as the climax.",
+            "End with a creepy twist or an unresolved threat. Build suspense, with no blood or gore.",
+        ],
+        _ =>
+        [
+            "Introduce a character and an ordinary day in their life.",
+            "A small event or problem happens, for example at home, at work, at school or in a shop.",
+            "The character solves the problem, talking with other people.",
+            "End calmly with how the day finished and what the character feels.",
+        ],
     };
 
     internal static string BuildPrompt(
@@ -87,12 +130,10 @@ public class DeepSeekTextGenerator(
         string translationLanguage,
         IReadOnlyList<TextWord> words)
     {
-        var form = $"{Describe(kind)}, 120 to 200 words";
-
         var builder = new StringBuilder();
         // The fixed instructions go first and the words last, so the start of every request is the same and
         // DeepSeek's context cache can serve it at the cheaper rate.
-        builder.AppendLine("I am learning English. Write the text in English for a beginner.");
+        builder.AppendLine("I am learning English. Write a story in English for a beginner.");
         builder.AppendLine("Use every word from the list at the end, in a form that fits the sentence.");
         builder.AppendLine("Every other word, one that is not in the list, must be as easy as possible: the most common basic English words (A1 level), short and simple, no rare words. Use only as many of them as the text needs to stay natural and readable.");
         builder.AppendLine("Each word comes with its translation, which tells you the meaning to use.");
@@ -101,7 +142,12 @@ public class DeepSeekTextGenerator(
         builder.AppendLine("Wrap every word from the list, in the form you used it, in double asterisks, like **word**. Do not mark any other word.");
         builder.AppendLine("Answer with the text only: no title, no other markdown, no translations, no comments.");
         builder.AppendLine();
-        builder.AppendLine($"Kind of text: {form}.");
+        builder.AppendLine($"Write {Genre(kind)}, {Length(kind)} words. Follow this structure:");
+        foreach (var (index, step) in Structure(kind).Index())
+            builder.AppendLine($"{index + 1}. {step}");
+
+        builder.AppendLine("Give every step its own two to four sentences, so the story is not rushed and nothing is crammed in.");
+        builder.AppendLine();
         builder.AppendLine($"Translation language: {translationLanguage}.");
         builder.AppendLine("Words:");
         foreach (var word in words)

@@ -42,12 +42,8 @@
   <data name="Next" xml:space="preserve"><value>التالي ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 من الحياة اليومية</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 كوميديا</value></data>
-  <data name="GenreAdventure" xml:space="preserve"><value>🗺 مغامرة</value></data>
-  <data name="GenreFantasy" xml:space="preserve"><value>🧙 فانتازيا</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 بوليسية</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 رعب</value></data>
-  <data name="GenreSciFi" xml:space="preserve"><value>🚀 خيال علمي</value></data>
-  <data name="GenreRomance" xml:space="preserve"><value>💕 رومانسية</value></data>
   <data name="GenreHint" xml:space="preserve"><value>اختر نوع القصة لتحصل على قصة بالكلمات المحددة.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 مشاركة</value></data>
 </root>

@@ -42,12 +42,8 @@ Selected: {0} of {2} (up to {1}).</value></data>
   <data name="Next" xml:space="preserve"><value>Next ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Everyday life</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 Comedy</value></data>
-  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Adventure</value></data>
-  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Fantasy</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 Detective</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 Horror</value></data>
-  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Sci-fi</value></data>
-  <data name="GenreRomance" xml:space="preserve"><value>💕 Romance</value></data>
   <data name="GenreHint" xml:space="preserve"><value>Choose a genre to get a story with the ticked words.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 Share</value></data>
 </root>

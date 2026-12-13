@@ -42,12 +42,8 @@
   <data name="Next" xml:space="preserve"><value>Далее ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Из жизни</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 Комедия</value></data>
-  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Приключения</value></data>
-  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Фэнтези</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 Детектив</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 Ужасы</value></data>
-  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Фантастика</value></data>
-  <data name="GenreRomance" xml:space="preserve"><value>💕 Любовная история</value></data>
   <data name="GenreHint" xml:space="preserve"><value>Выберите жанр — получите историю с отмеченными словами.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 Поделиться</value></data>
 </root>

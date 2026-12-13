@@ -42,12 +42,8 @@
   <data name="Next" xml:space="preserve"><value>بعدی ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 زندگی روزمره</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 کمدی</value></data>
-  <data name="GenreAdventure" xml:space="preserve"><value>🗺 ماجراجویی</value></data>
-  <data name="GenreFantasy" xml:space="preserve"><value>🧙 فانتزی</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 کارآگاهی</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 ترسناک</value></data>
-  <data name="GenreSciFi" xml:space="preserve"><value>🚀 علمی‌تخیلی</value></data>
-  <data name="GenreRomance" xml:space="preserve"><value>💕 عاشقانه</value></data>
   <data name="GenreHint" xml:space="preserve"><value>یک ژانر انتخاب کنید تا داستانی با واژه‌های علامت‌خورده بگیرید.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 اشتراک‌گذاری</value></data>
 </root>

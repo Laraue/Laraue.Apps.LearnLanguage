@@ -42,6 +42,54 @@ public class DeepSeekTextGeneratorTests
         Assert.Contains("**word**", prompt);
     }
 
+    [Theory]
+    [InlineData(GeneratedTextKind.Detective, "300 to 450 words")]
+    [InlineData(GeneratedTextKind.Comedy, "250 to 350 words")]
+    [InlineData(GeneratedTextKind.Horror, "250 to 350 words")]
+    [InlineData(GeneratedTextKind.Everyday, "200 to 300 words")]
+    public async Task Generate_ShouldAskForRoomToDevelopEveryStep(GeneratedTextKind kind, string length)
+    {
+        var handler = new CapturingHandler();
+
+        await CreateGenerator(handler, Options()).GenerateAsync(kind, "Russian", Words);
+
+        var prompt = handler.Body.GetProperty("messages")[0].GetProperty("content").GetString()!;
+        Assert.Contains(length, prompt);
+        Assert.Contains("Give every step its own two to four sentences", prompt);
+        Assert.Equal(1500, handler.Body.GetProperty("max_tokens").GetInt32());
+    }
+
+    [Theory]
+    [InlineData(GeneratedTextKind.Detective, "a crime, a killer and an investigation", "reveals who the killer is")]
+    [InlineData(GeneratedTextKind.Horror, "a scary horror story", "no blood or gore")]
+    [InlineData(GeneratedTextKind.Comedy, "a funny story", "punchline")]
+    [InlineData(GeneratedTextKind.Everyday, "a story about everyday life", "ordinary day")]
+    public async Task Generate_ShouldAskForTheStructureOfTheGenre(GeneratedTextKind kind, string genre, string step)
+    {
+        var handler = new CapturingHandler();
+
+        await CreateGenerator(handler, Options()).GenerateAsync(kind, "Russian", Words);
+
+        var prompt = handler.Body.GetProperty("messages")[0].GetProperty("content").GetString()!;
+        Assert.Contains(genre, prompt);
+        Assert.Contains("Follow this structure:", prompt);
+        Assert.Contains("1. ", prompt);
+        Assert.Contains("4. ", prompt);
+        Assert.Contains(step, prompt);
+    }
+
+    [Fact]
+    public async Task Generate_ShouldNameTheKillerOnlyAtTheEndOfADetective()
+    {
+        var handler = new CapturingHandler();
+
+        await CreateGenerator(handler, Options()).GenerateAsync(GeneratedTextKind.Detective, "Russian", Words);
+
+        var prompt = handler.Body.GetProperty("messages")[0].GetProperty("content").GetString()!;
+        Assert.Contains("is named only in this final scene", prompt);
+        Assert.Contains("one of the suspects introduced earlier", prompt);
+    }
+
     [Fact]
     public async Task Generate_ShouldSendEffortWithoutTemperature_WhenThinkingIsOn()
     {
@@ -74,7 +122,7 @@ public class DeepSeekTextGeneratorTests
         Thinking = thinking,
         ReasoningEffort = "low",
         Temperature = 0.6,
-        MaxTokens = 1000,
+        MaxTokens = 1500,
         TimeoutSeconds = 60,
     };
 

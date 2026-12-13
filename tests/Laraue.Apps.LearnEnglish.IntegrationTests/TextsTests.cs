@@ -78,9 +78,9 @@ public class TextsTests : IntegrationTest
         Assert.Equal(10, buttons.SelectMany(x => x).Count(b => b.Item2!.StartsWith("1 tx/t")));
         Assert.Equal(10, host.GetFromDb(db => db.TextDrafts.Single()).WordIds.Length);
         Assert.Contains(("Next ➡", "tx/p?pg=1"), buttons.SelectMany(x => x));
-        // Stories of eight genres, two buttons in a row.
+        // Stories of four genres, two buttons in a row.
         Assert.Equal(
-            ["📖 Everyday life", "😂 Comedy", "🗺 Adventure", "🧙 Fantasy", "🔍 Detective", "😱 Horror", "🚀 Sci-fi", "💕 Romance"],
+            ["📖 Everyday life", "😂 Comedy", "🔍 Detective", "😱 Horror"],
             buttons.Where(r => r[0].Item2!.StartsWith("1 tx/g")).SelectMany(r => r).Select(b => b.Item1));
         Assert.Equal(["1 tx/g?k=1&pg=0", "1 tx/g?k=2&pg=0"], buttons.First(r => r[0].Item2!.StartsWith("1 tx/g")).Select(b => b.Item2));
     }
@@ -144,7 +144,7 @@ public class TextsTests : IntegrationTest
 
         // The pages are switched right under the words, then the genres, My texts and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^7..^5]);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^5..^3]);
         Assert.Equal(["tx/l", "m"], rows[^2..]);
     }
 

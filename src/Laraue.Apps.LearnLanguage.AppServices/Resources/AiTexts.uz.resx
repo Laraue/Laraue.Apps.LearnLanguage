@@ -42,12 +42,8 @@ Tanlandi: {0} ta, jami {2} ta (ko‘pi bilan {1} ta).</value></data>
   <data name="Next" xml:space="preserve"><value>Keyingi ➡</value></data>
   <data name="GenreEveryday" xml:space="preserve"><value>📖 Kundalik hayot</value></data>
   <data name="GenreComedy" xml:space="preserve"><value>😂 Komediya</value></data>
-  <data name="GenreAdventure" xml:space="preserve"><value>🗺 Sarguzasht</value></data>
-  <data name="GenreFantasy" xml:space="preserve"><value>🧙 Fantaziya</value></data>
   <data name="GenreDetective" xml:space="preserve"><value>🔍 Detektiv</value></data>
   <data name="GenreHorror" xml:space="preserve"><value>😱 Qo‘rqinchli</value></data>
-  <data name="GenreSciFi" xml:space="preserve"><value>🚀 Ilmiy fantastika</value></data>
-  <data name="GenreRomance" xml:space="preserve"><value>💕 Romantika</value></data>
   <data name="GenreHint" xml:space="preserve"><value>Janrni tanlang — belgilangan so‘zlar bilan hikoya olasiz.</value></data>
   <data name="Share" xml:space="preserve"><value>📤 Ulashish</value></data>
 </root>

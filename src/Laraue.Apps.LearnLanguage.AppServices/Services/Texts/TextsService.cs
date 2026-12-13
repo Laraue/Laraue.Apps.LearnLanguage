@@ -49,7 +49,7 @@ public class TextsService(
     /// </summary>
     public const int MaxSelectedWords = 10;
 
-    private const int MaxTextLength = 3200;
+    private const int MaxTextLength = 3300;
 
     public Task OpenAsync(ReplyData replyData, CancellationToken ct = default)
     {
@@ -357,12 +357,8 @@ public class TextsService(
     private static string KindName(GeneratedTextKind kind) => kind switch
     {
         GeneratedTextKind.Comedy => AiTexts.GenreComedy,
-        GeneratedTextKind.Adventure => AiTexts.GenreAdventure,
-        GeneratedTextKind.Fantasy => AiTexts.GenreFantasy,
         GeneratedTextKind.Detective => AiTexts.GenreDetective,
         GeneratedTextKind.Horror => AiTexts.GenreHorror,
-        GeneratedTextKind.SciFi => AiTexts.GenreSciFi,
-        GeneratedTextKind.Romance => AiTexts.GenreRomance,
         _ => AiTexts.GenreEveryday,
     };
 
