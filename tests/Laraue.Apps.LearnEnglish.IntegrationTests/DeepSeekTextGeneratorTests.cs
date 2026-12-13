@@ -21,7 +21,7 @@ public class DeepSeekTextGeneratorTests
     {
         var handler = new CapturingHandler();
 
-        var text = await CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key" })
+        var text = await CreateGenerator(handler, Options())
             .GenerateAsync(GeneratedTextKind.Story, "Russian", Words);
 
         Assert.Equal("A story", text);
@@ -39,7 +39,7 @@ public class DeepSeekTextGeneratorTests
     {
         var handler = new CapturingHandler();
 
-        await CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key", Thinking = true })
+        await CreateGenerator(handler, Options(thinking: true))
             .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words);
 
         Assert.Equal("enabled", handler.Body.GetProperty("thinking").GetProperty("type").GetString());
@@ -53,9 +53,22 @@ public class DeepSeekTextGeneratorTests
         var handler = new CapturingHandler { Status = HttpStatusCode.InternalServerError };
 
         await Assert.ThrowsAsync<AiTextGenerationException>(() =>
-            CreateGenerator(handler, new DeepSeekOptions { ApiKey = "key" })
+            CreateGenerator(handler, Options())
                 .GenerateAsync(GeneratedTextKind.Poem, "Russian", Words));
     }
+
+    // The values the Host's appsettings.json holds.
+    private static DeepSeekOptions Options(bool thinking = false) => new()
+    {
+        ApiKey = "key",
+        BaseUrl = "https://api.example.test",
+        Model = "deepseek-flash",
+        Thinking = thinking,
+        ReasoningEffort = "low",
+        Temperature = 1.2,
+        MaxTokens = 1000,
+        TimeoutSeconds = 60,
+    };
 
     private static DeepSeekTextGenerator CreateGenerator(CapturingHandler handler, DeepSeekOptions options) =>
         new(
