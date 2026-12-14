@@ -62,7 +62,8 @@ public class SelectLanguageService(
         TelegramMessageBuilder messageBuilder,
         CallbackRoutePath nextRoute,
         Guid userId,
-        CancellationToken ct)
+        CancellationToken ct,
+        long? currentLanguageId = null)
     {
         var availablePairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
         var practicedIds = await userRepository.GetPracticedLanguageIdsAsync(userId, ct);
@@ -79,7 +80,9 @@ public class SelectLanguageService(
                 .WithTranslationDirection(
                     new SelectedTranslation(
                         pair.LanguageToLearn.Id))
-                .ToInlineKeyboardButton(LanguageNames.Pair(pair.LanguageToLearn.Code));
+                .ToInlineKeyboardButton(
+                    (pair.LanguageToLearn.Id == currentLanguageId ? "✅ " : string.Empty)
+                    + LanguageNames.Pair(pair.LanguageToLearn.Code));
             
             messageBuilder.AddInlineKeyboardButtons([button]);
         }

@@ -302,6 +302,11 @@ public class TextsTests : IntegrationTest
         Assert.Contains($"1 tx/ls?lt={Ru}", offered);
         Assert.Contains($"1 tx/ls?lt={german}", offered);
 
+        // The current pair is marked, as before a quiz.
+        var labels = Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x).ToArray();
+        Assert.StartsWith("✅ ", labels.Single(b => b.Item2 == $"1 tx/ls?lt={Ru}").Item1);
+        Assert.DoesNotContain("✅", labels.Single(b => b.Item2 == $"1 tx/ls?lt={german}").Item1);
+
         await host.SendUpdateAsync(Callback($"1 tx/ls?lt={german}"));
 
         Assert.Equal(german, host.GetFromDb(db => db.Users.Single(u => u.Id == user.Id)).LanguageToLearnId);

@@ -4,6 +4,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
+using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Core.DataAccess.Contracts;
@@ -32,7 +33,8 @@ public class TextsService(
     IOptions<DeepSeekOptions> options,
     LearnLanguageMetrics metrics,
     IBotUsernameProvider botUsernameProvider,
-    IWordsRepository wordsRepository)
+    IWordsRepository wordsRepository,
+    ISelectLanguageService selectLanguageService)
     : ITextsService
 {
     /// <summary>
@@ -245,15 +247,14 @@ public class TextsService(
             .AppendRow()
             .AppendRow(AiTexts.SelectLanguage);
 
-        var route = new CallbackRoutePath(TelegramRoutes.TextsSetLanguage, RouteMethod.Post).Freeze();
-        var pairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
-        foreach (var pair in LanguageNames.OrderByName(pairs, p => p.LanguageToLearn.Code))
-        {
-            tmb.AddInlineKeyboardButtons([
-                route.WithQueryParameter(ParameterNames.LanguageToLearn, pair.LanguageToLearn.Id)
-                    .ToInlineKeyboardButton(LanguageNames.Pair(pair.LanguageToLearn.Code)),
-            ]);
-        }
+        // The same list as before a quiz: the practised pairs first, the current one marked.
+        var current = await GetPairAsync(replyData.UserId, ct);
+        await selectLanguageService.AppendLanguagePairButtonsAsync(
+            tmb,
+            new CallbackRoutePath(TelegramRoutes.TextsSetLanguage, RouteMethod.Post),
+            replyData.UserId,
+            ct,
+            current?.LanguageId);
 
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
 
