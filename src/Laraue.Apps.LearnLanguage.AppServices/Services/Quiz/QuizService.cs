@@ -1215,14 +1215,14 @@ public class QuizService(
             long languageId,
             CancellationToken ct = default)
         {
-            return context.UserQuizTopics
-                .Where(u => u.UserId == userId && u.LanguageId == languageId)
-                .OrderBy(u => u.Topic.Name)
-                .Select(u => new TopicItemDto
+            return context.Topics
+                .Where(t => t.UserQuizTopics.Any(u => u.UserId == userId && u.LanguageId == languageId))
+                .OrderBy(t => t.Name)
+                .Select(t => new TopicItemDto
                 {
-                    Name = u.Topic.Name,
-                    Id = u.Topic.Id,
-                    WordsCount = u.Topic.WordTopics.Count
+                    Name = t.Name,
+                    Id = t.Id,
+                    WordsCount = t.WordTopics.Count
                 })
                 .ToArrayAsyncEF(ct);
         }
@@ -1232,14 +1232,14 @@ public class QuizService(
             long languageId,
             CancellationToken ct = default)
         {
-            return context.UserQuizCefrLevels
-                .Where(u => u.UserId == userId && u.LanguageId == languageId)
-                .OrderBy(u => u.CefrLevelId)
-                .Select(u => new CefrLevelItemDto
+            return context.CefrLevels
+                .Where(c => c.UserQuizCefrLevels.Any(u => u.UserId == userId && u.LanguageId == languageId))
+                .OrderBy(c => c.Id)
+                .Select(c => new CefrLevelItemDto
                 {
-                    Name = u.CefrLevel.Name,
-                    Id = u.CefrLevel.Id,
-                    WordsCount = u.CefrLevel.Words.Count,
+                    Name = c.Name,
+                    Id = c.Id,
+                    WordsCount = c.Words.Count,
                 })
                 .ToArrayAsyncEF(ct);
         }

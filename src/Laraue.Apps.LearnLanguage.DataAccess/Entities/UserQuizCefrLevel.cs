@@ -6,14 +6,14 @@
 public class UserQuizCefrLevel
 {
     public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
+    public User? User { get; set; }
 
     /// <summary>
     /// The learning pair the selection belongs to (LAN-58): every pair keeps its own settings.
     /// </summary>
     public long LanguageId { get; set; }
-    public WordLanguage Language { get; set; } = null!;
+    public WordLanguage? Language { get; set; }
     
     public long CefrLevelId { get; set; }
-    public CefrLevel CefrLevel { get; set; } = null!;
+    public CefrLevel? CefrLevel { get; set; }
 }
