@@ -12,6 +12,8 @@
   constructor parameter.
 - No `null!` on entity navigations: a reference navigation is `User?`, a collection is `= []`.
 - A public method returns a named type, not a tuple.
+- `CancellationToken ct` is always the last parameter of a method, so no parameter with a default value (or any
+  other parameter) follows it.
 - Existing `.cs` files start with a UTF-8 BOM: keep it when editing them.
 
 ## Database

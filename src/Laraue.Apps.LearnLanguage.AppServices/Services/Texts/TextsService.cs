@@ -253,8 +253,8 @@ public class TextsService(
             tmb,
             new CallbackRoutePath(TelegramRoutes.TextsSetLanguage, RouteMethod.Post),
             replyData.UserId,
-            ct,
-            current?.LanguageId);
+            current?.LanguageId,
+            ct);
 
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
 

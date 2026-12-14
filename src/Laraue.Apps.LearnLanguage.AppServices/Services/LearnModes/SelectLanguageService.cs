@@ -62,8 +62,8 @@ public class SelectLanguageService(
         TelegramMessageBuilder messageBuilder,
         CallbackRoutePath nextRoute,
         Guid userId,
-        CancellationToken ct,
-        long? currentLanguageId = null)
+        long? currentLanguageId,
+        CancellationToken ct)
     {
         var availablePairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
         var practicedIds = await userRepository.GetPracticedLanguageIdsAsync(userId, ct);
@@ -112,7 +112,7 @@ public class SelectLanguageService(
             .AppendRow()
             .Append(Mode.SelectLanguage);
         
-        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, ct);
+        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, ct);
         
         tmb.AddMainMenuButton();
         
