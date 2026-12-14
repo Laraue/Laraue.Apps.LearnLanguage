@@ -573,6 +573,10 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
 
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -582,7 +586,7 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("bigint[]")
                         .HasColumnName("word_ids");
 
-                    b.HasKey("UserId")
+                    b.HasKey("UserId", "LanguageId")
                         .HasName("pk_text_drafts");
 
                     b.ToTable("text_drafts", (string)null);
@@ -13492,15 +13496,22 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
 
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
                     b.Property<long>("CefrLevelId")
                         .HasColumnType("bigint")
                         .HasColumnName("cefr_level_id");
 
-                    b.HasKey("UserId", "CefrLevelId")
+                    b.HasKey("UserId", "LanguageId", "CefrLevelId")
                         .HasName("pk_user_quiz_cefr_levels");
 
                     b.HasIndex("CefrLevelId")
                         .HasDatabaseName("ix_user_quiz_cefr_levels_cefr_level_id");
+
+                    b.HasIndex("LanguageId")
+                        .HasDatabaseName("ix_user_quiz_cefr_levels_language_id");
 
                     b.ToTable("user_quiz_cefr_levels", (string)null);
                 });
@@ -13556,12 +13567,19 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
 
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
                     b.Property<long>("TopicId")
                         .HasColumnType("bigint")
                         .HasColumnName("topic_id");
 
-                    b.HasKey("UserId", "TopicId")
+                    b.HasKey("UserId", "LanguageId", "TopicId")
                         .HasName("pk_user_quiz_topics");
+
+                    b.HasIndex("LanguageId")
+                        .HasDatabaseName("ix_user_quiz_topics_language_id");
 
                     b.HasIndex("TopicId")
                         .HasDatabaseName("ix_user_quiz_topics_topic_id");
@@ -14061,6 +14079,13 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_user_quiz_cefr_levels_cefr_levels_cefr_level_id");
 
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.WordLanguage", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_quiz_cefr_levels_languages_language_id");
+
                     b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
                         .WithMany("QuizCefrLevels")
                         .HasForeignKey("UserId")
@@ -14069,6 +14094,8 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .HasConstraintName("fk_user_quiz_cefr_levels_users_user_id");
 
                     b.Navigation("CefrLevel");
+
+                    b.Navigation("Language");
 
                     b.Navigation("User");
                 });
@@ -14096,6 +14123,13 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
 
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserQuizTopic", b =>
                 {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.WordLanguage", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_quiz_topics_languages_language_id");
+
                     b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.Topic", "Topic")
                         .WithMany("UserQuizTopics")
                         .HasForeignKey("TopicId")
@@ -14109,6 +14143,8 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_user_quiz_topics_users_user_id");
+
+                    b.Navigation("Language");
 
                     b.Navigation("Topic");
 

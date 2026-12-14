@@ -78,8 +78,11 @@ public class QuizService(
         ChangeTopicRequest request,
         CancellationToken ct = default)
     {
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+
         await repository.UpdateTopicAsync(
             replyData.UserId,
+            languageId,
             request.TopicId,
             request.Enable,
             ct);
@@ -95,9 +98,11 @@ public class QuizService(
         SelectCefrLevelRequest request,
         CancellationToken ct = default)
     {
-        var topics = await repository.GetUserQuizTopicsAsync(replyData.UserId, ct);
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+        var topics = await repository.GetUserQuizTopicsAsync(replyData.UserId, languageId, ct);
         var cefrLevels = await repository.GetUserSelectedCefrLevelsAsync(
             replyData.UserId,
+            languageId,
             topics.Select(x => x.Id).ToArray(),
             ct);
 
@@ -148,8 +153,11 @@ public class QuizService(
         ChangeCefrLevelRequest request,
         CancellationToken ct = default)
     {
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+
         await repository.UpdateCefrLevelAsync(
             replyData.UserId,
+            languageId,
             request.CefrLevelId,
             request.Enable,
             ct);
@@ -183,17 +191,42 @@ public class QuizService(
         return topicNames;
     }
 
+    /// <summary>
+    /// The pair the settings belong to: the one in the request, otherwise the saved one, otherwise the pair of the
+    /// latest quiz (LAN-58).
+    /// </summary>
+    private async Task<long> ResolveLanguageIdAsync(Guid userId, long? requestedLanguageId, CancellationToken ct)
+    {
+        if (requestedLanguageId is not null)
+            return requestedLanguageId.Value;
+
+        var saved = await context.Users
+            .Where(x => x.Id == userId)
+            .Select(x => x.LanguageToLearnId)
+            .FirstOrDefaultAsyncEF(ct);
+        if (saved is not null)
+            return saved.Value;
+
+        return await context.UserQuizzes
+            .Where(x => x.UserId == userId)
+            .OrderByDescending(x => x.Id)
+            .Select(x => x.LanguageId)
+            .FirstOrDefaultAsyncEF(ct);
+    }
+
     public async Task OpenSelectTopicWindowAsync(
         ReplyData replyData,
         SelectTopicRequest request,
         CancellationToken ct = default)
     {
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
         var cefrLevels = await repository
-            .GetUserCefrLevelsAsync(replyData.UserId, ct);
+            .GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
         
         var topics = await repository.GetTopicsAsync(
             MaxTopicsCount,
             replyData.UserId,
+            languageId,
             cefrLevels.Select(x => x.Id).ToArray(),
             ct);
         
@@ -245,12 +278,16 @@ public class QuizService(
     {
         if (!await HasActiveQuizAsync(replyData.UserId, ct))
         {
-            var topicData = await repository.GetUserQuizTopicsAsync(replyData.UserId, ct);
-            var cefrLevelData = await repository.GetUserCefrLevelsAsync(replyData.UserId, ct);
+            var languageId = await ResolveLanguageIdAsync(
+                replyData.UserId,
+                startQuizRequest.LanguageToLearnId,
+                ct);
+            var topicData = await repository.GetUserQuizTopicsAsync(replyData.UserId, languageId, ct);
+            var cefrLevelData = await repository.GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
 
             await CreateQuizAsync(
                 replyData.UserId,
-                startQuizRequest.LanguageToLearnId!.Value,
+                languageId,
                 topicData.Select(x => x.Id).ToArray(),
                 cefrLevelData.Select(x => x.Id).ToArray(),
                 QuestionsCount,
@@ -451,9 +488,15 @@ public class QuizService(
     {
         var tmb = new TelegramMessageBuilder();
         
-        var topics = await repository.GetUserQuizTopicsAsync(replyData.UserId, ct);
+        var topics = await repository.GetUserQuizTopicsAsync(
+            replyData.UserId,
+            selectedTranslation.LanguageToLearnId!.Value,
+            ct);
         var topicIds = topics.Select(x => x.Id).ToArray();
-        var cefrLevels = await repository.GetUserCefrLevelsAsync(replyData.UserId, ct);
+        var cefrLevels = await repository.GetUserCefrLevelsAsync(
+            replyData.UserId,
+            selectedTranslation.LanguageToLearnId!.Value,
+            ct);
         var cefrLevelIds = cefrLevels.Select(x => x.Id).ToArray();
         
         var languageCode = await repository.GetLanguageCodeAsync(
@@ -746,10 +789,12 @@ public class QuizService(
         Task<string?> GetLanguageCodeAsync(long languageId, CancellationToken ct = default);
         Task<TopicItemDto[]> GetUserQuizTopicsAsync(
             Guid userId,
+            long languageId,
             CancellationToken ct = default);
         
         Task<CefrLevelItemDto[]> GetUserCefrLevelsAsync(
             Guid userId,
+            long languageId,
             CancellationToken ct = default);
         
         Task<int> GetQuestionsCountByFilterAsync(
@@ -761,22 +806,26 @@ public class QuizService(
         Task<UserTopicItemDto[]> GetTopicsAsync(
             int count,
             Guid userId,
+            long languageId,
             long[] cefrLevelIds,
             CancellationToken ct = default);
         
         Task<UserCefrLevelItemDto[]> GetUserSelectedCefrLevelsAsync(
             Guid userId,
+            long languageId,
             long[] topicIds,
             CancellationToken ct = default);
         
         Task UpdateTopicAsync(
             Guid userId,
+            long languageId,
             long topicId,
             bool enable,
             CancellationToken ct = default);
         
         Task UpdateCefrLevelAsync(
             Guid userId,
+            long languageId,
             long cefrLevelId,
             bool enable,
             CancellationToken ct = default);
@@ -1161,10 +1210,13 @@ public class QuizService(
                 .FirstOrDefaultAsyncEF(ct);
         }
 
-        public Task<TopicItemDto[]> GetUserQuizTopicsAsync(Guid userId, CancellationToken ct = default)
+        public Task<TopicItemDto[]> GetUserQuizTopicsAsync(
+            Guid userId,
+            long languageId,
+            CancellationToken ct = default)
         {
             return context.UserQuizTopics
-                .Where(u => u.UserId == userId)
+                .Where(u => u.UserId == userId && u.LanguageId == languageId)
                 .OrderBy(u => u.Topic.Name)
                 .Select(u => new TopicItemDto
                 {
@@ -1177,10 +1229,11 @@ public class QuizService(
 
         public Task<CefrLevelItemDto[]> GetUserCefrLevelsAsync(
             Guid userId,
+            long languageId,
             CancellationToken ct = default)
         {
             return context.UserQuizCefrLevels
-                .Where(u => u.UserId == userId)
+                .Where(u => u.UserId == userId && u.LanguageId == languageId)
                 .OrderBy(u => u.CefrLevelId)
                 .Select(u => new CefrLevelItemDto
                 {
@@ -1215,6 +1268,7 @@ public class QuizService(
         public async Task<UserTopicItemDto[]> GetTopicsAsync(
             int count,
             Guid userId,
+            long languageId,
             long[] cefrLevelIds,
             CancellationToken ct = default)
         {
@@ -1230,7 +1284,7 @@ public class QuizService(
                                 .Any(cefrLevelId => wt.Word.CefrLevelId == cefrLevelId)),
                     Name = topic.Name,
                     IsSelected = topic.UserQuizTopics
-                        .Any(q => q.UserId == userId),
+                        .Any(q => q.UserId == userId && q.LanguageId == languageId),
                 })
                 .OrderByDescending(x => x.WordsCount)
                 .Take(count)
@@ -1243,6 +1297,7 @@ public class QuizService(
 
         public Task<UserCefrLevelItemDto[]> GetUserSelectedCefrLevelsAsync(
             Guid userId,
+            long languageId,
             long[] topicIds,
             CancellationToken ct = default)
         {
@@ -1258,7 +1313,7 @@ public class QuizService(
                                 .Any(topicId => t.TopicId == topicId))),
                     Name = cefrLevel.Name,
                     IsSelected = cefrLevel.UserQuizCefrLevels
-                        .Any(q => q.UserId == userId),
+                        .Any(q => q.UserId == userId && q.LanguageId == languageId),
                 })
                 .OrderBy(x => x.Id)
                 .Where(x => x.WordsCount > 0)
@@ -1267,6 +1322,7 @@ public class QuizService(
 
         public Task UpdateTopicAsync(
             Guid userId,
+            long languageId,
             long topicId,
             bool enable,
             CancellationToken ct = default)
@@ -1275,19 +1331,20 @@ public class QuizService(
             {
                 return context.UserQuizTopics
                     .Merge()
-                    .Using([new UserQuizTopic { TopicId = topicId, UserId = userId }])
+                    .Using([new UserQuizTopic { TopicId = topicId, UserId = userId, LanguageId = languageId }])
                     .OnTargetKey()
                     .InsertWhenNotMatched()
                     .MergeAsync(ct);
             }
 
             return context.UserQuizTopics
-                .Where(x => x.UserId == userId && x.TopicId == topicId)
+                .Where(x => x.UserId == userId && x.LanguageId == languageId && x.TopicId == topicId)
                 .ExecuteDeleteAsync(ct);
         }
 
         public Task UpdateCefrLevelAsync(
             Guid userId,
+            long languageId,
             long cefrLevelId,
             bool enable,
             CancellationToken ct = default)
@@ -1296,14 +1353,14 @@ public class QuizService(
             {
                 return context.UserQuizCefrLevels
                     .Merge()
-                    .Using([new UserQuizCefrLevel { CefrLevelId = cefrLevelId, UserId = userId }])
+                    .Using([new UserQuizCefrLevel { CefrLevelId = cefrLevelId, UserId = userId, LanguageId = languageId }])
                     .OnTargetKey()
                     .InsertWhenNotMatched()
                     .MergeAsync(ct);
             }
 
             return context.UserQuizCefrLevels
-                .Where(x => x.UserId == userId && x.CefrLevelId == cefrLevelId)
+                .Where(x => x.UserId == userId && x.LanguageId == languageId && x.CefrLevelId == cefrLevelId)
                 .ExecuteDeleteAsync(ct);
         }
     }

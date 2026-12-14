@@ -18,4 +18,10 @@ public record TextsRequest
 
     [FromQuery(ParameterNames.TextId)]
     public long TextId { get; init; }
+
+    /// <summary>
+    /// The learning pair picked on the language screen (LAN-58).
+    /// </summary>
+    [FromQuery(ParameterNames.LanguageToLearn)]
+    public long? LanguageToLearnId { get; init; }
 }

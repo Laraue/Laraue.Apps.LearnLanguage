@@ -38,6 +38,18 @@ public class TextsController(ITextsService service) : TelegramController
         return service.ListAsync(ReplyData.FromRequest(context), request, ct);
     }
 
+    [TelegramCallbackRoute(TelegramRoutes.TextsLanguage)]
+    public Task OpenLanguageAsync(RequestContext context, CancellationToken ct)
+    {
+        return service.OpenLanguageAsync(ReplyData.FromRequest(context), ct);
+    }
+
+    [TelegramCallbackRoute(TelegramRoutes.TextsSetLanguage, RouteMethod.Post)]
+    public Task SetLanguageAsync(RequestContext context, [FromQuery] TextsRequest request, CancellationToken ct)
+    {
+        return service.SetLanguageAsync(ReplyData.FromRequest(context), request, ct);
+    }
+
     [TelegramCallbackRoute(TelegramRoutes.TextsOpen)]
     public Task OpenTextAsync(RequestContext context, [FromQuery] TextsRequest request, CancellationToken ct)
     {

@@ -92,10 +92,10 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
             .IsUnique();
 
         modelBuilder.Entity<UserQuizCefrLevel>()
-            .HasKey(x => new { x.UserId, x.CefrLevelId });
+            .HasKey(x => new { x.UserId, x.LanguageId, x.CefrLevelId });
 
         modelBuilder.Entity<UserQuizTopic>()
-            .HasKey(x => new { x.UserId, x.TopicId });
+            .HasKey(x => new { x.UserId, x.LanguageId, x.TopicId });
         
         modelBuilder.Entity<Translation>()
             .HasForeignKeyToWord(x => x.Translations);
@@ -133,7 +133,7 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
             .HasIndex(x => new { x.UserId, x.CreatedAt });
 
         modelBuilder.Entity<TextDraft>()
-            .HasKey(x => x.UserId);
+            .HasKey(x => new { x.UserId, x.LanguageId });
 
         modelBuilder.Entity<TextDraft>()
             .HasOne<User>()

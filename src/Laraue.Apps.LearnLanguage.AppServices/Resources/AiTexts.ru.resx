@@ -36,6 +36,8 @@
   <data name="Writing" xml:space="preserve"><value>✍️ Пишу ваш текст…</value></data>
   <data name="Glossary" xml:space="preserve"><value>Слова и переводы</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 Мои тексты</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>🌐 Язык: {0}</value></data>
+  <data name="SelectLanguage" xml:space="preserve"><value>Выберите языковую пару для слов и текстов. У каждой пары свои слова, тексты и настройки квиза.</value></data>
   <data name="NoTexts" xml:space="preserve"><value>Текстов пока нет.</value></data>
   <data name="Legend" xml:space="preserve"><value>Обозначения:
 🎓 выучено

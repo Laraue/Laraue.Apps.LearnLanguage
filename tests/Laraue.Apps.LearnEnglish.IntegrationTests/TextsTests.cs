@@ -283,8 +283,62 @@ public class TextsTests : IntegrationTest
 
         // The pages are switched right under the words, then the genres, My texts and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^5..^3]);
-        Assert.Equal(["tx/l", "m"], rows[^2..]);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^6..^4]);
+        Assert.Equal(["tx/lg", "tx/l", "m"], rows[^3..]);
+        Assert.Contains("English → Russian", buttons[^3][0].Item1);
+    }
+
+    [Fact]
+    public async Task Language_ShouldOfferEveryPair_AndSaveTheChosenOne()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
+        var german = DefaultContextData.GetWordLanguages().GetId("de");
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.TextsLanguage));
+        var offered = Buttons(host.Requests().Last<EditMessageTextRequest>())
+            .SelectMany(x => x).Select(b => b.Item2).ToArray();
+        Assert.Contains($"1 tx/ls?lt={Ru}", offered);
+        Assert.Contains($"1 tx/ls?lt={german}", offered);
+
+        await host.SendUpdateAsync(Callback($"1 tx/ls?lt={german}"));
+
+        Assert.Equal(german, host.GetFromDb(db => db.Users.Single(u => u.Id == user.Id)).LanguageToLearnId);
+        // Nothing was learned in German yet: the words of the Russian pair aren't offered.
+        Assert.Contains("10", host.Requests().Last<EditMessageTextRequest>().Text);
+        Assert.DoesNotContain(
+            Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x),
+            b => b.Item2!.StartsWith("1 tx/t"));
+    }
+
+    [Fact]
+    public async Task Language_ShouldKeepDraftAndTextsOfEachPairApart()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
+        var german = DefaultContextData.GetWordLanguages().GetId("de");
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+        host.InsertIntoDb(new GeneratedText
+        {
+            UserId = user.Id, Kind = GeneratedTextKind.Everyday, LanguageId = german, Text = "Ein Text",
+            WordIds = [], CreatedAt = DateTime.UtcNow.AddDays(-2),
+        });
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.TextsList));
+        Assert.DoesNotContain(
+            Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x),
+            b => b.Item2!.StartsWith("tx/o"));
+
+        await host.SendUpdateAsync(Callback($"1 tx/ls?lt={german}"));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.TextsList));
+        Assert.Single(
+            Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x),
+            b => b.Item2!.StartsWith("tx/o"));
+
+        // The ticked words of the Russian pair are still there.
+        Assert.Equal(10, host.GetFromDb(db => db.TextDrafts.Single(d => d.LanguageId == Ru)).WordIds.Length);
     }
 
     [Fact]
