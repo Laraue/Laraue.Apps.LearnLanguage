@@ -55,6 +55,46 @@ public class QuizSettingsPerPairTests : IntegrationTest
         Assert.Equal(De, left.LanguageId);
     }
 
+    [Fact]
+    public async Task QuizReady_ShouldCountAnswersOfTheSelectedPairOnly()
+    {
+        using var host = GetTelegramTestHost();
+        var user = AddUser(host);
+        AddQuiz(host, user, Ru, UserQuizQuestionStatus.Correct, UserQuizQuestionStatus.Correct);
+        AddQuiz(host, user, De, UserQuizQuestionStatus.Correct, UserQuizQuestionStatus.Incorrect, UserQuizQuestionStatus.Skipped);
+
+        await host.SendUpdateAsync(Callback($"quiz?lt={Ru}"));
+
+        var text = host.Requests().Last<EditMessageTextRequest>().Text!;
+        Assert.Contains("Correct: <b>2</b>", text);
+        Assert.Contains("Incorrect: <b>0</b>", text);
+        Assert.Contains("Skipped: <b>0</b>", text);
+    }
+
+    private static void AddQuiz(
+        AppTelegramTestHost host,
+        User user,
+        long languageId,
+        params UserQuizQuestionStatus[] answers)
+    {
+        var wordIds = host.GetFromDb(db => db.Translations.Where(t => t.LanguageId == languageId)
+            .OrderBy(t => t.WordId).Select(t => t.WordId).Take(answers.Length).ToArray());
+        host.InsertIntoDb(new UserQuiz
+        {
+            UserId = user.Id,
+            LanguageId = languageId,
+            Status = UserQuizStatus.Finished,
+            CreatedAt = DateTime.UtcNow,
+            FinishedAt = DateTime.UtcNow,
+            UserQuizQuestions = answers
+                .Select((status, i) => new UserQuizQuestion
+                {
+                    WordId = wordIds[i], Status = status, OptionIds = [wordIds[i]], AnsweredAt = DateTime.UtcNow,
+                })
+                .ToList(),
+        });
+    }
+
     private static string[] ButtonTexts(EditMessageTextRequest request) =>
         ((InlineKeyboardMarkup)request.ReplyMarkup!).InlineKeyboard.SelectMany(r => r).Select(b => b.Text).ToArray();
 
