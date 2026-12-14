@@ -16,12 +16,16 @@ public interface ISelectLanguageService
         where TRequest : WithSelectedTranslationRequest;
 
     /// <summary>
-    /// A button per language pair, the pairs the user has practised first.
+    /// A button per language pair, the pairs the user has practised first. The pair with
+    /// <paramref name="currentLanguageId"/> is marked. With <paramref name="onlyLanguageIds"/> only these pairs are
+    /// listed.
     /// </summary>
     Task AppendLanguagePairButtonsAsync(
         TelegramMessageBuilder messageBuilder,
         CallbackRoutePath nextRoute,
         Guid userId,
+        long? currentLanguageId,
+        IReadOnlySet<long>? onlyLanguageIds,
         CancellationToken ct);
 
     /// <summary>

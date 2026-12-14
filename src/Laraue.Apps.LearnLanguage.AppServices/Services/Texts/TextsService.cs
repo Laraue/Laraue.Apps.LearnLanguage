@@ -2,7 +2,9 @@ using Laraue.Apps.LearnLanguage.AppServices.Metrics;
 using System.Net;
 using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Options;
+using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
+using Laraue.Apps.LearnLanguage.AppServices.Services.LearnModes;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Apps.LearnLanguage.DataAccess.Entities;
 using Laraue.Core.DataAccess.Contracts;
@@ -30,7 +32,9 @@ public class TextsService(
     IDateTimeProvider dateTimeProvider,
     IOptions<DeepSeekOptions> options,
     LearnLanguageMetrics metrics,
-    IBotUsernameProvider botUsernameProvider)
+    IBotUsernameProvider botUsernameProvider,
+    IWordsRepository wordsRepository,
+    ISelectLanguageService selectLanguageService)
     : ITextsService
 {
     /// <summary>
@@ -120,14 +124,14 @@ public class TextsService(
         if (pair is not null)
         {
             var pool = await GetPoolAsync(replyData.UserId, pair.Value, ct);
-            var selected = (await GetSelectionAsync(replyData.UserId, pool, ct)).ToList();
+            var selected = (await GetSelectionAsync(replyData.UserId, pair.Value.LanguageId, pool, ct)).ToList();
 
             if (pool.Contains(request.WordId))
             {
                 if (!selected.Remove(request.WordId) && selected.Count < MaxSelectedWords)
                     selected.Add(request.WordId);
 
-                await SaveSelectionAsync(replyData.UserId, selected, ct);
+                await SaveSelectionAsync(replyData.UserId, pair.Value.LanguageId, selected, ct);
             }
         }
 
@@ -157,7 +161,7 @@ public class TextsService(
         }
 
         var pool = await GetPoolAsync(replyData.UserId, pair.Value, ct);
-        var selected = await GetSelectionAsync(replyData.UserId, pool, ct);
+        var selected = await GetSelectionAsync(replyData.UserId, pair.Value.LanguageId, pool, ct);
         if (selected.Length == 0)
         {
             await RenderPickerAsync(replyData, request.Page, false, AiTexts.PickAtLeastOne, ct);
@@ -204,7 +208,9 @@ public class TextsService(
     public async Task ListAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
     {
         var page = Math.Max(request.Page, 0);
-        var query = databaseContext.GeneratedTexts.Where(x => x.UserId == replyData.UserId);
+        var pair = await GetPairAsync(replyData.UserId, ct);
+        var query = databaseContext.GeneratedTexts
+            .Where(x => x.UserId == replyData.UserId && (pair == null || x.LanguageId == pair.Value.LanguageId));
         var count = await query.CountAsync(ct);
         var items = await query
             .OrderByDescending(x => x.CreatedAt)
@@ -232,6 +238,45 @@ public class TextsService(
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    public async Task OpenLanguageAsync(ReplyData replyData, CancellationToken ct = default)
+    {
+        var tmb = new TelegramMessageBuilder()
+            .AppendRow($"<b>{AiTexts.Title}</b>")
+            .AppendRow()
+            .AppendRow(AiTexts.SelectLanguage);
+
+        // The same list as before a quiz: the practised pairs first, the current one marked. Only the pairs a text
+        // can be written for are listed.
+        var current = await GetPairAsync(replyData.UserId, ct);
+        await selectLanguageService.AppendLanguagePairButtonsAsync(
+            tmb,
+            new CallbackRoutePath(TelegramRoutes.TextsSetLanguage, RouteMethod.Post),
+            replyData.UserId,
+            current?.LanguageId,
+            await GetReadyLanguageIdsAsync(replyData.UserId, ct),
+            ct);
+
+        tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// The pair is the user's saved one, so the quiz follows the choice too.
+    /// </summary>
+    public async Task SetLanguageAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
+    {
+        var pairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
+        if (request.LanguageToLearnId is { } languageId && pairs.Any(x => x.LanguageToLearn.Id == languageId))
+        {
+            await databaseContext.Users
+                .Where(x => x.Id == replyData.UserId)
+                .ExecuteUpdateAsync(x => x.SetProperty(u => u.LanguageToLearnId, languageId), ct);
+        }
+
+        await RenderPickerAsync(replyData, page: 0, resetSelection: false, notice: null, ct);
     }
 
     public async Task OpenTextAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default)
@@ -328,8 +373,9 @@ public class TextsService(
             tmb.AppendRow()
                 .AppendRow(string.Format(AiTexts.NotEnough, MinWords, pool.Count))
                 .AppendRow()
-                .AppendRow($"<i>{AiTexts.Notice}</i>")
-                .AddMainMenuButton();
+                .AppendRow($"<i>{AiTexts.Notice}</i>");
+            await AppendLanguageButtonAsync(tmb, pair, replyData.UserId, ct);
+            tmb.AddMainMenuButton();
 
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
             return;
@@ -339,11 +385,11 @@ public class TextsService(
         if (resetSelection)
         {
             selected = pool.Take(DefaultSelectedWords).ToArray();
-            await SaveSelectionAsync(replyData.UserId, selected, ct);
+            await SaveSelectionAsync(replyData.UserId, pair.Value.LanguageId, selected, ct);
         }
         else
         {
-            selected = await GetSelectionAsync(replyData.UserId, pool, ct);
+            selected = await GetSelectionAsync(replyData.UserId, pair.Value.LanguageId, pool, ct);
         }
 
         // The words most worth repeating are on top: the pool's order.
@@ -389,6 +435,8 @@ public class TextsService(
         foreach (var genres in Genres.Chunk(2))
             tmb.AddInlineKeyboardButtons(genres.Select(x => GenerateButton(KindName(x), x, page)).ToArray());
 
+        await AppendLanguageButtonAsync(tmb, pair, replyData.UserId, ct);
+
         tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
             ]);
@@ -396,6 +444,57 @@ public class TextsService(
         tmb.AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// The button to switch the pair. It is shown only when there is another pair a text can be written for.
+    /// </summary>
+    private async Task AppendLanguageButtonAsync(
+        TelegramMessageBuilder tmb,
+        Pair? pair,
+        Guid userId,
+        CancellationToken ct)
+    {
+        if (pair is null)
+            return;
+
+        var ready = await GetReadyLanguageIdsAsync(userId, ct);
+        if (!ready.Any(x => x != pair.Value.LanguageId))
+            return;
+
+        var languageCode = await databaseContext.Languages
+            .Where(x => x.Id == pair.Value.LanguageId)
+            .Select(x => x.Name)
+            .FirstAsync(ct);
+        tmb.AddInlineKeyboardButtons([
+            new CallbackRoutePath(TelegramRoutes.TextsLanguage)
+                .ToInlineKeyboardButton(string.Format(AiTexts.LanguageButton, LanguageNames.Pair(languageCode))),
+        ]);
+    }
+
+    /// <summary>
+    /// The pairs with the words for a text: <see cref="MinWords"/> learned or met in the last 24 hours.
+    /// </summary>
+    private async Task<HashSet<long>> GetReadyLanguageIdsAsync(Guid userId, CancellationToken ct)
+    {
+        var since = dateTimeProvider.UtcNow.AddHours(-24);
+
+        var learned = await databaseContext.LearnedTranslations
+            .Where(x => x.UserId == userId && x.LearnedAt >= since)
+            .Select(x => new { x.LanguageId, x.WordId })
+            .ToListAsync(ct);
+
+        var met = await databaseContext.UserQuizQuestions
+            .Where(x => x.Quiz.UserId == userId && x.AnsweredAt >= since)
+            .Select(x => new { x.Quiz.LanguageId, x.WordId })
+            .ToListAsync(ct);
+
+        return learned.Concat(met)
+            .Distinct()
+            .GroupBy(x => x.LanguageId)
+            .Where(g => g.Count() >= MinWords)
+            .Select(g => g.Key)
+            .ToHashSet();
     }
 
     /// <summary>
@@ -549,20 +648,22 @@ public class TextsService(
     /// <summary>
     /// The ticked words that are still in the pool, in the pool's order.
     /// </summary>
-    private async Task<long[]> GetSelectionAsync(Guid userId, List<long> pool, CancellationToken ct)
+    private async Task<long[]> GetSelectionAsync(Guid userId, long languageId, List<long> pool, CancellationToken ct)
     {
-        var draft = await databaseContext.TextDrafts.FirstOrDefaultAsync(x => x.UserId == userId, ct);
+        var draft = await databaseContext.TextDrafts
+            .FirstOrDefaultAsync(x => x.UserId == userId && x.LanguageId == languageId, ct);
         return draft is null
             ? pool.Take(DefaultSelectedWords).ToArray()
             : pool.Where(draft.WordIds.Contains).ToArray();
     }
 
-    private async Task SaveSelectionAsync(Guid userId, IEnumerable<long> wordIds, CancellationToken ct)
+    private async Task SaveSelectionAsync(Guid userId, long languageId, IEnumerable<long> wordIds, CancellationToken ct)
     {
-        var draft = await databaseContext.TextDrafts.FirstOrDefaultAsync(x => x.UserId == userId, ct);
+        var draft = await databaseContext.TextDrafts
+            .FirstOrDefaultAsync(x => x.UserId == userId && x.LanguageId == languageId, ct);
         if (draft is null)
         {
-            draft = new TextDraft { UserId = userId };
+            draft = new TextDraft { UserId = userId, LanguageId = languageId };
             databaseContext.TextDrafts.Add(draft);
         }
 

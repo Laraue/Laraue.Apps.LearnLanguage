@@ -126,6 +126,24 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🌐 Language: {0}.
+        /// </summary>
+        public static string LanguageButton {
+            get {
+                return ResourceManager.GetString("LanguageButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the language pair for your words and texts. Each pair keeps its own words, texts and quiz settings..
+        /// </summary>
+        public static string SelectLanguage {
+            get {
+                return ResourceManager.GetString("SelectLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 📚 My texts.
         /// </summary>
         public static string MyTexts {

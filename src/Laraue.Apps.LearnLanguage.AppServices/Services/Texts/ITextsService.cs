@@ -30,4 +30,11 @@ public interface ITextsService
     Task ListAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default);
 
     Task OpenTextAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default);
+
+    /// <summary>
+    /// The screen to switch the learning pair the words and the texts belong to (LAN-58).
+    /// </summary>
+    Task OpenLanguageAsync(ReplyData replyData, CancellationToken ct = default);
+
+    Task SetLanguageAsync(ReplyData replyData, TextsRequest request, CancellationToken ct = default);
 }

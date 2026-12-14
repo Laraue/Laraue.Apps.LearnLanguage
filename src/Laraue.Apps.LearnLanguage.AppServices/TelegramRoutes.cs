@@ -25,6 +25,8 @@ public static class TelegramRoutes
     public const string TextsGenerate = "tx/g";
     public const string TextsList = "tx/l";
     public const string TextsOpen = "tx/o";
+    public const string TextsLanguage = "tx/lg";
+    public const string TextsSetLanguage = "tx/ls";
 
     public const string Stat = "stat";
     public const string Leaderboard = "lb";

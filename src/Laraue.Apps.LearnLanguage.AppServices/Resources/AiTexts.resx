@@ -36,6 +36,8 @@ Selected: {0} of {2} (maximum {1}).</value></data>
   <data name="Writing" xml:space="preserve"><value>✍️ Writing your text…</value></data>
   <data name="Glossary" xml:space="preserve"><value>Words and translations</value></data>
   <data name="MyTexts" xml:space="preserve"><value>📚 My texts</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>🌐 Language: {0}</value></data>
+  <data name="SelectLanguage" xml:space="preserve"><value>Choose the language pair for your words and texts. Each pair keeps its own words, texts and quiz settings.</value></data>
   <data name="NoTexts" xml:space="preserve"><value>You don't have any texts yet.</value></data>
   <data name="Legend" xml:space="preserve"><value>Key:
 🎓 learned
