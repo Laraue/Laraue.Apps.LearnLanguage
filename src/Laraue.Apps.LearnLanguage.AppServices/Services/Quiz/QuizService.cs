@@ -1166,6 +1166,7 @@ public class QuizService(
 
             var answersStatQuery = context.UserQuizQuestions
                 .Where(q => q.Quiz.UserId == userId)
+                .Where(q => q.Quiz.LanguageId == languageId)
                 .Where(q => q.Status != UserQuizQuestionStatus.New);
             
             if (topicIds.Length > 0)
