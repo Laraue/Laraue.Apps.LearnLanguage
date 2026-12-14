@@ -283,38 +283,52 @@ public class TextsTests : IntegrationTest
 
         // The pages are switched right under the words, then the genres, My texts and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^6..^4]);
-        Assert.Equal(["tx/lg", "tx/l", "m"], rows[^3..]);
-        Assert.Contains("English → Russian", buttons[^3][0].Item1);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^5..^3]);
+        // There is no other pair to write a text for: no language button.
+        Assert.Equal(["tx/l", "m"], rows[^2..]);
     }
 
     [Fact]
-    public async Task Language_ShouldOfferEveryPair_AndSaveTheChosenOne()
+    public async Task Language_ShouldOfferOnlyPairsWithWordsForAText_AndSaveTheChosenOne()
     {
         using var host = GetHost(new FakeGenerator());
         var user = AddUser(host);
         AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
         var german = DefaultContextData.GetWordLanguages().GetId("de");
+        var georgian = DefaultContextData.GetWordLanguages().GetId("ka");
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1), languageId: german);
+        AddLearned(host, user, 5, DateTime.UtcNow.AddHours(-1), languageId: georgian);
+
+        // Another pair is ready, so the picker offers the switch.
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+        Assert.Contains("tx/lg", Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x).Select(b => b.Item2));
 
         await host.SendUpdateAsync(Callback(TelegramRoutes.TextsLanguage));
-        var offered = Buttons(host.Requests().Last<EditMessageTextRequest>())
-            .SelectMany(x => x).Select(b => b.Item2).ToArray();
-        Assert.Contains($"1 tx/ls?lt={Ru}", offered);
-        Assert.Contains($"1 tx/ls?lt={german}", offered);
-
-        // The current pair is marked, as before a quiz.
         var labels = Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x).ToArray();
+        // Georgian has 5 words only: it is not offered. The current pair is marked.
+        Assert.Contains($"1 tx/ls?lt={german}", labels.Select(b => b.Item2));
+        Assert.DoesNotContain($"1 tx/ls?lt={georgian}", labels.Select(b => b.Item2));
         Assert.StartsWith("✅ ", labels.Single(b => b.Item2 == $"1 tx/ls?lt={Ru}").Item1);
         Assert.DoesNotContain("✅", labels.Single(b => b.Item2 == $"1 tx/ls?lt={german}").Item1);
 
         await host.SendUpdateAsync(Callback($"1 tx/ls?lt={german}"));
 
         Assert.Equal(german, host.GetFromDb(db => db.Users.Single(u => u.Id == user.Id)).LanguageToLearnId);
-        // Nothing was learned in German yet: the words of the Russian pair aren't offered.
-        Assert.Contains("10", host.Requests().Last<EditMessageTextRequest>().Text);
-        Assert.DoesNotContain(
-            Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x),
-            b => b.Item2!.StartsWith("1 tx/t"));
+        Assert.Contains("Selected: 10 of 12", host.Requests().Last<EditMessageTextRequest>().Text);
+    }
+
+    [Fact]
+    public async Task Language_ShouldBeOffered_WhenTheCurrentPairHasTooFewWordsButAnotherHasEnough()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 3, DateTime.UtcNow.AddHours(-1));
+        var german = DefaultContextData.GetWordLanguages().GetId("de");
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1), languageId: german);
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        Assert.Contains("tx/lg", Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x).Select(b => b.Item2));
     }
 
     [Fact]
@@ -324,6 +338,7 @@ public class TextsTests : IntegrationTest
         var user = AddUser(host);
         AddLearned(host, user, 25, DateTime.UtcNow.AddHours(-1));
         var german = DefaultContextData.GetWordLanguages().GetId("de");
+        AddLearned(host, user, 12, DateTime.UtcNow.AddHours(-1), languageId: german);
         await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
         host.InsertIntoDb(new GeneratedText
         {
@@ -528,10 +543,17 @@ public class TextsTests : IntegrationTest
         });
     }
 
-    private static void AddLearned(AppTelegramTestHost host, User user, int count, DateTime at, int skip = 0)
+    private static void AddLearned(
+        AppTelegramTestHost host,
+        User user,
+        int count,
+        DateTime at,
+        int skip = 0,
+        long? languageId = null)
     {
+        var language = languageId ?? Ru;
         var words = host.GetFromDb(db => db.Translations
-            .Where(t => t.LanguageId == Ru)
+            .Where(t => t.LanguageId == language)
             .OrderBy(t => t.WordId)
             .Select(t => t.WordId)
             .Skip(skip)
@@ -539,7 +561,7 @@ public class TextsTests : IntegrationTest
             .ToArray());
         host.InsertRangeIntoDb(words.Select(id => new LearnedTranslation
         {
-            UserId = user.Id, WordId = id, LanguageId = Ru, WinStreakCount = 3, LearnedAt = at,
+            UserId = user.Id, WordId = id, LanguageId = language, WinStreakCount = 3, LearnedAt = at,
         }));
     }
 

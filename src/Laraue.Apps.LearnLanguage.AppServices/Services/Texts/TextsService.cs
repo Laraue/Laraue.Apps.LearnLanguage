@@ -247,13 +247,15 @@ public class TextsService(
             .AppendRow()
             .AppendRow(AiTexts.SelectLanguage);
 
-        // The same list as before a quiz: the practised pairs first, the current one marked.
+        // The same list as before a quiz: the practised pairs first, the current one marked. Only the pairs a text
+        // can be written for are listed.
         var current = await GetPairAsync(replyData.UserId, ct);
         await selectLanguageService.AppendLanguagePairButtonsAsync(
             tmb,
             new CallbackRoutePath(TelegramRoutes.TextsSetLanguage, RouteMethod.Post),
             replyData.UserId,
             current?.LanguageId,
+            await GetReadyLanguageIdsAsync(replyData.UserId, ct),
             ct);
 
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
@@ -371,8 +373,9 @@ public class TextsService(
             tmb.AppendRow()
                 .AppendRow(string.Format(AiTexts.NotEnough, MinWords, pool.Count))
                 .AppendRow()
-                .AppendRow($"<i>{AiTexts.Notice}</i>")
-                .AddMainMenuButton();
+                .AppendRow($"<i>{AiTexts.Notice}</i>");
+            await AppendLanguageButtonAsync(tmb, pair, replyData.UserId, ct);
+            tmb.AddMainMenuButton();
 
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
             return;
@@ -432,14 +435,7 @@ public class TextsService(
         foreach (var genres in Genres.Chunk(2))
             tmb.AddInlineKeyboardButtons(genres.Select(x => GenerateButton(KindName(x), x, page)).ToArray());
 
-        var languageCode = await databaseContext.Languages
-            .Where(x => x.Id == pair.Value.LanguageId)
-            .Select(x => x.Name)
-            .FirstAsync(ct);
-        tmb.AddInlineKeyboardButtons([
-            new CallbackRoutePath(TelegramRoutes.TextsLanguage)
-                .ToInlineKeyboardButton(string.Format(AiTexts.LanguageButton, LanguageNames.Pair(languageCode))),
-        ]);
+        await AppendLanguageButtonAsync(tmb, pair, replyData.UserId, ct);
 
         tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
@@ -448,6 +444,57 @@ public class TextsService(
         tmb.AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// The button to switch the pair. It is shown only when there is another pair a text can be written for.
+    /// </summary>
+    private async Task AppendLanguageButtonAsync(
+        TelegramMessageBuilder tmb,
+        Pair? pair,
+        Guid userId,
+        CancellationToken ct)
+    {
+        if (pair is null)
+            return;
+
+        var ready = await GetReadyLanguageIdsAsync(userId, ct);
+        if (!ready.Any(x => x != pair.Value.LanguageId))
+            return;
+
+        var languageCode = await databaseContext.Languages
+            .Where(x => x.Id == pair.Value.LanguageId)
+            .Select(x => x.Name)
+            .FirstAsync(ct);
+        tmb.AddInlineKeyboardButtons([
+            new CallbackRoutePath(TelegramRoutes.TextsLanguage)
+                .ToInlineKeyboardButton(string.Format(AiTexts.LanguageButton, LanguageNames.Pair(languageCode))),
+        ]);
+    }
+
+    /// <summary>
+    /// The pairs with the words for a text: <see cref="MinWords"/> learned or met in the last 24 hours.
+    /// </summary>
+    private async Task<HashSet<long>> GetReadyLanguageIdsAsync(Guid userId, CancellationToken ct)
+    {
+        var since = dateTimeProvider.UtcNow.AddHours(-24);
+
+        var learned = await databaseContext.LearnedTranslations
+            .Where(x => x.UserId == userId && x.LearnedAt >= since)
+            .Select(x => new { x.LanguageId, x.WordId })
+            .ToListAsync(ct);
+
+        var met = await databaseContext.UserQuizQuestions
+            .Where(x => x.Quiz.UserId == userId && x.AnsweredAt >= since)
+            .Select(x => new { x.Quiz.LanguageId, x.WordId })
+            .ToListAsync(ct);
+
+        return learned.Concat(met)
+            .Distinct()
+            .GroupBy(x => x.LanguageId)
+            .Where(g => g.Count() >= MinWords)
+            .Select(g => g.Key)
+            .ToHashSet();
     }
 
     /// <summary>

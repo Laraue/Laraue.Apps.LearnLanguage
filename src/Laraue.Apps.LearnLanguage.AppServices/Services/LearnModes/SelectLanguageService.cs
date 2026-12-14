@@ -63,9 +63,12 @@ public class SelectLanguageService(
         CallbackRoutePath nextRoute,
         Guid userId,
         long? currentLanguageId,
+        IReadOnlySet<long>? onlyLanguageIds,
         CancellationToken ct)
     {
-        var availablePairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
+        var availablePairs = (await wordsRepository.GetAvailableLearningPairsAsync(ct))
+            .Where(p => onlyLanguageIds is null || onlyLanguageIds.Contains(p.LanguageToLearn.Id))
+            .ToList();
         var practicedIds = await userRepository.GetPracticedLanguageIdsAsync(userId, ct);
 
         var immutableRoute = nextRoute.Freeze();
@@ -112,7 +115,7 @@ public class SelectLanguageService(
             .AppendRow()
             .Append(Mode.SelectLanguage);
         
-        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, ct);
+        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, onlyLanguageIds: null, ct);
         
         tmb.AddMainMenuButton();
         
