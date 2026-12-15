@@ -389,8 +389,8 @@
       },
       {
         "language": "de",
-        "text": "Schwangerschaftsabbruch",
-        "transcription": "shvahn-ger-shafts-ap-brookh"
+        "text": "Abtreibung",
+        "transcription": "ap-try-boong"
       },
       {
         "language": "zh",
@@ -454,8 +454,8 @@
       },
       {
         "language": "es",
-        "text": "alrededor",
-        "transcription": "al-reh-dor"
+        "text": "aproximadamente",
+        "transcription": "a-prok-see-ma-da-men-teh"
       },
       {
         "language": "de",
@@ -470,7 +470,7 @@
       {
         "language": "hi",
         "text": "लगभग",
-        "transcription": "lug-bhag"
+        "transcription": "lagbhag"
       },
       {
         "language": "uz",
@@ -726,7 +726,7 @@
       {
         "language": "fr",
         "text": "à l'étranger",
-        "transcription": "a le-tray-zhay"
+        "transcription": "a lay-trahn-zhay"
       },
       {
         "language": "ja",
@@ -2641,7 +2641,7 @@
       {
         "language": "fr",
         "text": "accomplir",
-        "transcription": "ah-kom-plee"
+        "transcription": "a-kon-pleer"
       },
       {
         "language": "ja",
@@ -3151,8 +3151,8 @@
       },
       {
         "language": "de",
-        "text": "Verantwortlichkeit",
-        "transcription": "fer-ant-vort-likh-kite"
+        "text": "Verantwortung",
+        "transcription": "fer-ant-vor-toong"
       },
       {
         "language": "zh",
@@ -6140,8 +6140,8 @@
       },
       {
         "language": "ar",
-        "text": "بالإضافة",
-        "transcription": "bil-idaafa"
+        "text": "إضافةً إلى ذلك",
+        "transcription": "idaafatan ilaa dhaalik"
       },
       {
         "language": "fa",
@@ -6248,7 +6248,7 @@
       {
         "language": "fr",
         "text": "s'adresser",
-        "transcription": "say-dres-say"
+        "transcription": "sa-dreh-say"
       },
       {
         "language": "ja",
@@ -7132,8 +7132,8 @@
       },
       {
         "language": "ar",
-        "text": "التحاق",
-        "transcription": "iltihaaq"
+        "text": "إذن الدخول",
+        "transcription": "idhn ad-dukhool"
       },
       {
         "language": "fa",
@@ -7524,7 +7524,7 @@
       {
         "language": "fr",
         "text": "adulte",
-        "transcription": "adult"
+        "transcription": "a-dewlt"
       },
       {
         "language": "ja",
@@ -8090,8 +8090,8 @@
       },
       {
         "language": "fr",
-        "text": "publiciter",
-        "transcription": "pew-blee-see-tay"
+        "text": "promouvoir",
+        "transcription": "pro-moo-vwar"
       },
       {
         "language": "ja",
@@ -8894,8 +8894,8 @@
       },
       {
         "language": "hi",
-        "text": "वहन करना",
-        "transcription": "vahan karna"
+        "text": "खर्च उठा पाना",
+        "transcription": "kharch utha paana"
       },
       {
         "language": "uz",
@@ -8904,8 +8904,8 @@
       },
       {
         "language": "ar",
-        "text": "استطاع",
-        "transcription": "istataa'a"
+        "text": "تحمّل التكلفة",
+        "transcription": "tahammala at-taklifa"
       },
       {
         "language": "fa",
@@ -9117,7 +9117,7 @@
       {
         "language": "ar",
         "text": "بعد ذلك",
-        "transcription": "ba'-da zaa-lik"
+        "transcription": "ba'da dhaalik"
       },
       {
         "language": "fa",
@@ -9435,7 +9435,7 @@
       {
         "language": "fr",
         "text": "ensuite",
-        "transcription": "ahn-swee"
+        "transcription": "ahn-sweet"
       },
       {
         "language": "ja",
@@ -10006,7 +10006,7 @@
       {
         "language": "ja",
         "text": "エージェント",
-        "transcription": "eejiento"
+        "transcription": "ējento"
       },
       {
         "language": "es",
@@ -10450,7 +10450,7 @@
       {
         "language": "hi",
         "text": "कृषि संबंधी",
-        "transcription": "kri-shi san-bhan-dhi"
+        "transcription": "krishi sambandhi"
       },
       {
         "language": "uz",
@@ -11309,7 +11309,7 @@
       {
         "language": "ar",
         "text": "شركة طيران",
-        "transcription": "shi-ka-t ta-yaa-raan"
+        "transcription": "sharikat tayaraan"
       },
       {
         "language": "fa",
@@ -13393,7 +13393,7 @@
       {
         "language": "fr",
         "text": "autoriser",
-        "transcription": "oh-toh-ree-say"
+        "transcription": "o-to-ree-zay"
       },
       {
         "language": "ja",
@@ -15048,7 +15048,7 @@
       },
       {
         "language": "ar",
-        "text": "طموح",
+        "text": "طُموح",
         "transcription": "tumooh"
       },
       {
@@ -15119,7 +15119,7 @@
       },
       {
         "language": "ar",
-        "text": "طموح",
+        "text": "طَموح",
         "transcription": "tamooh"
       },
       {
@@ -15815,8 +15815,8 @@
       },
       {
         "language": "hi",
-        "text": "विश्लेषण",
-        "transcription": "vish-lesh-un"
+        "text": "विश्लेषण करना",
+        "transcription": "vishleshan karna"
       },
       {
         "language": "uz",
@@ -15862,7 +15862,7 @@
       {
         "language": "fr",
         "text": "analyse",
-        "transcription": "ah-na-lees"
+        "transcription": "a-na-leez"
       },
       {
         "language": "ja",
@@ -16494,8 +16494,8 @@
       },
       {
         "language": "fr",
-        "text": "coléreusement",
-        "transcription": "ko-lair-uhz-mahn"
+        "text": "avec colère",
+        "transcription": "a-vek ko-lehr"
       },
       {
         "language": "ja",
@@ -17334,7 +17334,7 @@
       {
         "language": "fr",
         "text": "annuellement",
-        "transcription": "an-nyu-man-ne"
+        "transcription": "a-new-ehl-mahn"
       },
       {
         "language": "ja",
@@ -17543,8 +17543,8 @@
       },
       {
         "language": "fr",
-        "text": "un(e) autre",
-        "transcription": "uhn no-truh"
+        "text": "un autre",
+        "transcription": "uhn notr"
       },
       {
         "language": "ja",
@@ -17558,8 +17558,8 @@
       },
       {
         "language": "de",
-        "text": "ein Anderer",
-        "transcription": "ine an-de-rer"
+        "text": "ein anderer",
+        "transcription": "ine an-deh-rer"
       },
       {
         "language": "zh",
@@ -17825,7 +17825,7 @@
       {
         "language": "fr",
         "text": "anxiété",
-        "transcription": "ang-zee-ay-tay"
+        "transcription": "ahnk-syay-tay"
       },
       {
         "language": "ja",
@@ -18411,8 +18411,8 @@
       },
       {
         "language": "hi",
-        "text": "कुछ",
-        "transcription": "kuch"
+        "text": "कुछ भी",
+        "transcription": "kuchh bhi"
       },
       {
         "language": "uz",
@@ -18456,8 +18456,8 @@
       },
       {
         "language": "fr",
-        "text": "quoi qu'il en soit",
-        "transcription": "kwa kil nwa swa"
+        "text": "de toute façon",
+        "transcription": "duh toot fa-son"
       },
       {
         "language": "ja",
@@ -18527,7 +18527,7 @@
       {
         "language": "fr",
         "text": "n'importe où",
-        "transcription": "nawn-por-too"
+        "transcription": "nam-port oo"
       },
       {
         "language": "ja",
@@ -18536,8 +18536,8 @@
       },
       {
         "language": "es",
-        "text": "en cualquier lugar",
-        "transcription": "en kual-kier lu-gar"
+        "text": "donde sea",
+        "transcription": "don-deh seh-ah"
       },
       {
         "language": "de",
@@ -20179,8 +20179,8 @@
       },
       {
         "language": "hi",
-        "text": "नियुक्ति",
-        "transcription": "ni-yukt-ti"
+        "text": "मुलाकात का समय",
+        "transcription": "mulaakaat ka samay"
       },
       {
         "language": "uz",
@@ -21235,7 +21235,7 @@
       {
         "language": "de",
         "text": "Archiv",
-        "transcription": "ar-khiv"
+        "transcription": "ar-kheef"
       },
       {
         "language": "zh",
@@ -22207,7 +22207,7 @@
       {
         "language": "fr",
         "text": "organiser",
-        "transcription": "or-ga-nee-say"
+        "transcription": "or-ga-nee-zay"
       },
       {
         "language": "ja",
@@ -23905,7 +23905,7 @@
       {
         "language": "fr",
         "text": "ambition",
-        "transcription": "as-pee-ra-syon"
+        "transcription": "ahn-bee-syon"
       },
       {
         "language": "ja",
@@ -23939,7 +23939,7 @@
       },
       {
         "language": "ar",
-        "text": "طموح",
+        "text": "طُموح",
         "transcription": "tumooh"
       },
       {
@@ -25393,7 +25393,7 @@
       {
         "language": "fr",
         "text": "supposer",
-        "transcription": "su-po-se"
+        "transcription": "sew-po-zay"
       },
       {
         "language": "ja",
@@ -25981,8 +25981,8 @@
       },
       {
         "language": "hi",
-        "text": "वातावरण",
-        "transcription": "vaa-taa-va-ran"
+        "text": "वायुमंडल",
+        "transcription": "vaayumandal"
       },
       {
         "language": "uz",
@@ -25991,8 +25991,8 @@
       },
       {
         "language": "ar",
-        "text": "أجواء",
-        "transcription": "ajwaa'"
+        "text": "غلاف جوي",
+        "transcription": "ghilaaf jawwee"
       },
       {
         "language": "fa",
@@ -27198,7 +27198,7 @@
       {
         "language": "ar",
         "text": "جذاب",
-        "transcription": "jaz-zaab"
+        "transcription": "jadhdhaab"
       },
       {
         "language": "fa",
@@ -27375,8 +27375,8 @@
       },
       {
         "language": "fr",
-        "text": "vente aux enchères",
-        "transcription": "vahnt oh-zahn-shair"
+        "text": "enchères",
+        "transcription": "ahn-shehr"
       },
       {
         "language": "ja",
@@ -28366,7 +28366,7 @@
       {
         "language": "fr",
         "text": "automne",
-        "transcription": "o-tom"
+        "transcription": "o-ton"
       },
       {
         "language": "ja",
@@ -28508,7 +28508,7 @@
       {
         "language": "fr",
         "text": "disponible",
-        "transcription": "dee-zohn-neeb-luh"
+        "transcription": "dees-po-neebl"
       },
       {
         "language": "ja",
@@ -28604,7 +28604,7 @@
       {
         "language": "hi",
         "text": "औसत",
-        "transcription": "ow-sat"
+        "transcription": "ausat"
       },
       {
         "language": "uz",
@@ -28675,7 +28675,7 @@
       {
         "language": "hi",
         "text": "औसत",
-        "transcription": "ow-sat"
+        "transcription": "ausat"
       },
       {
         "language": "uz",
@@ -28744,8 +28744,8 @@
       },
       {
         "language": "hi",
-        "text": "औसत",
-        "transcription": "ow-sat"
+        "text": "औसत निकालना",
+        "transcription": "ausat nikaalna"
       },
       {
         "language": "uz",
@@ -30000,8 +30000,8 @@
       },
       {
         "language": "es",
-        "text": "copia de seguridad",
-        "transcription": "ko-pi-a de se-gu-ri-dad"
+        "text": "respaldo",
+        "transcription": "res-pal-do"
       },
       {
         "language": "de",
@@ -31567,8 +31567,8 @@
       },
       {
         "language": "zh",
-        "text": "吧",
-        "transcription": "ba"
+        "text": "吧台",
+        "transcription": "bā tái"
       },
       {
         "language": "hi",
@@ -32750,8 +32750,8 @@
       },
       {
         "language": "fr",
-        "text": "bas",
-        "transcription": "ba"
+        "text": "basse",
+        "transcription": "bahs"
       },
       {
         "language": "ja",
@@ -32785,8 +32785,8 @@
       },
       {
         "language": "ar",
-        "text": "باص",
-        "transcription": "baas"
+        "text": "صوت جهير",
+        "transcription": "sawt jaheer"
       },
       {
         "language": "fa",
@@ -33553,8 +33553,8 @@
       },
       {
         "language": "hi",
-        "text": "है",
-        "transcription": "hai"
+        "text": "होना",
+        "transcription": "hona"
       },
       {
         "language": "uz",
@@ -33766,8 +33766,8 @@
       },
       {
         "language": "hi",
-        "text": "बीन",
-        "transcription": "been"
+        "text": "सेम",
+        "transcription": "sem"
       },
       {
         "language": "uz",
@@ -33917,7 +33917,7 @@
       },
       {
         "language": "ar",
-        "text": "حمل",
+        "text": "حَمَلَ",
         "transcription": "hamala"
       },
       {
@@ -34837,7 +34837,7 @@
       {
         "language": "ar",
         "text": "قبل ذلك",
-        "transcription": "qab-la zaa-lik"
+        "transcription": "qabla dhaalik"
       },
       {
         "language": "fa",
@@ -36642,8 +36642,8 @@
       },
       {
         "language": "ja",
-        "text": "受恵者",
-        "transcription": "jukeisha"
+        "text": "受益者",
+        "transcription": "juekisha"
       },
       {
         "language": "es",
@@ -37555,12 +37555,12 @@
       {
         "language": "fr",
         "text": "meilleur",
-        "transcription": "me-yuh"
+        "transcription": "meh-yuhr"
       },
       {
         "language": "ja",
-        "text": "良い",
-        "transcription": "yoi"
+        "text": "より良い",
+        "transcription": "yori yoi"
       },
       {
         "language": "es",
@@ -38065,8 +38065,8 @@
       },
       {
         "language": "de",
-        "text": "Voreingenommenheit",
-        "transcription": "for-ine-ge-no-men-hite"
+        "text": "Vorurteil",
+        "transcription": "fohr-oor-tile"
       },
       {
         "language": "zh",
@@ -38264,7 +38264,7 @@
       {
         "language": "fr",
         "text": "enchérir",
-        "transcription": "ahn-shay-ree"
+        "transcription": "ahn-shay-reer"
       },
       {
         "language": "ja",
@@ -38864,8 +38864,8 @@
       },
       {
         "language": "ar",
-        "text": "سيرة ذاتية",
-        "transcription": "sira dhaatiyya"
+        "text": "سيرة",
+        "transcription": "seera"
       },
       {
         "language": "fa",
@@ -39490,8 +39490,8 @@
       },
       {
         "language": "hi",
-        "text": "काट",
-        "transcription": "kaat"
+        "text": "काटने की क्रिया",
+        "transcription": "kaatne ki kriya"
       },
       {
         "language": "uz",
@@ -40183,8 +40183,8 @@
       },
       {
         "language": "es",
-        "text": "espacio en blanco",
-        "transcription": "es-pah-syoh en blahn-koh"
+        "text": "hueco",
+        "transcription": "weh-ko"
       },
       {
         "language": "de",
@@ -40410,8 +40410,8 @@
       },
       {
         "language": "hi",
-        "text": "विस्फोट",
-        "transcription": "visphot"
+        "text": "धमाका करना",
+        "transcription": "dhamaaka karna"
       },
       {
         "language": "uz",
@@ -40694,8 +40694,8 @@
       },
       {
         "language": "hi",
-        "text": "आशीर्वाद",
-        "transcription": "aasheervaad"
+        "text": "आशीर्वाद देना",
+        "transcription": "aasheervaad dena"
       },
       {
         "language": "uz",
@@ -42082,8 +42082,8 @@
       },
       {
         "language": "fr",
-        "text": "bomber",
-        "transcription": "bom-bay"
+        "text": "bombarder",
+        "transcription": "bon-bar-day"
       },
       {
         "language": "ja",
@@ -42660,7 +42660,7 @@
       {
         "language": "es",
         "text": "auge",
-        "transcription": "aw-geh"
+        "transcription": "ow-heh"
       },
       {
         "language": "de",
@@ -43240,8 +43240,8 @@
       },
       {
         "language": "hi",
-        "text": "जन्म",
-        "transcription": "janm"
+        "text": "जन्म लेना",
+        "transcription": "janm lena"
       },
       {
         "language": "uz",
@@ -44143,8 +44143,8 @@
       },
       {
         "language": "es",
-        "text": "hacer una reverencia",
-        "transcription": "ah-ser oo-nah reh-beh-ren-see-ah"
+        "text": "inclinarse",
+        "transcription": "in-klee-nar-seh"
       },
       {
         "language": "de",
@@ -44437,7 +44437,7 @@
       {
         "language": "zh",
         "text": "男朋友",
-        "transcription": "nánpéngyǒu"
+        "transcription": "nánpéngyou"
       },
       {
         "language": "hi",
@@ -44937,8 +44937,8 @@
       },
       {
         "language": "hi",
-        "text": "उल्लंघन",
-        "transcription": "ullanghan"
+        "text": "उल्लंघन करना",
+        "transcription": "ullanghan karna"
       },
       {
         "language": "uz",
@@ -45075,7 +45075,7 @@
       {
         "language": "zh",
         "text": "休息",
-        "transcription": "xiūxī"
+        "transcription": "xiūxi"
       },
       {
         "language": "hi",
@@ -45789,8 +45789,8 @@
       },
       {
         "language": "hi",
-        "text": "प्रजनन",
-        "transcription": "prajanan"
+        "text": "प्रजनन करना",
+        "transcription": "prajanan karna"
       },
       {
         "language": "uz",
@@ -47273,8 +47273,8 @@
       },
       {
         "language": "hi",
-        "text": "साफ़ करना",
-        "transcription": "saaf karnaa"
+        "text": "ब्रश करना",
+        "transcription": "brash karna"
       },
       {
         "language": "uz",
@@ -47956,8 +47956,8 @@
       },
       {
         "language": "fr",
-        "text": "lot",
-        "transcription": "lo"
+        "text": "grande quantité",
+        "transcription": "grahnd kahn-tee-tay"
       },
       {
         "language": "ja",
@@ -47991,8 +47991,8 @@
       },
       {
         "language": "ar",
-        "text": "معظم",
-        "transcription": "mu'zam"
+        "text": "كمية كبيرة",
+        "transcription": "kammiyya kabeera"
       },
       {
         "language": "fa",
@@ -50519,7 +50519,7 @@
       {
         "language": "zh",
         "text": "营地",
-        "transcription": "yíngde"
+        "transcription": "yíngdì"
       },
       {
         "language": "hi",
@@ -50736,8 +50736,8 @@
       },
       {
         "language": "hi",
-        "text": "चलाना",
-        "transcription": "chalaanaa"
+        "text": "अभियान चलाना",
+        "transcription": "abhiyaan chalaana"
       },
       {
         "language": "uz",
@@ -52804,7 +52804,7 @@
       {
         "language": "ar",
         "text": "حذر",
-        "transcription": "ha-zir"
+        "transcription": "hadhir"
       },
       {
         "language": "fa",
@@ -52875,7 +52875,7 @@
       {
         "language": "ar",
         "text": "بحذر",
-        "transcription": "bi-hi-th-r"
+        "transcription": "bi-hadhar"
       },
       {
         "language": "fa",
@@ -53298,7 +53298,7 @@
       },
       {
         "language": "ar",
-        "text": "حمل",
+        "text": "حَمَلَ",
         "transcription": "hamala"
       },
       {
@@ -53642,7 +53642,7 @@
       {
         "language": "hi",
         "text": "कैसीनो",
-        "transcription": "kuh-zee-noh"
+        "transcription": "kaiseeno"
       },
       {
         "language": "uz",
@@ -54211,7 +54211,7 @@
       {
         "language": "hi",
         "text": "पकड़",
-        "transcription": "pakri"
+        "transcription": "pakad"
       },
       {
         "language": "uz",
@@ -54282,7 +54282,7 @@
       {
         "language": "hi",
         "text": "पकड़ना",
-        "transcription": "pakrianaa"
+        "transcription": "pakadna"
       },
       {
         "language": "uz",
@@ -54484,7 +54484,7 @@
       {
         "language": "de",
         "text": "Vieh",
-        "transcription": "vee-eh"
+        "transcription": "fee"
       },
       {
         "language": "zh",
@@ -54611,7 +54611,7 @@
       {
         "language": "fr",
         "text": "causer",
-        "transcription": "ko-zer"
+        "transcription": "ko-zay"
       },
       {
         "language": "ja",
@@ -54899,7 +54899,7 @@
       {
         "language": "ja",
         "text": "CD",
-        "transcription": "CD"
+        "transcription": "shī dī"
       },
       {
         "language": "es",
@@ -55980,7 +55980,7 @@
       {
         "language": "hi",
         "text": "निश्चित रूप से",
-        "transcription": "ni-chit roop se"
+        "transcription": "nishchit roop se"
       },
       {
         "language": "uz",
@@ -56051,7 +56051,7 @@
       {
         "language": "hi",
         "text": "निश्चितता",
-        "transcription": "ni-chit-ta"
+        "transcription": "nishchitata"
       },
       {
         "language": "uz",
@@ -57653,33 +57653,33 @@
       },
       {
         "language": "fr",
-        "text": "accusation",
-        "transcription": "a-kew-za-syon"
+        "text": "frais",
+        "transcription": "freh"
       },
       {
         "language": "ja",
-        "text": "訴訟",
-        "transcription": "soshou"
+        "text": "料金",
+        "transcription": "ryōkin"
       },
       {
         "language": "es",
-        "text": "cargo",
-        "transcription": "kar-go"
+        "text": "tarifa",
+        "transcription": "ta-ree-fa"
       },
       {
         "language": "de",
-        "text": "Anklage",
-        "transcription": "an-klah-ge"
+        "text": "Gebühr",
+        "transcription": "geh-buehr"
       },
       {
         "language": "zh",
-        "text": "指控",
-        "transcription": "zhǐkòng"
+        "text": "费用",
+        "transcription": "fèi yòng"
       },
       {
         "language": "hi",
-        "text": "आरोप",
-        "transcription": "aarop"
+        "text": "शुल्क",
+        "transcription": "shulk"
       },
       {
         "language": "uz",
@@ -57688,8 +57688,8 @@
       },
       {
         "language": "ar",
-        "text": "تهمة",
-        "transcription": "tuhma"
+        "text": "رسوم",
+        "transcription": "rusoom"
       },
       {
         "language": "fa",
@@ -57750,8 +57750,8 @@
       },
       {
         "language": "hi",
-        "text": "चार्ज",
-        "transcription": "chaarj"
+        "text": "चार्ज करना",
+        "transcription": "chaarj karna"
       },
       {
         "language": "uz",
@@ -58104,7 +58104,7 @@
       {
         "language": "hi",
         "text": "आलेखित करना",
-        "transcription": "aalekh karanaa"
+        "transcription": "aalekhit karna"
       },
       {
         "language": "uz",
@@ -58570,8 +58570,8 @@
       },
       {
         "language": "fr",
-        "text": "à bon marché",
-        "transcription": "a bon mar-shay"
+        "text": "pas cher",
+        "transcription": "pah shehr"
       },
       {
         "language": "ja",
@@ -59589,8 +59589,8 @@
       },
       {
         "language": "ar",
-        "text": "صندوق",
-        "transcription": "sunduq"
+        "text": "صدر",
+        "transcription": "sadr"
       },
       {
         "language": "fa",
@@ -60865,8 +60865,8 @@
       },
       {
         "language": "ar",
-        "text": "دوّر",
-        "transcription": "daw-wa-ra"
+        "text": "أحاط",
+        "transcription": "ahaata"
       },
       {
         "language": "fa",
@@ -61859,8 +61859,8 @@
       },
       {
         "language": "ar",
-        "text": "مطالبة",
-        "transcription": "mutaalaba"
+        "text": "ادعاء",
+        "transcription": "iddi'aa'"
       },
       {
         "language": "fa",
@@ -62709,8 +62709,8 @@
       },
       {
         "language": "ar",
-        "text": "جملة",
-        "transcription": "jumla"
+        "text": "جملة نحوية",
+        "transcription": "jumla nahwiyya"
       },
       {
         "language": "fa",
@@ -63270,7 +63270,7 @@
       {
         "language": "ar",
         "text": "ذكي",
-        "transcription": "za-kee"
+        "transcription": "dhakee"
       },
       {
         "language": "fa",
@@ -64670,7 +64670,7 @@
       {
         "language": "hi",
         "text": "कपड़ा",
-        "transcription": "kapriaa"
+        "transcription": "kapda"
       },
       {
         "language": "uz",
@@ -64736,12 +64736,12 @@
       {
         "language": "zh",
         "text": "衣服",
-        "transcription": "yīfú"
+        "transcription": "yīfu"
       },
       {
         "language": "hi",
         "text": "कपड़े",
-        "transcription": "kaprie"
+        "transcription": "kapde"
       },
       {
         "language": "uz",
@@ -64812,7 +64812,7 @@
       {
         "language": "hi",
         "text": "कपड़े",
-        "transcription": "kaprie"
+        "transcription": "kapde"
       },
       {
         "language": "uz",
@@ -65717,12 +65717,12 @@
       {
         "language": "es",
         "text": "código",
-        "transcription": "ko-do"
+        "transcription": "ko-dee-go"
       },
       {
         "language": "de",
         "text": "Code",
-        "transcription": "ko-de"
+        "transcription": "koht"
       },
       {
         "language": "zh",
@@ -66908,8 +66908,8 @@
       },
       {
         "language": "fr",
-        "text": "collège",
-        "transcription": "ko-lezh"
+        "text": "université",
+        "transcription": "ew-nee-vehr-see-tay"
       },
       {
         "language": "ja",
@@ -66918,8 +66918,8 @@
       },
       {
         "language": "es",
-        "text": "colegio",
-        "transcription": "ko-leh-hyo"
+        "text": "universidad",
+        "transcription": "oo-nee-behr-see-dad"
       },
       {
         "language": "de",
@@ -68423,7 +68423,7 @@
       {
         "language": "hi",
         "text": "आदेश देना",
-        "transcription": "aa-deh deh-naa"
+        "transcription": "aadesh dena"
       },
       {
         "language": "uz",
@@ -68493,8 +68493,8 @@
       },
       {
         "language": "hi",
-        "text": "कमांडिंग अधिकारी",
-        "transcription": "kamaandimg adhikaaree"
+        "text": "कमांडर",
+        "transcription": "kamaandar"
       },
       {
         "language": "uz",
@@ -71266,8 +71266,8 @@
       },
       {
         "language": "ar",
-        "text": "ترجم",
-        "transcription": "tarjama"
+        "text": "جمّع",
+        "transcription": "jamma'a"
       },
       {
         "language": "fa",
@@ -72877,8 +72877,8 @@
       },
       {
         "language": "de",
-        "text": "Kompromisse schließen",
-        "transcription": "kom-pro-mis-e shlee-sen"
+        "text": "sich einigen",
+        "transcription": "zikh eye-nee-gen"
       },
       {
         "language": "zh",
@@ -73382,8 +73382,8 @@
       },
       {
         "language": "hi",
-        "text": "ध्यान केंद्रित करना",
-        "transcription": "dhyan kendrit karna"
+        "text": "ध्यान लगाना",
+        "transcription": "dhyaan lagaana"
       },
       {
         "language": "uz",
@@ -73449,8 +73449,8 @@
       },
       {
         "language": "zh",
-        "text": "浓度",
-        "transcription": "nóngdù"
+        "text": "专注",
+        "transcription": "zhuān zhù"
       },
       {
         "language": "hi",
@@ -73597,7 +73597,7 @@
       {
         "language": "hi",
         "text": "अवधारणा",
-        "transcription": "av-dhaan-naa"
+        "transcription": "avadhaarana"
       },
       {
         "language": "uz",
@@ -73788,8 +73788,8 @@
       },
       {
         "language": "ja",
-        "text": "心配の",
-        "transcription": "shinpai no"
+        "text": "心配している",
+        "transcription": "shinpai shite iru"
       },
       {
         "language": "es",
@@ -74136,8 +74136,8 @@
       },
       {
         "language": "fr",
-        "text": "concrète",
-        "transcription": "kon-kret"
+        "text": "concret",
+        "transcription": "kon-kreh"
       },
       {
         "language": "ja",
@@ -74587,8 +74587,8 @@
       },
       {
         "language": "hi",
-        "text": "विचार-विमर्श करना",
-        "transcription": "vichar-vimars karna"
+        "text": "सलाह करना",
+        "transcription": "salaah karna"
       },
       {
         "language": "uz",
@@ -77332,8 +77332,8 @@
       },
       {
         "language": "es",
-        "text": "considerablemente",
-        "transcription": "kon-see-de-ra-ble-men-te"
+        "text": "bastante",
+        "transcription": "bas-tan-teh"
       },
       {
         "language": "de",
@@ -78030,33 +78030,33 @@
       },
       {
         "language": "fr",
-        "text": "circonscription",
-        "transcription": "seer-kon-skreep-syon"
+        "text": "électorat",
+        "transcription": "ay-lek-to-ra"
       },
       {
         "language": "ja",
-        "text": "選挙区",
-        "transcription": "senkyo-ku"
+        "text": "有権者",
+        "transcription": "yūkensha"
       },
       {
         "language": "es",
-        "text": "circunscripción",
-        "transcription": "seer-koon-skrip-syohn"
+        "text": "electorado",
+        "transcription": "eh-lek-to-rah-do"
       },
       {
         "language": "de",
-        "text": "Wahlkreis",
-        "transcription": "vahll-krais"
+        "text": "Wählerschaft",
+        "transcription": "veh-ler-shaft"
       },
       {
         "language": "zh",
-        "text": "选区",
-        "transcription": "xuǎn qū"
+        "text": "选民",
+        "transcription": "xuǎn mín"
       },
       {
         "language": "hi",
-        "text": "निर्वाचक क्षेत्र",
-        "transcription": "nir-vaa-chak kshay-tra"
+        "text": "मतदाता वर्ग",
+        "transcription": "matdaata varg"
       },
       {
         "language": "uz",
@@ -78065,8 +78065,8 @@
       },
       {
         "language": "ar",
-        "text": "دائرة انتخابية",
-        "transcription": "daa'ira intikhaabiyya"
+        "text": "ناخبو الدائرة",
+        "transcription": "naakhiboo ad-daa'ira"
       },
       {
         "language": "fa",
@@ -79391,7 +79391,7 @@
       {
         "language": "de",
         "text": "Verachtung",
-        "transcription": "veh-rakh-toong"
+        "transcription": "fer-akh-toong"
       },
       {
         "language": "zh",
@@ -79744,8 +79744,8 @@
       },
       {
         "language": "de",
-        "text": "Auseinandersetzung",
-        "transcription": "ows-ain-an-der-zet-soong"
+        "text": "Streit",
+        "transcription": "shtrite"
       },
       {
         "language": "zh",
@@ -79896,8 +79896,8 @@
       },
       {
         "language": "hi",
-        "text": "प्रतियोगिता",
-        "transcription": "pra-tee-yo-gi-taa"
+        "text": "मुकाबला करना",
+        "transcription": "mukaabla karna"
       },
       {
         "language": "uz",
@@ -81499,8 +81499,8 @@
       },
       {
         "language": "fr",
-        "text": "convention",
-        "transcription": "kon-vahn-syon"
+        "text": "congrès",
+        "transcription": "kon-greh"
       },
       {
         "language": "ja",
@@ -81534,8 +81534,8 @@
       },
       {
         "language": "ar",
-        "text": "اتفاقية",
-        "transcription": "ittifaaqiyya"
+        "text": "مؤتمر",
+        "transcription": "mu'tamar"
       },
       {
         "language": "fa",
@@ -84120,7 +84120,7 @@
       {
         "language": "fr",
         "text": "corréler",
-        "transcription": "koh-re-lehr"
+        "transcription": "ko-ray-lay"
       },
       {
         "language": "ja",
@@ -84144,8 +84144,8 @@
       },
       {
         "language": "hi",
-        "text": "सहसंबंधित",
-        "transcription": "sa-ha-sam-bandh-it"
+        "text": "सहसंबंध होना",
+        "transcription": "sahasambandh hona"
       },
       {
         "language": "uz",
@@ -85184,7 +85184,7 @@
       {
         "language": "fr",
         "text": "pourrait",
-        "transcription": "pu-re"
+        "transcription": "poo-reh"
       },
       {
         "language": "ja",
@@ -85208,8 +85208,8 @@
       },
       {
         "language": "hi",
-        "text": "सकता",
-        "transcription": "saktaa"
+        "text": "सकता था",
+        "transcription": "sakta tha"
       },
       {
         "language": "uz",
@@ -85396,8 +85396,8 @@
       },
       {
         "language": "fr",
-        "text": "counseling",
-        "transcription": "kounseling"
+        "text": "soutien psychologique",
+        "transcription": "soo-tyan psee-ko-lo-zheek"
       },
       {
         "language": "ja",
@@ -85493,7 +85493,7 @@
       {
         "language": "hi",
         "text": "परामर्शक",
-        "transcription": "pa-rah-mash-ak"
+        "transcription": "paraamarshak"
       },
       {
         "language": "uz",
@@ -87403,8 +87403,8 @@
       },
       {
         "language": "hi",
-        "text": "टक्कर",
-        "transcription": "tak-kar"
+        "text": "टकराना",
+        "transcription": "takraana"
       },
       {
         "language": "uz",
@@ -88451,8 +88451,8 @@
       },
       {
         "language": "es",
-        "text": "acechar",
-        "transcription": "a-se-char"
+        "text": "ir a hurtadillas",
+        "transcription": "eer a oor-ta-dee-yas"
       },
       {
         "language": "de",
@@ -89434,7 +89434,7 @@
       {
         "language": "fr",
         "text": "croix",
-        "transcription": "kwa"
+        "transcription": "krwa"
       },
       {
         "language": "ja",
@@ -90210,8 +90210,8 @@
       },
       {
         "language": "fr",
-        "text": "sanglot",
-        "transcription": "sahn-glo"
+        "text": "pleurs",
+        "transcription": "pluhr"
       },
       {
         "language": "ja",
@@ -90245,8 +90245,8 @@
       },
       {
         "language": "ar",
-        "text": "صرخة",
-        "transcription": "sarkha"
+        "text": "بكاء",
+        "transcription": "bukaa'"
       },
       {
         "language": "fa",
@@ -90988,8 +90988,8 @@
       },
       {
         "language": "fr",
-        "text": "guérison",
-        "transcription": "gay-ree-zon"
+        "text": "remède",
+        "transcription": "ruh-mehd"
       },
       {
         "language": "ja",
@@ -91622,8 +91622,8 @@
       },
       {
         "language": "fr",
-        "text": "programme scolaire",
-        "transcription": "pro-gram sko-lair"
+        "text": "programme",
+        "transcription": "pro-gram"
       },
       {
         "language": "ja",
@@ -92554,8 +92554,8 @@
       },
       {
         "language": "es",
-        "text": "andar en bicicleta",
-        "transcription": "an-dar en bee-see-kle-ta"
+        "text": "ir en bici",
+        "transcription": "eer en bee-see"
       },
       {
         "language": "de",
@@ -92700,12 +92700,12 @@
       {
         "language": "de",
         "text": "Vater",
-        "transcription": "vah-ter"
+        "transcription": "fah-ter"
       },
       {
         "language": "zh",
         "text": "爸爸",
-        "transcription": "bàbà"
+        "transcription": "bàba"
       },
       {
         "language": "hi",
@@ -92999,8 +92999,8 @@
       },
       {
         "language": "ar",
-        "text": "صناعة الألبان",
-        "transcription": "sinaa'at al-albaan"
+        "text": "منتجات الألبان",
+        "transcription": "muntajaat al-albaan"
       },
       {
         "language": "fa",
@@ -93751,8 +93751,8 @@
       },
       {
         "language": "ja",
-        "text": "あえて",
-        "transcription": "aete"
+        "text": "挑む",
+        "transcription": "idomu"
       },
       {
         "language": "es",
@@ -93899,7 +93899,7 @@
       {
         "language": "es",
         "text": "tiniebla",
-        "transcription": "tye-bla"
+        "transcription": "tee-nyeh-bla"
       },
       {
         "language": "de",
@@ -94818,8 +94818,8 @@
       },
       {
         "language": "es",
-        "text": "tratar",
-        "transcription": "trah-tahr"
+        "text": "negociar",
+        "transcription": "neh-go-syar"
       },
       {
         "language": "de",
@@ -94833,8 +94833,8 @@
       },
       {
         "language": "hi",
-        "text": "सौदेबाजी",
-        "transcription": "sau-de-baa-zee"
+        "text": "सौदा करना",
+        "transcription": "sauda karna"
       },
       {
         "language": "uz",
@@ -95187,8 +95187,8 @@
       },
       {
         "language": "hi",
-        "text": "वाद",
-        "transcription": "vaad"
+        "text": "बहस",
+        "transcription": "bahas"
       },
       {
         "language": "uz",
@@ -95550,8 +95550,8 @@
       },
       {
         "language": "ar",
-        "text": "عقد",
-        "transcription": "'aqd"
+        "text": "عشر سنوات",
+        "transcription": "'ashr sanawaat"
       },
       {
         "language": "fa",
@@ -97179,8 +97179,8 @@
       },
       {
         "language": "ar",
-        "text": "القيمة الافتراضية",
-        "transcription": "al-qima al-iftiraadiyya"
+        "text": "قيمة افتراضية",
+        "transcription": "qeema iftiraadiyya"
       },
       {
         "language": "fa",
@@ -98445,7 +98445,7 @@
       {
         "language": "hi",
         "text": "प्रतिनिधि",
-        "transcription": "pra-tee-nee-thi"
+        "transcription": "pratinidhi"
       },
       {
         "language": "uz",
@@ -100700,8 +100700,8 @@
       },
       {
         "language": "de",
-        "text": "einsatzbereit machen",
-        "transcription": "ain-zats-be-rait ma-khen"
+        "text": "einsetzen",
+        "transcription": "ine-zet-sen"
       },
       {
         "language": "zh",
@@ -100899,7 +100899,7 @@
       {
         "language": "fr",
         "text": "déposer",
-        "transcription": "day-po-say"
+        "transcription": "day-po-zay"
       },
       {
         "language": "ja",
@@ -101073,8 +101073,8 @@
       },
       {
         "language": "ar",
-        "text": "محبط",
-        "transcription": "muhbit"
+        "text": "مُحزِن",
+        "transcription": "muhzin"
       },
       {
         "language": "fa",
@@ -103191,7 +103191,7 @@
       },
       {
         "language": "ar",
-        "text": "فصل",
+        "text": "فصّل",
         "transcription": "fassala"
       },
       {
@@ -104820,7 +104820,7 @@
       {
         "language": "ar",
         "text": "مذكرات",
-        "transcription": "mu-zak-ki-raat"
+        "transcription": "mudhakkiraat"
       },
       {
         "language": "fa",
@@ -105234,8 +105234,8 @@
       },
       {
         "language": "hi",
-        "text": "भिन्न",
-        "transcription": "bhin-n"
+        "text": "अलग होना",
+        "transcription": "alag hona"
       },
       {
         "language": "uz",
@@ -105528,7 +105528,7 @@
       {
         "language": "ar",
         "text": "بشكل مختلف",
-        "transcription": "bi-shak-lin mu-ta-lif"
+        "transcription": "bi-shaklin mukhtalif"
       },
       {
         "language": "fa",
@@ -106793,7 +106793,7 @@
       {
         "language": "hi",
         "text": "निर्देशक",
-        "transcription": "nir-dek-shak"
+        "transcription": "nirdeshak"
       },
       {
         "language": "uz",
@@ -107347,8 +107347,8 @@
       },
       {
         "language": "de",
-        "text": "Meinungsverschiedenheit",
-        "transcription": "MY-nungs-fer-SHEE-den-kite"
+        "text": "Uneinigkeit",
+        "transcription": "oon-ine-ikh-kite"
       },
       {
         "language": "zh",
@@ -108394,8 +108394,8 @@
       },
       {
         "language": "fr",
-        "text": "accorder une réduction",
-        "transcription": "a-kor-day oon ray-dook-syon"
+        "text": "baisser le prix",
+        "transcription": "beh-say luh pree"
       },
       {
         "language": "ja",
@@ -109341,7 +109341,7 @@
       {
         "language": "hi",
         "text": "नापसंदगी",
-        "transcription": "naa-pas-san-dee"
+        "transcription": "naapasandgi"
       },
       {
         "language": "uz",
@@ -110805,7 +110805,7 @@
       {
         "language": "ja",
         "text": "歪める",
-        "transcription": "hizumeru"
+        "transcription": "yugameru"
       },
       {
         "language": "es",
@@ -114225,7 +114225,7 @@
       {
         "language": "hi",
         "text": "संदेह करना",
-        "transcription": "san-deh-hna"
+        "transcription": "sandeh karna"
       },
       {
         "language": "uz",
@@ -114483,7 +114483,7 @@
       {
         "language": "fr",
         "text": "télécharger",
-        "transcription": "te-luh-zhah-ray"
+        "transcription": "tay-lay-shar-zhay"
       },
       {
         "language": "ja",
@@ -114719,8 +114719,8 @@
       },
       {
         "language": "hi",
-        "text": "शहर के केंद्र में",
-        "transcription": "shahar ke kendr mein"
+        "text": "शहर के बीच का",
+        "transcription": "shahar ke beech ka"
       },
       {
         "language": "uz",
@@ -114780,8 +114780,8 @@
       },
       {
         "language": "de",
-        "text": "innerhalb der Stadt",
-        "transcription": "in-er-halb der shtat"
+        "text": "im Stadtzentrum",
+        "transcription": "im shtat-tsen-troom"
       },
       {
         "language": "zh",
@@ -114790,8 +114790,8 @@
       },
       {
         "language": "hi",
-        "text": "शहर के केंद्र में",
-        "transcription": "shahar ke kendr men"
+        "text": "शहर के बीच में",
+        "transcription": "shahar ke beech mein"
       },
       {
         "language": "uz",
@@ -114850,8 +114850,8 @@
       },
       {
         "language": "de",
-        "text": "die Innenstadt",
-        "transcription": "dee in-en-shtat"
+        "text": "Innenstadt",
+        "transcription": "in-en-shtat"
       },
       {
         "language": "zh",
@@ -115186,8 +115186,8 @@
       },
       {
         "language": "fr",
-        "text": "rédiger une ébauche",
-        "transcription": "ruh-dee-zhay un ay-bosh"
+        "text": "ébaucher",
+        "transcription": "ay-bo-shay"
       },
       {
         "language": "ja",
@@ -116317,13 +116317,13 @@
       },
       {
         "language": "fr",
-        "text": "trajet",
-        "transcription": "tra-zhay"
+        "text": "allée",
+        "transcription": "a-lay"
       },
       {
         "language": "ja",
-        "text": "運転",
-        "transcription": "un-ten"
+        "text": "車道",
+        "transcription": "shadō"
       },
       {
         "language": "es",
@@ -116332,8 +116332,8 @@
       },
       {
         "language": "de",
-        "text": "die Fahrt",
-        "transcription": "dee fart"
+        "text": "Zufahrt",
+        "transcription": "tsoo-fahrt"
       },
       {
         "language": "zh",
@@ -116352,8 +116352,8 @@
       },
       {
         "language": "ar",
-        "text": "رحلة بالسيارة",
-        "transcription": "rih-la bis-say-yaa-ra"
+        "text": "ممر سيارات",
+        "transcription": "mamarr sayyaaraat"
       },
       {
         "language": "fa",
@@ -116530,8 +116530,8 @@
       },
       {
         "language": "fr",
-        "text": "motorisé",
-        "transcription": "mo-to-ree-zay"
+        "text": "de conduite",
+        "transcription": "duh kon-dweet"
       },
       {
         "language": "ja",
@@ -116540,13 +116540,13 @@
       },
       {
         "language": "es",
-        "text": "conductor",
-        "transcription": "kon-dook-tor"
+        "text": "de conducción",
+        "transcription": "deh kon-dook-syon"
       },
       {
         "language": "de",
-        "text": "fahrende",
-        "transcription": "fah-ren-deh"
+        "text": "Fahr-",
+        "transcription": "fahr"
       },
       {
         "language": "zh",
@@ -116555,8 +116555,8 @@
       },
       {
         "language": "hi",
-        "text": "चलने वाला",
-        "transcription": "chal-ne va-la"
+        "text": "ड्राइविंग संबंधी",
+        "transcription": "draiving sambandhi"
       },
       {
         "language": "uz",
@@ -116565,8 +116565,8 @@
       },
       {
         "language": "ar",
-        "text": "دافع",
-        "transcription": "daafi'"
+        "text": "متعلق بالقيادة",
+        "transcription": "muta'alliq bil-qiyaada"
       },
       {
         "language": "fa",
@@ -116616,8 +116616,8 @@
       },
       {
         "language": "de",
-        "text": "die Fahrt",
-        "transcription": "dee fart"
+        "text": "Fahren",
+        "transcription": "fah-ren"
       },
       {
         "language": "zh",
@@ -116626,8 +116626,8 @@
       },
       {
         "language": "hi",
-        "text": "चालन",
-        "transcription": "chaalan"
+        "text": "गाड़ी चलाना",
+        "transcription": "gaadi chalaana"
       },
       {
         "language": "uz",
@@ -116981,8 +116981,8 @@
       },
       {
         "language": "hi",
-        "text": "नशीली दवा",
-        "transcription": "nashiili dawa"
+        "text": "दवा",
+        "transcription": "dava"
       },
       {
         "language": "uz",
@@ -116991,8 +116991,8 @@
       },
       {
         "language": "ar",
-        "text": "مخدر",
-        "transcription": "mu-kha-dir"
+        "text": "عقار",
+        "transcription": "'aqaar"
       },
       {
         "language": "fa",
@@ -117406,8 +117406,8 @@
       },
       {
         "language": "hi",
-        "text": "डब",
-        "transcription": "dab"
+        "text": "डब करना",
+        "transcription": "dab karna"
       },
       {
         "language": "uz",
@@ -118094,7 +118094,7 @@
       {
         "language": "ja",
         "text": "DVD",
-        "transcription": "DVD"
+        "transcription": "dī bui dī"
       },
       {
         "language": "es",
@@ -118256,7 +118256,7 @@
       {
         "language": "hi",
         "text": "गतिशीलता",
-        "transcription": "ga-ti-shi-la"
+        "transcription": "gatisheelta"
       },
       {
         "language": "uz",
@@ -118601,7 +118601,7 @@
       {
         "language": "zh",
         "text": "耳朵",
-        "transcription": "ěrduǒ"
+        "transcription": "ěrduo"
       },
       {
         "language": "hi",
@@ -119002,8 +119002,8 @@
       },
       {
         "language": "fr",
-        "text": "tremblement de terre",
-        "transcription": "trahn-bluh-mahn duh ter"
+        "text": "séisme",
+        "transcription": "say-eesm"
       },
       {
         "language": "ja",
@@ -119705,7 +119705,7 @@
       {
         "language": "fr",
         "text": "écho",
-        "transcription": "eh-sho"
+        "transcription": "ay-ko"
       },
       {
         "language": "ja",
@@ -120207,7 +120207,7 @@
       {
         "language": "ja",
         "text": "端",
-        "transcription": "haji"
+        "transcription": "hashi"
       },
       {
         "language": "es",
@@ -120511,7 +120511,7 @@
       {
         "language": "hi",
         "text": "संपादकीय",
-        "transcription": "san-paa-daa-kee-ya"
+        "transcription": "sampaadakeeya"
       },
       {
         "language": "uz",
@@ -121477,7 +121477,7 @@
       },
       {
         "language": "fr",
-        "text": "oeuf",
+        "text": "œuf",
         "transcription": "uhf"
       },
       {
@@ -121688,7 +121688,7 @@
       {
         "language": "fr",
         "text": "dix-huit",
-        "transcription": "dees-weet"
+        "transcription": "dee-zweet"
       },
       {
         "language": "ja",
@@ -121922,8 +121922,8 @@
       },
       {
         "language": "hi",
-        "text": "या",
-        "transcription": "yaa"
+        "text": "कोई एक",
+        "transcription": "koi ek"
       },
       {
         "language": "uz",
@@ -121972,8 +121972,8 @@
       },
       {
         "language": "ja",
-        "text": "か",
-        "transcription": "ka"
+        "text": "どちらか",
+        "transcription": "dochira ka"
       },
       {
         "language": "es",
@@ -121987,13 +121987,13 @@
       },
       {
         "language": "zh",
-        "text": "或",
-        "transcription": "huò"
+        "text": "两者之一",
+        "transcription": "liǎng zhě zhī yī"
       },
       {
         "language": "hi",
-        "text": "या",
-        "transcription": "yaa"
+        "text": "दोनों में से एक",
+        "transcription": "donon mein se ek"
       },
       {
         "language": "uz",
@@ -122002,8 +122002,8 @@
       },
       {
         "language": "ar",
-        "text": "أو",
-        "transcription": "aw"
+        "text": "أحدهما",
+        "transcription": "ahaduhumaa"
       },
       {
         "language": "fa",
@@ -122763,8 +122763,8 @@
       },
       {
         "language": "zh",
-        "text": "电子",
-        "transcription": "diànzi"
+        "text": "电子学",
+        "transcription": "diàn zǐ xué"
       },
       {
         "language": "hi",
@@ -123336,8 +123336,8 @@
       },
       {
         "language": "hi",
-        "text": "उन्मूलन",
-        "transcription": "un-moo-lan"
+        "text": "हटाना",
+        "transcription": "hataana"
       },
       {
         "language": "uz",
@@ -123602,8 +123602,8 @@
       },
       {
         "language": "es",
-        "text": "correo electrónico",
-        "transcription": "ko-rre-o eh-lek-troh-nee-ko"
+        "text": "correo",
+        "transcription": "ko-rreh-o"
       },
       {
         "language": "de",
@@ -123613,7 +123613,7 @@
       {
         "language": "zh",
         "text": "电子邮件",
-        "transcription": "diànziyóujiàn"
+        "transcription": "diànzǐ yóujiàn"
       },
       {
         "language": "hi",
@@ -123662,8 +123662,8 @@
       },
       {
         "language": "fr",
-        "text": "envoyer un e-mail",
-        "transcription": "ahn-voy-ay uhn ay-mel"
+        "text": "envoyer un mail",
+        "transcription": "ahn-vwa-yay uhn mel"
       },
       {
         "language": "ja",
@@ -123672,13 +123672,13 @@
       },
       {
         "language": "es",
-        "text": "enviar un correo electrónico",
-        "transcription": "en-vee-ahr oon koh-rreh eh-lek-troh-nee-koh"
+        "text": "enviar un correo",
+        "transcription": "en-byar oon ko-rreh-o"
       },
       {
         "language": "de",
-        "text": "per E-Mail versenden",
-        "transcription": "per ee-mayl fer-zen-den"
+        "text": "mailen",
+        "transcription": "may-len"
       },
       {
         "language": "zh",
@@ -123697,8 +123697,8 @@
       },
       {
         "language": "ar",
-        "text": "أرسل بريدا إلكترونيا",
-        "transcription": "arsala bareedan iliktrooniyyan"
+        "text": "أرسل إيميلًا",
+        "transcription": "arsala eemeelan"
       },
       {
         "language": "fa",
@@ -123943,8 +123943,8 @@
       },
       {
         "language": "fr",
-        "text": "embarrassement",
-        "transcription": "ahn-ba-ra-mahn"
+        "text": "gêne",
+        "transcription": "zhehn"
       },
       {
         "language": "ja",
@@ -125101,8 +125101,8 @@
       },
       {
         "language": "hi",
-        "text": "रोज़गार करना",
-        "transcription": "roj-gaar kar-naa"
+        "text": "नौकरी देना",
+        "transcription": "naukri dena"
       },
       {
         "language": "uz",
@@ -125323,8 +125323,8 @@
       },
       {
         "language": "ar",
-        "text": "توظيف",
-        "transcription": "tawzeef"
+        "text": "عمل",
+        "transcription": "'amal"
       },
       {
         "language": "fa",
@@ -125570,8 +125570,8 @@
       },
       {
         "language": "fr",
-        "text": "activer",
-        "transcription": "ak-tee-vay"
+        "text": "permettre",
+        "transcription": "pehr-mehtr"
       },
       {
         "language": "ja",
@@ -125879,8 +125879,8 @@
       },
       {
         "language": "hi",
-        "text": "मुलाकात करना",
-        "transcription": "mulaakaat karnaa"
+        "text": "सामना होना",
+        "transcription": "saamna hona"
       },
       {
         "language": "uz",
@@ -130736,8 +130736,8 @@
       },
       {
         "language": "fr",
-        "text": "érupter",
-        "transcription": "ay-rup-tay"
+        "text": "entrer en éruption",
+        "transcription": "ahn-tray ahn ay-rewp-syon"
       },
       {
         "language": "ja",
@@ -130761,8 +130761,8 @@
       },
       {
         "language": "hi",
-        "text": "विस्फोट",
-        "transcription": "vis-fot"
+        "text": "फूटना",
+        "transcription": "phootna"
       },
       {
         "language": "uz",
@@ -130893,7 +130893,7 @@
       },
       {
         "language": "de",
-        "text": "die Flucht",
+        "text": "Flucht",
         "transcription": "flookht"
       },
       {
@@ -130903,8 +130903,8 @@
       },
       {
         "language": "hi",
-        "text": "भाग",
-        "transcription": "bhaag"
+        "text": "पलायन",
+        "transcription": "palaayan"
       },
       {
         "language": "uz",
@@ -133355,7 +133355,7 @@
       {
         "language": "fr",
         "text": "mal",
-        "transcription": "ma"
+        "transcription": "mal"
       },
       {
         "language": "ja",
@@ -135616,8 +135616,8 @@
       },
       {
         "language": "fr",
-        "text": "excuser",
-        "transcription": "ek-sku-zay"
+        "text": "justifier",
+        "transcription": "zhews-tee-fyay"
       },
       {
         "language": "ja",
@@ -135636,8 +135636,8 @@
       },
       {
         "language": "zh",
-        "text": "原谅",
-        "transcription": "yuánliàng"
+        "text": "辩解",
+        "transcription": "biàn jiě"
       },
       {
         "language": "hi",
@@ -135651,8 +135651,8 @@
       },
       {
         "language": "ar",
-        "text": "عذر",
-        "transcription": "'adhara"
+        "text": "برّر",
+        "transcription": "barrara"
       },
       {
         "language": "fa",
@@ -135972,7 +135972,7 @@
       {
         "language": "fr",
         "text": "exercice",
-        "transcription": "ek-ser-sees"
+        "transcription": "eg-zehr-sees"
       },
       {
         "language": "ja",
@@ -136042,8 +136042,8 @@
       },
       {
         "language": "fr",
-        "text": "faire de l'exercice",
-        "transcription": "fer duh lek-ser-sees"
+        "text": "s'exercer",
+        "transcription": "seg-zehr-say"
       },
       {
         "language": "ja",
@@ -136493,8 +136493,8 @@
       },
       {
         "language": "hi",
-        "text": "अस्तित्व में होना",
-        "transcription": "astitva mein hona"
+        "text": "मौजूद होना",
+        "transcription": "maujood hona"
       },
       {
         "language": "uz",
@@ -136564,7 +136564,7 @@
       {
         "language": "hi",
         "text": "अस्तित्व",
-        "transcription": "as-tis-tva"
+        "transcription": "astitva"
       },
       {
         "language": "uz",
@@ -136752,7 +136752,7 @@
       {
         "language": "fr",
         "text": "exotique",
-        "transcription": "ek-so-tik"
+        "transcription": "eg-zo-teek"
       },
       {
         "language": "ja",
@@ -138479,8 +138479,8 @@
       },
       {
         "language": "hi",
-        "text": "विस्फोट",
-        "transcription": "vis-fot"
+        "text": "फटना",
+        "transcription": "phatna"
       },
       {
         "language": "uz",
@@ -139942,8 +139942,8 @@
       },
       {
         "language": "fr",
-        "text": "supplémentairement",
-        "transcription": "su-play-mahn-ter-mahn"
+        "text": "en plus",
+        "transcription": "ahn plews"
       },
       {
         "language": "ja",
@@ -140602,7 +140602,7 @@
       {
         "language": "zh",
         "text": "眼睛",
-        "transcription": "yǎnjīng"
+        "transcription": "yǎnjing"
       },
       {
         "language": "hi",
@@ -144209,7 +144209,7 @@
       {
         "language": "de",
         "text": "Vater",
-        "transcription": "vah-tehr"
+        "transcription": "fah-ter"
       },
       {
         "language": "zh",
@@ -145396,7 +145396,7 @@
       {
         "language": "fr",
         "text": "nourrir",
-        "transcription": "noo-ree"
+        "transcription": "noo-reer"
       },
       {
         "language": "ja",
@@ -145466,8 +145466,8 @@
       },
       {
         "language": "fr",
-        "text": "rétroaction",
-        "transcription": "ray-tro-ak-syon"
+        "text": "retour",
+        "transcription": "ruh-toor"
       },
       {
         "language": "ja",
@@ -145476,8 +145476,8 @@
       },
       {
         "language": "es",
-        "text": "retroalimentación",
-        "transcription": "re-tro-a-li-men-ta-syon"
+        "text": "comentarios",
+        "transcription": "ko-men-tah-ryos"
       },
       {
         "language": "de",
@@ -145707,7 +145707,7 @@
       },
       {
         "language": "ar",
-        "text": "شعر",
+        "text": "شَعَرَ",
         "transcription": "sha'ara"
       },
       {
@@ -147546,7 +147546,7 @@
       },
       {
         "language": "ar",
-        "text": "قدم",
+        "text": "قدّم",
         "transcription": "qaddama"
       },
       {
@@ -147725,7 +147725,7 @@
       {
         "language": "fr",
         "text": "filmer",
-        "transcription": "feelm"
+        "transcription": "feel-may"
       },
       {
         "language": "ja",
@@ -147749,8 +147749,8 @@
       },
       {
         "language": "hi",
-        "text": "फ़िल्म करना",
-        "transcription": "film kar-naa"
+        "text": "फ़िल्म बनाना",
+        "transcription": "film banaana"
       },
       {
         "language": "uz",
@@ -147891,8 +147891,8 @@
       },
       {
         "language": "hi",
-        "text": "छाननी",
-        "transcription": "chhaannee"
+        "text": "फ़िल्टर",
+        "transcription": "filtar"
       },
       {
         "language": "uz",
@@ -148513,7 +148513,7 @@
       {
         "language": "es",
         "text": "hallazgo",
-        "transcription": "a-yahl-thaw"
+        "transcription": "a-yas-go"
       },
       {
         "language": "de",
@@ -148718,8 +148718,8 @@
       },
       {
         "language": "ja",
-        "text": "処罰する",
-        "transcription": "shobatsu suru"
+        "text": "罰金を科す",
+        "transcription": "bakkin o kasu"
       },
       {
         "language": "es",
@@ -148728,8 +148728,8 @@
       },
       {
         "language": "de",
-        "text": "verdonnern",
-        "transcription": "fer-don-ern"
+        "text": "Bußgeld verhängen",
+        "transcription": "boos-gelt fer-heng-en"
       },
       {
         "language": "zh",
@@ -148869,8 +148869,8 @@
       },
       {
         "language": "de",
-        "text": "das Ende",
-        "transcription": "das en-de"
+        "text": "Ende",
+        "transcription": "en-deh"
       },
       {
         "language": "zh",
@@ -149209,7 +149209,7 @@
       {
         "language": "fr",
         "text": "pompier",
-        "transcription": "pom-pi-e"
+        "transcription": "pon-pyay"
       },
       {
         "language": "ja",
@@ -150732,8 +150732,8 @@
       },
       {
         "language": "ar",
-        "text": "تركيبة",
-        "transcription": "tarkiiba"
+        "text": "تجهيز ثابت",
+        "transcription": "tajheez thaabit"
       },
       {
         "language": "fa",
@@ -150803,7 +150803,7 @@
       },
       {
         "language": "ar",
-        "text": "علم",
+        "text": "عَلَم",
         "transcription": "'alam"
       },
       {
@@ -152630,7 +152630,7 @@
       {
         "language": "zh",
         "text": "苍蝇",
-        "transcription": "cāng yíng"
+        "transcription": "cāngying"
       },
       {
         "language": "hi",
@@ -152645,7 +152645,7 @@
       {
         "language": "ar",
         "text": "ذبابة",
-        "transcription": "zu-baa-ba"
+        "transcription": "dhubaaba"
       },
       {
         "language": "fa",
@@ -152892,8 +152892,8 @@
       },
       {
         "language": "fr",
-        "text": "focus",
-        "transcription": "fo-kus"
+        "text": "attention",
+        "transcription": "a-tahn-syon"
       },
       {
         "language": "ja",
@@ -152987,8 +152987,8 @@
       },
       {
         "language": "hi",
-        "text": "ध्यान केंद्रित करना",
-        "transcription": "dhyaan kendrit karna"
+        "text": "ध्यान देना",
+        "transcription": "dhyaan dena"
       },
       {
         "language": "uz",
@@ -153175,8 +153175,8 @@
       },
       {
         "language": "fr",
-        "text": "pliante",
-        "transcription": "plyahn"
+        "text": "pliant",
+        "transcription": "plee-ahn"
       },
       {
         "language": "ja",
@@ -153692,7 +153692,7 @@
       {
         "language": "zh",
         "text": "喜欢",
-        "transcription": "xǐhuān"
+        "transcription": "xǐhuan"
       },
       {
         "language": "hi",
@@ -153917,7 +153917,7 @@
       },
       {
         "language": "ar",
-        "text": "قدم",
+        "text": "قَدَم",
         "transcription": "qadam"
       },
       {
@@ -153968,8 +153968,8 @@
       },
       {
         "language": "de",
-        "text": "Material",
-        "transcription": "ma-te-ree-al"
+        "text": "Filmmaterial",
+        "transcription": "film-mah-teh-ree-ahl"
       },
       {
         "language": "zh",
@@ -155657,7 +155657,7 @@
       {
         "language": "fr",
         "text": "formuler",
-        "transcription": "for-mu-ler"
+        "transcription": "for-mew-lay"
       },
       {
         "language": "ja",
@@ -155975,7 +155975,7 @@
       {
         "language": "ar",
         "text": "لحسن الحظ",
-        "transcription": "li-hus-ni al-hagh"
+        "transcription": "li-husn al-hazz"
       },
       {
         "language": "fa",
@@ -156292,8 +156292,8 @@
       },
       {
         "language": "fr",
-        "text": "avant",
-        "transcription": "a-vahn"
+        "text": "en avant",
+        "transcription": "ahn na-vahn"
       },
       {
         "language": "ja",
@@ -156434,8 +156434,8 @@
       },
       {
         "language": "fr",
-        "text": "accueillir en famille d'accueil",
-        "transcription": "a-kuh-yeer ahn fa-meel da-kuhy"
+        "text": "accueillir un enfant",
+        "transcription": "a-kuh-yeer uhn ahn-fahn"
       },
       {
         "language": "ja",
@@ -156733,7 +156733,7 @@
       {
         "language": "de",
         "text": "vier",
-        "transcription": "vee-air"
+        "transcription": "feer"
       },
       {
         "language": "zh",
@@ -157146,8 +157146,8 @@
       },
       {
         "language": "ja",
-        "text": "額",
-        "transcription": "hitai"
+        "text": "額縁",
+        "transcription": "gakubuchi"
       },
       {
         "language": "es",
@@ -158434,7 +158434,7 @@
       {
         "language": "zh",
         "text": "朋友",
-        "transcription": "péngyǒu"
+        "transcription": "péngyou"
       },
       {
         "language": "hi",
@@ -159187,7 +159187,7 @@
       {
         "language": "fr",
         "text": "fruit",
-        "transcription": "fwee"
+        "transcription": "frwee"
       },
       {
         "language": "ja",
@@ -159291,7 +159291,7 @@
       },
       {
         "language": "ar",
-        "text": "محبط",
+        "text": "مُحبَط",
         "transcription": "muhbat"
       },
       {
@@ -159361,7 +159361,7 @@
       },
       {
         "language": "ar",
-        "text": "محبط",
+        "text": "مُحبِط",
         "transcription": "muhbit"
       },
       {
@@ -160749,13 +160749,13 @@
       },
       {
         "language": "es",
-        "text": "recaudación de fondos",
-        "transcription": "re-kahd-dahs-yohn deh fon-dohs"
+        "text": "recaudación",
+        "transcription": "reh-kow-da-syon"
       },
       {
         "language": "de",
-        "text": "Spendenbeschaffung",
-        "transcription": "shpen-den-bes-shaft-ung"
+        "text": "Spendensammeln",
+        "transcription": "shpen-den-zam-eln"
       },
       {
         "language": "zh",
@@ -161609,7 +161609,7 @@
       {
         "language": "zh",
         "text": "获得",
-        "transcription": "huòde"
+        "transcription": "huòdé"
       },
       {
         "language": "hi",
@@ -161958,8 +161958,8 @@
       },
       {
         "language": "de",
-        "text": "Spiele",
-        "transcription": "shpee-le"
+        "text": "Gaming",
+        "transcription": "gay-ming"
       },
       {
         "language": "zh",
@@ -162299,7 +162299,7 @@
       {
         "language": "fr",
         "text": "gaz",
-        "transcription": "ga"
+        "transcription": "gaz"
       },
       {
         "language": "ja",
@@ -162465,7 +162465,7 @@
       {
         "language": "hi",
         "text": "इकट्ठा करना",
-        "transcription": "i-kat-thaa"
+        "transcription": "ikattha karna"
       },
       {
         "language": "uz",
@@ -164650,7 +164650,7 @@
       {
         "language": "zh",
         "text": "女朋友",
-        "transcription": "nǚpéngyǒu"
+        "transcription": "nǚpéngyou"
       },
       {
         "language": "hi",
@@ -165570,8 +165570,8 @@
       },
       {
         "language": "hi",
-        "text": "कोशिश",
-        "transcription": "koshish"
+        "text": "यात्रा",
+        "transcription": "yaatra"
       },
       {
         "language": "uz",
@@ -165651,7 +165651,7 @@
       },
       {
         "language": "ar",
-        "text": "ذهب",
+        "text": "ذَهَبَ",
         "transcription": "dhahaba"
       },
       {
@@ -165864,7 +165864,7 @@
       {
         "language": "ar",
         "text": "ذهبي",
-        "transcription": "za-ha-bee"
+        "transcription": "dhahabee"
       },
       {
         "language": "fa",
@@ -165934,8 +165934,8 @@
       },
       {
         "language": "ar",
-        "text": "ذهب",
-        "transcription": "za-hab"
+        "text": "ذَهَب",
+        "transcription": "dhahab"
       },
       {
         "language": "fa",
@@ -166323,8 +166323,8 @@
       },
       {
         "language": "fr",
-        "text": "l'adieu",
-        "transcription": "lah-dee-uh"
+        "text": "adieu",
+        "transcription": "a-dyuh"
       },
       {
         "language": "ja",
@@ -166641,7 +166641,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَمَ",
         "transcription": "hakama"
       },
       {
@@ -167310,8 +167310,8 @@
       },
       {
         "language": "fr",
-        "text": "obtenir un diplôme",
-        "transcription": "ob-tuh-neer uhn dee-plom"
+        "text": "être diplômé",
+        "transcription": "ehtr dee-plo-may"
       },
       {
         "language": "ja",
@@ -167543,7 +167543,7 @@
       {
         "language": "zh",
         "text": "爷爷",
-        "transcription": "yéyé"
+        "transcription": "yéye"
       },
       {
         "language": "hi",
@@ -167613,7 +167613,7 @@
       {
         "language": "zh",
         "text": "奶奶",
-        "transcription": "nǎinǎi"
+        "transcription": "nǎinai"
       },
       {
         "language": "hi",
@@ -167687,8 +167687,8 @@
       },
       {
         "language": "hi",
-        "text": "दादा-दादी",
-        "transcription": "daa-daa daa-dee"
+        "text": "दादा-दादी या नाना-नानी",
+        "transcription": "daada-daadi ya naana-naani"
       },
       {
         "language": "uz",
@@ -167697,8 +167697,8 @@
       },
       {
         "language": "ar",
-        "text": "الجدان",
-        "transcription": "al-jaddaan"
+        "text": "جد أو جدة",
+        "transcription": "jadd aw jadda"
       },
       {
         "language": "fa",
@@ -169855,7 +169855,7 @@
       {
         "language": "fr",
         "text": "grandir",
-        "transcription": "grahn-dee"
+        "transcription": "grahn-deer"
       },
       {
         "language": "ja",
@@ -170491,8 +170491,8 @@
       },
       {
         "language": "fr",
-        "text": "invité(e)",
-        "transcription": "an-vee-tay"
+        "text": "invité",
+        "transcription": "ahn-vee-tay"
       },
       {
         "language": "ja",
@@ -171572,7 +171572,7 @@
       {
         "language": "zh",
         "text": "头发",
-        "transcription": "tóufà"
+        "transcription": "tóufa"
       },
       {
         "language": "hi",
@@ -171586,7 +171586,7 @@
       },
       {
         "language": "ar",
-        "text": "شعر",
+        "text": "شَعْر",
         "transcription": "sha'r"
       },
       {
@@ -173317,8 +173317,8 @@
       },
       {
         "language": "ja",
-        "text": "ほとんど",
-        "transcription": "hotondo"
+        "text": "ほとんど～ない",
+        "transcription": "hotondo ... nai"
       },
       {
         "language": "es",
@@ -173337,8 +173337,8 @@
       },
       {
         "language": "hi",
-        "text": "लगभग नहीं",
-        "transcription": "na-heen"
+        "text": "मुश्किल से",
+        "transcription": "mushkil se"
       },
       {
         "language": "uz",
@@ -173743,7 +173743,7 @@
       {
         "language": "ja",
         "text": "厳しい",
-        "transcription": "ikameshii"
+        "transcription": "kibishii"
       },
       {
         "language": "es",
@@ -174242,8 +174242,8 @@
       },
       {
         "language": "es",
-        "text": "acechar",
-        "transcription": "ah-cheh-ar"
+        "text": "atormentar",
+        "transcription": "a-tor-men-tar"
       },
       {
         "language": "de",
@@ -174399,8 +174399,8 @@
       },
       {
         "language": "hi",
-        "text": "है",
-        "transcription": "hai"
+        "text": "पास होना",
+        "transcription": "paas hona"
       },
       {
         "language": "uz",
@@ -174409,8 +174409,8 @@
       },
       {
         "language": "ar",
-        "text": "ملك",
-        "transcription": "ma-la-ka"
+        "text": "مَلَكَ",
+        "transcription": "malaka"
       },
       {
         "language": "fa",
@@ -174469,8 +174469,8 @@
       },
       {
         "language": "hi",
-        "text": "चाहिए",
-        "transcription": "chahiye"
+        "text": "पड़ना",
+        "transcription": "padna"
       },
       {
         "language": "uz",
@@ -174796,8 +174796,8 @@
       },
       {
         "language": "fr",
-        "text": "maux de tête",
-        "transcription": "moh de tet"
+        "text": "mal de tête",
+        "transcription": "mal duh teht"
       },
       {
         "language": "ja",
@@ -176639,7 +176639,7 @@
       {
         "language": "ja",
         "text": "役立つ",
-        "transcription": "yakutatsu"
+        "transcription": "yakudatsu"
       },
       {
         "language": "es",
@@ -178117,8 +178117,8 @@
       },
       {
         "language": "fr",
-        "text": "mettre en évidence",
-        "transcription": "me-truh ahn ay-vee-dahns"
+        "text": "souligner",
+        "transcription": "soo-lee-nyay"
       },
       {
         "language": "ja",
@@ -178772,8 +178772,8 @@
       },
       {
         "language": "hi",
-        "text": "कूल्हे",
-        "transcription": "kool-he"
+        "text": "कूल्हा",
+        "transcription": "koolha"
       },
       {
         "language": "uz",
@@ -179819,7 +179819,7 @@
       {
         "language": "es",
         "text": "agujero",
-        "transcription": "ah-hoo-eh-roh"
+        "transcription": "ah-goo-heh-ro"
       },
       {
         "language": "de",
@@ -180735,7 +180735,7 @@
       {
         "language": "ja",
         "text": "称える",
-        "transcription": "tonaeru"
+        "transcription": "tataeru"
       },
       {
         "language": "es",
@@ -180871,8 +180871,8 @@
       },
       {
         "language": "fr",
-        "text": "crocher",
-        "transcription": "kro-shay"
+        "text": "accrocher",
+        "transcription": "a-kro-shay"
       },
       {
         "language": "ja",
@@ -181720,7 +181720,7 @@
       {
         "language": "fr",
         "text": "accueillir",
-        "transcription": "a-kwee-ye"
+        "transcription": "a-kuh-yeer"
       },
       {
         "language": "ja",
@@ -184551,7 +184551,7 @@
       {
         "language": "ja",
         "text": "ID",
-        "transcription": "ID"
+        "transcription": "ai dī"
       },
       {
         "language": "es",
@@ -185421,7 +185421,7 @@
       {
         "language": "hi",
         "text": "अज्ञान",
-        "transcription": "aj-gyaan"
+        "transcription": "agyaan"
       },
       {
         "language": "uz",
@@ -185834,7 +185834,7 @@
       {
         "language": "de",
         "text": "veranschaulichen",
-        "transcription": "veh-rahn-shah-lee-hen"
+        "transcription": "fer-an-show-li-khen"
       },
       {
         "language": "zh",
@@ -190073,7 +190073,7 @@
       {
         "language": "es",
         "text": "independiente",
-        "transcription": "in-de-pjen-te"
+        "transcription": "een-deh-pen-dyen-teh"
       },
       {
         "language": "de",
@@ -190168,8 +190168,8 @@
       },
       {
         "language": "ar",
-        "text": "مؤشر",
-        "transcription": "mu'ashshir"
+        "text": "فهرس",
+        "transcription": "fihris"
       },
       {
         "language": "fa",
@@ -191411,7 +191411,7 @@
       {
         "language": "ja",
         "text": "悪名高い",
-        "transcription": "akumei takai"
+        "transcription": "akumyōdakai"
       },
       {
         "language": "es",
@@ -191573,7 +191573,7 @@
       {
         "language": "hi",
         "text": "संक्रमित करना",
-        "transcription": "sam-kra-mee-t kar-naa"
+        "transcription": "sankramit karna"
       },
       {
         "language": "uz",
@@ -191936,7 +191936,7 @@
       {
         "language": "ar",
         "text": "نفوذ",
-        "transcription": "nufooth"
+        "transcription": "nufoodh"
       },
       {
         "language": "fa",
@@ -193988,8 +193988,8 @@
       },
       {
         "language": "ar",
-        "text": "مدخل",
-        "transcription": "madkhal"
+        "text": "مدخلات",
+        "transcription": "mudkhalaat"
       },
       {
         "language": "fa",
@@ -194472,8 +194472,8 @@
       },
       {
         "language": "hi",
-        "text": "अंदरूनी",
-        "transcription": "an-da-roo-nee"
+        "text": "भीतरी हिस्सा",
+        "transcription": "bheetari hissa"
       },
       {
         "language": "uz",
@@ -195899,7 +195899,7 @@
       },
       {
         "language": "ar",
-        "text": "علم",
+        "text": "علّم",
         "transcription": "'allama"
       },
       {
@@ -197282,8 +197282,8 @@
       },
       {
         "language": "fr",
-        "text": "avoir l'intention",
-        "transcription": "a-vwar lan-tahn-syon"
+        "text": "projeter",
+        "transcription": "pro-zhuh-tay"
       },
       {
         "language": "ja",
@@ -199576,8 +199576,8 @@
       },
       {
         "language": "hi",
-        "text": "साक्षात्कार",
-        "transcription": "saak-shaat-kaar"
+        "text": "साक्षात्कार लेना",
+        "transcription": "saakshaatkaar lena"
       },
       {
         "language": "uz",
@@ -199860,8 +199860,8 @@
       },
       {
         "language": "hi",
-        "text": "परिचय करना",
-        "transcription": "pa-ri-cha-yaa kar-naa"
+        "text": "परिचय कराना",
+        "transcription": "parichay karaana"
       },
       {
         "language": "uz",
@@ -200286,8 +200286,8 @@
       },
       {
         "language": "hi",
-        "text": "निवेश",
-        "transcription": "ni-vesh"
+        "text": "निवेश करना",
+        "transcription": "nivesh karna"
       },
       {
         "language": "uz",
@@ -201420,8 +201420,8 @@
       },
       {
         "language": "hi",
-        "text": "विडंबनापूर्ण तरीके से",
-        "transcription": "vi-dam-ba-naa-poorn ta-ree-ke se"
+        "text": "व्यंग्य से",
+        "transcription": "vyangya se"
       },
       {
         "language": "uz",
@@ -202031,8 +202031,8 @@
       },
       {
         "language": "fr",
-        "text": "SI",
-        "transcription": "es ee"
+        "text": "informatique",
+        "transcription": "an-for-ma-teek"
       },
       {
         "language": "ja",
@@ -202686,7 +202686,7 @@
       {
         "language": "zh",
         "text": "一月",
-        "transcription": "yíyuè"
+        "transcription": "yīyuè"
       },
       {
         "language": "hi",
@@ -202807,7 +202807,7 @@
       {
         "language": "fr",
         "text": "jeans",
-        "transcription": "jeenz"
+        "transcription": "djeenz"
       },
       {
         "language": "ja",
@@ -203902,7 +203902,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَمَ",
         "transcription": "hakama"
       },
       {
@@ -203973,7 +203973,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حُكْم",
         "transcription": "hukm"
       },
       {
@@ -204661,8 +204661,8 @@
       },
       {
         "language": "de",
-        "text": "Geschworenengericht",
-        "transcription": "ge-shvo-re-nen-ge-rikht"
+        "text": "Geschworene",
+        "transcription": "geh-shvoh-reh-neh"
       },
       {
         "language": "zh",
@@ -205026,8 +205026,8 @@
       },
       {
         "language": "hi",
-        "text": "औचित्य सिद्ध करना",
-        "transcription": "au-chit-ya sid-dh kar-naa"
+        "text": "सही ठहराना",
+        "transcription": "sahi thaharaana"
       },
       {
         "language": "uz",
@@ -206238,8 +206238,8 @@
       },
       {
         "language": "ar",
-        "text": "ملك",
-        "transcription": "ma-lik"
+        "text": "مَلِك",
+        "transcription": "malik"
       },
       {
         "language": "fa",
@@ -208216,7 +208216,7 @@
       },
       {
         "language": "ar",
-        "text": "معلم",
+        "text": "مَعْلَم",
         "transcription": "ma'lam"
       },
       {
@@ -208253,7 +208253,7 @@
       {
         "language": "fr",
         "text": "paysage",
-        "transcription": "pej-sahzh"
+        "transcription": "pay-ee-zahzh"
       },
       {
         "language": "ja",
@@ -208543,8 +208543,8 @@
       },
       {
         "language": "es",
-        "text": "ordenador portátil",
-        "transcription": "or-deh-nah-dor por-tah-beel"
+        "text": "portátil",
+        "transcription": "por-tah-teel"
       },
       {
         "language": "de",
@@ -209590,8 +209590,8 @@
       },
       {
         "language": "fr",
-        "text": "les dernières nouvelles",
-        "transcription": "lay der-nyer noo-vel"
+        "text": "actualités",
+        "transcription": "ak-tew-a-lee-tay"
       },
       {
         "language": "ja",
@@ -209665,23 +209665,23 @@
       },
       {
         "language": "ja",
-        "text": "後の",
-        "transcription": "nochi no"
+        "text": "後者の",
+        "transcription": "kōsha no"
       },
       {
         "language": "es",
-        "text": "posterior",
-        "transcription": "pos-te-ryor"
+        "text": "segundo",
+        "transcription": "seh-goon-do"
       },
       {
         "language": "de",
-        "text": "spätere",
-        "transcription": "shpay-te-re"
+        "text": "letzterer",
+        "transcription": "lets-teh-rer"
       },
       {
         "language": "zh",
-        "text": "后",
-        "transcription": "hòu"
+        "text": "后者的",
+        "transcription": "hòu zhě de"
       },
       {
         "language": "hi",
@@ -209745,13 +209745,13 @@
       },
       {
         "language": "de",
-        "text": "das Letzte",
-        "transcription": "das lets-te"
+        "text": "der Letztere",
+        "transcription": "dehr lets-teh-reh"
       },
       {
         "language": "zh",
-        "text": "后",
-        "transcription": "hòu"
+        "text": "后者",
+        "transcription": "hòu zhě"
       },
       {
         "language": "hi",
@@ -210755,7 +210755,7 @@
       {
         "language": "ar",
         "text": "رصاص",
-        "transcription": "rasas"
+        "transcription": "rasaas"
       },
       {
         "language": "fa",
@@ -211360,7 +211360,7 @@
       {
         "language": "fr",
         "text": "fuir",
-        "transcription": "fwee"
+        "transcription": "fweer"
       },
       {
         "language": "ja",
@@ -211941,8 +211941,8 @@
       },
       {
         "language": "de",
-        "text": "wenigstes",
-        "transcription": "vay-nigs-tes"
+        "text": "das Wenigste",
+        "transcription": "das veh-nikh-steh"
       },
       {
         "language": "zh",
@@ -212279,8 +212279,8 @@
       },
       {
         "language": "fr",
-        "text": "faire une conférence",
-        "transcription": "fair oon kon-fay-rahns"
+        "text": "faire un exposé",
+        "transcription": "fehr uhn nek-spo-zay"
       },
       {
         "language": "ja",
@@ -212289,8 +212289,8 @@
       },
       {
         "language": "es",
-        "text": "dar una conferencia",
-        "transcription": "dar oo-nah kon-feh-ren-syah"
+        "text": "dar una charla",
+        "transcription": "dar oo-na char-la"
       },
       {
         "language": "de",
@@ -215137,8 +215137,8 @@
       },
       {
         "language": "ar",
-        "text": "يكون مستلقيًا",
-        "transcription": "yakuunu mustalqiyan"
+        "text": "استلقى",
+        "transcription": "istalqaa"
       },
       {
         "language": "fa",
@@ -216112,7 +216112,7 @@
       {
         "language": "zh",
         "text": "喜欢",
-        "transcription": "xǐhuān"
+        "transcription": "xǐhuan"
       },
       {
         "language": "hi",
@@ -216804,23 +216804,23 @@
       },
       {
         "language": "ja",
-        "text": "並べる",
-        "transcription": "naraberu"
+        "text": "線を引く",
+        "transcription": "sen o hiku"
       },
       {
         "language": "es",
-        "text": "alinear",
-        "transcription": "a-lee-ne-ar"
+        "text": "trazar una línea",
+        "transcription": "tra-sar oo-na lee-neh-a"
       },
       {
         "language": "de",
-        "text": "ausrichten",
-        "transcription": "owss-rih-ten"
+        "text": "Linie ziehen",
+        "transcription": "lee-nee-eh tsee-en"
       },
       {
         "language": "zh",
-        "text": "排列",
-        "transcription": "páiliè"
+        "text": "画线",
+        "transcription": "huà xiàn"
       },
       {
         "language": "hi",
@@ -217578,8 +217578,8 @@
       },
       {
         "language": "fr",
-        "text": "inscrire sur une liste",
-        "transcription": "an-skreer sur oon leest"
+        "text": "lister",
+        "transcription": "lees-tay"
       },
       {
         "language": "ja",
@@ -219168,7 +219168,7 @@
       },
       {
         "language": "ar",
-        "text": "حمل",
+        "text": "حمّل",
         "transcription": "hammala"
       },
       {
@@ -219865,8 +219865,8 @@
       },
       {
         "language": "hi",
-        "text": "बंद करना",
-        "transcription": "band karna"
+        "text": "ताला लगाना",
+        "transcription": "taala lagaana"
       },
       {
         "language": "uz",
@@ -220644,8 +220644,8 @@
       },
       {
         "language": "hi",
-        "text": "दीर्घकालिक रूप से",
-        "transcription": "dirgh-kaalika roop se"
+        "text": "लंबे समय तक",
+        "transcription": "lambe samay tak"
       },
       {
         "language": "uz",
@@ -220699,8 +220699,8 @@
       },
       {
         "language": "es",
-        "text": "de larga duración",
-        "transcription": "de larga dur-ats-yohn"
+        "text": "de muchos años",
+        "transcription": "deh moo-chos ah-nyos"
       },
       {
         "language": "de",
@@ -220912,7 +220912,7 @@
       {
         "language": "es",
         "text": "acechar",
-        "transcription": "ah-cheh-ar"
+        "transcription": "ah-seh-char"
       },
       {
         "language": "de",
@@ -221553,7 +221553,7 @@
       {
         "language": "de",
         "text": "viel",
-        "transcription": "veel"
+        "transcription": "feel"
       },
       {
         "language": "zh",
@@ -222311,8 +222311,8 @@
       },
       {
         "language": "fr",
-        "text": "plaine",
-        "transcription": "plen"
+        "text": "creux",
+        "transcription": "kruh"
       },
       {
         "language": "ja",
@@ -223019,7 +223019,7 @@
       },
       {
         "language": "fr",
-        "text": "parole",
+        "text": "paroles",
         "transcription": "pa-rol"
       },
       {
@@ -223034,8 +223034,8 @@
       },
       {
         "language": "de",
-        "text": "Lyrik",
-        "transcription": "lee-rihk"
+        "text": "Liedtext",
+        "transcription": "leet-tekst"
       },
       {
         "language": "zh",
@@ -223044,8 +223044,8 @@
       },
       {
         "language": "hi",
-        "text": "गीत",
-        "transcription": "geet"
+        "text": "गीत के बोल",
+        "transcription": "geet ke bol"
       },
       {
         "language": "uz",
@@ -223054,8 +223054,8 @@
       },
       {
         "language": "ar",
-        "text": "شعر غنائي",
-        "transcription": "shi'r ghinaa'i"
+        "text": "كلمات أغنية",
+        "transcription": "kalimaat ughniya"
       },
       {
         "language": "fa",
@@ -223388,8 +223388,8 @@
       },
       {
         "language": "de",
-        "text": "wundersam",
-        "transcription": "voon-der-zam"
+        "text": "magisch",
+        "transcription": "mah-gish"
       },
       {
         "language": "zh",
@@ -224292,8 +224292,8 @@
       },
       {
         "language": "fr",
-        "text": "le courant dominant",
-        "transcription": "luh koo-ron do-mee-non"
+        "text": "courant dominant",
+        "transcription": "koo-rahn do-mee-nahn"
       },
       {
         "language": "ja",
@@ -224307,8 +224307,8 @@
       },
       {
         "language": "de",
-        "text": "der Mainstream",
-        "transcription": "der main-stream"
+        "text": "Mainstream",
+        "transcription": "mayn-streem"
       },
       {
         "language": "zh",
@@ -225942,8 +225942,8 @@
       },
       {
         "language": "hi",
-        "text": "उत्पादन",
-        "transcription": "ut-paa-dan"
+        "text": "निर्माण करना",
+        "transcription": "nirmaan karna"
       },
       {
         "language": "uz",
@@ -227271,7 +227271,7 @@
       {
         "language": "ja",
         "text": "マーケティング",
-        "transcription": "maaketeingu"
+        "transcription": "māketingu"
       },
       {
         "language": "es",
@@ -228993,8 +228993,8 @@
       },
       {
         "language": "hi",
-        "text": "महत्वपूर्ण",
-        "transcription": "ma-hat-va-poorn"
+        "text": "मायने रखना",
+        "transcription": "maayne rakhna"
       },
       {
         "language": "uz",
@@ -229841,8 +229841,8 @@
       },
       {
         "language": "hi",
-        "text": "मतलब",
-        "transcription": "ma-ta-lab"
+        "text": "मतलब होना",
+        "transcription": "matlab hona"
       },
       {
         "language": "uz",
@@ -229982,8 +229982,8 @@
       },
       {
         "language": "hi",
-        "text": "महत्वपूर्ण",
-        "transcription": "ma-hat-va-poorn"
+        "text": "सार्थक",
+        "transcription": "saarthak"
       },
       {
         "language": "uz",
@@ -230108,13 +230108,13 @@
       },
       {
         "language": "es",
-        "text": "mientras tanto",
-        "transcription": "myen-tras tan-to"
+        "text": "intervalo",
+        "transcription": "een-tehr-ba-lo"
       },
       {
         "language": "de",
-        "text": "währenddessen",
-        "transcription": "ver-rend-des-sen"
+        "text": "Zwischenzeit",
+        "transcription": "tsvish-en-tsite"
       },
       {
         "language": "zh",
@@ -230133,8 +230133,8 @@
       },
       {
         "language": "ar",
-        "text": "في غضون ذلك",
-        "transcription": "fii ghudun dhaalik"
+        "text": "الفترة الفاصلة",
+        "transcription": "al-fatra al-faasila"
       },
       {
         "language": "fa",
@@ -230245,8 +230245,8 @@
       },
       {
         "language": "ja",
-        "text": "計測",
-        "transcription": "keisoku"
+        "text": "尺度",
+        "transcription": "shakudo"
       },
       {
         "language": "es",
@@ -230260,8 +230260,8 @@
       },
       {
         "language": "zh",
-        "text": "测量",
-        "transcription": "cèliáng"
+        "text": "尺度",
+        "transcription": "chǐ dù"
       },
       {
         "language": "hi",
@@ -230275,8 +230275,8 @@
       },
       {
         "language": "ar",
-        "text": "إجراء",
-        "transcription": "ijra'"
+        "text": "مقياس",
+        "transcription": "miqyaas"
       },
       {
         "language": "fa",
@@ -232812,8 +232812,8 @@
       },
       {
         "language": "hi",
-        "text": "विलय",
-        "transcription": "vi-lay"
+        "text": "विलय होना",
+        "transcription": "vilay hona"
       },
       {
         "language": "uz",
@@ -234630,7 +234630,7 @@
       {
         "language": "fr",
         "text": "esprit",
-        "transcription": "ez-pree"
+        "transcription": "es-pree"
       },
       {
         "language": "ja",
@@ -234700,28 +234700,28 @@
       },
       {
         "language": "fr",
-        "text": "déranger",
-        "transcription": "day-rahn-zhay"
+        "text": "faire attention",
+        "transcription": "fehr a-tahn-syon"
       },
       {
         "language": "ja",
-        "text": "気にする",
-        "transcription": "ki ni suru"
+        "text": "注意する",
+        "transcription": "chūi suru"
       },
       {
         "language": "es",
-        "text": "importar",
-        "transcription": "eem-por-tar"
+        "text": "prestar atención",
+        "transcription": "pres-tar ah-ten-syon"
       },
       {
         "language": "de",
-        "text": "etwas dagegen haben",
-        "transcription": "et-vas da-gay-gen ha-ben"
+        "text": "beachten",
+        "transcription": "beh-akh-ten"
       },
       {
         "language": "zh",
-        "text": "介意",
-        "transcription": "jièyì"
+        "text": "留意",
+        "transcription": "liú yì"
       },
       {
         "language": "hi",
@@ -235692,7 +235692,7 @@
       {
         "language": "fr",
         "text": "minuscule",
-        "transcription": "mi-nyool"
+        "transcription": "mee-news-kewl"
       },
       {
         "language": "ja",
@@ -237203,7 +237203,7 @@
       {
         "language": "hi",
         "text": "संगठित करना",
-        "transcription": "san-ga-thit"
+        "transcription": "sangathit karna"
       },
       {
         "language": "uz",
@@ -238820,7 +238820,7 @@
       {
         "language": "zh",
         "text": "月亮",
-        "transcription": "yuèliàng"
+        "transcription": "yuèliang"
       },
       {
         "language": "hi",
@@ -238976,8 +238976,8 @@
       },
       {
         "language": "ar",
-        "text": "مغزى",
-        "transcription": "maghzaa"
+        "text": "عبرة",
+        "transcription": "'ibra"
       },
       {
         "language": "fa",
@@ -241145,7 +241145,7 @@
       {
         "language": "de",
         "text": "viel",
-        "transcription": "veel"
+        "transcription": "feel"
       },
       {
         "language": "zh",
@@ -241215,7 +241215,7 @@
       {
         "language": "de",
         "text": "viel",
-        "transcription": "veel"
+        "transcription": "feel"
       },
       {
         "language": "zh",
@@ -241574,7 +241574,7 @@
       {
         "language": "zh",
         "text": "妈妈",
-        "transcription": "māmā"
+        "transcription": "māma"
       },
       {
         "language": "hi",
@@ -241790,8 +241790,8 @@
       },
       {
         "language": "hi",
-        "text": "हत्या",
-        "transcription": "hat'yaa"
+        "text": "हत्या करना",
+        "transcription": "hatya karna"
       },
       {
         "language": "uz",
@@ -242360,7 +242360,7 @@
       {
         "language": "hi",
         "text": "पारस्परिक",
-        "transcription": "paa-r-se-r-ik"
+        "transcription": "paarasparik"
       },
       {
         "language": "uz",
@@ -242918,7 +242918,7 @@
       {
         "language": "zh",
         "text": "名字",
-        "transcription": "míngzì"
+        "transcription": "míngzi"
       },
       {
         "language": "hi",
@@ -245115,8 +245115,8 @@
       },
       {
         "language": "hi",
-        "text": "चाहिए",
-        "transcription": "chaa-hi-e"
+        "text": "ज़रूरत होना",
+        "transcription": "zaroorat hona"
       },
       {
         "language": "uz",
@@ -246104,8 +246104,8 @@
       },
       {
         "language": "hi",
-        "text": "न",
-        "transcription": "na"
+        "text": "दोनों में से कोई नहीं",
+        "transcription": "donon mein se koi nahin"
       },
       {
         "language": "uz",
@@ -247776,7 +247776,7 @@
       {
         "language": "fr",
         "text": "dix-neuf",
-        "transcription": "dees-nuf"
+        "transcription": "deez-nuhf"
       },
       {
         "language": "ja",
@@ -248692,8 +248692,8 @@
       },
       {
         "language": "fr",
-        "text": "sans but lucratif",
-        "transcription": "son boo lew-kra-teef"
+        "text": "non lucratif",
+        "transcription": "non lew-kra-teef"
       },
       {
         "language": "ja",
@@ -248702,8 +248702,8 @@
       },
       {
         "language": "es",
-        "text": "sin ánimo de lucro",
-        "transcription": "seen a-nee-mo de loo-kro"
+        "text": "no lucrativo",
+        "transcription": "no loo-kra-tee-bo"
       },
       {
         "language": "de",
@@ -250124,8 +250124,8 @@
       },
       {
         "language": "hi",
-        "text": "टिप्पणी",
-        "transcription": "tip-pa-nee"
+        "text": "गौर करना",
+        "transcription": "gaur karna"
       },
       {
         "language": "uz",
@@ -250599,7 +250599,7 @@
       {
         "language": "ja",
         "text": "悪名高い",
-        "transcription": "akumeitakai"
+        "transcription": "akumyōdakai"
       },
       {
         "language": "es",
@@ -251304,8 +251304,8 @@
       },
       {
         "language": "ja",
-        "text": "番号",
-        "transcription": "bangou"
+        "text": "数",
+        "transcription": "kazu"
       },
       {
         "language": "es",
@@ -251864,13 +251864,13 @@
       },
       {
         "language": "fr",
-        "text": "pile",
-        "transcription": "pil"
+        "text": "heures",
+        "transcription": "uhr"
       },
       {
         "language": "ja",
-        "text": "ちょうど",
-        "transcription": "chōdo"
+        "text": "～時",
+        "transcription": "ji"
       },
       {
         "language": "es",
@@ -252786,7 +252786,7 @@
       {
         "language": "fr",
         "text": "obséder",
-        "transcription": "ob-se-de"
+        "transcription": "op-say-day"
       },
       {
         "language": "ja",
@@ -253019,7 +253019,7 @@
       {
         "language": "zh",
         "text": "获得",
-        "transcription": "huòde"
+        "transcription": "huòdé"
       },
       {
         "language": "hi",
@@ -254349,8 +254349,8 @@
       },
       {
         "language": "ja",
-        "text": "加害者",
-        "transcription": "kagaisha"
+        "text": "犯罪者",
+        "transcription": "hanzaisha"
       },
       {
         "language": "es",
@@ -256043,8 +256043,8 @@
       },
       {
         "language": "ja",
-        "text": "人",
-        "transcription": "hitori"
+        "text": "一つ",
+        "transcription": "hitotsu"
       },
       {
         "language": "es",
@@ -256058,8 +256058,8 @@
       },
       {
         "language": "zh",
-        "text": "人",
-        "transcription": "rén"
+        "text": "一个",
+        "transcription": "yí gè"
       },
       {
         "language": "hi",
@@ -256345,7 +256345,7 @@
       {
         "language": "hi",
         "text": "ऑनलाइन",
-        "transcription": "awn-lah-een"
+        "transcription": "onlain"
       },
       {
         "language": "uz",
@@ -259255,7 +259255,7 @@
       },
       {
         "language": "ar",
-        "text": "منظم",
+        "text": "منظَّم",
         "transcription": "munazzam"
       },
       {
@@ -259326,7 +259326,7 @@
       },
       {
         "language": "ar",
-        "text": "منظم",
+        "text": "منظِّم",
         "transcription": "munazzim"
       },
       {
@@ -260223,8 +260223,8 @@
       },
       {
         "language": "de",
-        "text": "uns",
-        "transcription": "oons"
+        "text": "wir selbst",
+        "transcription": "veer zelpst"
       },
       {
         "language": "zh",
@@ -262396,8 +262396,8 @@
       },
       {
         "language": "fr",
-        "text": "du jour au lendemain",
-        "transcription": "dew zhoor o lond-muh-man"
+        "text": "en une nuit",
+        "transcription": "ahn ewn nwee"
       },
       {
         "language": "ja",
@@ -262406,8 +262406,8 @@
       },
       {
         "language": "es",
-        "text": "de la noche a la mañana",
-        "transcription": "deh lah no-cheh ah lah mah-nyah-nah"
+        "text": "en una noche",
+        "transcription": "en oo-na no-cheh"
       },
       {
         "language": "de",
@@ -264236,7 +264236,7 @@
       {
         "language": "fr",
         "text": "peindre",
-        "transcription": "pantr"
+        "transcription": "pehn-dr"
       },
       {
         "language": "ja",
@@ -264938,8 +264938,8 @@
       },
       {
         "language": "fr",
-        "text": "pantalons",
-        "transcription": "pon-ta-lon"
+        "text": "pantalon",
+        "transcription": "pahn-ta-lon"
       },
       {
         "language": "ja",
@@ -266236,7 +266236,7 @@
       {
         "language": "hi",
         "text": "आंशिक रूप से",
-        "transcription": "aan-shik"
+        "transcription": "aanshik roop se"
       },
       {
         "language": "uz",
@@ -267694,8 +267694,8 @@
       },
       {
         "language": "fr",
-        "text": "passé",
-        "transcription": "pa-say"
+        "text": "autrefois",
+        "transcription": "o-truh-fwa"
       },
       {
         "language": "ja",
@@ -268335,7 +268335,7 @@
       {
         "language": "ja",
         "text": "辛抱強い",
-        "transcription": "shinbō tsuyoi"
+        "transcription": "shinbōzuyoi"
       },
       {
         "language": "es",
@@ -268551,8 +268551,8 @@
       },
       {
         "language": "es",
-        "text": "vigilar",
-        "transcription": "pa-tru-yar"
+        "text": "patrullar",
+        "transcription": "pa-troo-yar"
       },
       {
         "language": "de",
@@ -269465,8 +269465,8 @@
       },
       {
         "language": "ja",
-        "text": "同僚",
-        "transcription": "dōryō"
+        "text": "同年代の人",
+        "transcription": "dōnendai no hito"
       },
       {
         "language": "es",
@@ -269475,8 +269475,8 @@
       },
       {
         "language": "de",
-        "text": "Kollege",
-        "transcription": "ko-lay-geh"
+        "text": "Gleichaltriger",
+        "transcription": "glykh-alt-ree-ger"
       },
       {
         "language": "zh",
@@ -270192,8 +270192,8 @@
       },
       {
         "language": "hi",
-        "text": "प्रतिशत के रूप में",
-        "transcription": "pratishat ke roop mein"
+        "text": "प्रतिशत",
+        "transcription": "pratishat"
       },
       {
         "language": "uz",
@@ -272668,7 +272668,7 @@
       {
         "language": "zh",
         "text": "照片",
-        "transcription": "zhàopiān"
+        "transcription": "zhàopiàn"
       },
       {
         "language": "hi",
@@ -272739,7 +272739,7 @@
       {
         "language": "zh",
         "text": "照片",
-        "transcription": "zhàopiān"
+        "transcription": "zhàopiàn"
       },
       {
         "language": "hi",
@@ -272753,8 +272753,8 @@
       },
       {
         "language": "ar",
-        "text": "صورة فوتوغرافية",
-        "transcription": "soora footooghraafiyya"
+        "text": "صورة",
+        "transcription": "soora"
       },
       {
         "language": "fa",
@@ -273517,7 +273517,7 @@
       {
         "language": "zh",
         "text": "照片",
-        "transcription": "zhàopiān"
+        "transcription": "zhàopiàn"
       },
       {
         "language": "hi",
@@ -273568,7 +273568,7 @@
       {
         "language": "fr",
         "text": "peindre",
-        "transcription": "pantr"
+        "transcription": "pehn-dr"
       },
       {
         "language": "ja",
@@ -277468,12 +277468,12 @@
       {
         "language": "es",
         "text": "además de",
-        "transcription": "a-de-mas"
+        "transcription": "a-deh-mas deh"
       },
       {
         "language": "de",
         "text": "zuzüglich",
-        "transcription": "tsoo-zets-likh"
+        "transcription": "tsoo-tsueg-likh"
       },
       {
         "language": "zh",
@@ -277775,7 +277775,7 @@
       },
       {
         "language": "ar",
-        "text": "شعر",
+        "text": "شِعْر",
         "transcription": "shi'r"
       },
       {
@@ -279962,8 +279962,8 @@
       },
       {
         "language": "hi",
-        "text": "मुद्रा",
-        "transcription": "mudraa"
+        "text": "पोज़ देना",
+        "transcription": "poz dena"
       },
       {
         "language": "uz",
@@ -280247,7 +280247,7 @@
       {
         "language": "hi",
         "text": "सकारात्मक",
-        "transcription": "samaakrti"
+        "transcription": "sakaaraatmak"
       },
       {
         "language": "uz",
@@ -280459,7 +280459,7 @@
       {
         "language": "hi",
         "text": "संभावना",
-        "transcription": "san-bha-vaa-naa"
+        "transcription": "sambhaavna"
       },
       {
         "language": "uz",
@@ -281308,7 +281308,7 @@
       {
         "language": "hi",
         "text": "संभावित रूप से",
-        "transcription": "san-bhaa-vit roop se"
+        "transcription": "sambhaavit roop se"
       },
       {
         "language": "uz",
@@ -282018,8 +282018,8 @@
       },
       {
         "language": "hi",
-        "text": "अभ्यास",
-        "transcription": "abhyas"
+        "text": "अभ्यास करना",
+        "transcription": "abhyaas karna"
       },
       {
         "language": "uz",
@@ -282079,8 +282079,8 @@
       },
       {
         "language": "de",
-        "text": "Anwender",
-        "transcription": "ahn-ven-der"
+        "text": "Fachkraft",
+        "transcription": "fakh-kraft"
       },
       {
         "language": "zh",
@@ -283360,7 +283360,7 @@
       {
         "language": "zh",
         "text": "喜欢",
-        "transcription": "xǐhuān"
+        "transcription": "xǐhuan"
       },
       {
         "language": "hi",
@@ -283431,7 +283431,7 @@
       {
         "language": "zh",
         "text": "偏好",
-        "transcription": "piānhǎo"
+        "transcription": "piānhào"
       },
       {
         "language": "hi",
@@ -283516,7 +283516,7 @@
       },
       {
         "language": "ar",
-        "text": "حمل",
+        "text": "حَمْل",
         "transcription": "haml"
       },
       {
@@ -283906,8 +283906,8 @@
       },
       {
         "language": "fr",
-        "text": "prime",
-        "transcription": "preem"
+        "text": "produit de luxe",
+        "transcription": "pro-dwee duh lewks"
       },
       {
         "language": "ja",
@@ -283916,13 +283916,13 @@
       },
       {
         "language": "es",
-        "text": "prima",
-        "transcription": "pree-ma"
+        "text": "producto de lujo",
+        "transcription": "pro-dook-to deh loo-ho"
       },
       {
         "language": "de",
-        "text": "Prämie",
-        "transcription": "preh-mee-eh"
+        "text": "Premiumprodukt",
+        "transcription": "preh-mee-oom-pro-dookt"
       },
       {
         "language": "zh",
@@ -283941,8 +283941,8 @@
       },
       {
         "language": "ar",
-        "text": "علاوة",
-        "transcription": "ilaawa"
+        "text": "منتج فاخر",
+        "transcription": "muntaj faakhir"
       },
       {
         "language": "fa",
@@ -284059,7 +284059,7 @@
       {
         "language": "es",
         "text": "preparar",
-        "transcription": "pre-par"
+        "transcription": "preh-pa-rar"
       },
       {
         "language": "de",
@@ -285674,7 +285674,7 @@
       },
       {
         "language": "fr",
-        "text": "jolie",
+        "text": "joli",
         "transcription": "zho-lee"
       },
       {
@@ -285684,8 +285684,8 @@
       },
       {
         "language": "es",
-        "text": "bonita",
-        "transcription": "bo-nee-tah"
+        "text": "bonito",
+        "transcription": "bo-nee-to"
       },
       {
         "language": "de",
@@ -285695,7 +285695,7 @@
       {
         "language": "zh",
         "text": "漂亮",
-        "transcription": "piàoliàng"
+        "transcription": "piàoliang"
       },
       {
         "language": "hi",
@@ -286389,8 +286389,8 @@
       },
       {
         "language": "es",
-        "text": "valorar",
-        "transcription": "bah-lor-AHR"
+        "text": "poner precio",
+        "transcription": "po-nehr preh-syo"
       },
       {
         "language": "de",
@@ -286404,8 +286404,8 @@
       },
       {
         "language": "hi",
-        "text": "मूल्य निर्धारण करना",
-        "transcription": "moolya nirdhaarna karnaa"
+        "text": "दाम तय करना",
+        "transcription": "daam tay karna"
       },
       {
         "language": "uz",
@@ -286740,8 +286740,8 @@
       },
       {
         "language": "es",
-        "text": "principal",
-        "transcription": "prin-si-pal"
+        "text": "de primera",
+        "transcription": "deh pree-meh-ra"
       },
       {
         "language": "de",
@@ -288103,7 +288103,7 @@
       {
         "language": "hi",
         "text": "संभावना",
-        "transcription": "san-bha-vaa-naa"
+        "transcription": "sambhaavna"
       },
       {
         "language": "uz",
@@ -289308,8 +289308,8 @@
       },
       {
         "language": "hi",
-        "text": "उत्पादन",
-        "transcription": "ut-paad-an"
+        "text": "उत्पादन करना",
+        "transcription": "utpaadan karna"
       },
       {
         "language": "uz",
@@ -289390,7 +289390,7 @@
       },
       {
         "language": "ar",
-        "text": "منتج",
+        "text": "مُنتِج",
         "transcription": "muntij"
       },
       {
@@ -289461,7 +289461,7 @@
       },
       {
         "language": "ar",
-        "text": "منتج",
+        "text": "مُنتَج",
         "transcription": "muntaj"
       },
       {
@@ -289603,7 +289603,7 @@
       },
       {
         "language": "ar",
-        "text": "منتج",
+        "text": "مُنتِج",
         "transcription": "muntij"
       },
       {
@@ -291337,7 +291337,7 @@
       {
         "language": "fr",
         "text": "promouvoir",
-        "transcription": "pro-mo-vwa"
+        "transcription": "pro-moo-vwar"
       },
       {
         "language": "ja",
@@ -292338,13 +292338,13 @@
       },
       {
         "language": "es",
-        "text": "perseguir",
-        "transcription": "per'segir"
+        "text": "procesar",
+        "transcription": "pro-seh-sar"
       },
       {
         "language": "de",
-        "text": "verfolgen",
-        "transcription": "fer-fohl-gen"
+        "text": "anklagen",
+        "transcription": "an-klah-gen"
       },
       {
         "language": "zh",
@@ -292567,7 +292567,7 @@
       {
         "language": "hi",
         "text": "संभावना",
-        "transcription": "san-bha-vaa-na"
+        "transcription": "sambhaavna"
       },
       {
         "language": "uz",
@@ -294808,7 +294808,7 @@
       {
         "language": "fr",
         "text": "pompe",
-        "transcription": "pomp"
+        "transcription": "ponp"
       },
       {
         "language": "ja",
@@ -294878,7 +294878,7 @@
       {
         "language": "fr",
         "text": "pomper",
-        "transcription": "pom-pay"
+        "transcription": "pon-pay"
       },
       {
         "language": "ja",
@@ -294948,8 +294948,8 @@
       },
       {
         "language": "fr",
-        "text": "coup",
-        "transcription": "koo"
+        "text": "coup de poing",
+        "transcription": "koo duh pwan"
       },
       {
         "language": "ja",
@@ -295091,12 +295091,12 @@
       {
         "language": "fr",
         "text": "punir",
-        "transcription": "py-nee"
+        "transcription": "pew-neer"
       },
       {
         "language": "ja",
         "text": "罰する",
-        "transcription": "batsu suru"
+        "transcription": "bassuru"
       },
       {
         "language": "es",
@@ -296220,7 +296220,7 @@
       {
         "language": "fr",
         "text": "énigme",
-        "transcription": "ay-neezhm"
+        "transcription": "ay-neegm"
       },
       {
         "language": "ja",
@@ -297215,8 +297215,8 @@
       },
       {
         "language": "ja",
-        "text": "並べる",
-        "transcription": "naraberu"
+        "text": "並ぶ",
+        "transcription": "narabu"
       },
       {
         "language": "es",
@@ -298060,7 +298060,7 @@
       {
         "language": "fr",
         "text": "courir",
-        "transcription": "koo-ree"
+        "transcription": "koo-reer"
       },
       {
         "language": "ja",
@@ -299189,7 +299189,7 @@
       {
         "language": "fr",
         "text": "pleuvoir",
-        "transcription": "pluvwa"
+        "transcription": "pluh-vwar"
       },
       {
         "language": "ja",
@@ -300320,7 +300320,7 @@
       {
         "language": "fr",
         "text": "rat",
-        "transcription": "rat"
+        "transcription": "rah"
       },
       {
         "language": "ja",
@@ -300486,8 +300486,8 @@
       },
       {
         "language": "hi",
-        "text": "रेट",
-        "transcription": "reyt"
+        "text": "आँकना",
+        "transcription": "aankna"
       },
       {
         "language": "uz",
@@ -301126,8 +301126,8 @@
       },
       {
         "language": "hi",
-        "text": "प्रतिक्रिया",
-        "transcription": "pra-ti-kri-yaa"
+        "text": "प्रतिक्रिया देना",
+        "transcription": "pratikriya dena"
       },
       {
         "language": "uz",
@@ -301809,8 +301809,8 @@
       },
       {
         "language": "fr",
-        "text": "réalisation",
-        "transcription": "ray-a-lee-za-syon"
+        "text": "prise de conscience",
+        "transcription": "preez duh kon-syahns"
       },
       {
         "language": "ja",
@@ -302814,8 +302814,8 @@
       },
       {
         "language": "de",
-        "text": "zurückrufen",
-        "transcription": "tsoo-ruek-roo-fen"
+        "text": "sich erinnern",
+        "transcription": "zikh er-in-ern"
       },
       {
         "language": "zh",
@@ -302941,7 +302941,7 @@
       {
         "language": "fr",
         "text": "recevoir",
-        "transcription": "ruh-sweh-vwah"
+        "transcription": "ruh-suh-vwar"
       },
       {
         "language": "ja",
@@ -303105,8 +303105,8 @@
       },
       {
         "language": "hi",
-        "text": "हाल",
-        "transcription": "haal"
+        "text": "हाल का",
+        "transcription": "haal ka"
       },
       {
         "language": "uz",
@@ -304142,8 +304142,8 @@
       },
       {
         "language": "fr",
-        "text": "compter à nouveau",
-        "transcription": "kon-tay a noo-vo"
+        "text": "recompter",
+        "transcription": "ruh-kon-tay"
       },
       {
         "language": "ja",
@@ -304370,8 +304370,8 @@
       },
       {
         "language": "de",
-        "text": "Neueinsteiger",
-        "transcription": "noy-ain-shtay-ger"
+        "text": "Rekrut",
+        "transcription": "reh-kroot"
       },
       {
         "language": "zh",
@@ -304512,8 +304512,8 @@
       },
       {
         "language": "de",
-        "text": "Personalbeschaffung",
-        "transcription": "pehr-soh-nahl-beh-shaf-toong"
+        "text": "Anwerbung",
+        "transcription": "an-ver-boong"
       },
       {
         "language": "zh",
@@ -304638,7 +304638,7 @@
       {
         "language": "fr",
         "text": "rouge",
-        "transcription": "rooj"
+        "transcription": "roozh"
       },
       {
         "language": "ja",
@@ -304945,8 +304945,8 @@
       },
       {
         "language": "hi",
-        "text": "संदर्भ",
-        "transcription": "san-dar-bh"
+        "text": "हवाला देना",
+        "transcription": "havaala dena"
       },
       {
         "language": "uz",
@@ -305026,7 +305026,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَم",
         "transcription": "hakam"
       },
       {
@@ -305228,8 +305228,8 @@
       },
       {
         "language": "hi",
-        "text": "प्रतिबिंबित",
-        "transcription": "pra-ti-bim-bit"
+        "text": "दर्शाना",
+        "transcription": "darshaana"
       },
       {
         "language": "uz",
@@ -305301,7 +305301,7 @@
       {
         "language": "hi",
         "text": "प्रतिबिंब",
-        "transcription": "pra-ti-bim"
+        "transcription": "pratibimb"
       },
       {
         "language": "uz",
@@ -305984,8 +305984,8 @@
       },
       {
         "language": "fr",
-        "text": "malgré",
-        "transcription": "mal-greh"
+        "text": "quand même",
+        "transcription": "kahn mehm"
       },
       {
         "language": "ja",
@@ -306126,7 +306126,7 @@
       {
         "language": "fr",
         "text": "région",
-        "transcription": "ray-zyon"
+        "transcription": "ray-zhyon"
       },
       {
         "language": "ja",
@@ -306551,7 +306551,7 @@
       {
         "language": "fr",
         "text": "regretter",
-        "transcription": "reh-gret-teuh"
+        "transcription": "ruh-greh-tay"
       },
       {
         "language": "ja",
@@ -307224,7 +307224,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَمَ",
         "transcription": "hakama"
       },
       {
@@ -307847,7 +307847,7 @@
       {
         "language": "zh",
         "text": "亲戚",
-        "transcription": "qīnqī"
+        "transcription": "qīnqi"
       },
       {
         "language": "hi",
@@ -308773,8 +308773,8 @@
       },
       {
         "language": "hi",
-        "text": "राहत महसूस कर रहा है",
-        "transcription": "raa-hat ma-ha-soos kar ra-haa hai"
+        "text": "निश्चिंत",
+        "transcription": "nishchint"
       },
       {
         "language": "uz",
@@ -309031,7 +309031,7 @@
       {
         "language": "fr",
         "text": "compter",
-        "transcription": "komt-tehr"
+        "transcription": "kon-tay"
       },
       {
         "language": "ja",
@@ -309877,7 +309877,7 @@
       {
         "language": "fr",
         "text": "éloigné",
-        "transcription": "e-lo-gne"
+        "transcription": "ay-lwa-nyay"
       },
       {
         "language": "ja",
@@ -310019,7 +310019,7 @@
       {
         "language": "fr",
         "text": "enlever",
-        "transcription": "on-luh"
+        "transcription": "ahn-luh-vay"
       },
       {
         "language": "ja",
@@ -310378,8 +310378,8 @@
       },
       {
         "language": "ja",
-        "text": "賃貸する",
-        "transcription": "chintai suru"
+        "text": "借りる",
+        "transcription": "kariru"
       },
       {
         "language": "es",
@@ -310388,18 +310388,18 @@
       },
       {
         "language": "de",
-        "text": "vermieten",
-        "transcription": "fer-mee-ten"
+        "text": "mieten",
+        "transcription": "mee-ten"
       },
       {
         "language": "zh",
-        "text": "出租",
-        "transcription": "chūzū"
+        "text": "租用",
+        "transcription": "zū yòng"
       },
       {
         "language": "hi",
-        "text": "किराया देना",
-        "transcription": "kiraayaa denaa"
+        "text": "किराए पर लेना",
+        "transcription": "kiraaye par lena"
       },
       {
         "language": "uz",
@@ -310408,8 +310408,8 @@
       },
       {
         "language": "ar",
-        "text": "أجّر",
-        "transcription": "ajjara"
+        "text": "استأجر",
+        "transcription": "ista'jara"
       },
       {
         "language": "fa",
@@ -311292,8 +311292,8 @@
       },
       {
         "language": "fr",
-        "text": "selon des sources",
-        "transcription": "se-lohn day sohrs"
+        "text": "à ce qu'on dit",
+        "transcription": "a suh kon dee"
       },
       {
         "language": "ja",
@@ -311814,8 +311814,8 @@
       },
       {
         "language": "hi",
-        "text": "पुनरुत्पादन",
-        "transcription": "pu-na-rut-paa-dan"
+        "text": "प्रजनन करना",
+        "transcription": "prajanan karna"
       },
       {
         "language": "uz",
@@ -312711,7 +312711,7 @@
       {
         "language": "fr",
         "text": "ressembler",
-        "transcription": "rez-em-bluh"
+        "transcription": "ruh-sahn-blay"
       },
       {
         "language": "ja",
@@ -313444,8 +313444,8 @@
       },
       {
         "language": "hi",
-        "text": "त्यागना",
-        "transcription": "tyaag-naa"
+        "text": "इस्तीफ़ा देना",
+        "transcription": "isteefa dena"
       },
       {
         "language": "uz",
@@ -314570,7 +314570,7 @@
       {
         "language": "zh",
         "text": "休息",
-        "transcription": "xiūxī"
+        "transcription": "xiūxi"
       },
       {
         "language": "hi",
@@ -314641,7 +314641,7 @@
       {
         "language": "zh",
         "text": "休息",
-        "transcription": "xiūxī"
+        "transcription": "xiūxi"
       },
       {
         "language": "hi",
@@ -315331,8 +315331,8 @@
       },
       {
         "language": "fr",
-        "text": "commerce de détail",
-        "transcription": "ko-mers duh day-tai"
+        "text": "vente au détail",
+        "transcription": "vahnt o day-tie"
       },
       {
         "language": "ja",
@@ -315341,8 +315341,8 @@
       },
       {
         "language": "es",
-        "text": "venta al por menor",
-        "transcription": "ven'ta al por me'nor"
+        "text": "venta minorista",
+        "transcription": "ben-ta mee-no-rees-ta"
       },
       {
         "language": "de",
@@ -315488,8 +315488,8 @@
       },
       {
         "language": "de",
-        "text": "in den Ruhestand gehen",
-        "transcription": "in den roo-eh-shtant gay-en"
+        "text": "in Rente gehen",
+        "transcription": "in ren-teh geh-en"
       },
       {
         "language": "zh",
@@ -315544,8 +315544,8 @@
       },
       {
         "language": "fr",
-        "text": "retraité(e)",
-        "transcription": "ruh-tre-tay"
+        "text": "retraité",
+        "transcription": "ruh-treh-tay"
       },
       {
         "language": "ja",
@@ -316681,7 +316681,7 @@
       {
         "language": "fr",
         "text": "réviser",
-        "transcription": "ray-vee-say"
+        "transcription": "ray-vee-zay"
       },
       {
         "language": "ja",
@@ -317531,8 +317531,8 @@
       },
       {
         "language": "fr",
-        "text": "se débarrasser de",
-        "transcription": "suh day-ba-ra-say duh"
+        "text": "débarrasser",
+        "transcription": "day-ba-ra-say"
       },
       {
         "language": "ja",
@@ -317954,13 +317954,13 @@
       },
       {
         "language": "fr",
-        "text": "directement",
-        "transcription": "di-rek-tuh-mon"
+        "text": "correctement",
+        "transcription": "ko-rekt-mahn"
       },
       {
         "language": "ja",
-        "text": "すぐに",
-        "transcription": "sugu ni"
+        "text": "正しく",
+        "transcription": "tadashiku"
       },
       {
         "language": "es",
@@ -317974,13 +317974,13 @@
       },
       {
         "language": "zh",
-        "text": "直接",
-        "transcription": "zhíjiē"
+        "text": "正确地",
+        "transcription": "zhèng què de"
       },
       {
         "language": "hi",
-        "text": "सीधे",
-        "transcription": "see.dhe"
+        "text": "सही ढंग से",
+        "transcription": "sahi dhang se"
       },
       {
         "language": "uz",
@@ -317989,8 +317989,8 @@
       },
       {
         "language": "ar",
-        "text": "فورا",
-        "transcription": "fawran"
+        "text": "بشكل صحيح",
+        "transcription": "bi-shaklin saheeh"
       },
       {
         "language": "fa",
@@ -318026,7 +318026,7 @@
       {
         "language": "fr",
         "text": "droit",
-        "transcription": "dwah"
+        "transcription": "drwa"
       },
       {
         "language": "ja",
@@ -318593,8 +318593,8 @@
       },
       {
         "language": "fr",
-        "text": "prendre un risque",
-        "transcription": "prandr un reesk"
+        "text": "risquer",
+        "transcription": "rees-kay"
       },
       {
         "language": "ja",
@@ -318608,8 +318608,8 @@
       },
       {
         "language": "de",
-        "text": "ein Risiko eingehen",
-        "transcription": "ayn ri-sko ayn-geh-en"
+        "text": "riskieren",
+        "transcription": "ris-kee-ren"
       },
       {
         "language": "zh",
@@ -320786,8 +320786,8 @@
       },
       {
         "language": "ja",
-        "text": "回り",
-        "transcription": "mawari"
+        "text": "一周",
+        "transcription": "isshū"
       },
       {
         "language": "es",
@@ -320816,8 +320816,8 @@
       },
       {
         "language": "ar",
-        "text": "جولة",
-        "transcription": "jawla"
+        "text": "دورة",
+        "transcription": "dawra"
       },
       {
         "language": "fa",
@@ -321071,7 +321071,7 @@
       {
         "language": "ja",
         "text": "ルーティン",
-        "transcription": "ruutein"
+        "transcription": "rūtin"
       },
       {
         "language": "es",
@@ -321350,7 +321350,7 @@
       {
         "language": "fr",
         "text": "caoutchouc",
-        "transcription": "kow-chook"
+        "transcription": "ka-oot-shoo"
       },
       {
         "language": "ja",
@@ -321420,7 +321420,7 @@
       {
         "language": "fr",
         "text": "caoutchouc",
-        "transcription": "kow-chook"
+        "transcription": "ka-oot-shoo"
       },
       {
         "language": "ja",
@@ -321950,7 +321950,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَمَ",
         "transcription": "hakama"
       },
       {
@@ -322021,7 +322021,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حُكْم",
         "transcription": "hukm"
       },
       {
@@ -323754,8 +323754,8 @@
       },
       {
         "language": "fr",
-        "text": "vente",
-        "transcription": "vant"
+        "text": "soldes",
+        "transcription": "sold"
       },
       {
         "language": "ja",
@@ -323764,13 +323764,13 @@
       },
       {
         "language": "es",
-        "text": "rebaja",
-        "transcription": "re-bah-ha"
+        "text": "rebajas",
+        "transcription": "reh-ba-has"
       },
       {
         "language": "de",
-        "text": "Verkauf",
-        "transcription": "fer-kowf"
+        "text": "Ausverkauf",
+        "transcription": "ows-fer-kowf"
       },
       {
         "language": "zh",
@@ -323965,8 +323965,8 @@
       },
       {
         "language": "fr",
-        "text": "également",
-        "transcription": "ay-gal-man"
+        "text": "de même",
+        "transcription": "duh mehm"
       },
       {
         "language": "ja",
@@ -323985,13 +323985,13 @@
       },
       {
         "language": "zh",
-        "text": "相同",
-        "transcription": "xiāngtóng"
+        "text": "同样地",
+        "transcription": "tóng yàng de"
       },
       {
         "language": "hi",
-        "text": "समान",
-        "transcription": "sa-maan"
+        "text": "उसी तरह",
+        "transcription": "usi tarah"
       },
       {
         "language": "uz",
@@ -324000,8 +324000,8 @@
       },
       {
         "language": "ar",
-        "text": "أيضا",
-        "transcription": "ayDan"
+        "text": "بنفس الطريقة",
+        "transcription": "bi-nafs at-tareeqa"
       },
       {
         "language": "fa",
@@ -324108,7 +324108,7 @@
       {
         "language": "fr",
         "text": "échantillon",
-        "transcription": "ay-sohn-tee-yohn"
+        "transcription": "ay-shahn-tee-yon"
       },
       {
         "language": "ja",
@@ -325026,8 +325026,8 @@
       },
       {
         "language": "fr",
-        "text": "dire",
-        "transcription": "dee-r"
+        "text": "parole",
+        "transcription": "pa-rol"
       },
       {
         "language": "ja",
@@ -326087,8 +326087,8 @@
       },
       {
         "language": "fr",
-        "text": "schéma",
-        "transcription": "shay-ma"
+        "text": "stratagème",
+        "transcription": "stra-ta-zhehm"
       },
       {
         "language": "ja",
@@ -326193,7 +326193,7 @@
       },
       {
         "language": "ar",
-        "text": "عالم",
+        "text": "عالِم",
         "transcription": "'aalim"
       },
       {
@@ -326405,7 +326405,7 @@
       },
       {
         "language": "ar",
-        "text": "علم",
+        "text": "عِلْم",
         "transcription": "'ilm"
       },
       {
@@ -326547,7 +326547,7 @@
       },
       {
         "language": "ar",
-        "text": "عالم",
+        "text": "عالِم",
         "transcription": "'aalim"
       },
       {
@@ -326725,8 +326725,8 @@
       },
       {
         "language": "fr",
-        "text": "marquer des points",
-        "transcription": "mar-kay duh pwan"
+        "text": "marquer",
+        "transcription": "mar-kay"
       },
       {
         "language": "ja",
@@ -328940,7 +328940,7 @@
       {
         "language": "hi",
         "text": "क्षेत्र",
-        "transcription": "khe-tra"
+        "transcription": "kshetra"
       },
       {
         "language": "uz",
@@ -330400,7 +330400,7 @@
       {
         "language": "fr",
         "text": "envoyer",
-        "transcription": "on-vwa"
+        "transcription": "ahn-vwa-yay"
       },
       {
         "language": "ja",
@@ -330718,7 +330718,7 @@
       },
       {
         "language": "ar",
-        "text": "شعر",
+        "text": "شَعَرَ",
         "transcription": "sha'ara"
       },
       {
@@ -330922,7 +330922,7 @@
       {
         "language": "hi",
         "text": "संवेदनशीलता",
-        "transcription": "san-ve-dna-shi-la"
+        "transcription": "samvedansheelta"
       },
       {
         "language": "uz",
@@ -331036,8 +331036,8 @@
       },
       {
         "language": "fr",
-        "text": "sentencer",
-        "transcription": "san-tan-say"
+        "text": "condamner",
+        "transcription": "kon-da-nay"
       },
       {
         "language": "ja",
@@ -331071,7 +331071,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حَكَمَ",
         "transcription": "hakama"
       },
       {
@@ -332877,8 +332877,8 @@
       },
       {
         "language": "ja",
-        "text": "数人",
-        "transcription": "suunin"
+        "text": "いくつか",
+        "transcription": "ikutsuka"
       },
       {
         "language": "es",
@@ -335839,8 +335839,8 @@
       },
       {
         "language": "fr",
-        "text": "chocant",
-        "transcription": "sho-kan"
+        "text": "choquant",
+        "transcription": "sho-kahn"
       },
       {
         "language": "ja",
@@ -336262,8 +336262,8 @@
       },
       {
         "language": "fr",
-        "text": "faire du shopping",
-        "transcription": "fair du sho-ping"
+        "text": "faire des achats",
+        "transcription": "fehr day-zah-sha"
       },
       {
         "language": "ja",
@@ -338587,8 +338587,8 @@
       },
       {
         "language": "fr",
-        "text": "significativement",
-        "transcription": "see-nee-fee-ka-teev-man"
+        "text": "nettement",
+        "transcription": "net-mahn"
       },
       {
         "language": "ja",
@@ -338597,8 +338597,8 @@
       },
       {
         "language": "es",
-        "text": "significativamente",
-        "transcription": "sig-nee-fee-kah-tee-vah-men-teh"
+        "text": "notablemente",
+        "transcription": "no-ta-bleh-men-teh"
       },
       {
         "language": "de",
@@ -338612,8 +338612,8 @@
       },
       {
         "language": "hi",
-        "text": "महत्वपूर्ण रूप से",
-        "transcription": "mahatvapurn roop se"
+        "text": "काफ़ी हद तक",
+        "transcription": "kaafi had tak"
       },
       {
         "language": "uz",
@@ -339232,8 +339232,8 @@
       },
       {
         "language": "es",
-        "text": "de manera similar",
-        "transcription": "de ma-ne-ra si-mi-lar"
+        "text": "de modo similar",
+        "transcription": "deh mo-do see-mee-lar"
       },
       {
         "language": "de",
@@ -340305,8 +340305,8 @@
       },
       {
         "language": "hi",
-        "text": "अकेला",
-        "transcription": "ake-laa"
+        "text": "अविवाहित व्यक्ति",
+        "transcription": "avivaahit vyakti"
       },
       {
         "language": "uz",
@@ -340387,7 +340387,7 @@
       {
         "language": "ar",
         "text": "غرق",
-        "transcription": "gharia"
+        "transcription": "ghariqa"
       },
       {
         "language": "fa",
@@ -340443,7 +340443,7 @@
       {
         "language": "zh",
         "text": "先生",
-        "transcription": "xiānshēng"
+        "transcription": "xiānsheng"
       },
       {
         "language": "hi",
@@ -340492,8 +340492,8 @@
       },
       {
         "language": "fr",
-        "text": "soeur",
-        "transcription": "ser"
+        "text": "sœur",
+        "transcription": "suhr"
       },
       {
         "language": "ja",
@@ -341446,8 +341446,8 @@
       },
       {
         "language": "ar",
-        "text": "التزلج",
-        "transcription": "at-ta-zal-luj"
+        "text": "تزلج على الثلج",
+        "transcription": "tazalluj 'alaa ath-thalj"
       },
       {
         "language": "fa",
@@ -341788,8 +341788,8 @@
       },
       {
         "language": "hi",
-        "text": "घाघरा",
-        "transcription": "ghaagh-raa"
+        "text": "स्कर्ट",
+        "transcription": "skart"
       },
       {
         "language": "uz",
@@ -342045,7 +342045,7 @@
       {
         "language": "fr",
         "text": "gifler",
-        "transcription": "zhee-fler"
+        "transcription": "zhee-flay"
       },
       {
         "language": "ja",
@@ -342706,8 +342706,8 @@
       },
       {
         "language": "hi",
-        "text": "स्लाइड",
-        "transcription": "slaid"
+        "text": "फिसलना",
+        "transcription": "phisalna"
       },
       {
         "language": "uz",
@@ -342753,7 +342753,7 @@
       {
         "language": "fr",
         "text": "léger",
-        "transcription": "le-je"
+        "transcription": "lay-zhay"
       },
       {
         "language": "ja",
@@ -344176,8 +344176,8 @@
       },
       {
         "language": "de",
-        "text": "das Rauchen",
-        "transcription": "das row-khen"
+        "text": "Rauchen",
+        "transcription": "row-khen"
       },
       {
         "language": "zh",
@@ -344549,8 +344549,8 @@
       },
       {
         "language": "ar",
-        "text": "ثلجت",
-        "transcription": "thalajat"
+        "text": "أثلجت",
+        "transcription": "athlajat"
       },
       {
         "language": "fa",
@@ -344831,8 +344831,8 @@
       },
       {
         "language": "ar",
-        "text": "تبلل",
-        "transcription": "taballala"
+        "text": "نقع",
+        "transcription": "naqa'a"
       },
       {
         "language": "fa",
@@ -347992,8 +347992,8 @@
       },
       {
         "language": "hi",
-        "text": "ध्वनि उत्पन्न करना",
-        "transcription": "dhav-ni ut-pann kar-naa"
+        "text": "आवाज़ करना",
+        "transcription": "aavaaz karna"
       },
       {
         "language": "uz",
@@ -348389,8 +348389,8 @@
       },
       {
         "language": "fr",
-        "text": "sud",
-        "transcription": "sud"
+        "text": "du sud",
+        "transcription": "dew sewd"
       },
       {
         "language": "ja",
@@ -348532,7 +348532,7 @@
       {
         "language": "fr",
         "text": "espace",
-        "transcription": "ez-pahss"
+        "transcription": "es-pahs"
       },
       {
         "language": "ja",
@@ -348683,8 +348683,8 @@
       },
       {
         "language": "es",
-        "text": "van",
-        "transcription": "bahn"
+        "text": "lapso",
+        "transcription": "lap-so"
       },
       {
         "language": "de",
@@ -350655,7 +350655,7 @@
       {
         "language": "fr",
         "text": "épeler",
-        "transcription": "epeler"
+        "transcription": "ay-puh-lay"
       },
       {
         "language": "ja",
@@ -351430,8 +351430,8 @@
       },
       {
         "language": "fr",
-        "text": "colonne vertébrale",
-        "transcription": "ko-lon ver-tay-bral"
+        "text": "rachis",
+        "transcription": "ra-shee"
       },
       {
         "language": "ja",
@@ -351440,8 +351440,8 @@
       },
       {
         "language": "es",
-        "text": "columna vertebral",
-        "transcription": "ko-lum-na-ver-te-bral"
+        "text": "columna",
+        "transcription": "ko-loom-na"
       },
       {
         "language": "de",
@@ -351451,7 +351451,7 @@
       {
         "language": "zh",
         "text": "脊柱",
-        "transcription": "jízhù"
+        "transcription": "jǐzhù"
       },
       {
         "language": "hi",
@@ -351502,7 +351502,7 @@
       {
         "language": "fr",
         "text": "esprit",
-        "transcription": "ez-pree"
+        "transcription": "es-pree"
       },
       {
         "language": "ja",
@@ -351924,7 +351924,7 @@
       },
       {
         "language": "fr",
-        "text": "orale",
+        "text": "oral",
         "transcription": "o-ral"
       },
       {
@@ -352633,7 +352633,7 @@
       },
       {
         "language": "fr",
-        "text": "tâche",
+        "text": "tache",
         "transcription": "tash"
       },
       {
@@ -354191,7 +354191,7 @@
       {
         "language": "fr",
         "text": "escalier",
-        "transcription": "ezkalje"
+        "transcription": "es-ka-lyay"
       },
       {
         "language": "ja",
@@ -354921,7 +354921,7 @@
       {
         "language": "zh",
         "text": "星星",
-        "transcription": "xīng xīng"
+        "transcription": "xīngxing"
       },
       {
         "language": "hi",
@@ -355119,7 +355119,7 @@
       {
         "language": "ja",
         "text": "厳しい",
-        "transcription": "ikameshii"
+        "transcription": "kibishii"
       },
       {
         "language": "es",
@@ -355472,8 +355472,8 @@
       },
       {
         "language": "ja",
-        "text": "状態",
-        "transcription": "joutai"
+        "text": "国家",
+        "transcription": "kokka"
       },
       {
         "language": "es",
@@ -355483,7 +355483,7 @@
       {
         "language": "de",
         "text": "Staat",
-        "transcription": "shtat"
+        "transcription": "shtaht"
       },
       {
         "language": "zh",
@@ -355553,8 +355553,8 @@
       },
       {
         "language": "de",
-        "text": "festlegen",
-        "transcription": "fest-lay-gen"
+        "text": "angeben",
+        "transcription": "an-geh-ben"
       },
       {
         "language": "zh",
@@ -355847,7 +355847,7 @@
       {
         "language": "hi",
         "text": "सांख्यिकीय",
-        "transcription": "saMkhyikiya"
+        "transcription": "saankhyikeeya"
       },
       {
         "language": "uz",
@@ -356106,7 +356106,7 @@
       {
         "language": "fr",
         "text": "rester",
-        "transcription": "rezte"
+        "transcription": "rehs-tay"
       },
       {
         "language": "ja",
@@ -356177,7 +356177,7 @@
       {
         "language": "fr",
         "text": "régulièrement",
-        "transcription": "rezjuleme"
+        "transcription": "ray-gew-lyehr-mahn"
       },
       {
         "language": "ja",
@@ -356672,7 +356672,7 @@
       {
         "language": "fr",
         "text": "tige",
-        "transcription": "teej"
+        "transcription": "teezh"
       },
       {
         "language": "ja",
@@ -357326,7 +357326,7 @@
       {
         "language": "de",
         "text": "ruhig",
-        "transcription": "roo-hig"
+        "transcription": "roo-ikh"
       },
       {
         "language": "zh",
@@ -357453,7 +357453,7 @@
       {
         "language": "fr",
         "text": "stimuler",
-        "transcription": "stim-u-ler"
+        "transcription": "stee-mew-lay"
       },
       {
         "language": "ja",
@@ -357883,7 +357883,7 @@
       {
         "language": "ja",
         "text": "停留所",
-        "transcription": "teiryuusho"
+        "transcription": "teiryūjo"
       },
       {
         "language": "es",
@@ -358053,8 +358053,8 @@
       },
       {
         "language": "ar",
-        "text": "مخزن",
-        "transcription": "makhzan"
+        "text": "تخزين",
+        "transcription": "takhzeen"
       },
       {
         "language": "fa",
@@ -358372,7 +358372,7 @@
       {
         "language": "fr",
         "text": "droit",
-        "transcription": "dwah"
+        "transcription": "drwa"
       },
       {
         "language": "ja",
@@ -358442,7 +358442,7 @@
       {
         "language": "fr",
         "text": "droit",
-        "transcription": "dwah"
+        "transcription": "drwa"
       },
       {
         "language": "ja",
@@ -359580,7 +359580,7 @@
       {
         "language": "ja",
         "text": "厳しい",
-        "transcription": "ikameshii"
+        "transcription": "kibishii"
       },
       {
         "language": "es",
@@ -360221,8 +360221,8 @@
       },
       {
         "language": "es",
-        "text": "derrame",
-        "transcription": "deh-rah-meh"
+        "text": "ictus",
+        "transcription": "eek-toos"
       },
       {
         "language": "de",
@@ -360450,7 +360450,7 @@
       {
         "language": "hi",
         "text": "संरचनात्मक",
-        "transcription": "san-rakh-naa-thak"
+        "transcription": "sanrachnaatmak"
       },
       {
         "language": "uz",
@@ -361626,7 +361626,7 @@
       {
         "language": "fr",
         "text": "sujet",
-        "transcription": "suje"
+        "transcription": "sew-zheh"
       },
       {
         "language": "ja",
@@ -361783,7 +361783,7 @@
       {
         "language": "de",
         "text": "einreichen",
-        "transcription": "ahn-ree-chen"
+        "transcription": "ine-ry-khen"
       },
       {
         "language": "zh",
@@ -361802,7 +361802,7 @@
       },
       {
         "language": "ar",
-        "text": "قدم",
+        "text": "قدّم",
         "transcription": "qaddama"
       },
       {
@@ -362359,8 +362359,8 @@
       },
       {
         "language": "hi",
-        "text": "महत्वपूर्ण रूप से",
-        "transcription": "mahatvapoorn roop se"
+        "text": "काफ़ी हद तक",
+        "transcription": "kaafi had tak"
       },
       {
         "language": "uz",
@@ -362899,7 +362899,7 @@
       {
         "language": "fr",
         "text": "succès",
-        "transcription": "sy-ses"
+        "transcription": "sewk-seh"
       },
       {
         "language": "ja",
@@ -363254,7 +363254,7 @@
       {
         "language": "fr",
         "text": "successeur",
-        "transcription": "sy-se-sur"
+        "transcription": "sewk-seh-suhr"
       },
       {
         "language": "ja",
@@ -364760,8 +364760,8 @@
       },
       {
         "language": "hi",
-        "text": "संक्षेप में बताना",
-        "transcription": "sankshep men bataanaa"
+        "text": "सार बताना",
+        "transcription": "saar bataana"
       },
       {
         "language": "uz",
@@ -365089,7 +365089,7 @@
       {
         "language": "fr",
         "text": "dimanche",
-        "transcription": "dee-manzh"
+        "transcription": "dee-mahnsh"
       },
       {
         "language": "ja",
@@ -365750,8 +365750,8 @@
       },
       {
         "language": "hi",
-        "text": "पूरक",
-        "transcription": "poorak"
+        "text": "कमी पूरी करना",
+        "transcription": "kami poori karna"
       },
       {
         "language": "uz",
@@ -365796,8 +365796,8 @@
       },
       {
         "language": "fr",
-        "text": "approvisionnement",
-        "transcription": "apro-veezyon-mon"
+        "text": "stock",
+        "transcription": "stok"
       },
       {
         "language": "ja",
@@ -366803,7 +366803,7 @@
       {
         "language": "de",
         "text": "Anstieg",
-        "transcription": "ahn-shtig"
+        "transcription": "an-shteek"
       },
       {
         "language": "zh",
@@ -367094,8 +367094,8 @@
       },
       {
         "language": "hi",
-        "text": "शल्य चिकित्सा संबंधी",
-        "transcription": "shaly chikitsa sambandhi"
+        "text": "शल्य संबंधी",
+        "transcription": "shalya sambandhi"
       },
       {
         "language": "uz",
@@ -367296,7 +367296,7 @@
       {
         "language": "de",
         "text": "überraschen",
-        "transcription": "oo-ber-rahs-chen"
+        "transcription": "ue-ber-ra-shen"
       },
       {
         "language": "zh",
@@ -367305,8 +367305,8 @@
       },
       {
         "language": "hi",
-        "text": "आश्चर्यचकित करना",
-        "transcription": "aa-chry-chak-it kar-naa"
+        "text": "चौंकाना",
+        "transcription": "chaunkaana"
       },
       {
         "language": "uz",
@@ -367375,8 +367375,8 @@
       },
       {
         "language": "hi",
-        "text": "आश्चर्यचकित",
-        "transcription": "aa-chary-cha-kit"
+        "text": "हैरान",
+        "transcription": "hairaan"
       },
       {
         "language": "uz",
@@ -367436,7 +367436,7 @@
       {
         "language": "de",
         "text": "überraschend",
-        "transcription": "o-ber-ras-chend"
+        "transcription": "ue-ber-ra-shent"
       },
       {
         "language": "zh",
@@ -367446,7 +367446,7 @@
       {
         "language": "hi",
         "text": "आश्चर्यजनक",
-        "transcription": "aa-chary-ja-nak"
+        "transcription": "aashcharyajanak"
       },
       {
         "language": "uz",
@@ -368294,7 +368294,7 @@
       {
         "language": "hi",
         "text": "निलंबित करना",
-        "transcription": "nilanbit karnaa"
+        "transcription": "nilambit karna"
       },
       {
         "language": "uz",
@@ -368344,8 +368344,8 @@
       },
       {
         "language": "ja",
-        "text": "サスペンション",
-        "transcription": "sasupenshon"
+        "text": "一時停止",
+        "transcription": "ichiji teishi"
       },
       {
         "language": "es",
@@ -368354,18 +368354,18 @@
       },
       {
         "language": "de",
-        "text": "Aufhängung",
-        "transcription": "owf-heng-oong"
+        "text": "Aussetzung",
+        "transcription": "ows-zet-soong"
       },
       {
         "language": "zh",
-        "text": "悬架",
-        "transcription": "xuánjià"
+        "text": "暂停",
+        "transcription": "zàn tíng"
       },
       {
         "language": "hi",
-        "text": "सस्पेंशन",
-        "transcription": "saspenshan"
+        "text": "निलंबन",
+        "transcription": "nilamban"
       },
       {
         "language": "uz",
@@ -368374,8 +368374,8 @@
       },
       {
         "language": "ar",
-        "text": "نظام التعليق",
-        "transcription": "nizaam at-ta'leeq"
+        "text": "تعليق",
+        "transcription": "ta'leeq"
       },
       {
         "language": "fa",
@@ -369540,8 +369540,8 @@
       },
       {
         "language": "fr",
-        "text": "interrupter",
-        "transcription": "an-te-rup-tay"
+        "text": "changer",
+        "transcription": "shahn-zhay"
       },
       {
         "language": "ja",
@@ -370601,8 +370601,8 @@
       },
       {
         "language": "ja",
-        "text": "タックルする",
-        "transcription": "takkuru suru"
+        "text": "取り組む",
+        "transcription": "torikumu"
       },
       {
         "language": "es",
@@ -371094,7 +371094,7 @@
       {
         "language": "fr",
         "text": "conte",
-        "transcription": "kon"
+        "transcription": "kont"
       },
       {
         "language": "ja",
@@ -371657,8 +371657,8 @@
       },
       {
         "language": "fr",
-        "text": "taper",
-        "transcription": "ta-pay"
+        "text": "tapoter",
+        "transcription": "ta-po-tay"
       },
       {
         "language": "ja",
@@ -372224,8 +372224,8 @@
       },
       {
         "language": "fr",
-        "text": "imposer un impôt",
-        "transcription": "em-po-se uhn em-po"
+        "text": "taxer",
+        "transcription": "tak-say"
       },
       {
         "language": "ja",
@@ -372541,7 +372541,7 @@
       },
       {
         "language": "ar",
-        "text": "علم",
+        "text": "علّم",
         "transcription": "'allama"
       },
       {
@@ -372611,7 +372611,7 @@
       },
       {
         "language": "ar",
-        "text": "معلم",
+        "text": "مُعلِّم",
         "transcription": "mu'allim"
       },
       {
@@ -373167,7 +373167,7 @@
       {
         "language": "hi",
         "text": "प्रौद्योगिकी",
-        "transcription": "pra-u-tek-hna-log-ee"
+        "transcription": "praudyogiki"
       },
       {
         "language": "uz",
@@ -374578,7 +374578,7 @@
       {
         "language": "hi",
         "text": "तंबू",
-        "transcription": "tanboo"
+        "transcription": "tamboo"
       },
       {
         "language": "uz",
@@ -374719,8 +374719,8 @@
       },
       {
         "language": "hi",
-        "text": "पद",
-        "transcription": "pad"
+        "text": "अवधि",
+        "transcription": "avadhi"
       },
       {
         "language": "uz",
@@ -375703,7 +375703,7 @@
       {
         "language": "zh",
         "text": "恐怖分子",
-        "transcription": "kǒngbùfènzi"
+        "transcription": "kǒngbù fènzǐ"
       },
       {
         "language": "hi",
@@ -376187,8 +376187,8 @@
       },
       {
         "language": "es",
-        "text": "enviar un mensaje de texto",
-        "transcription": "en-vee-ar oon mens-ah-he de teks-toh"
+        "text": "enviar un SMS",
+        "transcription": "en-byar oon eh-seh eh-meh eh-seh"
       },
       {
         "language": "de",
@@ -376556,8 +376556,8 @@
       },
       {
         "language": "hi",
-        "text": "धन्यवाद",
-        "transcription": "dhanyavaad"
+        "text": "धन्यवाद देना",
+        "transcription": "dhanyavaad dena"
       },
       {
         "language": "uz",
@@ -377440,8 +377440,8 @@
       },
       {
         "language": "fr",
-        "text": "leur",
-        "transcription": "luhr"
+        "text": "le leur",
+        "transcription": "luh luhr"
       },
       {
         "language": "ja",
@@ -378030,8 +378030,8 @@
       },
       {
         "language": "hi",
-        "text": "मनोचिकित्सक",
-        "transcription": "mano-chikitsak"
+        "text": "थेरेपिस्ट",
+        "transcription": "therepist"
       },
       {
         "language": "uz",
@@ -379919,8 +379919,8 @@
       },
       {
         "language": "de",
-        "text": "zum Nachdenken anregend",
-        "transcription": "tsum nakdenken anregent"
+        "text": "anregend",
+        "transcription": "an-reh-gent"
       },
       {
         "language": "zh",
@@ -380564,8 +380564,8 @@
       },
       {
         "language": "hi",
-        "text": "समृद्ध",
-        "transcription": "samriddh"
+        "text": "फलना-फूलना",
+        "transcription": "phalna-phoolna"
       },
       {
         "language": "uz",
@@ -382528,8 +382528,8 @@
       },
       {
         "language": "es",
-        "text": "propinar",
-        "transcription": "pro-pee-nar"
+        "text": "dar propina",
+        "transcription": "dar pro-pee-na"
       },
       {
         "language": "de",
@@ -382896,8 +382896,8 @@
       },
       {
         "language": "hi",
-        "text": "क्रिया के मूल रूप का सूचक",
-        "transcription": "kriya ke mool roop ka soochak"
+        "text": "मूल क्रिया सूचक",
+        "transcription": "mool kriya soochak"
       },
       {
         "language": "uz",
@@ -383249,8 +383249,8 @@
       },
       {
         "language": "hi",
-        "text": "अंगुली",
-        "transcription": "angulee"
+        "text": "पैर की उँगली",
+        "transcription": "pair ki ungli"
       },
       {
         "language": "uz",
@@ -383803,8 +383803,8 @@
       },
       {
         "language": "de",
-        "text": "das Morgen",
-        "transcription": "das morgen"
+        "text": "morgiger Tag",
+        "transcription": "mor-gi-ger tahk"
       },
       {
         "language": "zh",
@@ -384299,7 +384299,7 @@
       {
         "language": "de",
         "text": "auch",
-        "transcription": "auk"
+        "transcription": "owkh"
       },
       {
         "language": "zh",
@@ -384642,8 +384642,8 @@
       },
       {
         "language": "ja",
-        "text": "支配する",
-        "transcription": "shihai suru"
+        "text": "上回る",
+        "transcription": "uwamawaru"
       },
       {
         "language": "es",
@@ -384662,8 +384662,8 @@
       },
       {
         "language": "hi",
-        "text": "पराजित करना",
-        "transcription": "para-jit kar-na"
+        "text": "आगे निकलना",
+        "transcription": "aage nikalna"
       },
       {
         "language": "uz",
@@ -384709,7 +384709,7 @@
       {
         "language": "fr",
         "text": "sujet",
-        "transcription": "suje"
+        "transcription": "sew-zheh"
       },
       {
         "language": "ja",
@@ -385420,7 +385420,7 @@
       {
         "language": "ja",
         "text": "厳しい",
-        "transcription": "ikameshii"
+        "transcription": "kibishii"
       },
       {
         "language": "es",
@@ -386193,8 +386193,8 @@
       },
       {
         "language": "fr",
-        "text": "de jouet",
-        "transcription": "de zhoo-ay"
+        "text": "miniature",
+        "transcription": "mee-nya-tewr"
       },
       {
         "language": "ja",
@@ -386690,7 +386690,7 @@
       {
         "language": "fr",
         "text": "échanger",
-        "transcription": "echanger"
+        "transcription": "ay-shahn-zhay"
       },
       {
         "language": "ja",
@@ -386841,8 +386841,8 @@
       },
       {
         "language": "es",
-        "text": "el comercio",
-        "transcription": "el komerse"
+        "text": "comercio",
+        "transcription": "ko-mehr-syo"
       },
       {
         "language": "de",
@@ -388059,8 +388059,8 @@
       },
       {
         "language": "hi",
-        "text": "स्थानांतरण",
-        "transcription": "sthaanaantran"
+        "text": "स्थानांतरित करना",
+        "transcription": "sthaanaantarit karna"
       },
       {
         "language": "uz",
@@ -388907,8 +388907,8 @@
       },
       {
         "language": "hi",
-        "text": "परिवहन",
-        "transcription": "parivahan"
+        "text": "ढोना",
+        "transcription": "dhona"
       },
       {
         "language": "uz",
@@ -389096,7 +389096,7 @@
       {
         "language": "fr",
         "text": "piéger",
-        "transcription": "pjege"
+        "transcription": "pyay-zhay"
       },
       {
         "language": "ja",
@@ -389309,7 +389309,7 @@
       {
         "language": "fr",
         "text": "voyager",
-        "transcription": "vwa-yay"
+        "transcription": "vwa-ya-zhay"
       },
       {
         "language": "ja",
@@ -389333,8 +389333,8 @@
       },
       {
         "language": "hi",
-        "text": "यात्रा",
-        "transcription": "yaatraa"
+        "text": "यात्रा करना",
+        "transcription": "yaatra karna"
       },
       {
         "language": "uz",
@@ -391294,7 +391294,7 @@
       {
         "language": "fr",
         "text": "inquiet",
-        "transcription": "en-kee-et"
+        "transcription": "an-kyeh"
       },
       {
         "language": "ja",
@@ -391363,8 +391363,8 @@
       },
       {
         "language": "fr",
-        "text": "pantalons",
-        "transcription": "pan-ta-lon"
+        "text": "pantalon",
+        "transcription": "pahn-ta-lon"
       },
       {
         "language": "ja",
@@ -392529,8 +392529,8 @@
       },
       {
         "language": "ar",
-        "text": "منعطف",
-        "transcription": "mun'ataf"
+        "text": "دوران",
+        "transcription": "dawaraan"
       },
       {
         "language": "fa",
@@ -392711,18 +392711,18 @@
       },
       {
         "language": "ja",
-        "text": "従業員異動",
-        "transcription": "juugyouin idou"
+        "text": "離職率",
+        "transcription": "rishokuritsu"
       },
       {
         "language": "es",
-        "text": "rotación",
-        "transcription": "ro-ta-syon"
+        "text": "rotación laboral",
+        "transcription": "ro-ta-syon la-bo-ral"
       },
       {
         "language": "de",
-        "text": "Umsatz",
-        "transcription": "oom-zats"
+        "text": "Personalwechsel",
+        "transcription": "per-zo-nahl-vek-sel"
       },
       {
         "language": "zh",
@@ -393076,8 +393076,8 @@
       },
       {
         "language": "zh",
-        "text": "双子",
-        "transcription": "shuāngzi"
+        "text": "成对的",
+        "transcription": "chéng duì de"
       },
       {
         "language": "hi",
@@ -393199,7 +393199,7 @@
       {
         "language": "fr",
         "text": "torsion",
-        "transcription": "torzyon"
+        "transcription": "tor-syon"
       },
       {
         "language": "ja",
@@ -393515,8 +393515,8 @@
       },
       {
         "language": "ar",
-        "text": "كتب",
-        "transcription": "kataba"
+        "text": "كتب بلوحة مفاتيح",
+        "transcription": "kataba bi-lawhat mafaateeh"
       },
       {
         "language": "fa",
@@ -393587,7 +393587,7 @@
       {
         "language": "ar",
         "text": "نموذجي",
-        "transcription": "namoozajee"
+        "transcription": "namoodhajee"
       },
       {
         "language": "fa",
@@ -394277,7 +394277,7 @@
       {
         "language": "zh",
         "text": "叔叔",
-        "transcription": "shūshū"
+        "transcription": "shūshu"
       },
       {
         "language": "hi",
@@ -394397,8 +394397,8 @@
       },
       {
         "language": "fr",
-        "text": "inconscient(e)",
-        "transcription": "an-kon-syan"
+        "text": "inconscient",
+        "transcription": "an-kon-syahn"
       },
       {
         "language": "ja",
@@ -394609,7 +394609,7 @@
       {
         "language": "fr",
         "text": "subir",
-        "transcription": "sy-bee"
+        "transcription": "sew-beer"
       },
       {
         "language": "ja",
@@ -395820,8 +395820,8 @@
       },
       {
         "language": "es",
-        "text": "desafortunadamente",
-        "transcription": "des-a-for-tu-na-da-men-te"
+        "text": "por desgracia",
+        "transcription": "por des-gra-sya"
       },
       {
         "language": "de",
@@ -396307,7 +396307,7 @@
       {
         "language": "fr",
         "text": "unir",
-        "transcription": "u-nee"
+        "transcription": "ew-neer"
       },
       {
         "language": "ja",
@@ -396756,7 +396756,7 @@
       {
         "language": "hi",
         "text": "अज्ञात",
-        "transcription": "a-nyaat"
+        "transcription": "agyaat"
       },
       {
         "language": "uz",
@@ -397504,7 +397504,7 @@
       {
         "language": "fr",
         "text": "en haut",
-        "transcription": "ohn-to"
+        "transcription": "ahn o"
       },
       {
         "language": "ja",
@@ -397927,7 +397927,7 @@
       {
         "language": "fr",
         "text": "améliorer",
-        "transcription": "a-nuh-lehr"
+        "transcription": "a-may-lyo-ray"
       },
       {
         "language": "ja",
@@ -398796,8 +398796,8 @@
       },
       {
         "language": "hi",
-        "text": "हम",
-        "transcription": "ham"
+        "text": "हमें",
+        "transcription": "hamein"
       },
       {
         "language": "uz",
@@ -399077,8 +399077,8 @@
       },
       {
         "language": "hi",
-        "text": "इस्तेमाल किया हुआ",
-        "transcription": "istemaal kiyaa huaa"
+        "text": "पुराना",
+        "transcription": "puraana"
       },
       {
         "language": "uz",
@@ -399147,8 +399147,8 @@
       },
       {
         "language": "hi",
-        "text": "पहले",
-        "transcription": "pahale"
+        "text": "किया करता था",
+        "transcription": "kiya karta tha"
       },
       {
         "language": "uz",
@@ -399199,7 +399199,7 @@
       {
         "language": "ja",
         "text": "役立つ",
-        "transcription": "yakutatsu"
+        "transcription": "yakudatsu"
       },
       {
         "language": "es",
@@ -400323,7 +400323,7 @@
       {
         "language": "fr",
         "text": "estimer",
-        "transcription": "estima"
+        "transcription": "es-tee-may"
       },
       {
         "language": "ja",
@@ -400762,8 +400762,8 @@
       },
       {
         "language": "de",
-        "text": "abwechslungsreich",
-        "transcription": "ap-vekh-sloongs-raikh"
+        "text": "vielfältig",
+        "transcription": "feel-fel-tikh"
       },
       {
         "language": "zh",
@@ -401385,7 +401385,7 @@
       {
         "language": "fr",
         "text": "se lancer",
-        "transcription": "su lon-ser"
+        "transcription": "suh lahn-say"
       },
       {
         "language": "ja",
@@ -401631,7 +401631,7 @@
       },
       {
         "language": "ar",
-        "text": "حكم",
+        "text": "حُكْم",
         "transcription": "hukm"
       },
       {
@@ -401810,7 +401810,7 @@
       {
         "language": "fr",
         "text": "version",
-        "transcription": "vur-zyohn"
+        "transcription": "vehr-syon"
       },
       {
         "language": "ja",
@@ -401897,7 +401897,7 @@
       {
         "language": "de",
         "text": "gegen",
-        "transcription": "geh-en"
+        "transcription": "geh-gen"
       },
       {
         "language": "zh",
@@ -404784,8 +404784,8 @@
       },
       {
         "language": "fr",
-        "text": "faire du bénévolat",
-        "transcription": "fer due bay-nay-vo-la"
+        "text": "se proposer",
+        "transcription": "suh pro-po-zay"
       },
       {
         "language": "ja",
@@ -404951,8 +404951,8 @@
       },
       {
         "language": "hi",
-        "text": "मतदान",
-        "transcription": "matdaan"
+        "text": "वोट देना",
+        "transcription": "vot dena"
       },
       {
         "language": "uz",
@@ -405920,8 +405920,8 @@
       },
       {
         "language": "ja",
-        "text": "ほしい",
-        "transcription": "ho-shi-i"
+        "text": "望む",
+        "transcription": "nozomu"
       },
       {
         "language": "es",
@@ -406506,8 +406506,8 @@
       },
       {
         "language": "hi",
-        "text": "चेतावनी",
-        "transcription": "chetaavnee"
+        "text": "चेतावनी देना",
+        "transcription": "chetaavani dena"
       },
       {
         "language": "uz",
@@ -407968,7 +407968,7 @@
       {
         "language": "fr",
         "text": "affaiblir",
-        "transcription": "afebl'e"
+        "transcription": "a-feh-bleer"
       },
       {
         "language": "ja",
@@ -408610,7 +408610,7 @@
       {
         "language": "ja",
         "text": "ウェブサイト",
-        "transcription": "uebusaito"
+        "transcription": "webusaito"
       },
       {
         "language": "es",
@@ -408991,8 +408991,8 @@
       },
       {
         "language": "ar",
-        "text": "عطلة نهاية الأسبوع",
-        "transcription": "ut-lat ni-haa-yat al-us-boo'"
+        "text": "نهاية الأسبوع",
+        "transcription": "nihaayat al-usboo'"
       },
       {
         "language": "fa",
@@ -409667,8 +409667,8 @@
       },
       {
         "language": "ja",
-        "text": "良い",
-        "transcription": "yoi"
+        "text": "元気な",
+        "transcription": "genki na"
       },
       {
         "language": "es",
@@ -410473,7 +410473,7 @@
       {
         "language": "ar",
         "text": "ماذا",
-        "transcription": "maa-zaa"
+        "transcription": "maadhaa"
       },
       {
         "language": "fa",
@@ -410951,7 +410951,7 @@
       {
         "language": "zh",
         "text": "什么时候",
-        "transcription": "shénmeshíhòu"
+        "transcription": "shénme shíhou"
       },
       {
         "language": "hi",
@@ -411423,8 +411423,8 @@
       },
       {
         "language": "fr",
-        "text": "par lequel/laquelle",
-        "transcription": "par le-luh/la-kel"
+        "text": "par lequel",
+        "transcription": "par luh-kel"
       },
       {
         "language": "ja",
@@ -411433,8 +411433,8 @@
       },
       {
         "language": "es",
-        "text": "por medio del cual",
-        "transcription": "por me-dyo del kwal"
+        "text": "por el cual",
+        "transcription": "por el kwal"
       },
       {
         "language": "de",
@@ -411672,7 +411672,7 @@
       {
         "language": "ar",
         "text": "الذي",
-        "transcription": "al-la-zee"
+        "transcription": "alladhee"
       },
       {
         "language": "fa",
@@ -411742,7 +411742,7 @@
       {
         "language": "ar",
         "text": "الذي",
-        "transcription": "al-la-zee"
+        "transcription": "alladhee"
       },
       {
         "language": "fa",
@@ -412716,8 +412716,8 @@
       },
       {
         "language": "hi",
-        "text": "उसे",
-        "transcription": "use"
+        "text": "किसे",
+        "transcription": "kise"
       },
       {
         "language": "uz",
@@ -412939,7 +412939,7 @@
       {
         "language": "ar",
         "text": "لماذا",
-        "transcription": "li-maa-zaa"
+        "transcription": "limaadhaa"
       },
       {
         "language": "fa",
@@ -414193,7 +414193,7 @@
       {
         "language": "zh",
         "text": "窗户",
-        "transcription": "chuānghù"
+        "transcription": "chuānghu"
       },
       {
         "language": "hi",
@@ -414208,7 +414208,7 @@
       {
         "language": "ar",
         "text": "نافذة",
-        "transcription": "naa-fi-za"
+        "transcription": "naafidha"
       },
       {
         "language": "fa",
@@ -414279,7 +414279,7 @@
       {
         "language": "ar",
         "text": "نبيذ",
-        "transcription": "na-beez"
+        "transcription": "nabeedh"
       },
       {
         "language": "fa",
@@ -414598,7 +414598,7 @@
       {
         "language": "fr",
         "text": "fil",
-        "transcription": "fee"
+        "transcription": "feel"
       },
       {
         "language": "ja",
@@ -414669,7 +414669,7 @@
       {
         "language": "fr",
         "text": "sagesse",
-        "transcription": "sah-seh"
+        "transcription": "sa-zhehs"
       },
       {
         "language": "ja",
@@ -414953,7 +414953,7 @@
       {
         "language": "fr",
         "text": "esprit",
-        "transcription": "ez-pree"
+        "transcription": "es-pree"
       },
       {
         "language": "ja",
@@ -416686,8 +416686,8 @@
       },
       {
         "language": "ar",
-        "text": "عالم",
-        "transcription": "aa-lam"
+        "text": "عالَم",
+        "transcription": "'aalam"
       },
       {
         "language": "fa",
@@ -416791,8 +416791,8 @@
       },
       {
         "language": "fr",
-        "text": "dans le monde entier",
-        "transcription": "dan luh mon an-tyay"
+        "text": "mondialement",
+        "transcription": "mon-dyal-mahn"
       },
       {
         "language": "ja",
@@ -416934,7 +416934,7 @@
       {
         "language": "fr",
         "text": "inquiet",
-        "transcription": "in-kyet"
+        "transcription": "an-kyeh"
       },
       {
         "language": "ja",
@@ -417149,8 +417149,8 @@
       },
       {
         "language": "ja",
-        "text": "ひどい",
-        "transcription": "hidoi"
+        "text": "より悪い",
+        "transcription": "yori warui"
       },
       {
         "language": "es",
@@ -417524,7 +417524,7 @@
       {
         "language": "hi",
         "text": "सबसे बुरा",
-        "transcription": "sabae bura"
+        "transcription": "sabse bura"
       },
       {
         "language": "uz",
@@ -417853,8 +417853,8 @@
       },
       {
         "language": "fr",
-        "text": "précieux",
-        "transcription": "pray-syuh"
+        "text": "valable",
+        "transcription": "va-labl"
       },
       {
         "language": "ja",
@@ -418020,8 +418020,8 @@
       },
       {
         "language": "hi",
-        "text": "था",
-        "transcription": "thaa"
+        "text": "करता था",
+        "transcription": "karta tha"
       },
       {
         "language": "uz",
@@ -418158,7 +418158,7 @@
       {
         "language": "hi",
         "text": "चोट पहुँचाना",
-        "transcription": "chot pahunana"
+        "transcription": "chot pahunchaana"
       },
       {
         "language": "uz",
