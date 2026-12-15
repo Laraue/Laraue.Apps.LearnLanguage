@@ -13,6 +13,16 @@ public interface IMenuService
     Task SendMenuAsync(ReplyData replyData, CancellationToken ct = default);
 
     /// <summary>
+    /// Show the other learning modes: the alphabet and the AI texts.
+    /// </summary>
+    Task SendOtherModesAsync(ReplyData replyData, CancellationToken ct = default);
+
+    /// <summary>
+    /// Show the results: the stats, the achievements and the leaderboard.
+    /// </summary>
+    Task SendResultsAsync(ReplyData replyData, CancellationToken ct = default);
+
+    /// <summary>
     /// Send start messages to the user.
     /// </summary>
     Task StartAsync(

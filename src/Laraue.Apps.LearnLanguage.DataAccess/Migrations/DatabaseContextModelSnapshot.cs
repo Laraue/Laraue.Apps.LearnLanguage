@@ -13449,6 +13449,29 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                     b.ToTable("user_achievements", (string)null);
                 });
 
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserLanguageSettings", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<long>("LanguageId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("language_id");
+
+                    b.Property<byte>("Direction")
+                        .HasColumnType("smallint")
+                        .HasColumnName("direction");
+
+                    b.HasKey("UserId", "LanguageId")
+                        .HasName("pk_user_language_settings");
+
+                    b.HasIndex("LanguageId")
+                        .HasDatabaseName("ix_user_language_settings_language_id");
+
+                    b.ToTable("user_language_settings", (string)null);
+                });
+
             modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserQuiz", b =>
                 {
                     b.Property<long>("Id")
@@ -14045,6 +14068,27 @@ namespace Laraue.Apps.LearnLanguage.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_user_achievements_users_user_id");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserLanguageSettings", b =>
+                {
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.WordLanguage", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_language_settings_languages_language_id");
+
+                    b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_language_settings_users_user_id");
+
+                    b.Navigation("Language");
 
                     b.Navigation("User");
                 });

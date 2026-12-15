@@ -111,6 +111,12 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 Topics</value>
     </data>
+    <data name="TranslationDirection" xml:space="preserve">
+        <value>🔄 Translation direction</value>
+    </data>
+    <data name="Additional" xml:space="preserve">
+        <value>➕ More</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Other languages…</value>
     </data>
@@ -125,5 +131,8 @@
     </data>
     <data name="InProgress" xml:space="preserve">
         <value>🔶 +{0} words in progress (3 correct in a row to learn)</value>
+    </data>
+    <data name="ContinueButtonName" xml:space="preserve">
+        <value>🎯 Continue Quiz</value>
     </data>
 </root>

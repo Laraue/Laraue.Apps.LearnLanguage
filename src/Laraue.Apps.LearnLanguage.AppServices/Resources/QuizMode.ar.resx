@@ -104,6 +104,12 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 المواضيع</value>
     </data>
+    <data name="TranslationDirection" xml:space="preserve">
+        <value>🔄 اتجاه الترجمة</value>
+    </data>
+    <data name="Additional" xml:space="preserve">
+        <value>➕ المزيد</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 لغات أخرى…</value>
     </data>
@@ -118,5 +124,8 @@
     </data>
     <data name="InProgress" xml:space="preserve">
         <value>🔶 +{0} كلمات قيد التعلُّم (3 إجابات صحيحة متتالية لتعلُّمها)</value>
+    </data>
+    <data name="ContinueButtonName" xml:space="preserve">
+        <value>🎯 متابعة الاختبار</value>
     </data>
 </root>

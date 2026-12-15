@@ -65,7 +65,7 @@ public class StatsTests : IntegrationTest
         });
         var (total, a1Total) = (counts.Total, counts.A1);
 
-        Assert.Contains("<b>📊 My progress · English → Russian</b>", text);
+        Assert.Contains("<b>📊 My progress · Russian → English</b>", text);
         Assert.Contains("🔥 Days in a row: 3", text);
         // The German quiz is outside the pair; the skip isn't an answer.
         Assert.Contains("📅 This week — quizzes: 3 · answers: 4 · correct: 25%", text);
@@ -81,7 +81,7 @@ public class StatsTests : IntegrationTest
         Assert.Equal(("🎯 Review missed words", $"1 rvq?lt={ruId}"), buttons[0][0]);
         Assert.Equal(("🎯 New Quiz", $"1 sq?lt={ruId}"), buttons[0][1]);
         Assert.Equal("📤 Share my progress", buttons[1][0].Item1);
-        Assert.Equal(("📊 English → German", $"stat?lt={deId}"), buttons[2][0]);
+        Assert.Equal(("📊 German → English", $"stat?lt={deId}"), buttons[2][0]);
 
         // The share button is a Telegram share link with the user's numbers and a tracked link to the bot.
         var shareUrl = ((InlineKeyboardMarkup)telegramTestHost.Requests().Single<EditMessageTextRequest>().ReplyMarkup!)

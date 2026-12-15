@@ -61,6 +61,24 @@ public class QuizController(IQuizService service) : TelegramController
         return service.ChangeCefrLevelAsync(ReplyData.FromRequest(context), request, ct);
     }
 
+    [TelegramCallbackRoute(TelegramRoutes.QuizAdditional)]
+    public Task OpenQuizAdditionalWindowAsync(
+        RequestContext context,
+        [FromQuery] QuizAdditionalRequest request,
+        CancellationToken ct)
+    {
+        return service.OpenQuizAdditionalWindowAsync(ReplyData.FromRequest(context), request, ct);
+    }
+
+    [TelegramCallbackRoute(TelegramRoutes.QuizDirection, RouteMethod.Post)]
+    public Task ChangeDirectionAsync(
+        RequestContext context,
+        [FromQuery] ChangeDirectionRequest request,
+        CancellationToken ct)
+    {
+        return service.ChangeDirectionAsync(ReplyData.FromRequest(context), request, ct);
+    }
+
     [TelegramCallbackRoute(TelegramRoutes.StartQuiz, RouteMethod.Post)]
     public Task StartQuizAsync(
         RequestContext context,

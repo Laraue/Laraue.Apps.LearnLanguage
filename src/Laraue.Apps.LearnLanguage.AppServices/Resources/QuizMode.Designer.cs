@@ -60,6 +60,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🎯 Continue Quiz.
+        /// </summary>
+        public static string ContinueButtonName {
+            get {
+                return ResourceManager.GetString("ContinueButtonName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All.
         /// </summary>
         public static string All {
@@ -101,6 +110,24 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         public static string CefrLevelWithIcon {
             get {
                 return ResourceManager.GetString("CefrLevelWithIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 🔄 Translation direction.
+        /// </summary>
+        public static string TranslationDirection {
+            get {
+                return ResourceManager.GetString("TranslationDirection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ➕ More.
+        /// </summary>
+        public static string Additional {
+            get {
+                return ResourceManager.GetString("Additional", resourceCulture);
             }
         }
         

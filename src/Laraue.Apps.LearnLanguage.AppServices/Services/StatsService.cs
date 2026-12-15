@@ -97,7 +97,7 @@ public class StatsService(
         if (progress.Alphabets.Count > 0)
         {
             tmb.AppendRow()
-                .AppendRow(Resources.Alphabet.ButtonName);
+                .AppendRow(Resources.Alphabet.Heading);
             foreach (var alphabet in progress.Alphabets)
             {
                 tmb.AppendRow(string.Format(

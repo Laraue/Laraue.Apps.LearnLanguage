@@ -33,8 +33,22 @@ public class TextsTests : IntegrationTest
         AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
 
         await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.OtherModes));
 
-        Assert.Contains(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
+        Assert.Contains(TextsButton, Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x));
+    }
+
+    [Fact]
+    public async Task TextsScreen_ShouldGoBackToOtherModes()
+    {
+        using var host = GetHost(new FakeGenerator());
+        var user = AddUser(host);
+        AddLearned(host, user, 10, DateTime.UtcNow.AddHours(-1));
+
+        await host.SendUpdateAsync(Callback(TelegramRoutes.Texts));
+
+        Assert.Contains(Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x),
+            b => b.Item1 == "← Back" && b.Item2 == "om");
     }
 
     [Fact]
@@ -50,6 +64,7 @@ public class TextsTests : IntegrationTest
         await host.ExecuteInDbAsync(db => db.Set<LearnedTranslation>()
             .ExecuteUpdateAsync(x => x.SetProperty(t => t.LearnedAt, DateTime.UtcNow.AddDays(-3))));
         await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.OtherModes));
 
         Assert.Contains(TextsButton, Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x));
     }
@@ -65,8 +80,9 @@ public class TextsTests : IntegrationTest
         });
 
         await host.SendUpdateAsync(Callback(TelegramRoutes.Menu));
+        await host.SendUpdateAsync(Callback(TelegramRoutes.OtherModes));
 
-        Assert.Contains(TextsButton, Buttons(host.Requests().Single<EditMessageTextRequest>()).SelectMany(x => x));
+        Assert.Contains(TextsButton, Buttons(host.Requests().Last<EditMessageTextRequest>()).SelectMany(x => x));
     }
 
     [Fact]
@@ -281,11 +297,11 @@ public class TextsTests : IntegrationTest
         Assert.Contains(ids[24], draft.WordIds);
         Assert.Contains(ids[23], draft.WordIds);
 
-        // The pages are switched right under the words, then the genres, My texts and the menu.
+        // The pages are switched right under the words, then the genres, My texts, back and the menu.
         var rows = buttons.Select(r => r[0].Item2!).ToArray();
-        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^5..^3]);
+        Assert.Equal(["tx/p?pg=1", "1 tx/g?k=1&pg=0"], rows[^6..^4]);
         // There is no other pair to write a text for: no language button.
-        Assert.Equal(["tx/l", "m"], rows[^2..]);
+        Assert.Equal(["tx/l", "om", "m"], rows[^3..]);
     }
 
     [Fact]
@@ -443,7 +459,7 @@ public class TextsTests : IntegrationTest
         Assert.Matches(@"No more texts today\. Come back in (\d+ h \d+ min|\d+ min) \(at 00:00 UTC\)\.", limit.Text);
         Assert.DoesNotContain("Selected:", limit.Text);
         Assert.DoesNotContain("Key:", limit.Text);
-        Assert.Equal(["tx/l", "m"], Buttons(limit).Select(r => r.Single().Item2!));
+        Assert.Equal(["tx/l", "om", "m"], Buttons(limit).Select(r => r.Single().Item2!));
     }
 
     [Fact]
@@ -461,7 +477,7 @@ public class TextsTests : IntegrationTest
 
         var screen = host.Requests().Single<EditMessageTextRequest>();
         Assert.StartsWith("<b>AI text from learning words</b>\n\nNo more texts today.", screen.Text);
-        Assert.Equal(2, Buttons(screen).Length);
+        Assert.Equal(3, Buttons(screen).Length);
     }
 
     [Fact]

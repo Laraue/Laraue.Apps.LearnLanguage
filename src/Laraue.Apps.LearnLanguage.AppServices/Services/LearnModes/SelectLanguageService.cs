@@ -2,6 +2,7 @@
 using Laraue.Apps.LearnLanguage.AppServices.Repositories;
 using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
+using Laraue.Apps.LearnLanguage.Contracts.Enums;
 using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Routing;
 using Laraue.Telegram.NET.Core.Utils;
@@ -64,12 +65,16 @@ public class SelectLanguageService(
         Guid userId,
         long? currentLanguageId,
         IReadOnlySet<long>? onlyLanguageIds,
+        bool showDirection,
         CancellationToken ct)
     {
         var availablePairs = (await wordsRepository.GetAvailableLearningPairsAsync(ct))
             .Where(p => onlyLanguageIds is null || onlyLanguageIds.Contains(p.LanguageToLearn.Id))
             .ToList();
         var practicedIds = await userRepository.GetPracticedLanguageIdsAsync(userId, ct);
+        var directions = showDirection
+            ? await userRepository.GetLanguageDirectionsAsync(userId, ct)
+            : new Dictionary<long, LearningDirection>();
 
         var immutableRoute = nextRoute.Freeze();
 
@@ -85,7 +90,7 @@ public class SelectLanguageService(
                         pair.LanguageToLearn.Id))
                 .ToInlineKeyboardButton(
                     (pair.LanguageToLearn.Id == currentLanguageId ? "✅ " : string.Empty)
-                    + LanguageNames.Pair(pair.LanguageToLearn.Code));
+                    + LanguageNames.Pair(pair.LanguageToLearn.Code, directions.GetValueOrDefault(pair.LanguageToLearn.Id)));
             
             messageBuilder.AddInlineKeyboardButtons([button]);
         }
@@ -115,7 +120,7 @@ public class SelectLanguageService(
             .AppendRow()
             .Append(Mode.SelectLanguage);
         
-        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, onlyLanguageIds: null, ct);
+        await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, onlyLanguageIds: null, showDirection: true, ct);
         
         tmb.AddMainMenuButton();
         
