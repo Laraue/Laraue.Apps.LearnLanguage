@@ -294,6 +294,24 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🧩 Other modes.
+        /// </summary>
+        public static string OtherModes {
+            get {
+                return ResourceManager.GetString("OtherModes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 📈 Results.
+        /// </summary>
+        public static string Results {
+            get {
+                return ResourceManager.GetString("Results", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 🏅 Achievements.
         /// </summary>
         public static string Achievements {

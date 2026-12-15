@@ -104,4 +104,10 @@
     <data name="Achievements_ShowLocked" xml:space="preserve">
         <value>🔒 عرض المقفلة</value>
     </data>
+    <data name="OtherModes" xml:space="preserve">
+        <value>🧩 أوضاع أخرى</value>
+    </data>
+    <data name="Results" xml:space="preserve">
+        <value>📈 النتائج</value>
+    </data>
 </root>

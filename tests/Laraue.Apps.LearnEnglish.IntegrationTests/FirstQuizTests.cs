@@ -74,17 +74,17 @@ public class FirstQuizTests : IntegrationTest
         var request = telegramTestHost.Requests().Single<SendMessageRequest>();
         Assert.Equal<(string, string?)[][]>(
             [
-                [("English → Arabic", "1 sfq?lt=10")],
-                [("English → Chinese", "1 sfq?lt=7")],
-                [("English → French", "1 sfq?lt=3")],
-                [("English → Georgian", "1 sfq?lt=12")],
-                [("English → German", "1 sfq?lt=6")],
-                [("English → Hindi", "1 sfq?lt=8")],
-                [("English → Japanese", "1 sfq?lt=4")],
-                [("English → Persian", "1 sfq?lt=11")],
-                [("English → Russian", "1 sfq?lt=2")],
-                [("English → Spanish", "1 sfq?lt=5")],
-                [("English → Uzbek", "1 sfq?lt=9")],
+                [("Arabic → English", "1 sfq?lt=10")],
+                [("Chinese → English", "1 sfq?lt=7")],
+                [("French → English", "1 sfq?lt=3")],
+                [("Georgian → English", "1 sfq?lt=12")],
+                [("German → English", "1 sfq?lt=6")],
+                [("Hindi → English", "1 sfq?lt=8")],
+                [("Japanese → English", "1 sfq?lt=4")],
+                [("Persian → English", "1 sfq?lt=11")],
+                [("Russian → English", "1 sfq?lt=2")],
+                [("Spanish → English", "1 sfq?lt=5")],
+                [("Uzbek → English", "1 sfq?lt=9")],
                 [("Menu", "m")],
             ],
             Buttons(request));
@@ -110,8 +110,9 @@ public class FirstQuizTests : IntegrationTest
         Assert.Equal<(string, string?)[][]>(
             [
                 [("🎯 New Quiz", "quiz")],
-                [("📊 My Progress", "stat"), ("🏅 Achievements", "achs")],
-                [("🏆 Leaderboard", "lb")],
+                // The pair of the latest quiz has an alphabet, so the other modes are offered.
+                [("🧩 Other modes", "om")],
+                [("📈 Results", "rs")],
                 [("⚙️ Settings", "s")],
             ],
             Buttons(request));

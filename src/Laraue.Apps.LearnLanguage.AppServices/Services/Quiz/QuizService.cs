@@ -142,7 +142,7 @@ public class QuizService(
             tmb.AddInlineKeyboardButtons(buttonsRow);
         
         tmb
-            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.QuizAdditional)
                 .WithTranslationDirection(request))
             .AddMainMenuButton();
         
@@ -262,22 +262,91 @@ public class QuizService(
             tmb.AddInlineKeyboardButtons(buttonsRow);
         
         tmb
-            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.QuizAdditional)
                 .WithTranslationDirection(request))
             .AddMainMenuButton();
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
 
-    /// <summary>
-    /// The start quiz logic.
-    /// </summary>
+    public async Task OpenQuizAdditionalWindowAsync(
+        ReplyData replyData,
+        QuizAdditionalRequest request,
+        CancellationToken ct = default)
+    {
+        // The settings are changed before a quiz: an old message can't open them over a quiz in progress.
+        if (await HasActiveQuizAsync(replyData.UserId, ct))
+        {
+            await OpenQuizWindowAsync(
+                replyData,
+                new QuizRequest { LanguageToLearnId = request.LanguageToLearnId },
+                ct);
+            return;
+        }
+
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+        var languageCode = await repository.GetLanguageCodeAsync(languageId, ct);
+        var direction = await repository.GetDirectionAsync(replyData.UserId, languageId, ct);
+        var topics = await repository.GetUserQuizTopicsAsync(replyData.UserId, languageId, ct);
+        var cefrLevels = await repository.GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
+
+        var cefrLevelNames = cefrLevels.Length > 0
+            ? string.Join(", ", cefrLevels.Select(x => x.Name))
+            : $"{QuizMode.All} (A1-C1)";
+
+        var selectedTranslation = new SelectedTranslation(languageId);
+        var tmb = new TelegramMessageBuilder()
+            .AppendRow($"<b>{QuizMode.Additional}</b>")
+            .AppendRow()
+            .AppendRow($"{QuizMode.LanguagePair}: <b>{LanguageNames.Pair(languageCode!, direction)}</b>")
+            .AppendRow($"{QuizMode.Topics}: <b>{GetTopicNamesString(topics)}</b>")
+            .Append($"{QuizMode.CefrLevel}: <b>{cefrLevelNames}</b>");
+
+        tmb
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.TopicSelection)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.TopicsWithIcon),
+                new CallbackRoutePath(TelegramRoutes.CefrLevelSelection)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.CefrLevelWithIcon)
+            ]);
+
+        // One tap to the other pairs the user practises (MIN-68). The default pair stays as it is.
+        var otherPracticedPairs = await context.PracticedLanguageIds(replyData.UserId)
+            .Where(id => id != languageId)
+            .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
+            .ToArrayAsyncEF(ct);
+        var directions = await context.UserLanguageSettings
+            .Where(x => x.UserId == replyData.UserId)
+            .ToDictionaryAsyncEF(x => x.LanguageId, x => x.Direction, ct);
+        foreach (var pair in LanguageNames.OrderByName(otherPracticedPairs, p => p.LanguageCode))
+        {
+            tmb.AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+                    .WithTranslationDirection(new SelectedTranslation(pair.LanguageId))
+                    .ToInlineKeyboardButton($"🔁 {LanguageNames.Pair(pair.LanguageCode, directions.GetValueOrDefault(pair.LanguageId))}")
+            ]);
+        }
+
+        tmb
+            .AddInlineKeyboardButtons([
+                InlineKeyboardButton.WithCallbackData(
+                    QuizMode.OtherLanguagePairs,
+                    TelegramRoutes.QuizLanguagePairs)
+            ])
+            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+                .WithTranslationDirection(selectedTranslation));
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
     public async Task ChangeDirectionAsync(
         ReplyData replyData,
         ChangeDirectionRequest request,
         CancellationToken ct = default)
     {
-        // The direction is chosen before a quiz: an old "quiz ready" message can't change an active one.
+        // The direction is chosen before a quiz: an old message can't change one in progress.
         if (!await HasActiveQuizAsync(replyData.UserId, ct))
         {
             var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
@@ -290,6 +359,9 @@ public class QuizService(
             ct);
     }
 
+    /// <summary>
+    /// The start quiz logic.
+    /// </summary>
     public async Task StartNewQuizAsync(
         ReplyData replyData,
         StartQuizRequest startQuizRequest,
@@ -569,60 +641,22 @@ public class QuizService(
                 QuizMode.StartButtonName,
                 new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
                     .WithTranslationDirection(selectedTranslation))])
+            // The direction is chosen here, before the quiz (LAN-59). Topics, CEFR levels and the other pairs are on
+            // one more screen: the quiz screen keeps to what starts the quiz.
             .AddInlineKeyboardButtons([
-                InlineKeyboardButton.WithCallbackData(
-                QuizMode.TopicsWithIcon,
-                new CallbackRoutePath(TelegramRoutes.TopicSelection)
-                    .WithTranslationDirection(selectedTranslation)),
-                InlineKeyboardButton.WithCallbackData(
-                    QuizMode.CefrLevelWithIcon,
-                    new CallbackRoutePath(TelegramRoutes.CefrLevelSelection)
-                        .WithTranslationDirection(selectedTranslation))
-            ]);
-
-        // The direction is switched before the quiz only (LAN-59): a quiz in progress has no such button.
-        var otherDirection = direction == LearningDirection.EnglishToLanguage
-            ? LearningDirection.LanguageToEnglish
-            : LearningDirection.EnglishToLanguage;
-        tmb.AddInlineKeyboardButtons([
-            new CallbackRoutePath(TelegramRoutes.QuizDirection, RouteMethod.Post)
-                .WithQueryParameter(ParameterNames.Direction, (int)otherDirection)
-                .WithTranslationDirection(selectedTranslation)
-                .ToInlineKeyboardButton(QuizMode.SwitchDirection)
-        ]);
-
-        // Letters of the language's alphabets are learned in their own quizzes (MIN-66).
-        var hasAlphabet = await context.Scripts
-            .AnyAsyncEF(s => s.LanguageId == selectedTranslation.LanguageToLearnId, ct);
-        if (hasAlphabet)
-        {
-            tmb.AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.Alphabet)
+                new CallbackRoutePath(TelegramRoutes.QuizDirection, RouteMethod.Post)
+                    .WithQueryParameter(ParameterNames.Direction, (int)(direction == LearningDirection.LanguageToEnglish
+                        ? LearningDirection.EnglishToLanguage
+                        : LearningDirection.LanguageToEnglish))
                     .WithTranslationDirection(selectedTranslation)
-                    .ToInlineKeyboardButton(Resources.Alphabet.ButtonName)
+                    .ToInlineKeyboardButton(QuizMode.TranslationDirection)
+            ])
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.QuizAdditional)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.Additional)
             ]);
-        }
-        
-        // One tap to the other pairs the user practises (MIN-68). The default pair stays as it is.
-        var otherPracticedPairs = await context.PracticedLanguageIds(replyData.UserId)
-            .Where(id => id != selectedTranslation.LanguageToLearnId)
-            .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
-            .ToArrayAsyncEF(ct);
-        foreach (var pair in LanguageNames.OrderByName(otherPracticedPairs, p => p.LanguageCode))
-        {
-            tmb.AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
-                    .WithTranslationDirection(new SelectedTranslation(pair.LanguageId))
-                    .ToInlineKeyboardButton($"🔁 {LanguageNames.Pair(pair.LanguageCode)}")
-            ]);
-        }
 
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(
-                QuizMode.OtherLanguagePairs,
-                TelegramRoutes.QuizLanguagePairs)
-        ]);
-        
         tmb.AddBackMenuButton(TelegramRoutes.Menu);
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
@@ -642,8 +676,9 @@ public class QuizService(
         {
             var question = previousAnswerResult.QuestionDto;
             var reverse = direction == LearningDirection.LanguageToEnglish;
-            // The transcription of the question's side, so of the English word, or of the translation in reverse.
-            var transcription = reverse ? question.TranslationTranscription : question.Transcription;
+            // How the side being learned is read: the English word when English is learned from the user's
+            // language, the translation when the user learns that language from English.
+            var transcription = reverse ? question.Transcription : question.TranslationTranscription;
             var answerDetails = $"{PartOfSpeechLabel.Get(question.PartOfSpeech)} · {question.CefrLevel}";
             tmb.AppendAnswerFeedback(
                 previousAnswerResult.Status,
@@ -1434,7 +1469,7 @@ public class QuizService(
                 .Select(x => (LearningDirection?)x.Direction)
                 .FirstOrDefaultAsyncEF(ct);
 
-            return direction ?? LearningDirection.EnglishToLanguage;
+            return direction ?? LearningDirection.LanguageToEnglish;
         }
 
         public Task SetDirectionAsync(

@@ -104,8 +104,11 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 موضوع‌ها</value>
     </data>
-    <data name="SwitchDirection" xml:space="preserve">
-        <value>🔄 تغییر جهت</value>
+    <data name="TranslationDirection" xml:space="preserve">
+        <value>🔄 جهت ترجمه</value>
+    </data>
+    <data name="Additional" xml:space="preserve">
+        <value>➕ بیشتر</value>
     </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 زبان‌های دیگر…</value>
@@ -121,5 +124,8 @@
     </data>
     <data name="InProgress" xml:space="preserve">
         <value>🔶 +{0} کلمه در حال یادگیری (برای یادگرفتن ۳ پاسخ درست پیاپی)</value>
+    </data>
+    <data name="ContinueButtonName" xml:space="preserve">
+        <value>🎯 ادامه آزمون</value>
     </data>
 </root>

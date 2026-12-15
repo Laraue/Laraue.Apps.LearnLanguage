@@ -46,51 +46,43 @@ public class AlphabetTests : IntegrationTest
     }
 
     [Theory]
-    [InlineData("ja", true)]
-    [InlineData("ru", true)]
-    [InlineData("ka", true)]
-    [InlineData("fr", false)]
-    [InlineData("zh", false)]
-    public async Task QuizWindow_ShowsAlphabetButton_OnlyForLanguagesWithAnAlphabet(string language, bool expected)
+    [InlineData("ru")]
+    [InlineData("fr")]
+    public async Task AdditionalWindow_DoesNotShowTheAlphabetButton(string language)
     {
         using var telegramTestHost = GetTelegramTestHost();
         var languageId = DefaultContextData.GetWordLanguages().GetId(language);
 
-        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.QuizAdditional)
             .WithTranslationDirection(new SelectedTranslation(languageId))));
 
         var buttons = Buttons(telegramTestHost.Requests().Single<EditMessageTextRequest>());
-        Assert.Equal(
-            expected,
-            buttons.SelectMany(row => row).Contains(("🔤 Alphabet", $"ab?lt={languageId}")));
+        Assert.DoesNotContain(buttons.SelectMany(row => row), b => b.Item1 == "🔤 Study the alphabet");
     }
 
     [Fact]
-    public async Task AlphabetWindow_ShowsTheScriptsOfTheLanguage()
+    public async Task AlphabetWindow_ListsAllAlphabets_TheDefaultLanguageFirst_WithTheLanguageAsAHint()
     {
         using var telegramTestHost = GetTelegramTestHost();
 
         await telegramTestHost.SendUpdateAsync(AlphabetCallback());
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
-        request.CheckMessage(
-            """
-            <b>🔤 Alphabet · Japanese</b>
-
-            A letter is shown: pick how it is read. New letters come in the alphabet's order, 3 correct answers in a row to learn one.
-
-            Hiragana: 🔷 <b>0 / 46</b> learned
-            Katakana: 🔷 <b>0 / 46</b> learned
-            """);
-
         Assert.Equal<(string, string?)[][]>(
             [
-                [("📖 Hiragana", $"ab/t?sc={ScriptId("hiragana")}")],
-                [("📖 Katakana", $"ab/t?sc={ScriptId("katakana")}")],
-                [("← Back", $"quiz?lt={JapaneseId}")],
+                [("📖 Hiragana (Japanese)", $"ab/t?sc={ScriptId("hiragana")}")],
+                [("📖 Katakana (Japanese)", $"ab/t?sc={ScriptId("katakana")}")],
+                [("📖 Arabic", $"ab/t?sc={ScriptId("arabic")}")],
+                [("📖 Georgian", $"ab/t?sc={ScriptId("georgian")}")],
+                [("📖 Devanagari (Hindi)", $"ab/t?sc={ScriptId("devanagari")}")],
+                [("📖 Persian", $"ab/t?sc={ScriptId("persian")}")],
+                [("📖 Cyrillic (Russian)", $"ab/t?sc={ScriptId("cyrillic")}")],
+                [("← Back", "om")],
                 [("Menu", "m")],
             ],
             Buttons(request));
+        Assert.StartsWith("<b>🔤 Study the alphabet</b>", request.Text);
+        Assert.Contains("Katakana (Japanese): 🔷 <b>0 / 46</b> learned", request.Text);
     }
 
     [Fact]
@@ -177,7 +169,7 @@ public class AlphabetTests : IntegrationTest
         Assert.Contains("✅ Correct: 9", results.Text);
         Assert.Contains("❌ Incorrect: 1", results.Text);
         Assert.Contains("🔶 Letters in progress: +9 (3 correct in a row to learn)", results.Text);
-        Assert.EndsWith("Hiragana: 🔷 <b>0 / 46</b> learned", results.Text);
+        Assert.EndsWith("Hiragana (Japanese): 🔷 <b>0 / 46</b> learned", results.Text);
         Assert.Equal<(string, string?)[][]>(
             [
                 [("🔤 Next round", $"1 ab/s?sc={hiraganaId}")],
@@ -222,7 +214,7 @@ public class AlphabetTests : IntegrationTest
 
         var results = telegramTestHost.Requests().Last<EditMessageTextRequest>().Text;
         Assert.Contains("🔷 Letters learned: +10", results);
-        Assert.EndsWith("Cyrillic: 🔷 <b>10 / 33</b> learned", results);
+        Assert.EndsWith("Cyrillic (Russian): 🔷 <b>10 / 33</b> learned", results);
 
         await telegramTestHost.SendUpdateAsync(StartCallback(cyrillicId));
         var lastQuizId = telegramTestHost.GetFromDb(db => db.LetterQuizzes.OrderByDescending(q => q.Id).First()).Id;
@@ -282,13 +274,13 @@ public class AlphabetTests : IntegrationTest
         Assert.Contains("🔥 Days in a row: 1", stats.Text);
         Assert.Contains(
             """
-            🔤 Alphabet
+            🔤 Study the alphabet
             Hiragana: 🔷 <b>0 / 46</b> learned
             Katakana: 🔷 <b>0 / 46</b> learned
             """,
             stats.Text);
         Assert.Contains(
-            ("🔤 Alphabet", (string?)$"ab?lt={JapaneseId}"),
+            ("🔤 Study the alphabet", (string?)$"ab?lt={JapaneseId}"),
             Buttons(stats).SelectMany(row => row));
 
         // A language without letter practice has no alphabet block.
@@ -336,7 +328,7 @@ public class AlphabetTests : IntegrationTest
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         Assert.StartsWith(
-            "<h3>🔤 Hiragana</h3>\n<p>Hiragana: 🔷 <b>0 / 46</b> learned</p>\n<table bordered compact>",
+            "<h3>🔤 Hiragana</h3>\n<p>Hiragana (Japanese): 🔷 <b>0 / 46</b> learned</p>\n<table bordered compact>",
             Html(request));
         Assert.Equal(
             [
@@ -356,7 +348,7 @@ public class AlphabetTests : IntegrationTest
         Assert.Equal<(string, string?)[][]>(
             [
                 [("▶️ Start quiz", $"1 ab/s?sc={hiraganaId}")],
-                [("← Back", $"ab?lt={JapaneseId}")],
+                [("← Back", "ab")],
                 [("Menu", "m")],
             ],
             Buttons(request));
@@ -377,33 +369,23 @@ public class AlphabetTests : IntegrationTest
         var learned = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.Equal("<b>あ a</b> | <b>い i</b> | <b>う u</b> | <b>え e</b> | <b>お o</b>", Rows(learned)[0]);
         Assert.StartsWith("さ sa | し shi", Rows(learned)[2]);
-        Assert.Contains("<p>Hiragana: 🔷 <b>10 / 46</b> learned</p>\n<table bordered compact>", Html(learned));
+        Assert.Contains("<p>Hiragana (Japanese): 🔷 <b>10 / 46</b> learned</p>\n<table bordered compact>", Html(learned));
         Assert.EndsWith("</table>\n<footer>Learned letters are in bold.</footer>", Html(learned).TrimEnd());
     }
 
     [Fact]
-    public async Task AlphabetWindow_OpensTheTable_WhenTheLanguageHasOneAlphabet()
+    public async Task ScriptWindow_GoesBackToTheListOfAlphabets()
     {
         using var telegramTestHost = GetTelegramTestHost();
-        var georgianId = DefaultContextData.GetWordLanguages().GetId("ka");
 
-        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Alphabet)
-            .WithTranslationDirection(new SelectedTranslation(georgianId))));
+        await telegramTestHost.SendUpdateAsync(ScriptCallback(ScriptId("georgian")));
 
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
-        var html = Html(request);
-        Assert.StartsWith(
-            "<h3>🔤 Georgian</h3>\n<p>A letter is shown: pick how it is read. New letters come in the alphabet's order, " +
-            "3 correct answers in a row to learn one.</p>\n<p>Georgian: 🔷 <b>0 / 33</b> learned</p>\n" +
-            "<table bordered compact>",
-            html);
         Assert.Equal("ა a | ბ b | გ g | დ d | ე e | ვ v", Rows(request)[0]);
-
-        // Back goes to the quiz screen: the alphabet screen would open this table again.
         Assert.Equal<(string, string?)[][]>(
             [
                 [("▶️ Start quiz", $"1 ab/s?sc={ScriptId("georgian")}")],
-                [("← Back", $"quiz?lt={georgianId}")],
+                [("← Back", "ab")],
                 [("Menu", "m")],
             ],
             Buttons(request));

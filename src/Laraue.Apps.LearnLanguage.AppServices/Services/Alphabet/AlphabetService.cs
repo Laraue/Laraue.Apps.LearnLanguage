@@ -26,8 +26,8 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Services.Alphabet;
 public interface IAlphabetService
 {
     /// <summary>
-    /// The alphabets of the language with the user's progress on each, or the current question when an alphabet
-    /// quiz is going on.
+    /// Every alphabet with the user's progress on each, the alphabets of the default language pair first, or the
+    /// current question when an alphabet quiz is going on.
     /// </summary>
     Task OpenAlphabetWindowAsync(ReplyData replyData, AlphabetRequest request, CancellationToken ct = default);
 
@@ -83,39 +83,40 @@ public sealed class AlphabetService(
             .Select(u => u.LanguageToLearnId)
             .FirstOrDefaultAsyncEF(ct);
 
-        var languageCode = await context.Languages
-            .Where(l => l.Id == languageId)
-            .Select(l => l.Name)
-            .FirstOrDefaultAsyncEF(ct);
+        var scripts = await context.Scripts
+            .Select(s => new ScriptProgress(
+                s.Id,
+                s.Name,
+                s.Letters.Count,
+                context.LearnedLetters.Count(l =>
+                    l.UserId == replyData.UserId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null),
+                s.LanguageId,
+                s.Language!.Name))
+            .ToArrayAsyncEF(ct);
 
-        var scripts = await GetScriptProgressAsync(replyData.UserId, languageId, ct);
-
-        // Nothing to choose: the table of the only alphabet.
-        if (scripts.Length == 1)
-        {
-            await OpenScriptWindowAsync(replyData, new AlphabetScriptRequest { ScriptId = scripts[0].Id }, ct);
-            return;
-        }
+        // The alphabets of the pair being learned come first, then the rest by the language name.
+        var ordered = LanguageNames.OrderByName(scripts.OrderBy(s => s.Id), s => s.LanguageCode)
+            .OrderBy(s => s.LanguageId == languageId ? 0 : 1)
+            .ToArray();
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow(string.Format(Resources.Alphabet.Title, languageCode is null ? null : LanguageNames.Get(languageCode)))
+            .AppendRow($"<b>{Resources.Alphabet.ButtonName}</b>")
             .AppendRow()
             .AppendRow(Resources.Alphabet.Intro)
             .AppendRow()
-            .Append(string.Join(Environment.NewLine, scripts.Select(FormatProgress)));
+            .Append(string.Join(Environment.NewLine, ordered.Select(FormatProgress)));
 
-        foreach (var script in scripts)
+        foreach (var script in ordered)
         {
             tmb.AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.AlphabetScript)
                     .WithQueryParameter(ParameterNames.ScriptId, script.Id)
-                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.ScriptButton, GetScriptName(script.Name)))
+                    .ToInlineKeyboardButton(string.Format(Resources.Alphabet.ScriptButton, GetScriptLabel(script)))
             ]);
         }
 
         tmb
-            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
-                .WithTranslationDirection(new SelectedTranslation(languageId)))
+            .AddBackMenuButton(TelegramRoutes.OtherModes)
             .AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
@@ -134,7 +135,7 @@ public sealed class AlphabetService(
 
         var script = await context.Scripts
             .Where(s => s.Id == request.ScriptId)
-            .Select(s => new { s.Name, s.LanguageId })
+            .Select(s => new { s.Name, s.LanguageId, LanguageCode = s.Language!.Name })
             .FirstOrDefaultAsyncEF(ct);
         if (script is null)
         {
@@ -169,18 +170,11 @@ public sealed class AlphabetService(
 
         var learnedCount = letters.Count(l => l.IsLearned);
 
-        // The language's only alphabet is opened instead of the alphabet screen, so the table explains the quiz
-        // and goes back to the quiz screen.
-        var isOnlyScript = await context.Scripts.CountAsyncEF(s => s.LanguageId == script.LanguageId, ct) == 1;
-
         var tmb = new TelegramMessageBuilder()
             .AppendRow($"<h3>{string.Format(Resources.Alphabet.ScriptTitle, GetScriptName(script.Name))}</h3>");
 
-        if (isOnlyScript)
-            tmb.AppendRow($"<p>{Resources.Alphabet.Intro}</p>");
-
         tmb
-            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount))}</p>")
+            .AppendRow($"<p>{FormatProgress(new ScriptProgress(request.ScriptId, script.Name, letters.Length, learnedCount, script.LanguageId, script.LanguageCode))}</p>")
             .AppendRow("<table bordered compact>")
             .AppendRows(tableRows)
             .AppendRow("</table>");
@@ -193,9 +187,10 @@ public sealed class AlphabetService(
                 new CallbackRoutePath(TelegramRoutes.StartAlphabetQuiz, RouteMethod.Post)
                     .WithQueryParameter(ParameterNames.ScriptId, request.ScriptId)
                     .ToInlineKeyboardButton(Resources.Alphabet.StartQuiz)
-            ])
-            .AddBackMenuButton(new CallbackRoutePath(isOnlyScript ? TelegramRoutes.CurrentQuiz : TelegramRoutes.Alphabet)
-                .WithTranslationDirection(new SelectedTranslation(script.LanguageId)))
+            ]);
+
+        tmb
+            .AddBackMenuButton(TelegramRoutes.Alphabet)
             .AddMainMenuButton();
 
         await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
@@ -487,7 +482,9 @@ public sealed class AlphabetService(
                 s.Name,
                 s.Letters.Count,
                 context.LearnedLetters.Count(l =>
-                    l.UserId == userId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null)))
+                    l.UserId == userId && l.Letter!.ScriptId == s.Id && l.LearnedAt != null),
+                s.LanguageId,
+                s.Language!.Name))
             .ToArrayAsyncEF(ct);
     }
 
@@ -495,9 +492,21 @@ public sealed class AlphabetService(
     {
         return string.Format(
             Resources.Alphabet.ScriptProgress,
-            GetScriptName(script.Name),
+            GetScriptLabel(script),
             script.Learned,
             script.Total);
+    }
+
+    /// <summary>
+    /// The alphabet with its language as a hint: "Katakana (Japanese)", unless both names are the same.
+    /// </summary>
+    private static string GetScriptLabel(ScriptProgress script)
+    {
+        var name = GetScriptName(script.Name);
+        var language = LanguageNames.Get(script.LanguageCode);
+
+        // "Georgian (Georgian)" tells nothing more than "Georgian".
+        return string.Equals(name, language, StringComparison.OrdinalIgnoreCase) ? name : $"{name} ({language})";
     }
 
     private static string GetScriptName(string code)
@@ -510,7 +519,7 @@ public sealed class AlphabetService(
 
     private sealed record CurrentQuestion(long Id, long LetterId, string Text, string Name, long[] OptionIds);
 
-    private sealed record ScriptProgress(long Id, string Name, int Total, int Learned);
+    private sealed record ScriptProgress(long Id, string Name, int Total, int Learned, long LanguageId, string LanguageCode);
 
     private sealed record AnsweredQuestion(UserQuizQuestionStatus Status, string Text, string Name);
 }

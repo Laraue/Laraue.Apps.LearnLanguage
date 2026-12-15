@@ -69,7 +69,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 🔤 Alphabet.
+        ///   Looks up a localized string similar to 🔤 Study the alphabet.
         /// </summary>
         public static string ButtonName {
             get {

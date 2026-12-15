@@ -10,6 +10,9 @@
 
 - Tests go through the public API only: no `InternalsVisibleTo`. A knob a test needs is a real option or a
   constructor parameter.
+- Test hosts don't watch their config files: `TestEnvironment` sets `DOTNET_hostBuilder__reloadConfigOnChange=false`
+  before any test runs (guarded by `TestEnvironmentTests`). Each watcher costs an inotify instance on Linux, and the CI
+  runner's limit of 128 was hit once the suite built that many hosts.
 - Never write `= null!`, in entities or anywhere else. A reference navigation is `User?` (`WordLanguage?`, ...), a
   collection is `= []`, a required value is set by the constructor or an initializer.
 - A public method returns a named type, not a tuple.

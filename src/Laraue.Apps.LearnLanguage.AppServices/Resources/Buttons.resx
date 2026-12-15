@@ -111,4 +111,10 @@
     <data name="Achievements_ShowLocked" xml:space="preserve">
         <value>🔒 Show locked</value>
     </data>
+    <data name="OtherModes" xml:space="preserve">
+        <value>🧩 Other modes</value>
+    </data>
+    <data name="Results" xml:space="preserve">
+        <value>📈 Results</value>
+    </data>
 </root>

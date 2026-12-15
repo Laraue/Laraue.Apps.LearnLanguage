@@ -104,4 +104,10 @@
     <data name="Achievements_ShowLocked" xml:space="preserve">
         <value>🔒 Yopiqlarini ko‘rsatish</value>
     </data>
+    <data name="OtherModes" xml:space="preserve">
+        <value>🧩 Boshqa rejimlar</value>
+    </data>
+    <data name="Results" xml:space="preserve">
+        <value>📈 Natijalar</value>
+    </data>
 </root>

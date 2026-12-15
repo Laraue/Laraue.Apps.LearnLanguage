@@ -310,17 +310,22 @@ public class LeaderboardTests : IntegrationTest
     }
 
     [Fact]
-    public async Task Menu_ShouldLinkTheLeaderboard_BelowMyProgressAndAchievements()
+    public async Task Results_ShouldListTheStatsTheAchievementsAndTheLeaderboard()
     {
         using var telegramTestHost = GetTelegramTestHost();
         AddUser(telegramTestHost, DefaultUser.Id, "Me");
 
-        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Menu)));
+        await telegramTestHost.SendUpdateAsync(Callback(new CallbackRoutePath(TelegramRoutes.Results)));
 
         var buttons = Buttons(telegramTestHost.Requests().Last<EditMessageTextRequest>());
-        var progressRow = Array.FindIndex(buttons, row => row.SequenceEqual([("📊 My Progress", "stat"), ("🏅 Achievements", "achs")]));
-        Assert.True(progressRow >= 0);
-        Assert.Equal([("🏆 Leaderboard", "lb")], buttons[progressRow + 1]);
+        Assert.Equal<(string, string?)[][]>(
+            [
+                [("📊 My Progress", "stat")],
+                [("🏅 Achievements", "achs")],
+                [("🏆 Leaderboard", "lb")],
+                [("Menu", "m")],
+            ],
+            buttons);
     }
 
     [Theory]

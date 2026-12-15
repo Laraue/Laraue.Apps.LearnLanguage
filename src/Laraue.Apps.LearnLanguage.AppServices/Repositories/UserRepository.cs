@@ -89,4 +89,13 @@ public class UserRepository(DatabaseContext context) : IUserRepository
     {
         return context.PracticedLanguageIds(userId).ToArrayAsyncEF(ct);
     }
+
+    public async Task<IReadOnlyDictionary<long, LearningDirection>> GetLanguageDirectionsAsync(
+        Guid userId,
+        CancellationToken ct = default)
+    {
+        return await context.UserLanguageSettings
+            .Where(x => x.UserId == userId)
+            .ToDictionaryAsync(x => x.LanguageId, x => x.Direction, ct);
+    }
 }

@@ -36,4 +36,10 @@ public interface IUserRepository
     /// The languages the user has practised in word or letter quizzes.
     /// </summary>
     Task<long[]> GetPracticedLanguageIdsAsync(Guid userId, CancellationToken ct = default);
+
+    /// <summary>
+    /// The learning direction saved for the user's language pairs. A pair without a saved direction is not in the
+    /// result: it is learned in the default one (LAN-59).
+    /// </summary>
+    Task<IReadOnlyDictionary<long, LearningDirection>> GetLanguageDirectionsAsync(Guid userId, CancellationToken ct = default);
 }

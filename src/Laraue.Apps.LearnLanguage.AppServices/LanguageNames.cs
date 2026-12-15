@@ -21,20 +21,20 @@ public static class LanguageNames
     }
 
     /// <summary>
-    /// The pair the user learns, e.g. "English → Russian".
+    /// The pair the user learns, e.g. "Russian → English": English is learned from the user's language.
     /// </summary>
     public static string Pair(string languageToLearnCode)
     {
-        return string.Format(Languages.Pair, Get(EnglishCode), Get(languageToLearnCode));
+        return string.Format(Languages.Pair, Get(languageToLearnCode), Get(EnglishCode));
     }
 
     /// <summary>
-    /// The pair in the direction the user learns it: "English → Russian" or "Russian → English" (LAN-59).
+    /// The pair in the direction the user learns it: "Russian → English" or "English → Russian" (LAN-59).
     /// </summary>
     public static string Pair(string languageToLearnCode, LearningDirection direction)
     {
-        return direction == LearningDirection.LanguageToEnglish
-            ? string.Format(Languages.Pair, Get(languageToLearnCode), Get(EnglishCode))
+        return direction == LearningDirection.EnglishToLanguage
+            ? string.Format(Languages.Pair, Get(EnglishCode), Get(languageToLearnCode))
             : Pair(languageToLearnCode);
     }
 

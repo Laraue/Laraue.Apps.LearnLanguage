@@ -72,8 +72,11 @@
     <data name="StatsForTheCurrentCriteria" xml:space="preserve">
         <value>Статистика по заданным фильтрам</value>
     </data>
-    <data name="SwitchDirection" xml:space="preserve">
-        <value>🔄 Сменить направление</value>
+    <data name="TranslationDirection" xml:space="preserve">
+        <value>🔄 Направление перевода</value>
+    </data>
+    <data name="Additional" xml:space="preserve">
+        <value>➕ Дополнительно</value>
     </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Другие языки…</value>
@@ -119,5 +122,8 @@
     </data>
     <data name="InProgress" xml:space="preserve">
         <value>🔶 Начато изучение слов: +{0} (3 верных ответа подряд — и выучено)</value>
+    </data>
+    <data name="ContinueButtonName" xml:space="preserve">
+        <value>🎯 Продолжить квиз</value>
     </data>
 </root>

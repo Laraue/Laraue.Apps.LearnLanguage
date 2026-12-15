@@ -104,4 +104,10 @@
     <data name="Achievements_ShowLocked" xml:space="preserve">
         <value>🔒 Показать неполученные</value>
     </data>
+    <data name="OtherModes" xml:space="preserve">
+        <value>🧩 Другие режимы</value>
+    </data>
+    <data name="Results" xml:space="preserve">
+        <value>📈 Результаты</value>
+    </data>
 </root>

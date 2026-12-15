@@ -104,8 +104,11 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 Mavzular</value>
     </data>
-    <data name="SwitchDirection" xml:space="preserve">
-        <value>🔄 Yo'nalishni almashtirish</value>
+    <data name="TranslationDirection" xml:space="preserve">
+        <value>🔄 Tarjima yo‘nalishi</value>
+    </data>
+    <data name="Additional" xml:space="preserve">
+        <value>➕ Qo‘shimcha</value>
     </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Boshqa tillar…</value>
@@ -121,5 +124,8 @@
     </data>
     <data name="InProgress" xml:space="preserve">
         <value>🔶 +{0} ta so‘z o‘rganilmoqda (o‘rganish uchun ketma-ket 3 ta to‘g‘ri javob)</value>
+    </data>
+    <data name="ContinueButtonName" xml:space="preserve">
+        <value>🎯 Testni davom ettirish</value>
     </data>
 </root>

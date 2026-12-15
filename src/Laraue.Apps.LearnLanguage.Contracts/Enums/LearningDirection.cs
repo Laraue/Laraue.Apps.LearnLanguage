@@ -7,12 +7,13 @@
 public enum LearningDirection : byte
 {
     /// <summary>
-    /// The question is the English word, the options are its translations. The default.
+    /// The question is the translation, the options are English words: English is learned from the user's own
+    /// language. The default.
     /// </summary>
-    EnglishToLanguage = 0,
+    LanguageToEnglish = 0,
 
     /// <summary>
-    /// The question is the translation, the options are English words.
+    /// The question is the English word, the options are its translations.
     /// </summary>
-    LanguageToEnglish = 1,
+    EnglishToLanguage = 1,
 }

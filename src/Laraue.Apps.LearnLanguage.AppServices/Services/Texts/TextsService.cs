@@ -256,6 +256,7 @@ public class TextsService(
             replyData.UserId,
             current?.LanguageId,
             await GetReadyLanguageIdsAsync(replyData.UserId, ct),
+            showDirection: false,
             ct);
 
         tmb.AddBackMenuButton(TelegramRoutes.Texts).AddMainMenuButton();
@@ -358,6 +359,7 @@ public class TextsService(
                 .AddInlineKeyboardButtons([
                     new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
                 ])
+                .AddBackMenuButton(TelegramRoutes.OtherModes)
                 .AddMainMenuButton();
 
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
@@ -375,7 +377,7 @@ public class TextsService(
                 .AppendRow()
                 .AppendRow($"<i>{AiTexts.Notice}</i>");
             await AppendLanguageButtonAsync(tmb, pair, replyData.UserId, ct);
-            tmb.AddMainMenuButton();
+            tmb.AddBackMenuButton(TelegramRoutes.OtherModes).AddMainMenuButton();
 
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
             return;
@@ -441,7 +443,7 @@ public class TextsService(
                 new CallbackRoutePath(TelegramRoutes.TextsList).ToInlineKeyboardButton(AiTexts.MyTexts),
             ]);
 
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(TelegramRoutes.OtherModes).AddMainMenuButton();
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }

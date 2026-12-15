@@ -35,7 +35,15 @@ public interface IQuizService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Set the direction of the pair (LAN-59) and show the quiz window again. Ignored while a quiz is active.
+    /// The settings of the pair's quiz: topics, CEFR levels and the translation direction (LAN-59).
+    /// </summary>
+    Task OpenQuizAdditionalWindowAsync(
+        ReplyData replyData,
+        QuizAdditionalRequest request,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Set the direction of the pair (LAN-59) and show the settings again. Ignored while a quiz is active.
     /// </summary>
     Task ChangeDirectionAsync(
         ReplyData replyData,

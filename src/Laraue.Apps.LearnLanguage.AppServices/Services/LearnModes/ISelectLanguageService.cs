@@ -18,7 +18,7 @@ public interface ISelectLanguageService
     /// <summary>
     /// A button per language pair, the pairs the user has practised first. The pair with
     /// <paramref name="currentLanguageId"/> is marked. With <paramref name="onlyLanguageIds"/> only these pairs are
-    /// listed.
+    /// listed. With <paramref name="showDirection"/> a pair is written in the direction saved for it.
     /// </summary>
     Task AppendLanguagePairButtonsAsync(
         TelegramMessageBuilder messageBuilder,
@@ -26,6 +26,7 @@ public interface ISelectLanguageService
         Guid userId,
         long? currentLanguageId,
         IReadOnlySet<long>? onlyLanguageIds,
+        bool showDirection,
         CancellationToken ct);
 
     /// <summary>
