@@ -6,7 +6,7 @@
     <PackageProjectUrl>https://github.com/win7user10/Laraue.Apps.LearnLanguage</PackageProjectUrl>
     <!-- Designate all projects as non-package projects by default -->
     <IsPackable>false</IsPackable>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -17,18 +17,18 @@
   
   <PropertyGroup>
     <Linq2DbVersion>6.3.0</Linq2DbVersion>
-    <LaraueTelegramNetVersion>6.1.1</LaraueTelegramNetVersion>
-    <LaraueCoreDataAccessVersion>10.8.0</LaraueCoreDataAccessVersion>
-    <LaraueCoreDateTimeVersion>10.0.0</LaraueCoreDateTimeVersion>
-    <LaraueCoreExtensionsHostingEfCoreVersion>10.8.0</LaraueCoreExtensionsHostingEfCoreVersion>
-    <EfCoreVersion>10.0.0</EfCoreVersion>
-    <NpgsqlEfCoreVersion>10.0.0</NpgsqlEfCoreVersion>
-    <EfCoreNamingConventionsVersion>10.0.1</EfCoreNamingConventionsVersion>
+    <LaraueTelegramNetVersion>7.0.0</LaraueTelegramNetVersion>
+    <LaraueCoreDataAccessVersion>11.0.0</LaraueCoreDataAccessVersion>
+    <LaraueCoreDateTimeVersion>11.0.0</LaraueCoreDateTimeVersion>
+    <LaraueCoreExtensionsHostingEfCoreVersion>11.0.0</LaraueCoreExtensionsHostingEfCoreVersion>
+    <EfCoreVersion>11.0.1</EfCoreVersion>
+    <NpgsqlEfCoreVersion>11.0.0</NpgsqlEfCoreVersion>
+    <EfCoreNamingConventionsVersion>11.0.0</EfCoreNamingConventionsVersion>
     <LaraueCoreOllamaVersion>1.0.0</LaraueCoreOllamaVersion>
     <LaraueIdentityInternalContractsVersion>0.0.10</LaraueIdentityInternalContractsVersion>
     <GrpcNetClientFactoryVersion>2.66.0</GrpcNetClientFactoryVersion>
     <LaraueGrpcVersion>0.0.3</LaraueGrpcVersion>
-    <TelegramBotVersion>22.7.0</TelegramBotVersion>
+    <TelegramBotVersion>22.10.5.2</TelegramBotVersion>
     <OpenTelemetryExtensionsHostingVersion>1.18.0</OpenTelemetryExtensionsHostingVersion>
     <OpenTelemetryExporterPrometheusAspNetCoreVersion>1.18.0-beta.1</OpenTelemetryExporterPrometheusAspNetCoreVersion>
     <OpenTelemetryInstrumentationAspNetCoreVersion>1.18.0</OpenTelemetryInstrumentationAspNetCoreVersion>
