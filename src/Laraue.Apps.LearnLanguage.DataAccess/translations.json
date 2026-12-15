@@ -4368,8 +4368,8 @@
       },
       {
         "language": "fa",
-        "text": "عرضی",
-        "transcription": "'arzi"
+        "text": "آن‌طرف",
+        "transcription": "aan taraf"
       },
       {
         "language": "ka",
@@ -4438,8 +4438,8 @@
       },
       {
         "language": "fa",
-        "text": "از میان",
-        "transcription": "az miyaan"
+        "text": "از عرض",
+        "transcription": "az arz"
       },
       {
         "language": "ka",
@@ -6812,8 +6812,8 @@
       },
       {
         "language": "fa",
-        "text": "ورود",
-        "transcription": "vorud"
+        "text": "اجازهٔ ورود",
+        "transcription": "ejaaze-ye vorud"
       }
     ]
   },
@@ -11932,8 +11932,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور یکسان",
-        "transcription": "be towr-e yeksaan"
+        "text": "یکسان",
+        "transcription": "yeksaan"
       }
     ]
   },
@@ -15073,7 +15073,7 @@
       },
       {
         "language": "fa",
-        "text": "سرگرم کننده",
+        "text": "سرگرم‌کننده",
         "transcription": "sargarm konande"
       }
     ]
@@ -17114,7 +17114,7 @@
       },
       {
         "language": "fa",
-        "text": "پیش بینی کردن",
+        "text": "پیش‌بینی کردن",
         "transcription": "pishbini kardan"
       }
     ]
@@ -19845,7 +19845,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور مناسب",
+        "text": "به‌طور مناسب",
         "transcription": "be towr-e monaaseb"
       }
     ]
@@ -24724,7 +24724,7 @@
       },
       {
         "language": "fa",
-        "text": "شگفت انگیز",
+        "text": "شگفت‌انگیز",
         "transcription": "shegeft-angiz"
       }
     ]
@@ -27183,7 +27183,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور خودکار",
+        "text": "به‌طور خودکار",
         "transcription": "be towr-e khodkaar"
       }
     ]
@@ -44566,8 +44566,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور خلاصه",
-        "transcription": "be towr-e kholaase"
+        "text": "به‌اختصار",
+        "transcription": "be-ekhtesaar"
       }
     ]
   },
@@ -45107,7 +45107,7 @@
       },
       {
         "language": "fa",
-        "text": "پخش کننده",
+        "text": "پخش‌کننده",
         "transcription": "pakhsh konande"
       }
     ]
@@ -45172,8 +45172,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور گسترده",
-        "transcription": "be towr-e gostarde"
+        "text": "به‌طور کلی",
+        "transcription": "be-towr-e kolli"
       }
     ]
   },
@@ -46336,8 +46336,8 @@
       },
       {
         "language": "fa",
-        "text": "بخش عمده",
-        "transcription": "bakhsh-e omde"
+        "text": "حجم زیاد",
+        "transcription": "hajm-e ziyaad"
       }
     ]
   },
@@ -54780,7 +54780,7 @@
       },
       {
         "language": "fa",
-        "text": "چالش برانگیز",
+        "text": "چالش‌برانگیز",
         "transcription": "chaalesh-barangiz"
       }
     ]
@@ -55738,8 +55738,8 @@
       },
       {
         "language": "fa",
-        "text": "اتهام",
-        "transcription": "ettehaam"
+        "text": "هزینه",
+        "transcription": "hazine"
       },
       {
         "language": "ka",
@@ -57594,8 +57594,8 @@
       },
       {
         "language": "fa",
-        "text": "صندوق",
-        "transcription": "sandoq"
+        "text": "سینه",
+        "transcription": "sine"
       },
       {
         "language": "ka",
@@ -65944,7 +65944,7 @@
       },
       {
         "language": "fa",
-        "text": "خنده دار",
+        "text": "خنده‌دار",
         "transcription": "khande-daar"
       }
     ]
@@ -68856,8 +68856,8 @@
       },
       {
         "language": "fa",
-        "text": "کامپایل کردن",
-        "transcription": "kaampaayl kardan"
+        "text": "گردآوری کردن",
+        "transcription": "gerdaavari kardan"
       }
     ]
   },
@@ -73087,7 +73087,7 @@
       },
       {
         "language": "fa",
-        "text": "گیج کننده",
+        "text": "گیج‌کننده",
         "transcription": "gij konande"
       }
     ]
@@ -74627,8 +74627,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور قابل توجهی",
-        "transcription": "be towr-e ghaabel-e tavajjohi"
+        "text": "به‌میزان زیاد",
+        "transcription": "be-mizaan-e ziyaad"
       }
     ]
   },
@@ -75290,8 +75290,8 @@
       },
       {
         "language": "fa",
-        "text": "حوزه انتخابیه",
-        "transcription": "howze-ye entekhaabiye"
+        "text": "رأی‌دهندگان",
+        "transcription": "ra'y-dahandegaan"
       }
     ]
   },
@@ -78325,7 +78325,7 @@
       },
       {
         "language": "fa",
-        "text": "بحث برانگیز",
+        "text": "بحث‌برانگیز",
         "transcription": "bahs-barangiz"
       }
     ]
@@ -78594,8 +78594,8 @@
       },
       {
         "language": "fa",
-        "text": "کنوانسیون",
-        "transcription": "konvaansiyon"
+        "text": "همایش",
+        "transcription": "hamaayesh"
       }
     ]
   },
@@ -79261,7 +79261,7 @@
       },
       {
         "language": "fa",
-        "text": "قانع کننده",
+        "text": "قانع‌کننده",
         "transcription": "ghaane' konande"
       }
     ]
@@ -82654,8 +82654,8 @@
       },
       {
         "language": "fa",
-        "text": "خنثی کردن",
-        "transcription": "khonsaa kardan"
+        "text": "مقابله کردن",
+        "transcription": "moghaabele kardan"
       }
     ]
   },
@@ -85844,8 +85844,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور انتقادی",
-        "transcription": "be towr-e enteghaadi"
+        "text": "منتقدانه",
+        "transcription": "montaghedaane"
       }
     ]
   },
@@ -86920,8 +86920,8 @@
       },
       {
         "language": "fa",
-        "text": "فریاد",
-        "transcription": "faryaad"
+        "text": "گریه",
+        "transcription": "gerye"
       }
     ]
   },
@@ -89574,8 +89574,8 @@
       },
       {
         "language": "fa",
-        "text": "صنعت لبنیات",
-        "transcription": "san'at-e labaniyaat"
+        "text": "لبنیات",
+        "transcription": "labaniyaat"
       }
     ]
   },
@@ -97268,8 +97268,8 @@
       },
       {
         "language": "fa",
-        "text": "ناامید کننده",
-        "transcription": "naa-omid konande"
+        "text": "افسرده‌کننده",
+        "transcription": "afsorde-konande"
       }
     ]
   },
@@ -111146,7 +111146,7 @@
       },
       {
         "language": "fa",
-        "text": "به شدت",
+        "text": "به‌شدت",
         "transcription": "be sheddat"
       }
     ]
@@ -111912,8 +111912,8 @@
       },
       {
         "language": "fa",
-        "text": "رانندگی",
-        "transcription": "raa-nan-de-gi"
+        "text": "راه ماشین‌رو",
+        "transcription": "raah-e maashin-ro"
       },
       {
         "language": "ka",
@@ -112125,8 +112125,8 @@
       },
       {
         "language": "fa",
-        "text": "محرک",
-        "transcription": "moharrek"
+        "text": "مربوط به رانندگی",
+        "transcription": "marbut be raanandegi"
       }
     ]
   },
@@ -112536,8 +112536,8 @@
       },
       {
         "language": "fa",
-        "text": "مواد مخدر",
-        "transcription": "ma-vaad-e mo-khad-dar"
+        "text": "دارو",
+        "transcription": "daaru"
       },
       {
         "language": "ka",
@@ -114728,7 +114728,7 @@
       },
       {
         "language": "fa",
-        "text": "به راحتی",
+        "text": "به‌راحتی",
         "transcription": "be raa-haa-ti"
       },
       {
@@ -114868,8 +114868,8 @@
       },
       {
         "language": "fa",
-        "text": "به سمت شرق",
-        "transcription": "be samt-e shargh"
+        "text": "به شرق",
+        "transcription": "be shargh"
       },
       {
         "language": "ka",
@@ -116790,7 +116790,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور کارآمد",
+        "text": "به‌طور کارآمد",
         "transcription": "be towr-e kaaraamad"
       }
     ]
@@ -117412,8 +117412,8 @@
       },
       {
         "language": "fa",
-        "text": "یا",
-        "transcription": "yaa"
+        "text": "یکی از آن دو",
+        "transcription": "yeki az aan do"
       },
       {
         "language": "ka",
@@ -120593,8 +120593,8 @@
       },
       {
         "language": "fa",
-        "text": "استخدام",
-        "transcription": "estekhdaam"
+        "text": "اشتغال",
+        "transcription": "eshteghaal"
       },
       {
         "language": "ka",
@@ -123783,7 +123783,7 @@
       },
       {
         "language": "fa",
-        "text": "سرگرم کننده",
+        "text": "سرگرم‌کننده",
         "transcription": "sargarm konande"
       }
     ]
@@ -123984,7 +123984,7 @@
       },
       {
         "language": "fa",
-        "text": "علاقمند",
+        "text": "علاقه‌مند",
         "transcription": "alaaghemand"
       }
     ]
@@ -125204,8 +125204,8 @@
       },
       {
         "language": "fa",
-        "text": "به‌طور برابر",
-        "transcription": "be-towr-e barabar"
+        "text": "به یک اندازه",
+        "transcription": "be yek andaaze"
       },
       {
         "language": "ka",
@@ -130501,8 +130501,8 @@
       },
       {
         "language": "fa",
-        "text": "بخشیدن",
-        "transcription": "bakhshidan"
+        "text": "توجیه کردن",
+        "transcription": "towjih kardan"
       }
     ]
   },
@@ -134384,7 +134384,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور گسترده",
+        "text": "به‌طور گسترده",
         "transcription": "be towr-e gostarde"
       }
     ]
@@ -145998,7 +145998,7 @@
       },
       {
         "language": "fa",
-        "text": "انعطاف پذیری",
+        "text": "انعطاف‌پذیری",
         "transcription": "en'etaaf-paziri"
       }
     ]
@@ -154009,8 +154009,8 @@
       },
       {
         "language": "fa",
-        "text": "به صورت تمام‌وقت",
-        "transcription": "be surat-e tamaam-vaght"
+        "text": "تمام‌وقت",
+        "transcription": "tamaam-vaght"
       }
     ]
   },
@@ -154814,8 +154814,8 @@
       },
       {
         "language": "fa",
-        "text": "جمع آوری کمک مالی",
-        "transcription": "jam'-aavari-ye komak-e maali"
+        "text": "جمع‌آوری کمک",
+        "transcription": "jam'aavari-ye komak"
       }
     ]
   },
@@ -161512,8 +161512,8 @@
       },
       {
         "language": "fa",
-        "text": "پدربزرگ و مادربزرگ",
-        "transcription": "pedarbozorg-o maadarbozorg"
+        "text": "پدربزرگ/مادربزرگ",
+        "transcription": "pedarbozorg yaa maadarbozorg"
       },
       {
         "language": "ka",
@@ -163396,7 +163396,7 @@
       },
       {
         "language": "fa",
-        "text": "چندش آور",
+        "text": "چندش‌آور",
         "transcription": "chendesh-aavar"
       }
     ]
@@ -180312,7 +180312,7 @@
       },
       {
         "language": "fa",
-        "text": "پیاده سازی",
+        "text": "پیاده‌سازی",
         "transcription": "piyaade-saazi"
       }
     ]
@@ -180927,8 +180927,8 @@
       },
       {
         "language": "fa",
-        "text": "تحت تأثیر قرار دادن",
-        "transcription": "taht-e ta'sir gharaar daadan"
+        "text": "تأثیر گذاشتن",
+        "transcription": "ta'sir gozaashtan"
       }
     ]
   },
@@ -182758,7 +182758,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور فزاینده",
+        "text": "به‌طور فزاینده",
         "transcription": "be towr-e fazaayande"
       }
     ]
@@ -182893,8 +182893,8 @@
       },
       {
         "language": "fa",
-        "text": "به‌طرز باورنکردنی",
-        "transcription": "be-tarz-e baavar-nakardani"
+        "text": "فوق‌العاده",
+        "transcription": "fowghol'aade"
       },
       {
         "language": "ka",
@@ -208105,8 +208105,8 @@
       },
       {
         "language": "fa",
-        "text": "مانند",
-        "transcription": "manand"
+        "text": "علاقه",
+        "transcription": "alaaghe"
       },
       {
         "language": "ka",
@@ -227543,7 +227543,7 @@
       },
       {
         "language": "fa",
-        "text": "گمراه کننده",
+        "text": "گمراه‌کننده",
         "transcription": "gomraah-konande"
       }
     ]
@@ -240982,7 +240982,7 @@
       },
       {
         "language": "fa",
-        "text": "به ویژه",
+        "text": "به‌ویژه",
         "transcription": "be vizhe"
       }
     ]
@@ -241598,8 +241598,8 @@
       },
       {
         "language": "fa",
-        "text": "انگشت نما",
-        "transcription": "angosht-namaa"
+        "text": "بدنام",
+        "transcription": "badnaam"
       }
     ]
   },
@@ -246582,8 +246582,8 @@
       },
       {
         "language": "fa",
-        "text": "روزی",
-        "transcription": "roozi"
+        "text": "یک بار",
+        "transcription": "yek baar"
       },
       {
         "language": "ka",
@@ -248579,7 +248579,7 @@
       },
       {
         "language": "fa",
-        "text": "روبروی",
+        "text": "روبه‌روی",
         "transcription": "roobarooy-e"
       },
       {
@@ -250016,7 +250016,7 @@
       },
       {
         "language": "fa",
-        "text": "سازماندهنده",
+        "text": "سازمان‌دهنده",
         "transcription": "sazman-dahande"
       },
       {
@@ -253400,8 +253400,8 @@
       },
       {
         "language": "fa",
-        "text": "قاطع",
-        "transcription": "ghaate'"
+        "text": "بسیار شدید",
+        "transcription": "besyaar shadid"
       }
     ]
   },
@@ -266083,8 +266083,8 @@
       },
       {
         "language": "fa",
-        "text": "پلتفرم",
-        "transcription": "pla-tfo-rm"
+        "text": "سکو",
+        "transcription": "sakku"
       },
       {
         "language": "ka",
@@ -268636,7 +268636,7 @@
       },
       {
         "language": "fa",
-        "text": "مودب",
+        "text": "مؤدب",
         "transcription": "mo-ad-dab"
       },
       {
@@ -271322,8 +271322,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور بالقوه",
-        "transcription": "be towr-e bel-qovve"
+        "text": "بالقوه",
+        "transcription": "belghovve"
       }
     ]
   },
@@ -277644,7 +277644,7 @@
       },
       {
         "language": "fa",
-        "text": "خصوصی سازی",
+        "text": "خصوصی‌سازی",
         "transcription": "khosusi-saazi"
       }
     ]
@@ -286746,8 +286746,8 @@
       },
       {
         "language": "fa",
-        "text": "به سرعت",
-        "transcription": "be sor'at"
+        "text": "سریع",
+        "transcription": "sari'"
       },
       {
         "language": "ka",
@@ -289393,8 +289393,8 @@
       },
       {
         "language": "fa",
-        "text": "به سرعت",
-        "transcription": "be sor'at"
+        "text": "به‌سرعت",
+        "transcription": "be-sor'at"
       }
     ]
   },
@@ -290625,7 +290625,7 @@
       },
       {
         "language": "fa",
-        "text": "به آسانی",
+        "text": "به‌آسانی",
         "transcription": "be aasaani"
       }
     ]
@@ -291580,8 +291580,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور معقول",
-        "transcription": "be towr-e ma'qul"
+        "text": "معقولانه",
+        "transcription": "ma'ghulaane"
       }
     ]
   },
@@ -298419,7 +298419,7 @@
       },
       {
         "language": "fa",
-        "text": "به طرز چشمگیری",
+        "text": "به‌طرز چشمگیری",
         "transcription": "be tarz-e cheshmgiri"
       }
     ]
@@ -299233,8 +299233,8 @@
       },
       {
         "language": "fa",
-        "text": "اجاره دادن",
-        "transcription": "ejare dadan"
+        "text": "اجاره کردن",
+        "transcription": "ejaare kardan"
       },
       {
         "language": "ka",
@@ -300142,7 +300142,7 @@
       },
       {
         "language": "fa",
-        "text": "بنا بر گزارش ها",
+        "text": "بنا بر گزارش‌ها",
         "transcription": "banaa bar gozaaresh-haa"
       }
     ]
@@ -304341,7 +304341,7 @@
       },
       {
         "language": "fa",
-        "text": "عقب نشینی",
+        "text": "عقب‌نشینی",
         "transcription": "aghab-neshini"
       }
     ]
@@ -304407,7 +304407,7 @@
       },
       {
         "language": "fa",
-        "text": "عقب نشینی کردن",
+        "text": "عقب‌نشینی کردن",
         "transcription": "aghab-neshini kardan"
       }
     ]
@@ -306499,8 +306499,8 @@
       },
       {
         "language": "fa",
-        "text": "بلافاصله",
-        "transcription": "belaafaasele"
+        "text": "درست",
+        "transcription": "dorost"
       },
       {
         "language": "ka",
@@ -311351,8 +311351,8 @@
       },
       {
         "language": "fa",
-        "text": "متأسفانه",
-        "transcription": "mo-ta-as-sef-aa-ne"
+        "text": "با اندوه",
+        "transcription": "baa anduh"
       },
       {
         "language": "ka",
@@ -312330,8 +312330,8 @@
       },
       {
         "language": "fa",
-        "text": "همچنین",
-        "transcription": "hamchenin"
+        "text": "به همان شکل",
+        "transcription": "be hamaan shekl"
       },
       {
         "language": "ka",
@@ -321057,7 +321057,7 @@
       },
       {
         "language": "fa",
-        "text": "به شدت",
+        "text": "به‌شدت",
         "transcription": "be sheddat"
       }
     ]
@@ -324052,7 +324052,7 @@
       },
       {
         "language": "fa",
-        "text": "فیلمبرداری",
+        "text": "فیلم‌برداری",
         "transcription": "filmbardaari"
       }
     ]
@@ -324594,7 +324594,7 @@
       },
       {
         "language": "fa",
-        "text": "به زودی",
+        "text": "به‌زودی",
         "transcription": "be zudi"
       }
     ]
@@ -326447,8 +326447,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور قابل توجهی",
-        "transcription": "be towr-e qaabel-e tavajjohi"
+        "text": "به‌طور چشمگیر",
+        "transcription": "be-towr-e cheshmgir"
       }
     ]
   },
@@ -327278,7 +327278,7 @@
       },
       {
         "language": "fa",
-        "text": "شبیه سازی کردن",
+        "text": "شبیه‌سازی کردن",
         "transcription": "shabih-saazi kardan"
       }
     ]
@@ -327344,7 +327344,7 @@
       },
       {
         "language": "fa",
-        "text": "شبیه سازی",
+        "text": "شبیه‌سازی",
         "transcription": "shabih-saazi"
       }
     ]
@@ -334983,7 +334983,7 @@
       },
       {
         "language": "fa",
-        "text": "به زودی",
+        "text": "به‌زودی",
         "transcription": "be zoodi"
       },
       {
@@ -342306,8 +342306,8 @@
       },
       {
         "language": "fa",
-        "text": "نقش اصلی داشتن",
-        "transcription": "naghsh-e as-li daash-tan"
+        "text": "نقش اول داشتن",
+        "transcription": "naghsh-e avval daashtan"
       },
       {
         "language": "ka",
@@ -345248,8 +345248,8 @@
       },
       {
         "language": "fa",
-        "text": "مخزن",
-        "transcription": "makhzan"
+        "text": "ذخیره‌سازی",
+        "transcription": "zakhire-saazi"
       }
     ]
   },
@@ -349389,8 +349389,8 @@
       },
       {
         "language": "fa",
-        "text": "به طور قابل توجهی",
-        "transcription": "be towr-e ghaabel-e tavajjohi"
+        "text": "تا حد زیادی",
+        "transcription": "taa hadd-e ziyaadi"
       }
     ]
   },
@@ -353748,8 +353748,8 @@
       },
       {
         "language": "fa",
-        "text": "به شدت افزایش یافتن",
-        "transcription": "be sheddat afzaayesh yaaftan"
+        "text": "جهش کردن",
+        "transcription": "jahesh kardan"
       }
     ]
   },
@@ -356976,7 +356976,7 @@
       },
       {
         "language": "fa",
-        "text": "نظام مند",
+        "text": "نظام‌مند",
         "transcription": "nezaam-mand"
       }
     ]
@@ -357041,7 +357041,7 @@
       },
       {
         "language": "fa",
-        "text": "تیشرت",
+        "text": "تی‌شرت",
         "transcription": "tishort"
       },
       {
@@ -359035,7 +359035,7 @@
       },
       {
         "language": "fa",
-        "text": "مالیات دهنده",
+        "text": "مالیات‌دهنده",
         "transcription": "maaliyaat-dahandeh"
       }
     ]
@@ -360279,8 +360279,8 @@
       },
       {
         "language": "fa",
-        "text": "تعریف کردن",
-        "transcription": "ta'rif kardan"
+        "text": "گفتن",
+        "transcription": "goftan"
       },
       {
         "language": "ka",
@@ -361829,8 +361829,8 @@
       },
       {
         "language": "fa",
-        "text": "به طرز وحشتناکی",
-        "transcription": "be tarz-e vahshatnaaki"
+        "text": "بسیار بد",
+        "transcription": "besyaar bad"
       }
     ]
   },
@@ -363598,8 +363598,8 @@
       },
       {
         "language": "fa",
-        "text": "آن",
-        "transcription": "aan"
+        "text": "حرف تعریف معرفه",
+        "transcription": "harf-e ta'rif-e ma'refe"
       }
     ]
   },
@@ -363865,7 +363865,7 @@
       },
       {
         "language": "fa",
-        "text": "آنها",
+        "text": "آن‌ها",
         "transcription": "aanhaa"
       },
       {
@@ -364005,7 +364005,7 @@
       },
       {
         "language": "fa",
-        "text": "آنها",
+        "text": "آن‌ها",
         "transcription": "aanhaa"
       },
       {
@@ -364958,7 +364958,7 @@
       },
       {
         "language": "fa",
-        "text": "آنها",
+        "text": "آن‌ها",
         "transcription": "aanhaa"
       },
       {
@@ -366354,7 +366354,7 @@
       },
       {
         "language": "fa",
-        "text": "تامل برانگیز",
+        "text": "تأمل‌برانگیز",
         "transcription": "ta'ammol-barangiz"
       }
     ]
@@ -366888,7 +366888,7 @@
       },
       {
         "language": "fa",
-        "text": "هیجان زده",
+        "text": "هیجان‌زده",
         "transcription": "hayajaan-zadeh"
       }
     ]
@@ -369029,8 +369029,8 @@
       },
       {
         "language": "fa",
-        "text": "بافت",
-        "transcription": "baaft"
+        "text": "دستمال کاغذی",
+        "transcription": "dastmaal-e kaaghazi"
       }
     ]
   },
@@ -370962,8 +370962,8 @@
       },
       {
         "language": "fa",
-        "text": "در صدر قرار گرفتن",
-        "transcription": "dar sadr gharaar gereftan"
+        "text": "پیشی گرفتن",
+        "transcription": "pishi gereftan"
       }
     ]
   },
@@ -381254,7 +381254,7 @@
       },
       {
         "language": "fa",
-        "text": "بی شک",
+        "text": "بی‌شک",
         "transcription": "bi-shak"
       }
     ]
@@ -387382,8 +387382,8 @@
       },
       {
         "language": "fa",
-        "text": "بررسی کردن",
-        "transcription": "barresi kardan"
+        "text": "تأیید کردن",
+        "transcription": "ta'yid kardan"
       }
     ]
   },
@@ -390698,7 +390698,7 @@
       },
       {
         "language": "fa",
-        "text": "آسیب پذیری",
+        "text": "آسیب‌پذیری",
         "transcription": "aasib-paziri"
       }
     ]
@@ -390764,7 +390764,7 @@
       },
       {
         "language": "fa",
-        "text": "آسیب پذیر",
+        "text": "آسیب‌پذیر",
         "transcription": "aasib-pazir"
       }
     ]
@@ -394769,8 +394769,8 @@
       },
       {
         "language": "fa",
-        "text": "مهمان‌نواز",
-        "transcription": "meh-maan-na-vaaz"
+        "text": "خوشایند",
+        "transcription": "khoshaayand"
       },
       {
         "language": "ka",
@@ -397399,8 +397399,8 @@
       },
       {
         "language": "fa",
-        "text": "فرم آوردن",
-        "transcription": "form aavardan"
+        "text": "تند هم زدن",
+        "transcription": "tond ham zadan"
       }
     ]
   },
@@ -398424,7 +398424,7 @@
       },
       {
         "language": "fa",
-        "text": "به طور گسترده",
+        "text": "به‌طور گسترده",
         "transcription": "be towr-e gostarde"
       }
     ]
@@ -402824,8 +402824,8 @@
       },
       {
         "language": "fa",
-        "text": "بدترین",
-        "transcription": "badtarin"
+        "text": "بدتر از همه",
+        "transcription": "badtar az hame"
       },
       {
         "language": "ka",
