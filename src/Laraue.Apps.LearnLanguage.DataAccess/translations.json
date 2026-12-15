@@ -565,8 +565,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "над",
-        "transcription": "nad"
+        "text": "выше",
+        "transcription": "vyshe"
       },
       {
         "language": "fr",
@@ -2849,19 +2849,18 @@
     "word": "account",
     "transcription": "account",
     "cefrLevel": "B1",
-    "meaning": "A report of financial transactions; an explanation or version of events; a relationship or connection with someone or something.",
+    "meaning": "An arrangement with a bank that lets you deposit and withdraw money.",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
       "finance",
-      "records",
-      "relationships"
+      "banking"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "аккаунт",
-        "transcription": "akkaunt"
+        "text": "счёт",
+        "transcription": "schyot"
       },
       {
         "language": "fr",
@@ -2895,8 +2894,8 @@
       },
       {
         "language": "uz",
-        "text": "akkaunt",
-        "transcription": "akkaunt"
+        "text": "bank hisobi",
+        "transcription": "bank hisobi"
       },
       {
         "language": "ar",
@@ -2905,8 +2904,8 @@
       },
       {
         "language": "fa",
-        "text": "حساب کاربری",
-        "transcription": "hesaab-e kaarbari"
+        "text": "حساب بانکی",
+        "transcription": "hesaab-e baanki"
       },
       {
         "language": "ka",
@@ -3195,8 +3194,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "бухгалтерский учет",
-        "transcription": "bukhgalterskiy uchet"
+        "text": "бухучёт",
+        "transcription": "bukhuchyot"
       },
       {
         "language": "fr",
@@ -6768,8 +6767,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "поступление",
-        "transcription": "postupleniye"
+        "text": "допуск",
+        "transcription": "dopusk"
       },
       {
         "language": "fr",
@@ -9515,8 +9514,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "повестка дня",
-        "transcription": "povestka dnya"
+        "text": "повестка",
+        "transcription": "povestka"
       },
       {
         "language": "fr",
@@ -13116,8 +13115,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "одинокий",
-        "transcription": "odinokiy"
+        "text": "один",
+        "transcription": "odin"
       },
       {
         "language": "fr",
@@ -14560,8 +14559,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "скорая помощь",
-        "transcription": "skoraya pomoshch'"
+        "text": "скорая",
+        "transcription": "skoraya"
       },
       {
         "language": "fr",
@@ -17255,68 +17254,68 @@
     "word": "any",
     "transcription": "any",
     "cefrLevel": "A2",
-    "meaning": "used to refer to all members of a group when any one of them will do; one or some unspecified person or thing.",
+    "meaning": "Used before a comparative to ask about or deny even a small difference, as in 'Is it any better?'",
     "partOfSpeech": "adverb",
     "frequency": 8,
     "topics": [
-      "quantifiers",
-      "pronouns"
+      "grammar",
+      "degree"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "как угодно",
-        "transcription": "kak ugodno"
+        "text": "хоть немного",
+        "transcription": "khot' nemnogo"
       },
       {
         "language": "fr",
-        "text": "du tout",
-        "transcription": "doo too"
+        "text": "un peu",
+        "transcription": "un puh"
       },
       {
         "language": "ja",
-        "text": "少しも",
-        "transcription": "sukoshi mo"
+        "text": "少しでも",
+        "transcription": "sukoshi demo"
       },
       {
         "language": "es",
-        "text": "en absoluto",
-        "transcription": "en ab-so-loo-to"
+        "text": "algo",
+        "transcription": "al-go"
       },
       {
         "language": "de",
-        "text": "irgendwie",
-        "transcription": "eer-gen-vee"
+        "text": "etwas",
+        "transcription": "et-vas"
       },
       {
         "language": "zh",
-        "text": "任何",
-        "transcription": "rènhé"
+        "text": "哪怕一点",
+        "transcription": "nǎpà yìdiǎn"
       },
       {
         "language": "hi",
-        "text": "कोई भी",
-        "transcription": "ko-ee bhee"
+        "text": "ज़रा भी",
+        "transcription": "zara bhi"
       },
       {
         "language": "uz",
-        "text": "umuman",
-        "transcription": "u-mu-man"
+        "text": "ozgina bo‘lsa ham",
+        "transcription": "ozgina bo‘lsa ham"
       },
       {
         "language": "ar",
-        "text": "إطلاقاً",
-        "transcription": "it-laa-qan"
+        "text": "ولو قليلاً",
+        "transcription": "wa-law qalīlan"
       },
       {
         "language": "fa",
-        "text": "اصلاً",
-        "transcription": "as-lan"
+        "text": "حتی کمی",
+        "transcription": "hattā kami"
       },
       {
         "language": "ka",
-        "text": "როგორმე",
-        "transcription": "rogorme"
+        "text": "ოდნავ მაინც",
+        "transcription": "odnav maints"
       }
     ]
   },
@@ -19466,8 +19465,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "оценивать",
-        "transcription": "otsenivat'"
+        "text": "ценить",
+        "transcription": "tsenit'"
       },
       {
         "language": "fr",
@@ -31799,8 +31798,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "ванная комната",
-        "transcription": "vannaya komnata"
+        "text": "ванная",
+        "transcription": "vannaya"
       },
       {
         "language": "fr",
@@ -33532,8 +33531,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "до",
-        "transcription": "do"
+        "text": "раньше",
+        "transcription": "ran'she"
       },
       {
         "language": "fr",
@@ -35866,8 +35865,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "лучше",
-        "transcription": "luchshe"
+        "text": "лучше всего",
+        "transcription": "luchshe vsego"
       },
       {
         "language": "fr",
@@ -36074,8 +36073,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "делать ставку",
-        "transcription": "delat' stavku"
+        "text": "ставить",
+        "transcription": "stavit'"
       },
       {
         "language": "fr",
@@ -36417,8 +36416,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "между",
-        "transcription": "mezhdu"
+        "text": "посередине",
+        "transcription": "poseredine"
       },
       {
         "language": "fr",
@@ -36894,8 +36893,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "делать предложение",
-        "transcription": "delat' predlozheniye"
+        "text": "предложить цену",
+        "transcription": "predlozhit' tsenu"
       },
       {
         "language": "fr",
@@ -46292,8 +46291,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "большая часть",
-        "transcription": "bol'shaya chast'"
+        "text": "масса",
+        "transcription": "massa"
       },
       {
         "language": "fr",
@@ -48972,8 +48971,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "продвигать",
-        "transcription": "prodvigat'"
+        "text": "вести кампанию",
+        "transcription": "vesti kampaniyu"
       },
       {
         "language": "fr",
@@ -49797,8 +49796,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "головной убор",
-        "transcription": "golovnoy ubor"
+        "text": "кепка",
+        "transcription": "kepka"
       },
       {
         "language": "fr",
@@ -54332,8 +54331,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "связывать",
-        "transcription": "svyazyvat'"
+        "text": "сковать цепью",
+        "transcription": "skovat' tsep'yu"
       },
       {
         "language": "fr",
@@ -55694,8 +55693,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "обвинение",
-        "transcription": "obvineniye"
+        "text": "плата",
+        "transcription": "plata"
       },
       {
         "language": "fr",
@@ -57550,8 +57549,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "грудная клетка",
-        "transcription": "grudnaya kletka"
+        "text": "грудь",
+        "transcription": "grud'"
       },
       {
         "language": "fr",
@@ -58999,8 +58998,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "обращение",
-        "transcription": "obrashcheniye"
+        "text": "циркуляция",
+        "transcription": "tsirkulyatsiya"
       },
       {
         "language": "fr",
@@ -59598,8 +59597,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "гражданское лицо",
-        "transcription": "grazhdanskoye litso"
+        "text": "гражданский",
+        "transcription": "grazhdanskiy"
       },
       {
         "language": "fr",
@@ -60545,18 +60544,18 @@
     "translations": [
       {
         "language": "ru",
-        "text": "условие",
-        "transcription": "usloviye"
+        "text": "часть предложения",
+        "transcription": "chast' predlozheniya"
       },
       {
         "language": "fr",
-        "text": "clause",
-        "transcription": "kloz"
+        "text": "proposition",
+        "transcription": "pro-po-zi-syon"
       },
       {
         "language": "ja",
-        "text": "条項",
-        "transcription": "jōkō"
+        "text": "節",
+        "transcription": "setsu"
       },
       {
         "language": "es",
@@ -60565,38 +60564,38 @@
       },
       {
         "language": "de",
-        "text": "Klausel",
-        "transcription": "klow-zel"
+        "text": "Teilsatz",
+        "transcription": "tail-zats"
       },
       {
         "language": "zh",
-        "text": "条款",
-        "transcription": "tiáokuǎn"
+        "text": "分句",
+        "transcription": "fēnjù"
       },
       {
         "language": "hi",
-        "text": "धारा",
-        "transcription": "dhaara"
+        "text": "उपवाक्य",
+        "transcription": "upavaakya"
       },
       {
         "language": "uz",
-        "text": "band",
-        "transcription": "band"
+        "text": "sodda gap",
+        "transcription": "sodda gap"
       },
       {
         "language": "ar",
-        "text": "بند",
-        "transcription": "band"
+        "text": "جملة",
+        "transcription": "jumla"
       },
       {
         "language": "fa",
-        "text": "بند",
-        "transcription": "band"
+        "text": "بند دستوری",
+        "transcription": "band-e dasturi"
       },
       {
         "language": "ka",
-        "text": "პუნქტი",
-        "transcription": "p'unkt'i"
+        "text": "წინადადება",
+        "transcription": "ts'inadadeba"
       }
     ]
   },
@@ -61035,8 +61034,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "офисный работник",
-        "transcription": "ofisnyy rabotnik"
+        "text": "служащий",
+        "transcription": "sluzhashchiy"
       },
       {
         "language": "fr",
@@ -62120,14 +62119,14 @@
   {
     "id": 910,
     "word": "close",
-    "transcription": "klōs",
+    "transcription": "kləʊs",
     "cefrLevel": "B2",
-    "meaning": "A person who is intimately acquainted with another; a friend.",
+    "meaning": "The end of an event or a period of time.",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
-      "relationships",
-      "friendship"
+      "endings",
+      "time"
     ],
     "translations": [
       {
@@ -62147,8 +62146,8 @@
       },
       {
         "language": "es",
-        "text": "cierre",
-        "transcription": "thye-rre"
+        "text": "fin",
+        "transcription": "fin"
       },
       {
         "language": "de",
@@ -62157,8 +62156,8 @@
       },
       {
         "language": "zh",
-        "text": "结束",
-        "transcription": "jiéshù"
+        "text": "结尾",
+        "transcription": "jiéwěi"
       },
       {
         "language": "hi",
@@ -62179,6 +62178,11 @@
         "language": "fa",
         "text": "پایان",
         "transcription": "paayaan"
+      },
+      {
+        "language": "ka",
+        "text": "დასასრული",
+        "transcription": "dasasruli"
       }
     ]
   },
@@ -73038,8 +73042,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "сбивающий с толку",
-        "transcription": "sbivayushchiy s tolku"
+        "text": "запутанный",
+        "transcription": "zaputannyy"
       },
       {
         "language": "fr",
@@ -73282,72 +73286,6 @@
         "language": "fa",
         "text": "جماعت",
         "transcription": "jamaa'at"
-      }
-    ]
-  },
-  {
-    "id": 1075,
-    "word": "congressional",
-    "transcription": "kong-res-uh-nul",
-    "cefrLevel": "C1",
-    "meaning": "Relating to or characteristic of the U.S. Congress.",
-    "partOfSpeech": "adjective",
-    "frequency": 7,
-    "topics": [
-      "government",
-      "politics",
-      "legislation"
-    ],
-    "translations": [
-      {
-        "language": "ru",
-        "text": "конгрессионный",
-        "transcription": "kongressionnyy"
-      },
-      {
-        "language": "fr",
-        "text": "congressionnel",
-        "transcription": "kon-gre-syo-nel"
-      },
-      {
-        "language": "ja",
-        "text": "連邦議会の",
-        "transcription": "renpō gikai no"
-      },
-      {
-        "language": "es",
-        "text": "congresional",
-        "transcription": "kong-reh-syoh-nal"
-      },
-      {
-        "language": "de",
-        "text": "kongressiell",
-        "transcription": "kon-gres-ee-el"
-      },
-      {
-        "language": "zh",
-        "text": "国会的",
-        "transcription": "guó huì de"
-      },
-      {
-        "language": "hi",
-        "text": "संसदीय",
-        "transcription": "san-sa-dee-ya"
-      },
-      {
-        "language": "uz",
-        "text": "kongress",
-        "transcription": "kon-gress"
-      },
-      {
-        "language": "ar",
-        "text": "كونغرسي",
-        "transcription": "kongresi"
-      },
-      {
-        "language": "fa",
-        "text": "کنگره‌ای",
-        "transcription": "kongere-i"
       }
     ]
   },
@@ -75307,8 +75245,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "выборный округ",
-        "transcription": "vybornyy okrug"
+        "text": "избиратели",
+        "transcription": "izbirateli"
       },
       {
         "language": "fr",
@@ -77532,8 +77470,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "заключить",
-        "transcription": "zaklyuchit'"
+        "text": "заключить договор",
+        "transcription": "zaklyuchit' dogovor"
       },
       {
         "language": "fr",
@@ -77785,13 +77723,11 @@
     "word": "contrary",
     "transcription": "contrary",
     "cefrLevel": "C1",
-    "meaning": "opposite in nature, direction, or meaning; disobedient.",
+    "meaning": "The opposite of something, as in “evidence to the contrary”.",
     "partOfSpeech": "noun",
     "frequency": 6,
     "topics": [
-      "opposites",
-      "character",
-      "behavior"
+      "opposites"
     ],
     "translations": [
       {
@@ -78004,8 +77940,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "вносить",
-        "transcription": "vnosit'"
+        "text": "вносить вклад",
+        "transcription": "vnosit' vklad"
       },
       {
         "language": "fr",
@@ -78613,8 +78549,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "конвенция",
-        "transcription": "konventsiya"
+        "text": "съезд",
+        "transcription": "syezd"
       },
       {
         "language": "fr",
@@ -83486,8 +83422,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "двоюродный брат/сестра",
-        "transcription": "dvoyurodnyy brat/sestra"
+        "text": "кузен/кузина",
+        "transcription": "kuzen/kuzina"
       },
       {
         "language": "fr",
@@ -86939,8 +86875,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "крик",
-        "transcription": "krik"
+        "text": "плач",
+        "transcription": "plach"
       },
       {
         "language": "fr",
@@ -89593,8 +89529,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "молочная промышленность",
-        "transcription": "molochnaya promyshlennost'"
+        "text": "молокопродукты",
+        "transcription": "molokoprodukty"
       },
       {
         "language": "fr",
@@ -91584,24 +91520,23 @@
     "word": "dear",
     "transcription": "dear",
     "cefrLevel": "A2",
-    "meaning": "Used to express affection or endearment; a term of address showing fondness.",
+    "meaning": "Used to express surprise, concern or disappointment, as in “Oh dear!”",
     "partOfSpeech": "exclamation",
     "frequency": 8,
     "topics": [
-      "affection",
-      "endearment",
-      "address"
+      "surprise",
+      "concern"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "дорогая",
-        "transcription": "dorogaya"
+        "text": "ой!",
+        "transcription": "oy!"
       },
       {
         "language": "fr",
-        "text": "cher",
-        "transcription": "shair"
+        "text": "oh là là !",
+        "transcription": "o la la"
       },
       {
         "language": "ja",
@@ -91610,43 +91545,43 @@
       },
       {
         "language": "es",
-        "text": "¡Querido/a!",
-        "transcription": "ke-ree-do"
+        "text": "¡ay!",
+        "transcription": "ai"
       },
       {
         "language": "de",
-        "text": "Liebe!",
-        "transcription": "lee-be"
+        "text": "Ach je!",
+        "transcription": "akh yeh"
       },
       {
         "language": "zh",
-        "text": "亲!",
-        "transcription": "qīn!"
+        "text": "哎呀！",
+        "transcription": "āiyā"
       },
       {
         "language": "hi",
-        "text": "प्यारे!",
-        "transcription": "pyaa-re"
+        "text": "अरे!",
+        "transcription": "are!"
       },
       {
         "language": "uz",
-        "text": "aziz",
-        "transcription": "a-ziz"
+        "text": "voy!",
+        "transcription": "voy!"
       },
       {
         "language": "ar",
-        "text": "عزيزتي",
-        "transcription": "a-zee-za-tee"
+        "text": "يا إلهي!",
+        "transcription": "ya ilahi!"
       },
       {
         "language": "fa",
-        "text": "عزیزم",
-        "transcription": "a-zi-zam"
+        "text": "ای وای!",
+        "transcription": "ey vay!"
       },
       {
         "language": "ka",
-        "text": "ძვირფასო",
-        "transcription": "dzvirpaso"
+        "text": "ვაი!",
+        "transcription": "vai!"
       }
     ]
   },
@@ -92414,8 +92349,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "процесс принятия решений",
-        "transcription": "protsess prinyatiya resheniy"
+        "text": "принятие решений",
+        "transcription": "prinyatiye resheniy"
       },
       {
         "language": "fr",
@@ -92947,8 +92882,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "декорация",
-        "transcription": "dekoratsiya"
+        "text": "украшение",
+        "transcription": "ukrasheniye"
       },
       {
         "language": "fr",
@@ -105633,19 +105568,18 @@
     "word": "display",
     "transcription": "display",
     "cefrLevel": "B2",
-    "meaning": "To show or exhibit something; a presentation of information.",
+    "meaning": "A presentation of information or objects for people to see.",
     "partOfSpeech": "noun",
     "frequency": 8,
     "topics": [
-      "technology",
       "information",
       "art"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "экран",
-        "transcription": "ekran"
+        "text": "показ",
+        "transcription": "pokaz"
       },
       {
         "language": "fr",
@@ -105679,18 +105613,18 @@
       },
       {
         "language": "uz",
-        "text": "displey",
-        "transcription": "dis-pley"
+        "text": "namoyish",
+        "transcription": "namoyish"
       },
       {
         "language": "ar",
-        "text": "شاشة",
-        "transcription": "shaasha"
+        "text": "عرض",
+        "transcription": "ʿarḍ"
       },
       {
         "language": "fa",
-        "text": "نمایشگر",
-        "transcription": "namaayeshgar"
+        "text": "نمایش",
+        "transcription": "namāyesh"
       }
     ]
   },
@@ -108441,8 +108375,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "документальный фильм",
-        "transcription": "dokumental'nyy fil'm"
+        "text": "докфильм",
+        "transcription": "dokfil'm"
       },
       {
         "language": "fr",
@@ -110441,8 +110375,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в центре города",
-        "transcription": "v tsentre goroda"
+        "text": "в центре",
+        "transcription": "v tsentre"
       },
       {
         "language": "fr",
@@ -110506,8 +110440,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "центр города",
-        "transcription": "tsentr goroda"
+        "text": "центр",
+        "transcription": "tsentr"
       },
       {
         "language": "fr",
@@ -111167,8 +111101,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "драматически",
-        "transcription": "dramaticheski"
+        "text": "резко",
+        "transcription": "rezko"
       },
       {
         "language": "fr",
@@ -118993,8 +118927,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "электронная почта",
-        "transcription": "elektronnaya pochta"
+        "text": "имейл",
+        "transcription": "imeyl"
       },
       {
         "language": "fr",
@@ -119063,8 +118997,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "отправить электронное письмо",
-        "transcription": "otpravit' elektronnoye pis'mo"
+        "text": "послать имейл",
+        "transcription": "poslat' imeyl"
       },
       {
         "language": "fr",
@@ -122108,8 +122042,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "обеспечивать",
-        "transcription": "obespechivat'"
+        "text": "добиться соблюдения",
+        "transcription": "dobit'sya soblyudeniya"
       },
       {
         "language": "fr",
@@ -124672,8 +124606,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "окружающая среда",
-        "transcription": "okruzhayushchaya sreda"
+        "text": "среда",
+        "transcription": "sreda"
       },
       {
         "language": "fr",
@@ -125225,8 +125159,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "равномерно",
-        "transcription": "ravnomerno"
+        "text": "одинаково",
+        "transcription": "odinakovo"
       },
       {
         "language": "fr",
@@ -127589,8 +127523,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в конечном итоге",
-        "transcription": "v konechnom itoge"
+        "text": "в итоге",
+        "transcription": "v itoge"
       },
       {
         "language": "fr",
@@ -130522,8 +130456,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "извиняться",
-        "transcription": "izvinyat'sya"
+        "text": "оправдывать",
+        "transcription": "opravdyvat'"
       },
       {
         "language": "fr",
@@ -132844,8 +132778,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "экспертиза",
-        "transcription": "ekspertiza"
+        "text": "компетентность",
+        "transcription": "kompetentnost'"
       },
       {
         "language": "fr",
@@ -139011,19 +138945,18 @@
     "word": "favour",
     "transcription": "fay-vor",
     "cefrLevel": "B2",
-    "meaning": "To show kindness or goodwill towards someone; to support or prefer someone or something.",
+    "meaning": "To prefer or give more support to someone or something over another.",
     "partOfSpeech": "verb",
     "frequency": 7,
     "topics": [
-      "kindness",
       "preference",
       "support"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "оказывать расположение",
-        "transcription": "okazyvat' raspolozheniye"
+        "text": "предпочитать",
+        "transcription": "predpochitat'"
       },
       {
         "language": "fr",
@@ -147128,8 +147061,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "парящий",
-        "transcription": "paryashchiy"
+        "text": "летающий",
+        "transcription": "letayushchiy"
       },
       {
         "language": "fr",
@@ -154031,8 +153964,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "полностью",
-        "transcription": "polnost'yu"
+        "text": "на полную ставку",
+        "transcription": "na polnuyu stavku"
       },
       {
         "language": "fr",
@@ -154704,8 +154637,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "основополагающе",
-        "transcription": "osnovopolagayushche"
+        "text": "по сути",
+        "transcription": "po suti"
       },
       {
         "language": "fr",
@@ -156620,8 +156553,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "гей",
-        "transcription": "gey"
+        "text": "гомосексуальный",
+        "transcription": "gomoseksual'nyy"
       },
       {
         "language": "fr",
@@ -158868,8 +158801,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "глядеть",
-        "transcription": "glyadet'"
+        "text": "взглянуть",
+        "transcription": "vzglyanut'"
       },
       {
         "language": "fr",
@@ -161534,8 +161467,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "бабушка и дедушка",
-        "transcription": "babushka i dedushka"
+        "text": "бабушка/дедушка",
+        "transcription": "babushka/dedushka"
       },
       {
         "language": "fr",
@@ -165633,8 +165566,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "наполовину",
-        "transcription": "napolovinu"
+        "text": "на полпути",
+        "transcription": "na polputi"
       },
       {
         "language": "fr",
@@ -167059,8 +166992,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "аппаратное обеспечение",
-        "transcription": "apparatnoye obespecheniye"
+        "text": "оборудование",
+        "transcription": "oborudovaniye"
       },
       {
         "language": "fr",
@@ -181288,8 +181221,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "тюремное заключение",
-        "transcription": "tyuremnoye zaklyucheniye"
+        "text": "заключение",
+        "transcription": "zaklyucheniye"
       },
       {
         "language": "fr",
@@ -185619,8 +185552,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "внутренний",
-        "transcription": "vnutrenniy"
+        "text": "присущий",
+        "transcription": "prisushchiy"
       },
       {
         "language": "fr",
@@ -186890,8 +186823,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "вход",
-        "transcription": "vkhod"
+        "text": "входные данные",
+        "transcription": "vkhodnye dannye"
       },
       {
         "language": "fr",
@@ -188361,8 +188294,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "вместо",
-        "transcription": "vmesto"
+        "text": "вместо этого",
+        "transcription": "vmesto etogo"
       },
       {
         "language": "fr",
@@ -194108,8 +194041,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "не относящийся к делу",
-        "transcription": "ne otnosyashchiysya k delu"
+        "text": "нерелевантный",
+        "transcription": "nerelevantnyy"
       },
       {
         "language": "fr",
@@ -195478,8 +195411,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "ювелирные изделия",
-        "transcription": "yuvelirnyye izdeliya"
+        "text": "украшения",
+        "transcription": "ukrasheniya"
       },
       {
         "language": "fr",
@@ -198030,8 +197963,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "бить",
-        "transcription": "bit'"
+        "text": "бить ногой",
+        "transcription": "bit' nogoy"
       },
       {
         "language": "fr",
@@ -198574,12 +198507,12 @@
     "word": "kind",
     "transcription": "kind",
     "cefrLevel": "A1",
-    "meaning": "a person or animal with a gentle and friendly nature",
+    "meaning": "A group of people or things with similar qualities or features.",
     "partOfSpeech": "noun",
     "frequency": 8,
     "topics": [
-      "personality",
-      "character"
+      "classification",
+      "types"
     ],
     "translations": [
       {
@@ -198589,8 +198522,8 @@
       },
       {
         "language": "fr",
-        "text": "espèce",
-        "transcription": "es-pes"
+        "text": "sorte",
+        "transcription": "sort"
       },
       {
         "language": "ja",
@@ -198599,8 +198532,8 @@
       },
       {
         "language": "es",
-        "text": "clase",
-        "transcription": "klase"
+        "text": "tipo",
+        "transcription": "tee-po"
       },
       {
         "language": "de",
@@ -198609,8 +198542,8 @@
       },
       {
         "language": "zh",
-        "text": "同类",
-        "transcription": "tóng lèi"
+        "text": "种类",
+        "transcription": "zhǒnglèi"
       },
       {
         "language": "hi",
@@ -201691,8 +201624,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в последнее время",
-        "transcription": "v posledneye vremya"
+        "text": "недавно",
+        "transcription": "nedavno"
       },
       {
         "language": "fr",
@@ -201957,49 +201890,48 @@
     "word": "latest",
     "transcription": "leytest",
     "cefrLevel": "B2",
-    "meaning": "most recent",
+    "meaning": "The most recent news or information, as in 'Have you heard the latest?'",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
-      "time",
       "news",
-      "technology"
+      "time"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "последние",
-        "transcription": "posledniye"
+        "text": "свежие новости",
+        "transcription": "svezhiye novosti"
       },
       {
         "language": "fr",
-        "text": "dernières",
-        "transcription": "der-nyer"
+        "text": "les dernières nouvelles",
+        "transcription": "lay der-nyer noo-vel"
       },
       {
         "language": "ja",
-        "text": "最新",
-        "transcription": "saishin"
+        "text": "最新情報",
+        "transcription": "saishin jōhō"
       },
       {
         "language": "es",
-        "text": "última",
-        "transcription": "ool-tee-ma"
+        "text": "lo último",
+        "transcription": "lo ool-tee-mo"
       },
       {
         "language": "de",
-        "text": "Neueste",
-        "transcription": "noy-es-te"
+        "text": "das Neueste",
+        "transcription": "das noy-es-te"
       },
       {
         "language": "zh",
-        "text": "最新",
-        "transcription": "zuìxīn"
+        "text": "最新消息",
+        "transcription": "zuìxīn xiāoxi"
       },
       {
         "language": "hi",
-        "text": "नवीनतम",
-        "transcription": "na-vee-na-tam"
+        "text": "ताज़ा खबरें",
+        "transcription": "taaza khabren"
       },
       {
         "language": "uz",
@@ -204224,8 +204156,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "меньший",
-        "transcription": "men'shiy"
+        "text": "наименьшее",
+        "transcription": "naimen'sheye"
       },
       {
         "language": "fr",
@@ -207283,86 +207215,84 @@
   {
     "id": 3043,
     "word": "lie",
-    "transcription": "lie",
+    "transcription": "laɪ",
     "cefrLevel": "A1",
-    "meaning": "to tell a false statement; to recline; to be in a horizontal position",
+    "meaning": "To be in a horizontal position on a bed, the ground or another surface.",
     "partOfSpeech": "verb",
     "frequency": 7,
     "topics": [
-      "deception",
-      "position",
-      "communication"
+      "body",
+      "position"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "лгать",
-        "transcription": "lgat'"
+        "text": "лежать",
+        "transcription": "lezhat'"
       },
       {
         "language": "fr",
-        "text": "mentir",
-        "transcription": "mon-teer"
+        "text": "être allongé",
+        "transcription": "etr a-lon-zhay"
       },
       {
         "language": "ja",
-        "text": "嘘をつく",
-        "transcription": "uso o tsuku"
+        "text": "横になっている",
+        "transcription": "yoko ni natte iru"
       },
       {
         "language": "es",
-        "text": "mentir",
-        "transcription": "men-teer"
+        "text": "estar tumbado",
+        "transcription": "es-tar toom-ba-do"
       },
       {
         "language": "de",
-        "text": "lügen",
-        "transcription": "lue-gen"
+        "text": "liegen",
+        "transcription": "lee-gen"
       },
       {
         "language": "zh",
-        "text": "说谎",
-        "transcription": "shuō huǎng"
+        "text": "躺着",
+        "transcription": "tǎngzhe"
       },
       {
         "language": "hi",
-        "text": "झूठ बोलना",
-        "transcription": "jhooth bolna"
+        "text": "लेटे रहना",
+        "transcription": "lete rahna"
       },
       {
         "language": "uz",
-        "text": "yolg'on gapirmoq",
-        "transcription": "yolg'on gapirmoq"
+        "text": "yotmoq",
+        "transcription": "yot-moq"
       },
       {
         "language": "ar",
-        "text": "كذب",
-        "transcription": "kadhaba"
+        "text": "يكون مستلقيًا",
+        "transcription": "yakuunu mustalqiyan"
       },
       {
         "language": "fa",
-        "text": "دروغ گفتن",
-        "transcription": "doroogh goftan"
+        "text": "دراز کشیده بودن",
+        "transcription": "deraaz keshide budan"
       },
       {
         "language": "ka",
-        "text": "ტყუილი",
-        "transcription": "t'q'uili"
+        "text": "წოლა",
+        "transcription": "ts'ola"
       }
     ]
   },
   {
     "id": 3044,
     "word": "lie",
-    "transcription": "lie",
+    "transcription": "laɪ",
     "cefrLevel": "B1",
-    "meaning": "to not tell the truth; to recline; to be in a flat position",
+    "meaning": "To say something you know is false in order to deceive someone.",
     "partOfSpeech": "verb",
     "frequency": 8,
     "topics": [
       "deception",
-      "position",
-      "verbs"
+      "communication"
     ],
     "translations": [
       {
@@ -207417,8 +207347,8 @@
       },
       {
         "language": "ka",
-        "text": "წოლა",
-        "transcription": "ts'ola"
+        "text": "ტყუილის თქმა",
+        "transcription": "t'q'uilis tkma"
       }
     ]
   },
@@ -211076,12 +211006,12 @@
     "word": "living",
     "transcription": "living",
     "cefrLevel": "B1",
-    "meaning": "a living person; someone who is alive",
+    "meaning": "The money you earn to pay for everyday needs, as in 'earn a living'.",
     "partOfSpeech": "noun",
     "frequency": 6,
     "topics": [
-      "people",
-      "life"
+      "work",
+      "money"
     ],
     "translations": [
       {
@@ -211121,18 +211051,18 @@
       },
       {
         "language": "uz",
-        "text": "tiriklar",
-        "transcription": "tiriklar"
+        "text": "tirikchilik",
+        "transcription": "tirikchilik"
       },
       {
         "language": "ar",
-        "text": "الأحياء",
-        "transcription": "al-ahya'"
+        "text": "رزق",
+        "transcription": "rizq"
       },
       {
         "language": "fa",
-        "text": "زندگان",
-        "transcription": "zendegan"
+        "text": "معاش",
+        "transcription": "ma'āsh"
       },
       {
         "language": "ka",
@@ -212654,8 +212584,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в долгосрочной перспективе",
-        "transcription": "v dolgosrochnoy perspektive"
+        "text": "долгосрочно",
+        "transcription": "dolgosrochno"
       },
       {
         "language": "fr",
@@ -219696,8 +219626,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "массовое убийство",
-        "transcription": "massovoye ubiystvo"
+        "text": "резня",
+        "transcription": "reznya"
       },
       {
         "language": "fr",
@@ -227568,8 +227498,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "вводящий в заблуждение",
-        "transcription": "vvodyashchiy v zabluzhdeniye"
+        "text": "обманчивый",
+        "transcription": "obmanchivyy"
       },
       {
         "language": "fr",
@@ -228459,8 +228389,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "мобильный телефон",
-        "transcription": "mobil'nyy telefon"
+        "text": "мобильник",
+        "transcription": "mobil'nik"
       },
       {
         "language": "fr",
@@ -235655,8 +235585,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "ближайший",
-        "transcription": "blizhayshiy"
+        "text": "близлежащий",
+        "transcription": "blizlezhashchiy"
       },
       {
         "language": "fr",
@@ -237845,8 +237775,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "тем не менее",
-        "transcription": "tem ne meneye"
+        "text": "всё же",
+        "transcription": "vsyo zhe"
       },
       {
         "language": "fr",
@@ -239907,8 +239837,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "тем не менее",
-        "transcription": "tem ne meneye"
+        "text": "всё же",
+        "transcription": "vsyo zhe"
       },
       {
         "language": "fr",
@@ -243786,8 +243716,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "навязчивая идея",
-        "transcription": "navyazchivaya ideya"
+        "text": "одержимость",
+        "transcription": "oderzhimost'"
       },
       {
         "language": "fr",
@@ -251353,8 +251283,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "на открытом воздухе",
-        "transcription": "na otkrytom vozdukhe"
+        "text": "на улице",
+        "transcription": "na ulitse"
       },
       {
         "language": "fr",
@@ -252552,13 +252482,12 @@
     "word": "over",
     "transcription": "oh-ver",
     "cefrLevel": "A1",
-    "meaning": "In a manner or to a degree exceeding what is normal, expected, or required.",
+    "meaning": "Above something or across it from one side to the other, as in 'The plane flew over.'",
     "partOfSpeech": "adverb",
     "frequency": 7,
     "topics": [
       "position",
-      "time",
-      "manner"
+      "space"
     ],
     "translations": [
       {
@@ -258805,13 +258734,12 @@
     "word": "patient",
     "transcription": "pei-shuhnt",
     "cefrLevel": "A2",
-    "meaning": "A person who is able to accept or endure difficult situations without becoming angry or upset.",
+    "meaning": "A person who receives medical care from a doctor or another health professional.",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
-      "personality",
       "medicine",
-      "behavior"
+      "health"
     ],
     "translations": [
       {
@@ -271760,13 +271688,13 @@
     "word": "power",
     "transcription": "pow-er",
     "cefrLevel": "B2",
-    "meaning": "To have the ability or authority to act or influence.",
+    "meaning": "To supply the energy that makes a machine or device work.",
     "partOfSpeech": "verb",
     "frequency": 8,
     "topics": [
       "energy",
-      "politics",
-      "ability"
+      "electricity",
+      "machines"
     ],
     "translations": [
       {
@@ -271776,8 +271704,8 @@
       },
       {
         "language": "fr",
-        "text": "activer",
-        "transcription": "ak-tee-vay"
+        "text": "alimenter",
+        "transcription": "a-lee-mon-tay"
       },
       {
         "language": "ja",
@@ -271786,8 +271714,8 @@
       },
       {
         "language": "es",
-        "text": "potenciar",
-        "transcription": "po-ten-syar"
+        "text": "alimentar",
+        "transcription": "a-lee-men-tar"
       },
       {
         "language": "de",
@@ -271796,13 +271724,13 @@
       },
       {
         "language": "zh",
-        "text": "启动",
-        "transcription": "qǐdòng"
+        "text": "供能",
+        "transcription": "gōngnéng"
       },
       {
         "language": "hi",
-        "text": "चालना",
-        "transcription": "chaa-lan-aa"
+        "text": "ऊर्जा देना",
+        "transcription": "oorja dena"
       },
       {
         "language": "uz",
@@ -274611,8 +274539,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в настоящее время",
-        "transcription": "v nastoyashcheye vremya"
+        "text": "сейчас",
+        "transcription": "seychas"
       },
       {
         "language": "fr",
@@ -280583,13 +280511,12 @@
     "word": "project",
     "transcription": "project",
     "cefrLevel": "B2",
-    "meaning": "To throw or cast forward; to present a proposal or plan.",
+    "meaning": "To estimate a future amount or result using the information available now.",
     "partOfSpeech": "verb",
     "frequency": 7,
     "topics": [
       "business",
-      "planning",
-      "technology"
+      "planning"
     ],
     "translations": [
       {
@@ -280599,18 +280526,18 @@
       },
       {
         "language": "fr",
-        "text": "projeter",
-        "transcription": "projete"
+        "text": "prévoir",
+        "transcription": "pray-vwar"
       },
       {
         "language": "ja",
-        "text": "投影する",
-        "transcription": "tōei suru"
+        "text": "予測する",
+        "transcription": "yosoku suru"
       },
       {
         "language": "es",
-        "text": "proyectar",
-        "transcription": "proh-yek-tar"
+        "text": "prever",
+        "transcription": "pre-ver"
       },
       {
         "language": "de",
@@ -280619,13 +280546,13 @@
       },
       {
         "language": "zh",
-        "text": "策划",
-        "transcription": "cèhuà"
+        "text": "预测",
+        "transcription": "yùcè"
       },
       {
         "language": "hi",
-        "text": "प्रोजेक्ट करना",
-        "transcription": "pra-jek-t kar-na"
+        "text": "अनुमान लगाना",
+        "transcription": "anumaan lagaana"
       },
       {
         "language": "uz",
@@ -284507,8 +284434,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "бить",
-        "transcription": "bit'"
+        "text": "бить кулаком",
+        "transcription": "bit' kulakom"
       },
       {
         "language": "fr",
@@ -292484,8 +292411,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "экономический спад",
-        "transcription": "ekonomicheskiy spad"
+        "text": "рецессия",
+        "transcription": "retsessiya"
       },
       {
         "language": "fr",
@@ -293640,8 +293567,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "набор персонала",
-        "transcription": "nabor personala"
+        "text": "наём",
+        "transcription": "nayom"
       },
       {
         "language": "fr",
@@ -295999,8 +295926,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "регламентирующий",
-        "transcription": "reglamentiruyushchiy"
+        "text": "регулирующий",
+        "transcription": "reguliruyushchiy"
       },
       {
         "language": "fr",
@@ -297377,8 +297304,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "актуальный",
-        "transcription": "aktual'nyy"
+        "text": "релевантный",
+        "transcription": "relevantnyy"
       },
       {
         "language": "fr",
@@ -299261,8 +299188,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "сдавать в аренду",
-        "transcription": "sdavat' v arendu"
+        "text": "арендовать",
+        "transcription": "arendovat'"
       },
       {
         "language": "fr",
@@ -300170,8 +300097,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "якобы",
-        "transcription": "yakoby"
+        "text": "по сообщениям",
+        "transcription": "po soobshcheniyam"
       },
       {
         "language": "fr",
@@ -306527,8 +306454,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "сразу",
-        "transcription": "srazu"
+        "text": "правильно",
+        "transcription": "pravil'no"
       },
       {
         "language": "fr",
@@ -307348,18 +307275,17 @@
     "word": "rival",
     "transcription": "ˈraɪvəl",
     "cefrLevel": "B2",
-    "meaning": "a person or thing that competes with another; a competitor.",
+    "meaning": "Competing with another person, team or organization for the same goal.",
     "partOfSpeech": "adjective",
     "frequency": 7,
     "topics": [
-      "competition",
-      "relationships"
+      "competition"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "сопернический",
-        "transcription": "sopernicheskiy"
+        "text": "конкурирующий",
+        "transcription": "konkuriruyushchiy"
       },
       {
         "language": "fr",
@@ -312359,8 +312285,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "также",
-        "transcription": "takzhe"
+        "text": "так же",
+        "transcription": "tak zhe"
       },
       {
         "language": "fr",
@@ -315019,8 +314945,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "начислять очки",
-        "transcription": "nachislyat' ochki"
+        "text": "набирать очки",
+        "transcription": "nabirat' ochki"
       },
       {
         "language": "fr",
@@ -315476,19 +315402,18 @@
     "word": "screening",
     "transcription": "skrē'nɪŋ",
     "cefrLevel": "B2",
-    "meaning": "The process of examining or testing someone or something to detect the presence of a condition or quality.",
+    "meaning": "A check or test to identify a possible health condition.",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
       "medical",
-      "film",
       "assessment"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "просмотр",
-        "transcription": "prosmotr"
+        "text": "скрининг",
+        "transcription": "skrining"
       },
       {
         "language": "fr",
@@ -315512,8 +315437,8 @@
       },
       {
         "language": "zh",
-        "text": "筛选",
-        "transcription": "shāixuǎn"
+        "text": "筛查",
+        "transcription": "shāichá"
       },
       {
         "language": "hi",
@@ -315522,18 +315447,18 @@
       },
       {
         "language": "uz",
-        "text": "namoyish",
-        "transcription": "namoyish"
+        "text": "skrining",
+        "transcription": "skrining"
       },
       {
         "language": "ar",
-        "text": "عرض",
-        "transcription": "'ard"
+        "text": "فحص مبكر",
+        "transcription": "faḥṣ mubakkir"
       },
       {
         "language": "fa",
-        "text": "نمایش",
-        "transcription": "namaayesh"
+        "text": "غربالگری",
+        "transcription": "gharbālgari"
       }
     ]
   },
@@ -324217,8 +324142,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "заниматься шопингом",
-        "transcription": "zanimat'sya shopingom"
+        "text": "делать покупки",
+        "transcription": "delat' pokupki"
       },
       {
         "language": "fr",
@@ -330865,13 +330790,12 @@
     "word": "slope",
     "transcription": "slōp",
     "cefrLevel": "B2",
-    "meaning": "To slide or move downwards, especially in a controlled way.",
+    "meaning": "To rise or fall gradually at an angle, as a road or a hillside does.",
     "partOfSpeech": "verb",
     "frequency": 6,
     "topics": [
-      "motion",
-      "physics",
-      "skiing"
+      "geography",
+      "landscape"
     ],
     "translations": [
       {
@@ -333160,8 +333084,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "программное обеспечение",
-        "transcription": "programmnoye obespecheniye"
+        "text": "программы",
+        "transcription": "programmy"
       },
       {
         "language": "fr",
@@ -338195,19 +338119,18 @@
     "word": "spell",
     "transcription": "spel",
     "cefrLevel": "A1",
-    "meaning": "To use letters to name a word; to cast a magical charm; to arrange or deal out (cards)",
+    "meaning": "To say or write the letters of a word in the correct order.",
     "partOfSpeech": "verb",
     "frequency": 6,
     "topics": [
       "language",
-      "magic",
-      "games"
+      "writing"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "писать",
-        "transcription": "pisat'"
+        "text": "писать по буквам",
+        "transcription": "pisat' po bukvam"
       },
       {
         "language": "fr",
@@ -338236,8 +338159,8 @@
       },
       {
         "language": "hi",
-        "text": "लिखना",
-        "transcription": "likhnaa"
+        "text": "वर्तनी बताना",
+        "transcription": "vartani bataana"
       },
       {
         "language": "uz",
@@ -338256,8 +338179,8 @@
       },
       {
         "language": "ka",
-        "text": "მართლწერა",
-        "transcription": "martlts'era"
+        "text": "ასოებად თქმა",
+        "transcription": "asoebad tkma"
       }
     ]
   },
@@ -342327,13 +342250,13 @@
     "word": "star",
     "transcription": "star",
     "cefrLevel": "A2",
-    "meaning": "To mark with stars; to regard as an ideal or paragon.",
+    "meaning": "To play a leading role in a film, play or television show.",
     "partOfSpeech": "verb",
     "frequency": 6,
     "topics": [
-      "astronomy",
-      "idiom",
-      "celebrity"
+      "acting",
+      "film",
+      "theatre"
     ],
     "translations": [
       {
@@ -342353,8 +342276,8 @@
       },
       {
         "language": "es",
-        "text": "destacar",
-        "transcription": "des-tah-kar"
+        "text": "protagonizar",
+        "transcription": "pro-ta-go-nee-sar"
       },
       {
         "language": "de",
@@ -342682,8 +342605,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "умирать от голода",
-        "transcription": "umirat' ot goloda"
+        "text": "голодать",
+        "transcription": "golodat'"
       },
       {
         "language": "fr",
@@ -345280,8 +345203,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "хранилище",
-        "transcription": "khranilishche"
+        "text": "хранение",
+        "transcription": "khraneniye"
       },
       {
         "language": "fr",
@@ -353714,8 +353637,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "резкий подъём",
-        "transcription": "rezkiy podyom"
+        "text": "всплеск",
+        "transcription": "vsplesk"
       },
       {
         "language": "fr",
@@ -357274,23 +357197,22 @@
     "word": "tackle",
     "transcription": "ˈtækəl",
     "cefrLevel": "C1",
-    "meaning": "An attempt to seize or stop someone or something, typically in sports; a difficult problem or task.",
+    "meaning": "An attempt to stop a player carrying the ball by grabbing them, especially in rugby.",
     "partOfSpeech": "noun",
     "frequency": 7,
     "topics": [
-      "sports",
-      "challenges"
+      "sports"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "снаряжение",
-        "transcription": "snaryazheniye"
+        "text": "захват",
+        "transcription": "zakhvat"
       },
       {
         "language": "fr",
-        "text": "prise",
-        "transcription": "preez"
+        "text": "plaquage",
+        "transcription": "pla-kazh"
       },
       {
         "language": "ja",
@@ -357304,13 +357226,13 @@
       },
       {
         "language": "de",
-        "text": "Eingriff",
-        "transcription": "ain-grif"
+        "text": "Tackling",
+        "transcription": "tek-ling"
       },
       {
         "language": "zh",
-        "text": "拦截",
-        "transcription": "lánjié"
+        "text": "擒抱",
+        "transcription": "qínbào"
       },
       {
         "language": "hi",
@@ -357319,18 +357241,18 @@
       },
       {
         "language": "uz",
-        "text": "anjom",
-        "transcription": "anjom"
+        "text": "tutib yiqitish",
+        "transcription": "tutib yiqitish"
       },
       {
         "language": "ar",
-        "text": "عدة",
-        "transcription": "'udda"
+        "text": "عرقلة",
+        "transcription": "ʿarqala"
       },
       {
         "language": "fa",
-        "text": "وسایل",
-        "transcription": "vasaayel"
+        "text": "تکل",
+        "transcription": "takl"
       }
     ]
   },
@@ -362730,8 +362652,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "отправить сообщение",
-        "transcription": "otpravit' soobshcheniye"
+        "text": "послать СМС",
+        "transcription": "poslat' es-em-es"
       },
       {
         "language": "fr",
@@ -363631,8 +363553,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "не используется",
-        "transcription": "ne ispol'zuyetsya"
+        "text": "опред. артикль",
+        "transcription": "opred. artikl'"
       },
       {
         "language": "fr",
@@ -364523,8 +364445,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "терапевт",
-        "transcription": "terapevt"
+        "text": "психотерапевт",
+        "transcription": "psikhoterapevt"
       },
       {
         "language": "fr",
@@ -367122,8 +367044,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "сквозь",
-        "transcription": "skvoz'"
+        "text": "насквозь",
+        "transcription": "naskvoz'"
       },
       {
         "language": "fr",
@@ -367612,8 +367534,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "таким образом",
-        "transcription": "takim obrazom"
+        "text": "так",
+        "transcription": "tak"
       },
       {
         "language": "fr",
@@ -369252,9 +369174,9 @@
   {
     "id": 5416,
     "word": "to",
-    "transcription": "to",
+    "transcription": "tə",
     "cefrLevel": "A1",
-    "meaning": "Indicates the infinitive form of a verb",
+    "meaning": "A marker used before the base form of a verb to form an infinitive, as in 'to read'.",
     "partOfSpeech": "infinitive marker",
     "frequency": 8,
     "topics": [
@@ -369264,53 +369186,58 @@
     "translations": [
       {
         "language": "ru",
-        "text": "to",
-        "transcription": "to"
+        "text": "показатель инфинитива",
+        "transcription": "pokazatel' infinitiva"
       },
       {
         "language": "fr",
-        "text": "à",
-        "transcription": "a"
+        "text": "marque de l’infinitif",
+        "transcription": "mark duh lan-fee-nee-teef"
       },
       {
         "language": "ja",
-        "text": "～(を)",
-        "transcription": "wo"
+        "text": "不定詞の標識",
+        "transcription": "futeishi no hyōshiki"
       },
       {
         "language": "es",
-        "text": "a",
-        "transcription": "a"
+        "text": "marca de infinitivo",
+        "transcription": "mar-ka de in-fee-nee-tee-vo"
       },
       {
         "language": "de",
-        "text": "zu",
-        "transcription": "tsu"
+        "text": "Infinitivpartikel",
+        "transcription": "in-fi-ni-teef-par-ti-kel"
       },
       {
         "language": "zh",
-        "text": "的",
-        "transcription": "de"
+        "text": "不定式标记",
+        "transcription": "bùdìngshì biāojì"
       },
       {
         "language": "hi",
-        "text": "के लिए",
-        "transcription": "ke lie"
+        "text": "क्रिया के मूल रूप का सूचक",
+        "transcription": "kriya ke mool roop ka soochak"
       },
       {
         "language": "uz",
-        "text": "-moq",
-        "transcription": "moq"
+        "text": "infinitiv ko‘rsatkichi",
+        "transcription": "infinitiv ko‘rsatkichi"
       },
       {
         "language": "ar",
-        "text": "أن",
-        "transcription": "an"
+        "text": "علامة المصدر",
+        "transcription": "ʿalaamat al-maṣdar"
       },
       {
         "language": "fa",
-        "text": "ـن",
-        "transcription": "-an"
+        "text": "نشانهٔ مصدر",
+        "transcription": "neshâne-ye masdar"
+      },
+      {
+        "language": "ka",
+        "text": "ინფინიტივის მაჩვენებელი",
+        "transcription": "inpinit'ivis machvenebeli"
       }
     ]
   },
@@ -376109,8 +376036,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "судебный процесс",
-        "transcription": "sudebnyy protsess"
+        "text": "суд",
+        "transcription": "sud"
       },
       {
         "language": "fr",
@@ -379916,8 +379843,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "в конечном итоге",
-        "transcription": "v konechnom itoge"
+        "text": "в итоге",
+        "transcription": "v itoge"
       },
       {
         "language": "fr",
@@ -384298,8 +384225,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "вверх",
-        "transcription": "vverkh"
+        "text": "наверху",
+        "transcription": "naverkhu"
       },
       {
         "language": "fr",
@@ -387213,8 +387140,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "место проведения",
-        "transcription": "mesto provedeniya"
+        "text": "площадка",
+        "transcription": "ploshchadka"
       },
       {
         "language": "fr",
@@ -389909,8 +389836,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "жизненно важный",
-        "transcription": "zhiznenno vazhnyy"
+        "text": "необходимый",
+        "transcription": "neobkhodimyy"
       },
       {
         "language": "fr",
@@ -390371,7 +390298,7 @@
     "word": "volunteer",
     "transcription": "vol-un-teer",
     "cefrLevel": "B1",
-    "meaning": "to freely offer to do something, especially to do something that no one is paid for",
+    "meaning": "To offer to do something willingly, often without being paid.",
     "partOfSpeech": "verb",
     "frequency": 7,
     "topics": [
@@ -390382,8 +390309,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "волонтёрствовать",
-        "transcription": "volontyorstvovat'"
+        "text": "вызваться",
+        "transcription": "vyzvat'sya"
       },
       {
         "language": "fr",
@@ -392720,8 +392647,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "тратить впустую",
-        "transcription": "tratit' vpustuyu"
+        "text": "растрачивать",
+        "transcription": "rastrachivat'"
       },
       {
         "language": "fr",
@@ -395970,24 +395897,23 @@
     "word": "whatever",
     "transcription": "whatever",
     "cefrLevel": "C1",
-    "meaning": "Used to express indifference or acceptance of a situation; also used to dismiss a previous statement.",
-    "partOfSpeech": "adverb",
+    "meaning": "Used on its own to show that you do not care or want to end a discussion.",
+    "partOfSpeech": "exclamation",
     "frequency": 7,
     "topics": [
       "indifference",
-      "acceptance",
       "dismissal"
     ],
     "translations": [
       {
         "language": "ru",
-        "text": "как хочешь",
-        "transcription": "kak khochesh'"
+        "text": "всё равно",
+        "transcription": "vsyo ravno"
       },
       {
         "language": "fr",
-        "text": "comme tu veux",
-        "transcription": "kom tu vu"
+        "text": "peu importe",
+        "transcription": "puh an-port"
       },
       {
         "language": "ja",
@@ -396011,23 +395937,23 @@
       },
       {
         "language": "hi",
-        "text": "जैसी मर्ज़ी",
-        "transcription": "jaisi marzi"
+        "text": "जो भी हो",
+        "transcription": "jo bhi ho"
       },
       {
         "language": "uz",
-        "text": "nima bo'lsa ham",
-        "transcription": "nima bo'lsa ham"
+        "text": "baribir",
+        "transcription": "baribir"
       },
       {
         "language": "ar",
-        "text": "أيا كان",
-        "transcription": "ayyan kaan"
+        "text": "لا يهم",
+        "transcription": "la yahumm"
       },
       {
         "language": "fa",
-        "text": "هر چه",
-        "transcription": "har cheh"
+        "text": "فرقی نداره",
+        "transcription": "farghi nadāre"
       }
     ]
   },
@@ -396877,8 +396803,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "благодаря чему",
-        "transcription": "blagodarya chemu"
+        "text": "с помощью чего",
+        "transcription": "s pomoshch'yu chego"
       },
       {
         "language": "fr",
@@ -398585,8 +398511,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "широко распространённый",
-        "transcription": "shiroko rasprostranyonnyy"
+        "text": "распространённый",
+        "transcription": "rasprostranyonnyy"
       },
       {
         "language": "fr",
@@ -399458,14 +399384,14 @@
   {
     "id": 5858,
     "word": "wind",
-    "transcription": "wind",
+    "transcription": "waɪnd",
     "cefrLevel": "B2",
-    "meaning": "To move air",
+    "meaning": "To wrap something such as thread or wire around an object in a series of turns.",
     "partOfSpeech": "verb",
     "frequency": 7,
     "topics": [
-      "weather",
-      "nature"
+      "actions",
+      "movement"
     ],
     "translations": [
       {
@@ -399486,7 +399412,7 @@
       {
         "language": "es",
         "text": "enrollar",
-        "transcription": "en-ro-llar"
+        "transcription": "en-ro-yar"
       },
       {
         "language": "de",
@@ -399505,8 +399431,8 @@
       },
       {
         "language": "uz",
-        "text": "chulg'amoq",
-        "transcription": "chul-gha-moq"
+        "text": "o‘ramoq",
+        "transcription": "o‘ra-moq"
       },
       {
         "language": "ar",
@@ -399517,6 +399443,11 @@
         "language": "fa",
         "text": "پیچیدن",
         "transcription": "pichidan"
+      },
+      {
+        "language": "ka",
+        "text": "დახვევა",
+        "transcription": "dakhveva"
       }
     ]
   },
@@ -402848,8 +402779,8 @@
     "translations": [
       {
         "language": "ru",
-        "text": "хуже",
-        "transcription": "khuzhe"
+        "text": "хуже всего",
+        "transcription": "khuzhe vsego"
       },
       {
         "language": "fr",

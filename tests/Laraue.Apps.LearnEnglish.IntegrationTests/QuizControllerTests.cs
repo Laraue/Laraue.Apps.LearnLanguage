@@ -133,7 +133,7 @@ Your progress for these settings
 ✅ Correct: <b>0</b>
 ❌ Incorrect: <b>0</b>
 ⏭ Skipped: <b>0</b>
-🔷 Learned: <b>0 / 5948</b> meanings
+🔷 Learned: <b>0 / 5947</b> meanings
 """);
     }
     
