@@ -60,6 +60,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🔤 Alphabet.
+        /// </summary>
+        public static string Heading {
+            get {
+                return ResourceManager.GetString("Heading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ← Alphabet.
         /// </summary>
         public static string BackToAlphabet {
@@ -69,7 +78,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 🔤 Study the alphabet.
+        ///   Looks up a localized string similar to 🔤 Learn the alphabet.
         /// </summary>
         public static string ButtonName {
             get {

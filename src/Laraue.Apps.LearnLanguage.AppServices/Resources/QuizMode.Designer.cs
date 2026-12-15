@@ -123,7 +123,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ➕ Additional.
+        ///   Looks up a localized string similar to ➕ More.
         /// </summary>
         public static string Additional {
             get {

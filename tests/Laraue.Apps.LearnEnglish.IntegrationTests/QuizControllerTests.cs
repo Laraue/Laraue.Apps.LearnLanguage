@@ -216,7 +216,7 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=12"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=12"))
-                .HasButtonsRow(new ButtonAssert("➕ Additional", "qa?lt=12"))
+                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=12"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=12");
@@ -238,7 +238,7 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=2"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=2"))
-                .HasButtonsRow(new ButtonAssert("➕ Additional", "qa?lt=2"))
+                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=2"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=2");
@@ -270,7 +270,7 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=3"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=3"))
-                .HasButtonsRow(new ButtonAssert("➕ Additional", "qa?lt=3"))
+                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=3"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=3");

@@ -57,7 +57,7 @@ public class AlphabetTests : IntegrationTest
             .WithTranslationDirection(new SelectedTranslation(languageId))));
 
         var buttons = Buttons(telegramTestHost.Requests().Single<EditMessageTextRequest>());
-        Assert.DoesNotContain(buttons.SelectMany(row => row), b => b.Item1 == "🔤 Study the alphabet");
+        Assert.DoesNotContain(buttons.SelectMany(row => row), b => b.Item1 == "🔤 Learn the alphabet");
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public class AlphabetTests : IntegrationTest
                 [("Menu", "m")],
             ],
             Buttons(request));
-        Assert.StartsWith("<b>🔤 Study the alphabet</b>", request.Text);
+        Assert.StartsWith("<b>🔤 Alphabet</b>", request.Text);
         Assert.Contains("Katakana (Japanese): 🔷 <b>0 / 46</b> learned", request.Text);
     }
 
@@ -274,13 +274,13 @@ public class AlphabetTests : IntegrationTest
         Assert.Contains("🔥 Days in a row: 1", stats.Text);
         Assert.Contains(
             """
-            🔤 Study the alphabet
+            🔤 Alphabet
             Hiragana: 🔷 <b>0 / 46</b> learned
             Katakana: 🔷 <b>0 / 46</b> learned
             """,
             stats.Text);
         Assert.Contains(
-            ("🔤 Study the alphabet", (string?)$"ab?lt={JapaneseId}"),
+            ("🔤 Learn the alphabet", (string?)$"ab?lt={JapaneseId}"),
             Buttons(stats).SelectMany(row => row));
 
         // A language without letter practice has no alphabet block.

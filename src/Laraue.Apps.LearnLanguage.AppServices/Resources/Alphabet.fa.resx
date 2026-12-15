@@ -68,4 +68,7 @@
     <data name="ScriptTitle" xml:space="preserve">
         <value>🔤 {0}</value>
     </data>
+    <data name="Heading" xml:space="preserve">
+        <value>🔤 الفبا</value>
+    </data>
 </root>

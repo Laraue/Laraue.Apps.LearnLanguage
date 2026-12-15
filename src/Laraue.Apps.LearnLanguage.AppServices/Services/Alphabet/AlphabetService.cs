@@ -100,7 +100,7 @@ public sealed class AlphabetService(
             .ToArray();
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow($"<b>{Resources.Alphabet.ButtonName}</b>")
+            .AppendRow($"<b>{Resources.Alphabet.Heading}</b>")
             .AppendRow()
             .AppendRow(Resources.Alphabet.Intro)
             .AppendRow()
