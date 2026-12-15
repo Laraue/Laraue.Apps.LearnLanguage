@@ -1,4 +1,5 @@
 using System.Globalization;
+using Laraue.Apps.LearnLanguage.Contracts.Enums;
 using Laraue.Apps.LearnLanguage.AppServices.Resources;
 
 namespace Laraue.Apps.LearnLanguage.AppServices;
@@ -25,6 +26,16 @@ public static class LanguageNames
     public static string Pair(string languageToLearnCode)
     {
         return string.Format(Languages.Pair, Get(EnglishCode), Get(languageToLearnCode));
+    }
+
+    /// <summary>
+    /// The pair in the direction the user learns it: "English → Russian" or "Russian → English" (LAN-59).
+    /// </summary>
+    public static string Pair(string languageToLearnCode, LearningDirection direction)
+    {
+        return direction == LearningDirection.LanguageToEnglish
+            ? string.Format(Languages.Pair, Get(languageToLearnCode), Get(EnglishCode))
+            : Pair(languageToLearnCode);
     }
 
     /// <summary>

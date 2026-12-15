@@ -12,6 +12,7 @@ public static class ParameterNames
     public const string Level = "lv";
     public const string LeaderboardName = "n";
     public const string ScriptId = "sc";
+    public const string Direction = "dr";
     
     public const string LanguageToLearn = "lt";
 

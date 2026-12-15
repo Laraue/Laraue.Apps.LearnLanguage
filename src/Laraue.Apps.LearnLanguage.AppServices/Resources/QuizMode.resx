@@ -111,6 +111,9 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 Topics</value>
     </data>
+    <data name="SwitchDirection" xml:space="preserve">
+        <value>🔄 Switch direction</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Other languages…</value>
     </data>

@@ -104,6 +104,9 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 موضوع‌ها</value>
     </data>
+    <data name="SwitchDirection" xml:space="preserve">
+        <value>🔄 تغییر جهت</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 زبان‌های دیگر…</value>
     </data>

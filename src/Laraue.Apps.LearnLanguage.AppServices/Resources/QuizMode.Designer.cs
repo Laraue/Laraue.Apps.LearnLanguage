@@ -105,6 +105,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🔄 Switch direction.
+        /// </summary>
+        public static string SwitchDirection {
+            get {
+                return ResourceManager.GetString("SwitchDirection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 🌐 Other languages….
         /// </summary>
         public static string OtherLanguagePairs {

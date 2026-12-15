@@ -72,6 +72,9 @@
     <data name="StatsForTheCurrentCriteria" xml:space="preserve">
         <value>Статистика по заданным фильтрам</value>
     </data>
+    <data name="SwitchDirection" xml:space="preserve">
+        <value>🔄 Сменить направление</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Другие языки…</value>
     </data>

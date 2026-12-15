@@ -104,6 +104,9 @@
     <data name="TopicsWithIcon" xml:space="preserve">
         <value>🏷 Mavzular</value>
     </data>
+    <data name="SwitchDirection" xml:space="preserve">
+        <value>🔄 Yo'nalishni almashtirish</value>
+    </data>
     <data name="OtherLanguagePairs" xml:space="preserve">
         <value>🌐 Boshqa tillar…</value>
     </data>

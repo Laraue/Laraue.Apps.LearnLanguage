@@ -218,6 +218,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=12"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=12"))
+                .HasButtonsRow(new ButtonAssert("🔄 Switch direction", "1 qd?dr=1&lt=12"))
                 .HasButtonsRow(new ButtonAssert("🔤 Alphabet", "ab?lt=12"))
                 .HasButtonsRow(new ButtonAssert("🔁 English → Russian", "quiz?lt=2"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
@@ -233,6 +234,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=2"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=2"))
+                .HasButtonsRow(new ButtonAssert("🔄 Switch direction", "1 qd?dr=1&lt=2"))
                 .HasButtonsRow(new ButtonAssert("🔤 Alphabet", "ab?lt=2"))
                 .HasButtonsRow(new ButtonAssert("🔁 English → Georgian", "quiz?lt=12"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
@@ -258,6 +260,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=3"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=3"))
+                .HasButtonsRow(new ButtonAssert("🔄 Switch direction", "1 qd?dr=1&lt=3"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
     }

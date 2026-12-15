@@ -11,6 +11,7 @@ public static class TelegramRoutes
     public const string SelectQuizAnswer = "sa";
     public const string TopicSelection = "ts";
     public const string CefrLevelSelection = "cs";
+    public const string QuizDirection = "qd";
     
     public const string Alphabet = "ab";
     public const string AlphabetScript = "ab/t";

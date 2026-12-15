@@ -24,7 +24,9 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
     public DbSet<UserQuizCefrLevel> UserQuizCefrLevels { get; init; }
     
     public DbSet<UserQuizTopic> UserQuizTopics { get; init; }
-    
+
+    public DbSet<UserLanguageSettings> UserLanguageSettings { get; init; }
+
     public DbSet<Topic> Topics { get; init; }
     
     public DbSet<WordTopic> WordTopics { get; init; }
@@ -96,6 +98,9 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
         modelBuilder.Entity<UserQuizTopic>()
             .HasKey(x => new { x.UserId, x.LanguageId, x.TopicId });
+
+        modelBuilder.Entity<UserLanguageSettings>()
+            .HasKey(x => new { x.UserId, x.LanguageId });
         
         modelBuilder.Entity<Translation>()
             .HasForeignKeyToWord(x => x.Translations);
