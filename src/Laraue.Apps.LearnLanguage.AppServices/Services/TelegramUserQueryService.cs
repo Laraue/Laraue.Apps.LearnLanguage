@@ -5,6 +5,7 @@ using Laraue.Apps.LearnLanguage.AppServices.Repositories.Contracts;
 using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Telegram.NET.Authentication.Services;
 using LinqToDB.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using User = Laraue.Apps.LearnLanguage.DataAccess.Entities.User;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Services;
@@ -70,7 +71,16 @@ public class TelegramUserQueryService(
 
         context.Users.Add(user);
 
-        await context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        finally
+        {
+            // Two chats of one new user can be handled at once, and the unique global id fails the second call.
+            // The library then takes the user the first one has created; the failed one must not stay tracked.
+            context.Entry(user).State = EntityState.Detached;
+        }
 
         return user.Id;
     }

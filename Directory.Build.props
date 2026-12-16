@@ -17,7 +17,7 @@
   
   <PropertyGroup>
     <Linq2DbVersion>6.3.0</Linq2DbVersion>
-    <LaraueTelegramNetVersion>7.0.0</LaraueTelegramNetVersion>
+    <LaraueTelegramNetVersion>8.1.0</LaraueTelegramNetVersion>
     <LaraueCoreDataAccessVersion>11.0.0</LaraueCoreDataAccessVersion>
     <LaraueCoreDateTimeVersion>11.0.0</LaraueCoreDateTimeVersion>
     <LaraueCoreExtensionsHostingEfCoreVersion>11.0.0</LaraueCoreExtensionsHostingEfCoreVersion>
