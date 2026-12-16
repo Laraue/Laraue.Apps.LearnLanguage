@@ -68,16 +68,17 @@ public class GlobalUserIdTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task CreateAsync_ShouldCreateOneUser_WhenCalledConcurrentlyForOneTelegramId()
+    public async Task LoginOrRegister_ShouldCreateOneUser_WhenCalledConcurrentlyForOneTelegramId()
     {
         // Its own scope each, as two chats of one new user processed at once: separate connections.
         var scopes = Enumerable.Range(0, 5).Select(_ => _provider.CreateScope()).ToList();
 
         try
         {
-            var ids = await Task.WhenAll(scopes.Select(scope => Task.Run(() => scope.ServiceProvider
-                .GetRequiredService<ITelegramUserQueryService<Guid>>()
-                .CreateAsync(new TelegramData(103, null, null, null, null), default))));
+            var responses = await Task.WhenAll(scopes.Select(scope => Task.Run(() => new UserService<Guid>(
+                    scope.ServiceProvider.GetRequiredService<ITelegramUserQueryService<Guid>>())
+                .LoginOrRegisterAsync(new TelegramData(103, null, null, null, null)))));
+            var ids = responses.Select(x => x.UserId);
 
             var id = Assert.Single(ids.Distinct());
             var db = scopes[0].ServiceProvider.GetRequiredService<DatabaseContext>();

@@ -6,7 +6,6 @@ using Laraue.Apps.LearnLanguage.DataAccess;
 using Laraue.Telegram.NET.Authentication.Services;
 using LinqToDB.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using User = Laraue.Apps.LearnLanguage.DataAccess.Entities.User;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Services;
@@ -76,22 +75,11 @@ public class TelegramUserQueryService(
         {
             await context.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException e) when (e.InnerException is PostgresException
-                                          {
-                                              SqlState: PostgresErrorCodes.UniqueViolation,
-                                          })
+        finally
         {
-            // Two chats of one new user can be handled at once, and the other call has registered them. Identity
-            // gives both the same global id, which is unique here.
+            // Two chats of one new user can be handled at once, and the unique global id fails the second call.
+            // The library then takes the user the first one has created; the failed one must not stay tracked.
             context.Entry(user).State = EntityState.Detached;
-
-            var existing = await FindUserIdAsync(telegramData.Id, cancellationToken);
-            if (existing is null)
-            {
-                throw;
-            }
-
-            return existing.Id;
         }
 
         return user.Id;
