@@ -26,7 +26,7 @@ using Laraue.Telegram.NET.Core.Extensions;
 using Laraue.Telegram.NET.Core.Middleware;
 using Laraue.Telegram.NET.Localization;
 using Laraue.Telegram.NET.Localization.Extensions;
-using Laraue.Telegram.NET.UpdatesQueue.EFCore.Extensions;
+using Laraue.Telegram.NET.UpdatesQueue.EFCore.PostgreSql.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -106,7 +106,7 @@ public static class WebApplicationBuilderExtensions
                 .AddMetrics()
                 .AddSingleton<LearnLanguageMetrics>()
                 .AddTelegramCore()
-                .AddEfCoreUpdatesQueue<DatabaseContext>()
+                .AddEfCorePostgreSqlUpdatesQueue<DatabaseContext>()
                 .AddTelegramMiddleware<HandleExceptionsMiddleware>()
                 .AddTelegramMiddleware<AutoCallbackResponseMiddleware>()
                 .AddTelegramRequestLocalization<LocalizationProvider>()

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Grpc.Core;
 using Laraue.Apps.Identity.Internal.Contracts;
 using Laraue.Apps.LearnLanguage.AppServices.Identity;
@@ -9,7 +10,7 @@ namespace Laraue.Apps.LearnEnglish.IntegrationTests;
 /// </summary>
 public class RecordingIdentityClient : FakeUserIdentityServiceClient
 {
-    private readonly Dictionary<long, Guid> _ids = new();
+    private readonly ConcurrentDictionary<long, Guid> _ids = new();
 
     public bool Fail { get; set; }
 
@@ -26,11 +27,12 @@ public class RecordingIdentityClient : FakeUserIdentityServiceClient
         if (Fail)
             throw new RpcException(new Status(StatusCode.Unavailable, "Identity is down"));
 
-        Requests.Add(request);
-        if (!_ids.ContainsKey(request.TelegramId))
-            _ids[request.TelegramId] = Guid.NewGuid();
+        lock (Requests)
+            Requests.Add(request);
 
-        var response = new CreateUserIfNotExistsResponse { UserId = _ids[request.TelegramId].ToString() };
+        var userId = _ids.GetOrAdd(request.TelegramId, _ => Guid.NewGuid());
+
+        var response = new CreateUserIfNotExistsResponse { UserId = userId.ToString() };
         if (request.HasSource)
             response.Source = request.Source.ToLowerInvariant();
 
