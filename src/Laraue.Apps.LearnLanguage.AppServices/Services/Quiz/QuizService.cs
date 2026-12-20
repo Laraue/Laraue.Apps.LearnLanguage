@@ -94,6 +94,18 @@ public class QuizService(
             ct);
     }
 
+    public async Task ClearTopicsAsync(
+        ReplyData replyData,
+        SelectTopicRequest request,
+        CancellationToken ct = default)
+    {
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+
+        await repository.ClearTopicsAsync(replyData.UserId, languageId, ct);
+
+        await OpenSelectTopicWindowAsync(replyData, request, ct);
+    }
+
     public async Task OpenSelectCefrLevelWindowAsync(
         ReplyData replyData,
         SelectCefrLevelRequest request,
@@ -242,6 +254,17 @@ public class QuizService(
             .AppendRow(QuizMode.TopicsWithIcon)
             .AppendRow(string.Format(QuizMode.Selected, $"<b>{topicNames}</b>"));
 
+        if (activeTopics.Length > 0)
+        {
+            // The words of the whole selection (the topics are alternatives), not of one topic.
+            var wordsCount = await repository.GetQuestionsCountByFilterAsync(
+                languageId,
+                activeTopics.Select(x => x.Id).ToArray(),
+                cefrLevels.Select(x => x.Id).ToArray(),
+                ct);
+            tmb.AppendRow(string.Format(QuizMode.WordsAvailable, wordsCount));
+        }
+
         var buttons = new List<InlineKeyboardButton>();
         foreach (var topic in topics)
         {
@@ -260,6 +283,14 @@ public class QuizService(
 
         foreach (var buttonsRow in buttons.Chunk(2))
             tmb.AddInlineKeyboardButtons(buttonsRow);
+
+        if (activeTopics.Length > 0)
+            tmb.AddInlineKeyboardButtons(
+            [
+                new CallbackRoutePath(TelegramRoutes.TopicsClear, RouteMethod.Post)
+                    .WithTranslationDirection(request)
+                    .ToInlineKeyboardButton(QuizMode.ClearAll),
+            ]);
         
         tmb
             .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.QuizAdditional)
@@ -912,6 +943,11 @@ public class QuizService(
             long[] topicIds,
             CancellationToken ct = default);
         
+        Task ClearTopicsAsync(
+            Guid userId,
+            long languageId,
+            CancellationToken ct = default);
+        
         Task UpdateTopicAsync(
             Guid userId,
             long languageId,
@@ -1412,11 +1448,15 @@ public class QuizService(
                     IsSelected = topic.UserQuizTopics
                         .Any(q => q.UserId == userId && q.LanguageId == languageId),
                 })
-                .OrderByDescending(x => x.WordsCount)
-                .Take(count)
                 .ToArrayAsyncEF(ct);
 
+            // The selected topics stay on the screen even when they are out of the top: they still filter
+            // the quiz, and the user has to be able to unselect them (LAN-62).
             return topics
+                .OrderByDescending(x => x.WordsCount)
+                .Take(count)
+                .Concat(topics.Where(x => x.IsSelected))
+                .DistinctBy(x => x.Id)
                 .OrderBy(x => x.Name)
                 .ToArray();
         }
@@ -1444,6 +1484,16 @@ public class QuizService(
                 .OrderBy(x => x.Id)
                 .Where(x => x.WordsCount > 0)
                 .ToArrayAsyncEF(ct);
+        }
+
+        public Task ClearTopicsAsync(
+            Guid userId,
+            long languageId,
+            CancellationToken ct = default)
+        {
+            return context.UserQuizTopics
+                .Where(x => x.UserId == userId && x.LanguageId == languageId)
+                .ExecuteDeleteAsync(ct);
         }
 
         public Task UpdateTopicAsync(

@@ -96,6 +96,12 @@
     <data name="AndMore" xml:space="preserve">
         <value>и ещё {0}</value>
     </data>
+    <data name="ClearAll" xml:space="preserve">
+        <value>🧹 Сбросить</value>
+    </data>
+    <data name="WordsAvailable" xml:space="preserve">
+        <value>Доступно слов: {0}</value>
+    </data>
     <data name="Meanings" xml:space="preserve">
         <value>значений</value>
     </data>

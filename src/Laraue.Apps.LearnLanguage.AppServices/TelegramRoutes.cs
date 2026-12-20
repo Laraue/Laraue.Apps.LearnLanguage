@@ -10,6 +10,7 @@ public static class TelegramRoutes
     public const string FinishQuiz = "fq";
     public const string SelectQuizAnswer = "sa";
     public const string TopicSelection = "ts";
+    public const string TopicsClear = "ts/c";
     public const string CefrLevelSelection = "cs";
     public const string QuizAdditional = "qa";
     public const string QuizDirection = "qd";
