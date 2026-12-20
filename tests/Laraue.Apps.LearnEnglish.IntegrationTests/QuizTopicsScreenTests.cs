@@ -37,20 +37,18 @@ public class QuizTopicsScreenTests : IntegrationTest
     {
         using var host = GetTelegramTestHost();
         var user = AddUser(host);
-        // The topic without words is out of the 30 topics with the most words once the others have a word each.
-        var topicIds = host.GetFromDb(db => db.Topics.OrderBy(t => t.Order).Select(t => t.Id).ToArray());
-        var wordId = host.GetFromDb(db => new[] { db.Words.OrderBy(w => w.Id).Select(w => w.Id).First() })[0];
-        Assert.True(topicIds.Length > 30);
-        foreach (var topicId in topicIds.Take(30))
-            host.InsertIntoDb(new WordTopic { WordId = wordId, TopicId = topicId });
-        var rareTopic = host.GetFromDb(db => db.Topics.Where(t => t.Id == topicIds.Last())
-            .Select(t => new { t.Id, t.Name }).First());
+        // The topic with the fewest words is out of the 30 topics with the most words.
+        var topics = host.GetFromDb(db => db.Topics
+            .Select(t => new RareTopic { Id = t.Id, Name = t.Name, Count = t.WordTopics.Count })
+            .ToArray());
+        Assert.True(topics.Length > 30);
+        var rareTopic = topics.OrderBy(t => t.Count).ThenByDescending(t => t.Id).First();
         host.InsertIntoDb(new UserQuizTopic { UserId = user.Id, LanguageId = Ru, TopicId = rareTopic.Id });
 
         await host.SendUpdateAsync(Callback($"ts?lt={Ru}"));
 
         var request = host.Requests().Last<EditMessageTextRequest>();
-        var button = Assert.Single(Buttons(request), b => b.Text == $"✅ {rareTopic.Name} (0)");
+        var button = Assert.Single(Buttons(request), b => b.Text == $"✅ {rareTopic.Name} ({rareTopic.Count})");
         Assert.Contains($"<b>{rareTopic.Name}</b>", request.Text);
 
         await host.SendUpdateAsync(Callback(button.CallbackData!));
@@ -99,6 +97,13 @@ public class QuizTopicsScreenTests : IntegrationTest
         var request = host.Requests().Last<EditMessageTextRequest>();
         Assert.Contains("Selected: <b>All</b>", request.Text);
         Assert.DoesNotContain(Buttons(request), b => b.Text == "🧹 Clear all");
+    }
+
+    private sealed class RareTopic
+    {
+        public long Id { get; init; }
+        public required string Name { get; init; }
+        public int Count { get; init; }
     }
 
     private static InlineKeyboardButton[] Buttons(EditMessageTextRequest request) =>

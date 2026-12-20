@@ -1,1 +1,6120 @@
-[]
+[
+  {
+    "wordId": 33,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 36,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 88,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 133,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 160,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 161,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 166,
+    "topics": [
+      "restaurant",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 167,
+    "topics": [
+      "restaurant",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 181,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 182,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 183,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 238,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 266,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 267,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 269,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 280,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 286,
+    "topics": [
+      "time_dates",
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 296,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 308,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 318,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 319,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 320,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 321,
+    "topics": [
+      "airport",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 372,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 373,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 385,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 392,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 393,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 402,
+    "topics": [
+      "weather",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 417,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 431,
+    "topics": [
+      "airport",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 443,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 445,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 447,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 467,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 468,
+    "topics": [
+      "hotel",
+      "home"
+    ]
+  },
+  {
+    "wordId": 469,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 476,
+    "topics": [
+      "sightseeing",
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 478,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 488,
+    "topics": [
+      "hotel",
+      "home"
+    ]
+  },
+  {
+    "wordId": 489,
+    "topics": [
+      "hotel",
+      "home"
+    ]
+  },
+  {
+    "wordId": 491,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 492,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 540,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 544,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 545,
+    "topics": [
+      "restaurant",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 555,
+    "topics": [
+      "family_friends",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 556,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 583,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 592,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 599,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 601,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 602,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 607,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 618,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 626,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 628,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 629,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 637,
+    "topics": [
+      "grocery",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 641,
+    "topics": [
+      "hotel",
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 664,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 689,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 691,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 692,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 696,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 698,
+    "topics": [
+      "market",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 701,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 705,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 706,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 709,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 710,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 714,
+    "topics": [
+      "sightseeing",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 719,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 741,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 743,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 758,
+    "topics": [
+      "bank",
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 785,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 787,
+    "topics": [
+      "directions",
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 788,
+    "topics": [
+      "directions",
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 797,
+    "topics": [
+      "home",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 808,
+    "topics": [
+      "bank",
+      "market"
+    ]
+  },
+  {
+    "wordId": 826,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 827,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 828,
+    "topics": [
+      "numbers_prices",
+      "market"
+    ]
+  },
+  {
+    "wordId": 829,
+    "topics": [
+      "numbers_prices",
+      "market"
+    ]
+  },
+  {
+    "wordId": 838,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 839,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 843,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 844,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 847,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 850,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 857,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 859,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 869,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 880,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 886,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 888,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 889,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 890,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 900,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 901,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 902,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 907,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 912,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 915,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 916,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 917,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 918,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 919,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 922,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 923,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 926,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 928,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 931,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 933,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 936,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 937,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 942,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 947,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 951,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 952,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 961,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 964,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 1009,
+    "topics": [
+      "hotel",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1010,
+    "topics": [
+      "hotel",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1034,
+    "topics": [
+      "office",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 1045,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1056,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 1118,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 1119,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 1156,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 1165,
+    "topics": [
+      "restaurant",
+      "home"
+    ]
+  },
+  {
+    "wordId": 1166,
+    "topics": [
+      "restaurant",
+      "home"
+    ]
+  },
+  {
+    "wordId": 1167,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1168,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1169,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 1170,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 1184,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1200,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1201,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1203,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1204,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1205,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1218,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 1226,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 1240,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 1241,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 1250,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1254,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1255,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1256,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1268,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 1269,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 1286,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 1287,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1293,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1298,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1304,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 1312,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 1321,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1322,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1323,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1324,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1325,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1326,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1333,
+    "topics": [
+      "time_dates",
+      "dating"
+    ]
+  },
+  {
+    "wordId": 1335,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 1337,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 1353,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 1399,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1403,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 1416,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 1420,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 1502,
+    "topics": [
+      "restaurant",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 1509,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1514,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1525,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1533,
+    "topics": [
+      "market",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1543,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 1544,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1588,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 1591,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 1598,
+    "topics": [
+      "numbers_prices",
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1607,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1619,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 1620,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 1621,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1622,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1640,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1641,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1642,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 1644,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1645,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1646,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 1647,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 1648,
+    "topics": [
+      "transport",
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 1650,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 1655,
+    "topics": [
+      "pharmacy"
+    ]
+  },
+  {
+    "wordId": 1671,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1678,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 1679,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 1680,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 1688,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1689,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1690,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1691,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1693,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1719,
+    "topics": [
+      "grocery",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 1721,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1722,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1723,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1735,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 1743,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 1749,
+    "topics": [
+      "phone_internet",
+      "office"
+    ]
+  },
+  {
+    "wordId": 1750,
+    "topics": [
+      "phone_internet",
+      "office"
+    ]
+  },
+  {
+    "wordId": 1761,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 1771,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 1772,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 1773,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 1798,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 1829,
+    "topics": [
+      "sightseeing",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 1868,
+    "topics": [
+      "numbers_prices",
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1874,
+    "topics": [
+      "time_dates",
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 1895,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 1909,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1910,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 1924,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1925,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 1929,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 1944,
+    "topics": [
+      "numbers_prices",
+      "market"
+    ]
+  },
+  {
+    "wordId": 1945,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 1947,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 1989,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2015,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2016,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2023,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2024,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2031,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2032,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2040,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2045,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2046,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2053,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2069,
+    "topics": [
+      "sightseeing",
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2078,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2079,
+    "topics": [
+      "numbers_prices",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2080,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2089,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2090,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2102,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2105,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2108,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2109,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2121,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2122,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2123,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2127,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2137,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2138,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2147,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2149,
+    "topics": [
+      "emergency",
+      "weather"
+    ]
+  },
+  {
+    "wordId": 2150,
+    "topics": [
+      "emergency",
+      "weather"
+    ]
+  },
+  {
+    "wordId": 2151,
+    "topics": [
+      "home",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2157,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2159,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2160,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2161,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2162,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2175,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2177,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2179,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2186,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2188,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2193,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2208,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2217,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2218,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2219,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2229,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 2230,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 2238,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2239,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2240,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2241,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2242,
+    "topics": [
+      "family_friends",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2243,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2252,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2260,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2264,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2265,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2276,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2279,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2287,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2290,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2294,
+    "topics": [
+      "home",
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 2295,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2296,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 2297,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2326,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 2328,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2329,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 2334,
+    "topics": [
+      "restaurant",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 2341,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2349,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2350,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2351,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2352,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2353,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2355,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 2368,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 2370,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2371,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2372,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2380,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 2384,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2389,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2412,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2414,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2415,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2419,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2423,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2427,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2433,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2447,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2461,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2462,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2463,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2467,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 2468,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 2471,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2473,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2477,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2479,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2482,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2485,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2488,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2494,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2495,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2497,
+    "topics": [
+      "emergency",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 2498,
+    "topics": [
+      "emergency",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 2504,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2510,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2511,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 2531,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 2537,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2540,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2541,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2545,
+    "topics": [
+      "sightseeing",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2548,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2549,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2550,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2553,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 2567,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2569,
+    "topics": [
+      "doctor",
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2575,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 2576,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2577,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2578,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2582,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2592,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 2594,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2600,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2601,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2603,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2604,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2607,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 2608,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 2609,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 2625,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2627,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2699,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2700,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2721,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2723,
+    "topics": [
+      "grocery",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2734,
+    "topics": [
+      "doctor",
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2735,
+    "topics": [
+      "doctor",
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2736,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2749,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2750,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2751,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2752,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2802,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2803,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2804,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2805,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2815,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 2822,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 2823,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 2827,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 2828,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 2840,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2841,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2852,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2863,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2867,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2868,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 2869,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2871,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 2872,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 2876,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2881,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2887,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2888,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2892,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2903,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2904,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2905,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 2906,
+    "topics": [
+      "phone_internet",
+      "office"
+    ]
+  },
+  {
+    "wordId": 2909,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 2914,
+    "topics": [
+      "numbers_prices",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 2915,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2919,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 2920,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 2922,
+    "topics": [
+      "home",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2923,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 2924,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 2938,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2939,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 2940,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 2942,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 2948,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 2950,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 2955,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2959,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2960,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2962,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2963,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 2968,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2969,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2970,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 2973,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2976,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 2994,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 2995,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3002,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3003,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3004,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3005,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3006,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3007,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3016,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3017,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3027,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3030,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3039,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3049,
+    "topics": [
+      "home",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 3050,
+    "topics": [
+      "home",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 3059,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3062,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3092,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3093,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3108,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3109,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 3110,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 3117,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3118,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3123,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3132,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3140,
+    "topics": [
+      "dating",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3141,
+    "topics": [
+      "dating",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3142,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3151,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 3159,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3167,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3168,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3185,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 3186,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3199,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3200,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3201,
+    "topics": [
+      "directions",
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3204,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3213,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 3214,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 3217,
+    "topics": [
+      "dating",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3218,
+    "topics": [
+      "dating",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3219,
+    "topics": [
+      "dating",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3236,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3237,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3245,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3249,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3250,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 3258,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3260,
+    "topics": [
+      "grocery",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 3266,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3268,
+    "topics": [
+      "doctor",
+      "pharmacy"
+    ]
+  },
+  {
+    "wordId": 3274,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 3288,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 3297,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3302,
+    "topics": [
+      "numbers_prices",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3305,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3310,
+    "topics": [
+      "numbers_prices",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3316,
+    "topics": [
+      "grocery",
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 3318,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3335,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3337,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3343,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3352,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3353,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3360,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3366,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3367,
+    "topics": [
+      "bank",
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3374,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3378,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 3386,
+    "topics": [
+      "greetings",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3393,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3400,
+    "topics": [
+      "car_rental",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 3403,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3405,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3409,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3417,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3419,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3420,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3422,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3423,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3424,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3426,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3434,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3436,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3437,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3441,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3445,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3448,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3449,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3455,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3456,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3457,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3465,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3476,
+    "topics": [
+      "home",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 3477,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3489,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3491,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3493,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3495,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3497,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3498,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3499,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3500,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3502,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3504,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3505,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3506,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3507,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3508,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3513,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3514,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3529,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3530,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3531,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3532,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3533,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3549,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3555,
+    "topics": [
+      "numbers_prices",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3556,
+    "topics": [
+      "numbers_prices",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3558,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3563,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3590,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 3600,
+    "topics": [
+      "market",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3601,
+    "topics": [
+      "market",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3603,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 3604,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3610,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3611,
+    "topics": [
+      "polite",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3612,
+    "topics": [
+      "polite",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3613,
+    "topics": [
+      "polite",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3614,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3624,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3625,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3626,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3630,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 3631,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 3644,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3645,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3646,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3647,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3656,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3657,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3659,
+    "topics": [
+      "restaurant",
+      "cafe",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3660,
+    "topics": [
+      "restaurant",
+      "cafe",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3686,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3687,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3698,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3699,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3700,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3701,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 3704,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3728,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 3729,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 3730,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3735,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3736,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3748,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 3758,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3759,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 3760,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 3779,
+    "topics": [
+      "airport",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 3781,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 3784,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 3797,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 3804,
+    "topics": [
+      "market",
+      "bank"
+    ]
+  },
+  {
+    "wordId": 3805,
+    "topics": [
+      "market",
+      "bank"
+    ]
+  },
+  {
+    "wordId": 3806,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 3813,
+    "topics": [
+      "office",
+      "university"
+    ]
+  },
+  {
+    "wordId": 3815,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 3816,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3818,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3819,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3821,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3822,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3823,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3840,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3847,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 3849,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 3855,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3856,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3857,
+    "topics": [
+      "sightseeing",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3858,
+    "topics": [
+      "sightseeing",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3859,
+    "topics": [
+      "sightseeing",
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 3866,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3871,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3895,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 3896,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3902,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 3903,
+    "topics": [
+      "airport",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 3904,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3905,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3906,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3909,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 3910,
+    "topics": [
+      "polite",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3911,
+    "topics": [
+      "polite",
+      "wants"
+    ]
+  },
+  {
+    "wordId": 3912,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 3913,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 3926,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 3937,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3938,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 3947,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 3955,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 3970,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3971,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 3973,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 3976,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 3980,
+    "topics": [
+      "bank",
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 3993,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4018,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4023,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 4024,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 4026,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 4050,
+    "topics": [
+      "numbers_prices",
+      "market"
+    ]
+  },
+  {
+    "wordId": 4064,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 4068,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 4069,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 4080,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4098,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 4101,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4106,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4108,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4160,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4189,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 4191,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 4196,
+    "topics": [
+      "numbers_prices",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 4200,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4201,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4203,
+    "topics": [
+      "restaurant",
+      "market"
+    ]
+  },
+  {
+    "wordId": 4204,
+    "topics": [
+      "restaurant",
+      "market"
+    ]
+  },
+  {
+    "wordId": 4205,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4206,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4225,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4230,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 4231,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4232,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4261,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4264,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4284,
+    "topics": [
+      "market",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4289,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4291,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4299,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4309,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4310,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4331,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4356,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4357,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4358,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4389,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4390,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4392,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4393,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4394,
+    "topics": [
+      "university",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4395,
+    "topics": [
+      "university",
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4399,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4401,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 4402,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 4414,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 4415,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 4424,
+    "topics": [
+      "hotel",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4449,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4450,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4451,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4468,
+    "topics": [
+      "transport",
+      "airport"
+    ]
+  },
+  {
+    "wordId": 4469,
+    "topics": [
+      "transport",
+      "airport"
+    ]
+  },
+  {
+    "wordId": 4489,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 4492,
+    "topics": [
+      "transport",
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4493,
+    "topics": [
+      "transport",
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4496,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4497,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4498,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4499,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 4500,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 4511,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 4512,
+    "topics": [
+      "car_rental",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4527,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4539,
+    "topics": [
+      "transport",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4547,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4548,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4549,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4556,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4557,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4558,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4559,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4569,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 4570,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 4577,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 4578,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 4579,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 4580,
+    "topics": [
+      "restaurant",
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 4587,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 4588,
+    "topics": [
+      "cafe",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4593,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 4594,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4595,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 4610,
+    "topics": [
+      "office",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 4615,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4616,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4634,
+    "topics": [
+      "sightseeing",
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4639,
+    "topics": [
+      "time_dates",
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4640,
+    "topics": [
+      "transport",
+      "airport"
+    ]
+  },
+  {
+    "wordId": 4642,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 4657,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4670,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 4673,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 4687,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 4695,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4704,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4705,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4706,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4710,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4746,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4751,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4753,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4755,
+    "topics": [
+      "market",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4756,
+    "topics": [
+      "market",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4757,
+    "topics": [
+      "market",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4759,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4765,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 4770,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4777,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 4782,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 4783,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 4810,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4811,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4812,
+    "topics": [
+      "dating"
+    ]
+  },
+  {
+    "wordId": 4816,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 4821,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4822,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4823,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 4824,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4826,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4827,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4828,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4829,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4832,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 4834,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4836,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4842,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4843,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 4855,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4856,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4857,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4858,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4860,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 4864,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4865,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 4866,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 4868,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4872,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4873,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 4878,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 4880,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4884,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 4911,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 4912,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 4915,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 4916,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 4923,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4925,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4926,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4927,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4928,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 4937,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 4966,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4985,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 4986,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5006,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5013,
+    "topics": [
+      "post"
+    ]
+  },
+  {
+    "wordId": 5031,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5034,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5036,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 5037,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 5040,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 5060,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5062,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5063,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5065,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 5066,
+    "topics": [
+      "market"
+    ]
+  },
+  {
+    "wordId": 5067,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5069,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5070,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5075,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 5079,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5103,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5104,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5105,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5106,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5149,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5153,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5154,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5161,
+    "topics": [
+      "weather",
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5163,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5164,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5168,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 5217,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5219,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 5220,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 5221,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5222,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5223,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5233,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5238,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5239,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5240,
+    "topics": [
+      "pharmacy"
+    ]
+  },
+  {
+    "wordId": 5252,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5253,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5262,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5263,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5265,
+    "topics": [
+      "bank"
+    ]
+  },
+  {
+    "wordId": 5266,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5268,
+    "topics": [
+      "cafe"
+    ]
+  },
+  {
+    "wordId": 5269,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5270,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5271,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5272,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5282,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 5283,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 5284,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5286,
+    "topics": [
+      "weather",
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5291,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5296,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5298,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5315,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5316,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5326,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 5328,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 5329,
+    "topics": [
+      "polite"
+    ]
+  },
+  {
+    "wordId": 5335,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5356,
+    "topics": [
+      "emergency"
+    ]
+  },
+  {
+    "wordId": 5361,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5362,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5363,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5364,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5365,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5376,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5380,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5384,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5391,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5393,
+    "topics": [
+      "transport",
+      "airport",
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5404,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5410,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5411,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5412,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5419,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5420,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5421,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5423,
+    "topics": [
+      "hotel",
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5427,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 5428,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5429,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5433,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5434,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5438,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5453,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5454,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5455,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5456,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5459,
+    "topics": [
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 5460,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5461,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5463,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5475,
+    "topics": [
+      "car_rental",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5481,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5482,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5494,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5495,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5500,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5501,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5506,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 5507,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 5508,
+    "topics": [
+      "airport"
+    ]
+  },
+  {
+    "wordId": 5511,
+    "topics": [
+      "doctor"
+    ]
+  },
+  {
+    "wordId": 5527,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5536,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5537,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 5547,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5548,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5556,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5557,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5558,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5564,
+    "topics": [
+      "numbers_prices"
+    ]
+  },
+  {
+    "wordId": 5569,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 5573,
+    "topics": [
+      "weather",
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5577,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5584,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5585,
+    "topics": [
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5591,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5593,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 5594,
+    "topics": [
+      "job_interview"
+    ]
+  },
+  {
+    "wordId": 5601,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5611,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5635,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5636,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5651,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5655,
+    "topics": [
+      "sightseeing",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 5664,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 5674,
+    "topics": [
+      "grocery"
+    ]
+  },
+  {
+    "wordId": 5675,
+    "topics": [
+      "car_rental",
+      "transport"
+    ]
+  },
+  {
+    "wordId": 5698,
+    "topics": [
+      "hobbies_sport"
+    ]
+  },
+  {
+    "wordId": 5703,
+    "topics": [
+      "sightseeing"
+    ]
+  },
+  {
+    "wordId": 5715,
+    "topics": [
+      "sightseeing",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5716,
+    "topics": [
+      "sightseeing",
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5717,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5734,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5735,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5736,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5738,
+    "topics": [
+      "hobbies_sport",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5739,
+    "topics": [
+      "hobbies_sport",
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5740,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5742,
+    "topics": [
+      "wants"
+    ]
+  },
+  {
+    "wordId": 5747,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5748,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5755,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5756,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5757,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "wordId": 5763,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5764,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5776,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5777,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5780,
+    "topics": [
+      "phone_internet"
+    ]
+  },
+  {
+    "wordId": 5781,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5782,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5784,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5785,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5790,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 5791,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 5792,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 5793,
+    "topics": [
+      "greetings"
+    ]
+  },
+  {
+    "wordId": 5800,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5801,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5802,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5803,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5804,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5812,
+    "topics": [
+      "car_rental"
+    ]
+  },
+  {
+    "wordId": 5817,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5818,
+    "topics": [
+      "directions"
+    ]
+  },
+  {
+    "wordId": 5848,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5857,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5859,
+    "topics": [
+      "home",
+      "hotel"
+    ]
+  },
+  {
+    "wordId": 5860,
+    "topics": [
+      "restaurant"
+    ]
+  },
+  {
+    "wordId": 5863,
+    "topics": [
+      "weather"
+    ]
+  },
+  {
+    "wordId": 5878,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5881,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5884,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5885,
+    "topics": [
+      "university"
+    ]
+  },
+  {
+    "wordId": 5886,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 5887,
+    "topics": [
+      "job_interview",
+      "office"
+    ]
+  },
+  {
+    "wordId": 5888,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 5890,
+    "topics": [
+      "office"
+    ]
+  },
+  {
+    "wordId": 5900,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5928,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5930,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5931,
+    "topics": [
+      "clothes_shop"
+    ]
+  },
+  {
+    "wordId": 5932,
+    "topics": [
+      "small_talk"
+    ]
+  },
+  {
+    "wordId": 5933,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5934,
+    "topics": [
+      "time_dates"
+    ]
+  },
+  {
+    "wordId": 5939,
+    "topics": [
+      "introduction"
+    ]
+  },
+  {
+    "wordId": 5940,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5941,
+    "topics": [
+      "family_friends"
+    ]
+  },
+  {
+    "wordId": 5947,
+    "topics": [
+      "numbers_prices"
+    ]
+  }
+]

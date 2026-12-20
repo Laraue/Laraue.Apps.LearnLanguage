@@ -75,12 +75,16 @@ public class DefaultContextData
         return GetJsonData<ImportingWordTopics>("wordTopics.json");
     }
 
+    /// <summary>
+    /// A topic of topics.json. The description is for the tagging script (tools/tag_word_topics.py), the sync ignores it.
+    /// </summary>
     public sealed record ImportingTopic(
         long Id,
         string Name,
         int Order,
         Dictionary<string, string> Names,
-        bool Enabled = true);
+        bool Enabled = true,
+        string? Description = null);
 
     public sealed record ImportingWordTopics(long WordId, string[] Topics);
     

@@ -241,3 +241,4 @@ _Pvt_Extensions
 .local-chromium
 # Local settings (may contain secrets)
 appsettings.Development.json
+tools/.topic-tagging-cache.json

@@ -1,0 +1,3138 @@
+{
+ "160": [
+  "airport"
+ ],
+ "161": [
+  "airport"
+ ],
+ "36": [
+  "hotel"
+ ],
+ "33": [
+  "emergency"
+ ],
+ "88": [
+  "post"
+ ],
+ "286": [
+  "time_dates",
+  "doctor"
+ ],
+ "266": [
+  "home"
+ ],
+ "296": [
+  "time_dates"
+ ],
+ "392": [
+  "time_dates"
+ ],
+ "402": [
+  "weather",
+  "time_dates"
+ ],
+ "133": [
+  "time_dates"
+ ],
+ "166": [
+  "restaurant",
+  "cafe"
+ ],
+ "167": [
+  "restaurant",
+  "cafe"
+ ],
+ "181": [
+  "polite"
+ ],
+ "182": [
+  "polite"
+ ],
+ "183": [
+  "polite"
+ ],
+ "267": [
+  "polite"
+ ],
+ "269": [
+  "phone_internet"
+ ],
+ "280": [
+  "grocery"
+ ],
+ "320": [
+  "airport"
+ ],
+ "321": [
+  "airport",
+  "transport"
+ ],
+ "393": [
+  "family_friends"
+ ],
+ "417": [
+  "family_friends"
+ ],
+ "431": [
+  "airport",
+  "clothes_shop"
+ ],
+ "443": [
+  "grocery"
+ ],
+ "445": [
+  "bank"
+ ],
+ "447": [
+  "cafe",
+  "restaurant"
+ ],
+ "467": [
+  "home"
+ ],
+ "468": [
+  "hotel",
+  "home"
+ ],
+ "469": [
+  "phone_internet"
+ ],
+ "476": [
+  "sightseeing",
+  "hobbies_sport"
+ ],
+ "478": [
+  "grocery"
+ ],
+ "488": [
+  "hotel",
+  "home"
+ ],
+ "489": [
+  "hotel",
+  "home"
+ ],
+ "491": [
+  "restaurant",
+  "grocery"
+ ],
+ "492": [
+  "cafe",
+  "restaurant"
+ ],
+ "540": [
+  "hobbies_sport"
+ ],
+ "544": [
+  "hobbies_sport"
+ ],
+ "545": [
+  "restaurant",
+  "cafe"
+ ],
+ "555": [
+  "family_friends",
+  "time_dates"
+ ],
+ "556": [
+  "cafe"
+ ],
+ "592": [
+  "doctor"
+ ],
+ "599": [
+  "doctor"
+ ],
+ "238": [
+  "doctor"
+ ],
+ "308": [
+  "doctor"
+ ],
+ "843": [
+  "doctor"
+ ],
+ "1678": [
+  "doctor"
+ ],
+ "2105": [
+  "doctor"
+ ],
+ "583": [
+  "doctor"
+ ],
+ "1989": [
+  "doctor"
+ ],
+ "601": [
+  "hobbies_sport"
+ ],
+ "602": [
+  "hotel"
+ ],
+ "607": [
+  "clothes_shop"
+ ],
+ "618": [
+  "grocery"
+ ],
+ "626": [
+  "restaurant"
+ ],
+ "628": [
+  "family_friends"
+ ],
+ "629": [
+  "dating"
+ ],
+ "637": [
+  "grocery",
+  "cafe"
+ ],
+ "641": [
+  "hotel",
+  "cafe",
+  "restaurant"
+ ],
+ "664": [
+  "family_friends"
+ ],
+ "689": [
+  "transport"
+ ],
+ "691": [
+  "office"
+ ],
+ "692": [
+  "office"
+ ],
+ "696": [
+  "grocery"
+ ],
+ "698": [
+  "market",
+  "clothes_shop"
+ ],
+ "701": [
+  "greetings"
+ ],
+ "705": [
+  "cafe"
+ ],
+ "706": [
+  "cafe"
+ ],
+ "709": [
+  "phone_internet"
+ ],
+ "710": [
+  "phone_internet"
+ ],
+ "714": [
+  "sightseeing",
+  "phone_internet"
+ ],
+ "719": [
+  "hobbies_sport"
+ ],
+ "741": [
+  "car_rental"
+ ],
+ "743": [
+  "bank"
+ ],
+ "758": [
+  "bank",
+  "numbers_prices"
+ ],
+ "785": [
+  "numbers_prices"
+ ],
+ "787": [
+  "directions",
+  "sightseeing"
+ ],
+ "788": [
+  "directions",
+  "sightseeing"
+ ],
+ "797": [
+  "home",
+  "restaurant"
+ ],
+ "808": [
+  "bank",
+  "market"
+ ],
+ "826": [
+  "small_talk"
+ ],
+ "827": [
+  "small_talk"
+ ],
+ "828": [
+  "numbers_prices",
+  "market"
+ ],
+ "829": [
+  "numbers_prices",
+  "market"
+ ],
+ "838": [
+  "grocery"
+ ],
+ "839": [
+  "restaurant"
+ ],
+ "844": [
+  "restaurant",
+  "grocery"
+ ],
+ "847": [
+  "family_friends"
+ ],
+ "850": [
+  "cafe"
+ ],
+ "857": [
+  "sightseeing"
+ ],
+ "859": [
+  "hobbies_sport"
+ ],
+ "869": [
+  "sightseeing"
+ ],
+ "880": [
+  "university"
+ ],
+ "886": [
+  "university"
+ ],
+ "888": [
+  "home"
+ ],
+ "889": [
+  "home"
+ ],
+ "890": [
+  "home"
+ ],
+ "900": [
+  "weather"
+ ],
+ "901": [
+  "hobbies_sport"
+ ],
+ "902": [
+  "hobbies_sport"
+ ],
+ "907": [
+  "time_dates"
+ ],
+ "912": [
+  "market"
+ ],
+ "915": [
+  "clothes_shop"
+ ],
+ "916": [
+  "clothes_shop"
+ ],
+ "917": [
+  "clothes_shop"
+ ],
+ "918": [
+  "weather"
+ ],
+ "919": [
+  "hobbies_sport"
+ ],
+ "922": [
+  "transport"
+ ],
+ "923": [
+  "transport"
+ ],
+ "926": [
+  "sightseeing"
+ ],
+ "928": [
+  "clothes_shop"
+ ],
+ "931": [
+  "cafe"
+ ],
+ "933": [
+  "bank"
+ ],
+ "936": [
+  "weather"
+ ],
+ "937": [
+  "weather"
+ ],
+ "942": [
+  "office"
+ ],
+ "947": [
+  "university"
+ ],
+ "951": [
+  "clothes_shop"
+ ],
+ "952": [
+  "clothes_shop"
+ ],
+ "961": [
+  "hobbies_sport"
+ ],
+ "964": [
+  "hotel"
+ ],
+ "1009": [
+  "hotel",
+  "restaurant"
+ ],
+ "1010": [
+  "hotel",
+  "restaurant"
+ ],
+ "1034": [
+  "office",
+  "phone_internet"
+ ],
+ "1045": [
+  "hobbies_sport"
+ ],
+ "1056": [
+  "office"
+ ],
+ "1118": [
+  "phone_internet"
+ ],
+ "1119": [
+  "phone_internet"
+ ],
+ "1156": [
+  "small_talk"
+ ],
+ "1165": [
+  "restaurant",
+  "home"
+ ],
+ "1166": [
+  "restaurant",
+  "home"
+ ],
+ "1167": [
+  "home"
+ ],
+ "1168": [
+  "home"
+ ],
+ "1169": [
+  "weather"
+ ],
+ "1170": [
+  "weather"
+ ],
+ "1184": [
+  "directions"
+ ],
+ "1200": [
+  "numbers_prices"
+ ],
+ "1201": [
+  "numbers_prices"
+ ],
+ "1203": [
+  "clothes_shop"
+ ],
+ "1204": [
+  "home"
+ ],
+ "1205": [
+  "clothes_shop"
+ ],
+ "1218": [
+  "sightseeing"
+ ],
+ "1226": [
+  "family_friends"
+ ],
+ "1240": [
+  "cafe"
+ ],
+ "1241": [
+  "cafe"
+ ],
+ "1250": [
+  "bank"
+ ],
+ "1254": [
+  "emergency"
+ ],
+ "1255": [
+  "emergency"
+ ],
+ "1256": [
+  "emergency"
+ ],
+ "1268": [
+  "sightseeing"
+ ],
+ "1269": [
+  "transport"
+ ],
+ "1286": [
+  "cafe"
+ ],
+ "1287": [
+  "home"
+ ],
+ "1293": [
+  "bank"
+ ],
+ "1298": [
+  "home"
+ ],
+ "1304": [
+  "market"
+ ],
+ "1312": [
+  "family_friends"
+ ],
+ "1321": [
+  "hobbies_sport"
+ ],
+ "1322": [
+  "hobbies_sport"
+ ],
+ "1323": [
+  "hobbies_sport"
+ ],
+ "1324": [
+  "hobbies_sport"
+ ],
+ "1325": [
+  "emergency"
+ ],
+ "1326": [
+  "emergency"
+ ],
+ "1333": [
+  "time_dates",
+  "dating"
+ ],
+ "1335": [
+  "family_friends"
+ ],
+ "1337": [
+  "time_dates"
+ ],
+ "1353": [
+  "time_dates"
+ ],
+ "1399": [
+  "restaurant"
+ ],
+ "1403": [
+  "post"
+ ],
+ "1416": [
+  "doctor"
+ ],
+ "1420": [
+  "airport"
+ ],
+ "1502": [
+  "restaurant",
+  "family_friends"
+ ],
+ "1509": [
+  "directions"
+ ],
+ "1514": [
+  "home"
+ ],
+ "1525": [
+  "emergency"
+ ],
+ "1533": [
+  "market",
+  "clothes_shop"
+ ],
+ "1543": [
+  "doctor"
+ ],
+ "1544": [
+  "restaurant"
+ ],
+ "1591": [
+  "doctor"
+ ],
+ "1598": [
+  "numbers_prices",
+  "bank"
+ ],
+ "1607": [
+  "home"
+ ],
+ "1619": [
+  "phone_internet"
+ ],
+ "1620": [
+  "phone_internet"
+ ],
+ "1621": [
+  "home"
+ ],
+ "1622": [
+  "home"
+ ],
+ "1640": [
+  "clothes_shop"
+ ],
+ "1641": [
+  "clothes_shop"
+ ],
+ "1642": [
+  "clothes_shop"
+ ],
+ "1644": [
+  "cafe",
+  "restaurant"
+ ],
+ "1645": [
+  "cafe",
+  "restaurant"
+ ],
+ "1646": [
+  "car_rental"
+ ],
+ "1647": [
+  "car_rental"
+ ],
+ "1648": [
+  "transport",
+  "car_rental"
+ ],
+ "1650": [
+  "car_rental"
+ ],
+ "1655": [
+  "pharmacy"
+ ],
+ "1671": [
+  "hobbies_sport"
+ ],
+ "1679": [
+  "time_dates"
+ ],
+ "1680": [
+  "time_dates"
+ ],
+ "1688": [
+  "directions"
+ ],
+ "1689": [
+  "directions"
+ ],
+ "1690": [
+  "directions"
+ ],
+ "1691": [
+  "directions"
+ ],
+ "1693": [
+  "restaurant"
+ ],
+ "1719": [
+  "grocery",
+  "restaurant"
+ ],
+ "1721": [
+  "numbers_prices"
+ ],
+ "1722": [
+  "numbers_prices"
+ ],
+ "1723": [
+  "numbers_prices"
+ ],
+ "1735": [
+  "home"
+ ],
+ "1743": [
+  "numbers_prices"
+ ],
+ "1749": [
+  "phone_internet",
+  "office"
+ ],
+ "1750": [
+  "phone_internet",
+  "office"
+ ],
+ "1761": [
+  "emergency"
+ ],
+ "1771": [
+  "office"
+ ],
+ "1772": [
+  "job_interview",
+  "office"
+ ],
+ "1773": [
+  "job_interview"
+ ],
+ "1829": [
+  "sightseeing",
+  "directions"
+ ],
+ "1868": [
+  "numbers_prices",
+  "bank"
+ ],
+ "1874": [
+  "time_dates",
+  "greetings"
+ ],
+ "1895": [
+  "university"
+ ],
+ "1909": [
+  "bank"
+ ],
+ "1910": [
+  "bank"
+ ],
+ "1924": [
+  "hobbies_sport"
+ ],
+ "1925": [
+  "hobbies_sport"
+ ],
+ "1929": [
+  "sightseeing"
+ ],
+ "1944": [
+  "numbers_prices",
+  "market"
+ ],
+ "1945": [
+  "job_interview"
+ ],
+ "1947": [
+  "job_interview"
+ ],
+ "2015": [
+  "family_friends"
+ ],
+ "2016": [
+  "family_friends"
+ ],
+ "2023": [
+  "directions"
+ ],
+ "2024": [
+  "directions"
+ ],
+ "2031": [
+  "clothes_shop"
+ ],
+ "2032": [
+  "clothes_shop"
+ ],
+ "2040": [
+  "family_friends"
+ ],
+ "2045": [
+  "small_talk"
+ ],
+ "2046": [
+  "small_talk"
+ ],
+ "2053": [
+  "time_dates"
+ ],
+ "2069": [
+  "sightseeing",
+  "hobbies_sport"
+ ],
+ "2078": [
+  "numbers_prices"
+ ],
+ "2079": [
+  "numbers_prices",
+  "time_dates"
+ ],
+ "2080": [
+  "numbers_prices"
+ ],
+ "2089": [
+  "hobbies_sport"
+ ],
+ "2090": [
+  "hobbies_sport"
+ ],
+ "2108": [
+  "emergency"
+ ],
+ "2109": [
+  "emergency"
+ ],
+ "2121": [
+  "restaurant",
+  "grocery"
+ ],
+ "2122": [
+  "restaurant",
+  "grocery"
+ ],
+ "2102": [
+  "small_talk"
+ ],
+ "318": [
+  "emergency"
+ ],
+ "319": [
+  "emergency"
+ ],
+ "372": [
+  "emergency"
+ ],
+ "373": [
+  "emergency"
+ ],
+ "1798": [
+  "dating"
+ ],
+ "1588": [
+  "family_friends"
+ ],
+ "385": [
+  "dating"
+ ],
+ "2123": [
+  "hobbies_sport"
+ ],
+ "2127": [
+  "hobbies_sport"
+ ],
+ "2137": [
+  "home"
+ ],
+ "2138": [
+  "home"
+ ],
+ "2147": [
+  "airport"
+ ],
+ "2149": [
+  "emergency",
+  "weather"
+ ],
+ "2150": [
+  "emergency",
+  "weather"
+ ],
+ "2151": [
+  "home",
+  "hotel"
+ ],
+ "2157": [
+  "doctor"
+ ],
+ "2159": [
+  "airport"
+ ],
+ "2160": [
+  "airport"
+ ],
+ "2161": [
+  "airport"
+ ],
+ "2162": [
+  "airport"
+ ],
+ "2175": [
+  "restaurant",
+  "grocery"
+ ],
+ "2177": [
+  "doctor"
+ ],
+ "2179": [
+  "hobbies_sport"
+ ],
+ "2186": [
+  "airport"
+ ],
+ "2188": [
+  "sightseeing"
+ ],
+ "2193": [
+  "restaurant"
+ ],
+ "2208": [
+  "numbers_prices"
+ ],
+ "2217": [
+  "numbers_prices"
+ ],
+ "2218": [
+  "numbers_prices"
+ ],
+ "2219": [
+  "numbers_prices"
+ ],
+ "2229": [
+  "market"
+ ],
+ "2230": [
+  "market"
+ ],
+ "2238": [
+  "grocery"
+ ],
+ "2239": [
+  "time_dates"
+ ],
+ "2240": [
+  "home"
+ ],
+ "2241": [
+  "family_friends"
+ ],
+ "2242": [
+  "family_friends",
+  "small_talk"
+ ],
+ "2243": [
+  "family_friends"
+ ],
+ "2252": [
+  "grocery"
+ ],
+ "2260": [
+  "restaurant"
+ ],
+ "2264": [
+  "small_talk"
+ ],
+ "2265": [
+  "small_talk"
+ ],
+ "2276": [
+  "small_talk"
+ ],
+ "2279": [
+  "home"
+ ],
+ "2287": [
+  "sightseeing"
+ ],
+ "2290": [
+  "hobbies_sport"
+ ],
+ "2294": [
+  "home",
+  "car_rental"
+ ],
+ "2295": [
+  "home"
+ ],
+ "2296": [
+  "car_rental"
+ ],
+ "2297": [
+  "airport"
+ ],
+ "2326": [
+  "market"
+ ],
+ "2328": [
+  "family_friends"
+ ],
+ "2329": [
+  "dating"
+ ],
+ "2334": [
+  "restaurant",
+  "cafe"
+ ],
+ "2341": [
+  "clothes_shop"
+ ],
+ "2349": [
+  "hobbies_sport"
+ ],
+ "2350": [
+  "small_talk"
+ ],
+ "2351": [
+  "small_talk"
+ ],
+ "2352": [
+  "greetings"
+ ],
+ "2353": [
+  "greetings"
+ ],
+ "2355": [
+  "market"
+ ],
+ "2368": [
+  "grocery"
+ ],
+ "2370": [
+  "family_friends"
+ ],
+ "2371": [
+  "family_friends"
+ ],
+ "2372": [
+  "family_friends"
+ ],
+ "2380": [
+  "polite"
+ ],
+ "2384": [
+  "small_talk"
+ ],
+ "2389": [
+  "greetings"
+ ],
+ "2412": [
+  "hotel"
+ ],
+ "2414": [
+  "sightseeing"
+ ],
+ "2415": [
+  "sightseeing"
+ ],
+ "2419": [
+  "hobbies_sport"
+ ],
+ "2423": [
+  "hobbies_sport"
+ ],
+ "2427": [
+  "doctor"
+ ],
+ "2433": [
+  "hotel"
+ ],
+ "2447": [
+  "small_talk"
+ ],
+ "2461": [
+  "clothes_shop"
+ ],
+ "2462": [
+  "small_talk"
+ ],
+ "2463": [
+  "small_talk"
+ ],
+ "2467": [
+  "wants"
+ ],
+ "2468": [
+  "wants"
+ ],
+ "2471": [
+  "doctor"
+ ],
+ "2473": [
+  "doctor"
+ ],
+ "2477": [
+  "doctor"
+ ],
+ "2479": [
+  "doctor"
+ ],
+ "2482": [
+  "doctor"
+ ],
+ "2485": [
+  "home"
+ ],
+ "2488": [
+  "airport"
+ ],
+ "2494": [
+  "greetings"
+ ],
+ "2495": [
+  "greetings"
+ ],
+ "2497": [
+  "emergency",
+  "wants"
+ ],
+ "2498": [
+  "emergency",
+  "wants"
+ ],
+ "2504": [
+  "directions"
+ ],
+ "2510": [
+  "greetings"
+ ],
+ "2511": [
+  "greetings"
+ ],
+ "2531": [
+  "car_rental"
+ ],
+ "2537": [
+  "sightseeing"
+ ],
+ "2540": [
+  "hobbies_sport"
+ ],
+ "2541": [
+  "hobbies_sport"
+ ],
+ "2545": [
+  "sightseeing",
+  "hotel"
+ ],
+ "2548": [
+  "home"
+ ],
+ "2549": [
+  "home"
+ ],
+ "2550": [
+  "home"
+ ],
+ "2553": [
+  "university"
+ ],
+ "2567": [
+  "hobbies_sport"
+ ],
+ "2569": [
+  "doctor",
+  "emergency"
+ ],
+ "2575": [
+  "weather"
+ ],
+ "2576": [
+  "hotel"
+ ],
+ "2577": [
+  "time_dates"
+ ],
+ "2578": [
+  "home"
+ ],
+ "2582": [
+  "small_talk"
+ ],
+ "2592": [
+  "numbers_prices"
+ ],
+ "2594": [
+  "restaurant"
+ ],
+ "2600": [
+  "emergency"
+ ],
+ "2601": [
+  "doctor"
+ ],
+ "2603": [
+  "doctor"
+ ],
+ "2604": [
+  "family_friends"
+ ],
+ "2607": [
+  "introduction"
+ ],
+ "2608": [
+  "cafe"
+ ],
+ "2609": [
+  "cafe"
+ ],
+ "2625": [
+  "doctor"
+ ],
+ "2627": [
+  "doctor"
+ ],
+ "2699": [
+  "sightseeing"
+ ],
+ "2700": [
+  "sightseeing"
+ ],
+ "2721": [
+  "sightseeing"
+ ],
+ "2723": [
+  "grocery",
+  "restaurant"
+ ],
+ "2734": [
+  "doctor",
+  "emergency"
+ ],
+ "2735": [
+  "doctor",
+  "emergency"
+ ],
+ "2736": [
+  "doctor"
+ ],
+ "2749": [
+  "directions"
+ ],
+ "2750": [
+  "directions"
+ ],
+ "2751": [
+  "directions"
+ ],
+ "2752": [
+  "directions"
+ ],
+ "2802": [
+  "small_talk"
+ ],
+ "2803": [
+  "small_talk"
+ ],
+ "2804": [
+  "small_talk"
+ ],
+ "2805": [
+  "small_talk"
+ ],
+ "2815": [
+  "phone_internet"
+ ],
+ "2822": [
+  "job_interview"
+ ],
+ "2823": [
+  "job_interview"
+ ],
+ "2827": [
+  "introduction"
+ ],
+ "2828": [
+  "introduction"
+ ],
+ "2840": [
+  "family_friends"
+ ],
+ "2841": [
+  "family_friends"
+ ],
+ "2852": [
+  "sightseeing"
+ ],
+ "2863": [
+  "clothes_shop"
+ ],
+ "2867": [
+  "time_dates"
+ ],
+ "2868": [
+  "hobbies_sport"
+ ],
+ "2869": [
+  "clothes_shop"
+ ],
+ "2871": [
+  "clothes_shop"
+ ],
+ "2872": [
+  "job_interview",
+  "office"
+ ],
+ "2876": [
+  "small_talk"
+ ],
+ "2881": [
+  "sightseeing"
+ ],
+ "2887": [
+  "cafe",
+  "restaurant"
+ ],
+ "2888": [
+  "time_dates"
+ ],
+ "2892": [
+  "time_dates"
+ ],
+ "2903": [
+  "hotel"
+ ],
+ "2904": [
+  "hotel"
+ ],
+ "2905": [
+  "hotel"
+ ],
+ "2906": [
+  "phone_internet",
+  "office"
+ ],
+ "2909": [
+  "family_friends"
+ ],
+ "2914": [
+  "numbers_prices",
+  "directions"
+ ],
+ "2915": [
+  "small_talk"
+ ],
+ "2919": [
+  "dating"
+ ],
+ "2920": [
+  "dating"
+ ],
+ "2922": [
+  "home",
+  "restaurant"
+ ],
+ "2923": [
+  "doctor"
+ ],
+ "2924": [
+  "restaurant"
+ ],
+ "2938": [
+  "small_talk"
+ ],
+ "2939": [
+  "sightseeing"
+ ],
+ "2940": [
+  "home"
+ ],
+ "2942": [
+  "airport"
+ ],
+ "2948": [
+  "university"
+ ],
+ "2950": [
+  "phone_internet"
+ ],
+ "2955": [
+  "time_dates"
+ ],
+ "2959": [
+  "time_dates"
+ ],
+ "2960": [
+  "time_dates"
+ ],
+ "2962": [
+  "time_dates"
+ ],
+ "2963": [
+  "time_dates"
+ ],
+ "2968": [
+  "small_talk"
+ ],
+ "2969": [
+  "small_talk"
+ ],
+ "2970": [
+  "small_talk"
+ ],
+ "2973": [
+  "emergency"
+ ],
+ "2976": [
+  "emergency"
+ ],
+ "2994": [
+  "university"
+ ],
+ "2995": [
+  "university"
+ ],
+ "3002": [
+  "university"
+ ],
+ "3003": [
+  "university"
+ ],
+ "3004": [
+  "directions"
+ ],
+ "3005": [
+  "directions"
+ ],
+ "3006": [
+  "directions"
+ ],
+ "3007": [
+  "doctor"
+ ],
+ "3016": [
+  "hobbies_sport"
+ ],
+ "3017": [
+  "grocery"
+ ],
+ "3027": [
+  "university"
+ ],
+ "3030": [
+  "post"
+ ],
+ "3039": [
+  "university"
+ ],
+ "3049": [
+  "home",
+  "hotel"
+ ],
+ "3050": [
+  "home",
+  "hotel"
+ ],
+ "3059": [
+  "small_talk"
+ ],
+ "3062": [
+  "numbers_prices"
+ ],
+ "3092": [
+  "home"
+ ],
+ "3093": [
+  "home"
+ ],
+ "3108": [
+  "directions"
+ ],
+ "3109": [
+  "hotel"
+ ],
+ "3110": [
+  "hotel"
+ ],
+ "3117": [
+  "directions"
+ ],
+ "3118": [
+  "directions"
+ ],
+ "3123": [
+  "sightseeing"
+ ],
+ "3132": [
+  "emergency"
+ ],
+ "3140": [
+  "dating",
+  "small_talk"
+ ],
+ "3141": [
+  "dating",
+  "small_talk"
+ ],
+ "3142": [
+  "small_talk"
+ ],
+ "3151": [
+  "restaurant"
+ ],
+ "3159": [
+  "hobbies_sport"
+ ],
+ "3167": [
+  "post"
+ ],
+ "3168": [
+  "post"
+ ],
+ "3185": [
+  "market"
+ ],
+ "3186": [
+  "small_talk"
+ ],
+ "3199": [
+  "numbers_prices"
+ ],
+ "3200": [
+  "numbers_prices"
+ ],
+ "3201": [
+  "directions",
+  "sightseeing"
+ ],
+ "3204": [
+  "time_dates"
+ ],
+ "3213": [
+  "market"
+ ],
+ "3214": [
+  "market"
+ ],
+ "3217": [
+  "dating",
+  "family_friends"
+ ],
+ "3218": [
+  "dating",
+  "family_friends"
+ ],
+ "3219": [
+  "dating",
+  "family_friends"
+ ],
+ "3236": [
+  "university"
+ ],
+ "3237": [
+  "university"
+ ],
+ "3245": [
+  "time_dates"
+ ],
+ "3249": [
+  "introduction"
+ ],
+ "3250": [
+  "restaurant"
+ ],
+ "3258": [
+  "numbers_prices"
+ ],
+ "3260": [
+  "grocery",
+  "restaurant"
+ ],
+ "3266": [
+  "doctor"
+ ],
+ "3268": [
+  "doctor",
+  "pharmacy"
+ ],
+ "3274": [
+  "office"
+ ],
+ "3288": [
+  "restaurant"
+ ],
+ "3297": [
+  "phone_internet"
+ ],
+ "3302": [
+  "numbers_prices",
+  "directions"
+ ],
+ "3305": [
+  "time_dates"
+ ],
+ "3310": [
+  "numbers_prices",
+  "directions"
+ ],
+ "3316": [
+  "grocery",
+  "cafe"
+ ],
+ "3318": [
+  "numbers_prices"
+ ],
+ "3335": [
+  "time_dates"
+ ],
+ "3337": [
+  "home"
+ ],
+ "3343": [
+  "emergency"
+ ],
+ "3352": [
+  "phone_internet"
+ ],
+ "3353": [
+  "phone_internet"
+ ],
+ "3360": [
+  "small_talk"
+ ],
+ "3366": [
+  "time_dates"
+ ],
+ "3367": [
+  "bank",
+  "numbers_prices"
+ ],
+ "3374": [
+  "time_dates"
+ ],
+ "3378": [
+  "weather"
+ ],
+ "3386": [
+  "greetings",
+  "time_dates"
+ ],
+ "3393": [
+  "family_friends"
+ ],
+ "3400": [
+  "car_rental",
+  "transport"
+ ],
+ "3403": [
+  "sightseeing"
+ ],
+ "3405": [
+  "doctor"
+ ],
+ "3409": [
+  "hobbies_sport"
+ ],
+ "3417": [
+  "family_friends"
+ ],
+ "3419": [
+  "emergency"
+ ],
+ "3420": [
+  "emergency"
+ ],
+ "3422": [
+  "sightseeing"
+ ],
+ "3423": [
+  "hobbies_sport"
+ ],
+ "3424": [
+  "hobbies_sport"
+ ],
+ "3426": [
+  "hobbies_sport"
+ ],
+ "3434": [
+  "doctor"
+ ],
+ "3436": [
+  "introduction"
+ ],
+ "3437": [
+  "introduction"
+ ],
+ "3441": [
+  "directions"
+ ],
+ "3445": [
+  "sightseeing"
+ ],
+ "3448": [
+  "introduction"
+ ],
+ "3449": [
+  "introduction"
+ ],
+ "3455": [
+  "directions"
+ ],
+ "3456": [
+  "directions"
+ ],
+ "3457": [
+  "directions"
+ ],
+ "3465": [
+  "doctor"
+ ],
+ "3476": [
+  "home",
+  "family_friends"
+ ],
+ "3477": [
+  "home"
+ ],
+ "3489": [
+  "small_talk"
+ ],
+ "3491": [
+  "small_talk"
+ ],
+ "3493": [
+  "small_talk"
+ ],
+ "3495": [
+  "small_talk"
+ ],
+ "3497": [
+  "time_dates"
+ ],
+ "3498": [
+  "time_dates"
+ ],
+ "3499": [
+  "directions"
+ ],
+ "3500": [
+  "small_talk"
+ ],
+ "3502": [
+  "time_dates"
+ ],
+ "3504": [
+  "numbers_prices"
+ ],
+ "3505": [
+  "numbers_prices"
+ ],
+ "3506": [
+  "numbers_prices"
+ ],
+ "3507": [
+  "small_talk"
+ ],
+ "3508": [
+  "small_talk"
+ ],
+ "3513": [
+  "home"
+ ],
+ "3514": [
+  "home"
+ ],
+ "3529": [
+  "directions"
+ ],
+ "3530": [
+  "directions"
+ ],
+ "3531": [
+  "directions"
+ ],
+ "3532": [
+  "directions"
+ ],
+ "3533": [
+  "doctor"
+ ],
+ "3549": [
+  "time_dates"
+ ],
+ "3555": [
+  "numbers_prices",
+  "phone_internet"
+ ],
+ "3556": [
+  "numbers_prices",
+  "phone_internet"
+ ],
+ "3558": [
+  "doctor"
+ ],
+ "3563": [
+  "time_dates"
+ ],
+ "3590": [
+  "time_dates"
+ ],
+ "3600": [
+  "market",
+  "wants"
+ ],
+ "3601": [
+  "market",
+  "wants"
+ ],
+ "3603": [
+  "office"
+ ],
+ "3604": [
+  "emergency"
+ ],
+ "3610": [
+  "grocery"
+ ],
+ "3611": [
+  "polite",
+  "small_talk"
+ ],
+ "3612": [
+  "polite",
+  "small_talk"
+ ],
+ "3613": [
+  "polite",
+  "small_talk"
+ ],
+ "3614": [
+  "small_talk"
+ ],
+ "3624": [
+  "grocery"
+ ],
+ "3625": [
+  "phone_internet"
+ ],
+ "3626": [
+  "phone_internet"
+ ],
+ "3630": [
+  "market"
+ ],
+ "3631": [
+  "market"
+ ],
+ "3644": [
+  "directions"
+ ],
+ "3645": [
+  "directions"
+ ],
+ "3646": [
+  "directions"
+ ],
+ "3647": [
+  "directions"
+ ],
+ "3656": [
+  "grocery"
+ ],
+ "3657": [
+  "grocery"
+ ],
+ "3659": [
+  "restaurant",
+  "cafe",
+  "wants"
+ ],
+ "3660": [
+  "restaurant",
+  "cafe",
+  "wants"
+ ],
+ "3686": [
+  "hobbies_sport"
+ ],
+ "3687": [
+  "hobbies_sport"
+ ],
+ "3698": [
+  "directions"
+ ],
+ "3699": [
+  "directions"
+ ],
+ "3700": [
+  "directions"
+ ],
+ "3701": [
+  "directions"
+ ],
+ "3704": [
+  "home"
+ ],
+ "3728": [
+  "airport"
+ ],
+ "3729": [
+  "airport"
+ ],
+ "3730": [
+  "post"
+ ],
+ "3735": [
+  "doctor"
+ ],
+ "3736": [
+  "doctor"
+ ],
+ "3748": [
+  "clothes_shop"
+ ],
+ "3758": [
+  "sightseeing"
+ ],
+ "3759": [
+  "car_rental"
+ ],
+ "3760": [
+  "car_rental"
+ ],
+ "3779": [
+  "airport",
+  "transport"
+ ],
+ "3781": [
+  "dating"
+ ],
+ "3784": [
+  "airport"
+ ],
+ "3797": [
+  "doctor"
+ ],
+ "3804": [
+  "market",
+  "bank"
+ ],
+ "3805": [
+  "market",
+  "bank"
+ ],
+ "3806": [
+  "bank"
+ ],
+ "3813": [
+  "office",
+  "university"
+ ],
+ "3815": [
+  "university"
+ ],
+ "3816": [
+  "numbers_prices"
+ ],
+ "3818": [
+  "small_talk"
+ ],
+ "3819": [
+  "restaurant",
+  "grocery"
+ ],
+ "3821": [
+  "numbers_prices"
+ ],
+ "3822": [
+  "numbers_prices"
+ ],
+ "3823": [
+  "numbers_prices"
+ ],
+ "3840": [
+  "introduction"
+ ],
+ "3847": [
+  "home"
+ ],
+ "3849": [
+  "car_rental"
+ ],
+ "3855": [
+  "phone_internet"
+ ],
+ "3856": [
+  "phone_internet"
+ ],
+ "3857": [
+  "sightseeing",
+  "phone_internet"
+ ],
+ "3858": [
+  "sightseeing",
+  "phone_internet"
+ ],
+ "3859": [
+  "sightseeing",
+  "phone_internet"
+ ],
+ "3866": [
+  "hobbies_sport"
+ ],
+ "3871": [
+  "grocery"
+ ],
+ "3895": [
+  "airport"
+ ],
+ "3896": [
+  "sightseeing"
+ ],
+ "3902": [
+  "restaurant"
+ ],
+ "3903": [
+  "airport",
+  "transport"
+ ],
+ "3904": [
+  "hobbies_sport"
+ ],
+ "3905": [
+  "hobbies_sport"
+ ],
+ "3906": [
+  "hobbies_sport"
+ ],
+ "3909": [
+  "small_talk"
+ ],
+ "3910": [
+  "polite",
+  "wants"
+ ],
+ "3911": [
+  "polite",
+  "wants"
+ ],
+ "3912": [
+  "introduction"
+ ],
+ "3913": [
+  "polite"
+ ],
+ "3926": [
+  "clothes_shop"
+ ],
+ "3937": [
+  "emergency"
+ ],
+ "3938": [
+  "emergency"
+ ],
+ "3947": [
+  "hobbies_sport"
+ ],
+ "3955": [
+  "airport"
+ ],
+ "3970": [
+  "post"
+ ],
+ "3971": [
+  "post"
+ ],
+ "3973": [
+  "sightseeing"
+ ],
+ "3976": [
+  "grocery"
+ ],
+ "3980": [
+  "bank",
+  "numbers_prices"
+ ],
+ "3993": [
+  "home"
+ ],
+ "4018": [
+  "small_talk"
+ ],
+ "4023": [
+  "polite"
+ ],
+ "4024": [
+  "polite"
+ ],
+ "4026": [
+  "job_interview",
+  "office"
+ ],
+ "4050": [
+  "numbers_prices",
+  "market"
+ ],
+ "4064": [
+  "office"
+ ],
+ "4068": [
+  "emergency"
+ ],
+ "4069": [
+  "emergency"
+ ],
+ "4080": [
+  "small_talk"
+ ],
+ "4098": [
+  "job_interview"
+ ],
+ "4101": [
+  "university"
+ ],
+ "4106": [
+  "hobbies_sport"
+ ],
+ "4108": [
+  "hobbies_sport"
+ ],
+ "4160": [
+  "restaurant"
+ ],
+ "4189": [
+  "wants"
+ ],
+ "4191": [
+  "job_interview"
+ ],
+ "4196": [
+  "numbers_prices",
+  "time_dates"
+ ],
+ "4200": [
+  "small_talk"
+ ],
+ "4201": [
+  "small_talk"
+ ],
+ "4203": [
+  "restaurant",
+  "market"
+ ],
+ "4204": [
+  "restaurant",
+  "market"
+ ],
+ "4205": [
+  "small_talk"
+ ],
+ "4206": [
+  "small_talk"
+ ],
+ "4225": [
+  "hobbies_sport"
+ ],
+ "4230": [
+  "transport"
+ ],
+ "4231": [
+  "weather"
+ ],
+ "4232": [
+  "weather"
+ ],
+ "4261": [
+  "university"
+ ],
+ "4264": [
+  "university"
+ ],
+ "4284": [
+  "market",
+  "restaurant"
+ ],
+ "4289": [
+  "hotel"
+ ],
+ "4291": [
+  "restaurant"
+ ],
+ "4299": [
+  "hobbies_sport"
+ ],
+ "4309": [
+  "clothes_shop"
+ ],
+ "4310": [
+  "clothes_shop"
+ ],
+ "4331": [
+  "hotel"
+ ],
+ "4356": [
+  "hobbies_sport"
+ ],
+ "4357": [
+  "hobbies_sport"
+ ],
+ "4358": [
+  "hobbies_sport"
+ ],
+ "4389": [
+  "home"
+ ],
+ "4390": [
+  "home"
+ ],
+ "4392": [
+  "home"
+ ],
+ "4393": [
+  "home"
+ ],
+ "4394": [
+  "university",
+  "small_talk"
+ ],
+ "4395": [
+  "university",
+  "small_talk"
+ ],
+ "4399": [
+  "small_talk"
+ ],
+ "4401": [
+  "office"
+ ],
+ "4402": [
+  "office"
+ ],
+ "4414": [
+  "wants"
+ ],
+ "4415": [
+  "wants"
+ ],
+ "4424": [
+  "hotel",
+  "restaurant"
+ ],
+ "4449": [
+  "hobbies_sport"
+ ],
+ "4450": [
+  "hobbies_sport"
+ ],
+ "4451": [
+  "restaurant"
+ ],
+ "4468": [
+  "transport",
+  "airport"
+ ],
+ "4469": [
+  "transport",
+  "airport"
+ ],
+ "4489": [
+  "restaurant",
+  "grocery"
+ ],
+ "4492": [
+  "transport",
+  "hobbies_sport"
+ ],
+ "4493": [
+  "transport",
+  "hobbies_sport"
+ ],
+ "4496": [
+  "directions"
+ ],
+ "4497": [
+  "directions"
+ ],
+ "4498": [
+  "directions"
+ ],
+ "4499": [
+  "phone_internet"
+ ],
+ "4500": [
+  "phone_internet"
+ ],
+ "4511": [
+  "sightseeing"
+ ],
+ "4512": [
+  "car_rental",
+  "directions"
+ ],
+ "4527": [
+  "hotel"
+ ],
+ "4539": [
+  "transport",
+  "directions"
+ ],
+ "4547": [
+  "home"
+ ],
+ "4548": [
+  "small_talk"
+ ],
+ "4549": [
+  "hobbies_sport"
+ ],
+ "4556": [
+  "hobbies_sport"
+ ],
+ "4557": [
+  "hobbies_sport"
+ ],
+ "4558": [
+  "hobbies_sport"
+ ],
+ "4559": [
+  "hobbies_sport"
+ ],
+ "4569": [
+  "emergency"
+ ],
+ "4570": [
+  "emergency"
+ ],
+ "4577": [
+  "restaurant",
+  "grocery"
+ ],
+ "4578": [
+  "job_interview",
+  "office"
+ ],
+ "4579": [
+  "market"
+ ],
+ "4580": [
+  "restaurant",
+  "grocery"
+ ],
+ "4587": [
+  "sightseeing"
+ ],
+ "4588": [
+  "cafe",
+  "restaurant"
+ ],
+ "4593": [
+  "time_dates"
+ ],
+ "4594": [
+  "restaurant"
+ ],
+ "4595": [
+  "bank"
+ ],
+ "4610": [
+  "office",
+  "transport"
+ ],
+ "4615": [
+  "university"
+ ],
+ "4616": [
+  "university"
+ ],
+ "4634": [
+  "sightseeing",
+  "hobbies_sport"
+ ],
+ "4639": [
+  "time_dates",
+  "weather"
+ ],
+ "4640": [
+  "transport",
+  "airport"
+ ],
+ "4642": [
+  "time_dates"
+ ],
+ "4657": [
+  "small_talk"
+ ],
+ "4670": [
+  "market"
+ ],
+ "4673": [
+  "post"
+ ],
+ "4687": [
+  "time_dates"
+ ],
+ "4695": [
+  "restaurant"
+ ],
+ "4704": [
+  "numbers_prices"
+ ],
+ "4705": [
+  "numbers_prices"
+ ],
+ "4706": [
+  "numbers_prices"
+ ],
+ "4710": [
+  "numbers_prices"
+ ],
+ "4746": [
+  "clothes_shop"
+ ],
+ "4751": [
+  "clothes_shop"
+ ],
+ "4753": [
+  "clothes_shop"
+ ],
+ "4755": [
+  "market",
+  "clothes_shop"
+ ],
+ "4756": [
+  "market",
+  "clothes_shop"
+ ],
+ "4757": [
+  "market",
+  "clothes_shop"
+ ],
+ "4759": [
+  "clothes_shop"
+ ],
+ "4765": [
+  "doctor"
+ ],
+ "4770": [
+  "hotel"
+ ],
+ "4777": [
+  "doctor"
+ ],
+ "4782": [
+  "sightseeing"
+ ],
+ "4783": [
+  "sightseeing"
+ ],
+ "4810": [
+  "hobbies_sport"
+ ],
+ "4811": [
+  "hobbies_sport"
+ ],
+ "4812": [
+  "dating"
+ ],
+ "4816": [
+  "family_friends"
+ ],
+ "4821": [
+  "numbers_prices"
+ ],
+ "4822": [
+  "numbers_prices"
+ ],
+ "4823": [
+  "numbers_prices"
+ ],
+ "4824": [
+  "clothes_shop"
+ ],
+ "4826": [
+  "hobbies_sport"
+ ],
+ "4827": [
+  "hobbies_sport"
+ ],
+ "4828": [
+  "hobbies_sport"
+ ],
+ "4829": [
+  "hobbies_sport"
+ ],
+ "4832": [
+  "doctor"
+ ],
+ "4834": [
+  "clothes_shop"
+ ],
+ "4836": [
+  "weather"
+ ],
+ "4842": [
+  "hotel"
+ ],
+ "4843": [
+  "hotel"
+ ],
+ "4855": [
+  "small_talk"
+ ],
+ "4856": [
+  "small_talk"
+ ],
+ "4857": [
+  "small_talk"
+ ],
+ "4858": [
+  "clothes_shop"
+ ],
+ "4860": [
+  "phone_internet"
+ ],
+ "4864": [
+  "small_talk"
+ ],
+ "4865": [
+  "small_talk"
+ ],
+ "4866": [
+  "emergency"
+ ],
+ "4868": [
+  "hobbies_sport"
+ ],
+ "4872": [
+  "weather"
+ ],
+ "4873": [
+  "weather"
+ ],
+ "4878": [
+  "home"
+ ],
+ "4880": [
+  "hobbies_sport"
+ ],
+ "4884": [
+  "clothes_shop"
+ ],
+ "4911": [
+  "family_friends"
+ ],
+ "4912": [
+  "hobbies_sport"
+ ],
+ "4915": [
+  "polite"
+ ],
+ "4916": [
+  "polite"
+ ],
+ "4923": [
+  "restaurant"
+ ],
+ "4925": [
+  "directions"
+ ],
+ "4926": [
+  "directions"
+ ],
+ "4927": [
+  "directions"
+ ],
+ "4928": [
+  "directions"
+ ],
+ "4937": [
+  "university"
+ ],
+ "4966": [
+  "restaurant"
+ ],
+ "4985": [
+  "restaurant"
+ ],
+ "4986": [
+  "hobbies_sport"
+ ],
+ "5006": [
+  "hobbies_sport"
+ ],
+ "5013": [
+  "post"
+ ],
+ "5031": [
+  "transport"
+ ],
+ "5034": [
+  "sightseeing"
+ ],
+ "5036": [
+  "hotel"
+ ],
+ "5037": [
+  "hotel"
+ ],
+ "5040": [
+  "emergency"
+ ],
+ "5060": [
+  "doctor"
+ ],
+ "5062": [
+  "transport"
+ ],
+ "5063": [
+  "transport"
+ ],
+ "5065": [
+  "market"
+ ],
+ "5066": [
+  "market"
+ ],
+ "5067": [
+  "weather"
+ ],
+ "5069": [
+  "directions"
+ ],
+ "5070": [
+  "directions"
+ ],
+ "5075": [
+  "introduction"
+ ],
+ "5079": [
+  "directions"
+ ],
+ "5103": [
+  "university"
+ ],
+ "5104": [
+  "hobbies_sport"
+ ],
+ "5105": [
+  "university"
+ ],
+ "5106": [
+  "university"
+ ],
+ "5149": [
+  "restaurant"
+ ],
+ "5153": [
+  "clothes_shop"
+ ],
+ "5154": [
+  "clothes_shop"
+ ],
+ "5161": [
+  "weather",
+  "time_dates"
+ ],
+ "5163": [
+  "weather"
+ ],
+ "5164": [
+  "time_dates"
+ ],
+ "5168": [
+  "grocery"
+ ],
+ "5217": [
+  "clothes_shop"
+ ],
+ "5219": [
+  "cafe"
+ ],
+ "5220": [
+  "cafe"
+ ],
+ "5221": [
+  "hobbies_sport"
+ ],
+ "5222": [
+  "hobbies_sport"
+ ],
+ "5223": [
+  "hobbies_sport"
+ ],
+ "5233": [
+  "doctor"
+ ],
+ "5238": [
+  "clothes_shop"
+ ],
+ "5239": [
+  "restaurant"
+ ],
+ "5240": [
+  "pharmacy"
+ ],
+ "5252": [
+  "small_talk"
+ ],
+ "5253": [
+  "small_talk"
+ ],
+ "5262": [
+  "restaurant"
+ ],
+ "5263": [
+  "restaurant"
+ ],
+ "5265": [
+  "bank"
+ ],
+ "5266": [
+  "transport"
+ ],
+ "5268": [
+  "cafe"
+ ],
+ "5269": [
+  "university"
+ ],
+ "5270": [
+  "university"
+ ],
+ "5271": [
+  "university"
+ ],
+ "5272": [
+  "hobbies_sport"
+ ],
+ "5282": [
+  "phone_internet"
+ ],
+ "5283": [
+  "phone_internet"
+ ],
+ "5284": [
+  "hobbies_sport"
+ ],
+ "5286": [
+  "weather",
+  "doctor"
+ ],
+ "5291": [
+  "numbers_prices"
+ ],
+ "5296": [
+  "hobbies_sport"
+ ],
+ "5298": [
+  "hobbies_sport"
+ ],
+ "5315": [
+  "university"
+ ],
+ "5316": [
+  "university"
+ ],
+ "5326": [
+  "polite"
+ ],
+ "5328": [
+  "polite"
+ ],
+ "5329": [
+  "polite"
+ ],
+ "5335": [
+  "hobbies_sport"
+ ],
+ "5356": [
+  "emergency"
+ ],
+ "5361": [
+  "time_dates"
+ ],
+ "5362": [
+  "time_dates"
+ ],
+ "5363": [
+  "restaurant"
+ ],
+ "5364": [
+  "numbers_prices"
+ ],
+ "5365": [
+  "numbers_prices"
+ ],
+ "5376": [
+  "numbers_prices"
+ ],
+ "5380": [
+  "numbers_prices"
+ ],
+ "5384": [
+  "doctor"
+ ],
+ "5391": [
+  "time_dates"
+ ],
+ "5393": [
+  "transport",
+  "airport",
+  "sightseeing"
+ ],
+ "5404": [
+  "time_dates"
+ ],
+ "5410": [
+  "restaurant"
+ ],
+ "5411": [
+  "restaurant"
+ ],
+ "5412": [
+  "small_talk"
+ ],
+ "5419": [
+  "time_dates"
+ ],
+ "5420": [
+  "time_dates"
+ ],
+ "5421": [
+  "doctor"
+ ],
+ "5423": [
+  "hotel",
+  "restaurant"
+ ],
+ "5427": [
+  "grocery"
+ ],
+ "5428": [
+  "time_dates"
+ ],
+ "5429": [
+  "time_dates"
+ ],
+ "5433": [
+  "time_dates"
+ ],
+ "5434": [
+  "time_dates"
+ ],
+ "5438": [
+  "doctor"
+ ],
+ "5453": [
+  "sightseeing"
+ ],
+ "5454": [
+  "sightseeing"
+ ],
+ "5455": [
+  "sightseeing"
+ ],
+ "5456": [
+  "sightseeing"
+ ],
+ "5459": [
+  "hotel"
+ ],
+ "5460": [
+  "sightseeing"
+ ],
+ "5461": [
+  "sightseeing"
+ ],
+ "5463": [
+  "family_friends"
+ ],
+ "5475": [
+  "car_rental",
+  "transport"
+ ],
+ "5481": [
+  "transport"
+ ],
+ "5482": [
+  "transport"
+ ],
+ "5494": [
+  "university"
+ ],
+ "5495": [
+  "university"
+ ],
+ "5500": [
+  "transport"
+ ],
+ "5501": [
+  "transport"
+ ],
+ "5506": [
+  "airport"
+ ],
+ "5507": [
+  "airport"
+ ],
+ "5508": [
+  "airport"
+ ],
+ "5511": [
+  "doctor"
+ ],
+ "5527": [
+  "sightseeing"
+ ],
+ "5536": [
+  "clothes_shop"
+ ],
+ "5537": [
+  "car_rental"
+ ],
+ "5547": [
+  "transport"
+ ],
+ "5548": [
+  "time_dates"
+ ],
+ "5556": [
+  "hobbies_sport"
+ ],
+ "5557": [
+  "numbers_prices"
+ ],
+ "5558": [
+  "numbers_prices"
+ ],
+ "5564": [
+  "numbers_prices"
+ ],
+ "5569": [
+  "car_rental"
+ ],
+ "5573": [
+  "weather",
+  "clothes_shop"
+ ],
+ "5577": [
+  "family_friends"
+ ],
+ "5584": [
+  "transport"
+ ],
+ "5585": [
+  "transport"
+ ],
+ "5591": [
+  "clothes_shop"
+ ],
+ "5593": [
+  "job_interview"
+ ],
+ "5594": [
+  "job_interview"
+ ],
+ "5601": [
+  "clothes_shop"
+ ],
+ "5611": [
+  "university"
+ ],
+ "5635": [
+  "home"
+ ],
+ "5636": [
+  "home"
+ ],
+ "5651": [
+  "time_dates"
+ ],
+ "5655": [
+  "sightseeing",
+  "hotel"
+ ],
+ "5664": [
+  "car_rental"
+ ],
+ "5674": [
+  "grocery"
+ ],
+ "5675": [
+  "car_rental",
+  "transport"
+ ],
+ "5698": [
+  "hobbies_sport"
+ ],
+ "5703": [
+  "sightseeing"
+ ],
+ "5715": [
+  "sightseeing",
+  "family_friends"
+ ],
+ "5716": [
+  "sightseeing",
+  "family_friends"
+ ],
+ "5717": [
+  "family_friends"
+ ],
+ "5734": [
+  "restaurant"
+ ],
+ "5735": [
+  "restaurant"
+ ],
+ "5736": [
+  "restaurant"
+ ],
+ "5738": [
+  "hobbies_sport",
+  "directions"
+ ],
+ "5739": [
+  "hobbies_sport",
+  "directions"
+ ],
+ "5740": [
+  "home"
+ ],
+ "5742": [
+  "wants"
+ ],
+ "5747": [
+  "weather"
+ ],
+ "5748": [
+  "weather"
+ ],
+ "5755": [
+  "home"
+ ],
+ "5756": [
+  "home"
+ ],
+ "5757": [
+  "home"
+ ],
+ "5763": [
+  "restaurant"
+ ],
+ "5764": [
+  "restaurant"
+ ],
+ "5776": [
+  "clothes_shop"
+ ],
+ "5777": [
+  "weather"
+ ],
+ "5780": [
+  "phone_internet"
+ ],
+ "5781": [
+  "family_friends"
+ ],
+ "5782": [
+  "time_dates"
+ ],
+ "5784": [
+  "time_dates"
+ ],
+ "5785": [
+  "time_dates"
+ ],
+ "5790": [
+  "greetings"
+ ],
+ "5791": [
+  "greetings"
+ ],
+ "5792": [
+  "greetings"
+ ],
+ "5793": [
+  "greetings"
+ ],
+ "5800": [
+  "directions"
+ ],
+ "5801": [
+  "directions"
+ ],
+ "5802": [
+  "directions"
+ ],
+ "5803": [
+  "directions"
+ ],
+ "5804": [
+  "weather"
+ ],
+ "5812": [
+  "car_rental"
+ ],
+ "5817": [
+  "directions"
+ ],
+ "5818": [
+  "directions"
+ ],
+ "5848": [
+  "family_friends"
+ ],
+ "5857": [
+  "weather"
+ ],
+ "5859": [
+  "home",
+  "hotel"
+ ],
+ "5860": [
+  "restaurant"
+ ],
+ "5863": [
+  "weather"
+ ],
+ "5878": [
+  "small_talk"
+ ],
+ "5881": [
+  "small_talk"
+ ],
+ "5884": [
+  "clothes_shop"
+ ],
+ "5885": [
+  "university"
+ ],
+ "5886": [
+  "job_interview",
+  "office"
+ ],
+ "5887": [
+  "job_interview",
+  "office"
+ ],
+ "5888": [
+  "office"
+ ],
+ "5890": [
+  "office"
+ ],
+ "5900": [
+  "small_talk"
+ ],
+ "5928": [
+  "time_dates"
+ ],
+ "5930": [
+  "clothes_shop"
+ ],
+ "5931": [
+  "clothes_shop"
+ ],
+ "5932": [
+  "small_talk"
+ ],
+ "5933": [
+  "time_dates"
+ ],
+ "5934": [
+  "time_dates"
+ ],
+ "5939": [
+  "introduction"
+ ],
+ "5940": [
+  "family_friends"
+ ],
+ "5941": [
+  "family_friends"
+ ],
+ "5947": [
+  "numbers_prices"
+ ]
+}

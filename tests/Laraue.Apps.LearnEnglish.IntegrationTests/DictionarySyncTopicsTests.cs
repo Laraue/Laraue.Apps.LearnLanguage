@@ -48,4 +48,27 @@ public class DictionarySyncTopicsTests : IntegrationTest
         var cafe = expected.Single(x => x.Name == "cafe");
         Assert.Equal("Кафе", names.Single(n => n.TopicId == cafe.Id && n.Language == "ru").Text);
     }
+
+    [Fact]
+    public void Sync_ShouldWriteTheTopicsOfTheWords_AndEveryTopicHasWords()
+    {
+        using var host = GetTelegramTestHost();
+        var links = DefaultContextData.GetWordTopicLinks();
+
+        var written = host.GetFromDb(db => db.WordTopics.ToArray());
+        var wordsOfTopic = host.GetFromDb(db => db.Topics
+            .Select(t => new TopicWords { Name = t.Name, Count = t.WordTopics.Count })
+            .ToArray());
+
+        Assert.Equal(links.Sum(x => x.Topics.Distinct().Count()), written.Length);
+        Assert.All(links, x => Assert.InRange(x.Topics.Length, 1, 3));
+        // A topic with a handful of words is not worth a button (a topic of topics.json can be disabled instead).
+        Assert.All(wordsOfTopic, t => Assert.True(t.Count >= 3, $"{t.Name} has {t.Count} words"));
+    }
+
+    private sealed class TopicWords
+    {
+        public required string Name { get; init; }
+        public int Count { get; init; }
+    }
 }
