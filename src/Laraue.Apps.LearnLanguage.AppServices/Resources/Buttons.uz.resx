@@ -17,6 +17,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 Yangi test</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 Viktorinani o‘zgartirish</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 Mening natijalarim</value>
     </data>

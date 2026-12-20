@@ -87,6 +87,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🔀 Change quiz.
+        /// </summary>
+        public static string ChangeQuiz {
+            get {
+                return ResourceManager.GetString("ChangeQuiz", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 🎯 New Quiz.
         /// </summary>
         public static string RepeatQuiz {

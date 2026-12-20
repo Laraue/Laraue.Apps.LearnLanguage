@@ -115,7 +115,7 @@ public class MainLanguageTests : IntegrationTest
         await host.SendUpdateAsync(Callback("1 fq"));
 
         var results = host.Requests().Last<EditMessageTextRequest>();
-        var settings = Assert.Single(Buttons(results), b => b.Text == "⚙️ Quiz settings");
+        var settings = Assert.Single(Buttons(results), b => b.Text == "🔀 Change quiz");
         Assert.Equal($"quiz?lt={De}", settings.CallbackData);
 
         await host.SendUpdateAsync(Callback(settings.CallbackData!));

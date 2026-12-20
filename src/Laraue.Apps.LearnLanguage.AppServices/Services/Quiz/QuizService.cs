@@ -850,7 +850,7 @@ public class QuizService(
         tmb.AddInlineKeyboardButtons([
             new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
                 .WithTranslationDirection(new SelectedTranslation(languageId))
-                .ToInlineKeyboardButton(QuizMode.Additional)
+                .ToInlineKeyboardButton(Buttons.ChangeQuiz)
         ]);
 
         if (announceTexts)

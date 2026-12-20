@@ -17,6 +17,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 اختبار جديد</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 تغيير الاختبار</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 تقدّمي</value>
     </data>

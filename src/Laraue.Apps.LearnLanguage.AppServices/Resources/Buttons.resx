@@ -24,6 +24,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 New Quiz</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 Change quiz</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 My Progress</value>
     </data>

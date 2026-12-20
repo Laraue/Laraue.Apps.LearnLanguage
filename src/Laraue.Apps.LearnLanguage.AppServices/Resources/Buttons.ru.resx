@@ -35,6 +35,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 Новый квиз</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 Изменить квиз</value>
+    </data>
     <data name="StartFirstQuiz" xml:space="preserve">
         <value>▶️ Начать: {0} простых слов</value>
     </data>
