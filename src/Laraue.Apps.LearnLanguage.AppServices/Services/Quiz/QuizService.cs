@@ -700,6 +700,12 @@ public class QuizService(
         if (!string.IsNullOrEmpty(data.CefrLevel))
             details += $" · {data.CefrLevel}";
 
+        // The English definition tells which meaning of the word is asked (LAN-63).
+        if (!string.IsNullOrWhiteSpace(data.Meaning))
+        {
+            details += $" · {data.Meaning.Trim().Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")}";
+        }
+
         tmb.AppendQuestion(
             stats.AnsweredQuestions + 1,
             stats.TotalQuestions,
@@ -958,6 +964,7 @@ public class QuizService(
         public required string Word { get; set; }
         public required string PartOfSpeech { get; set; }
         public required string? CefrLevel { get; set; }
+        public required string? Meaning { get; set; }
         public required FlashCard[] FlashCards { get; set; }
         public required long QuestionId { get; set; }
     }
@@ -1094,6 +1101,7 @@ public class QuizService(
                         .Text,
                     PartOfSpeech = x.Word.PartOfSpeech!.Name,
                     CefrLevel = x.Word.CefrLevel!.Name,
+                    x.Word.Meaning,
                 })
                 .FirstOrThrowNotFoundEFAsync($"Active quiz: {quizId} is not found", ct);
 
@@ -1127,6 +1135,7 @@ public class QuizService(
                 FlashCards = flashCards,
                 PartOfSpeech = nextQuizQuestion.PartOfSpeech,
                 CefrLevel = nextQuizQuestion.CefrLevel,
+                Meaning = nextQuizQuestion.Meaning,
                 QuestionId = nextQuizQuestion.Id,
             };
         }

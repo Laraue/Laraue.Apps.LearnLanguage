@@ -173,7 +173,7 @@ Your progress for these settings
             Question 1/10
             
             <b>один</b>
-            indefinite article · A1
+            indefinite article · A1 · An indefinite article used before a singular, countable noun.
             """);
         
         request.CheckButtonsSequentially(buttons => 
