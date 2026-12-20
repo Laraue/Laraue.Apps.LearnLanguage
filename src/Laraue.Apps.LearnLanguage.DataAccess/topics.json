@@ -10,8 +10,7 @@
       "uz": "Salomlashish va tanishuv",
       "ar": "التحية والتعارف",
       "fa": "سلام و آشنایی"
-    },
-    "description": "saying hello and goodbye, greeting someone, parting phrases (hello, bye, see you, good morning, welcome); meeting someone and telling about yourself: name, age, nationality, where you are from, occupation, pleased to meet you"
+    }
   },
   {
     "id": 2,
@@ -24,8 +23,7 @@
       "uz": "Odob va iltimoslar",
       "ar": "المجاملة والطلبات",
       "fa": "ادب و درخواست‌ها"
-    },
-    "description": "polite phrases: thank you, sorry, please, excuse me, you're welcome, apologizing; expressing wants, needs, wishes, requests, asking for something (want, need, would like, can I have, give me, help)"
+    }
   },
   {
     "id": 5,
@@ -38,8 +36,7 @@
       "uz": "Raqamlar va narxlar",
       "ar": "الأرقام والأسعار",
       "fa": "اعداد و قیمت‌ها"
-    },
-    "description": "numbers, counting, quantities, amounts, prices, how much it costs, paying, cheap, expensive"
+    }
   },
   {
     "id": 6,
@@ -52,8 +49,7 @@
       "uz": "Vaqt va sanalar",
       "ar": "الوقت والتواريخ",
       "fa": "زمان و تاریخ"
-    },
-    "description": "telling the time, days of the week, months, dates, seasons, today, tomorrow, early, late, schedule, appointments"
+    }
   },
   {
     "id": 7,
@@ -66,8 +62,7 @@
       "uz": "Yo‘l so‘rash",
       "ar": "الاتجاهات",
       "fa": "نشانی و مسیر"
-    },
-    "description": "asking the way and giving directions: left, right, straight, near, far, street, corner, map, where is"
+    }
   },
   {
     "id": 8,
@@ -80,8 +75,7 @@
       "uz": "Kafe va restoran",
       "ar": "المقهى والمطعم",
       "fa": "کافه و رستوران"
-    },
-    "description": "ordering in a cafe: coffee, tea, drinks, pastry, sandwich, menu, bill, take away; eating in a restaurant: table, reservation, waiter, dishes, meal courses, order, tip, allergy, taste, cooking terms"
+    }
   },
   {
     "id": 10,
@@ -94,8 +88,7 @@
       "uz": "Oziq-ovqat va bozor",
       "ar": "البقالة والسوق",
       "fa": "خواربار و بازار"
-    },
-    "description": "buying food in a grocery store or supermarket: fruit, vegetables, meat, dairy, bread, basket, checkout, fresh; market shopping, bargaining, discounts, sales, goods, souvenirs, buying and selling, bargain, receipt, refund"
+    }
   },
   {
     "id": 11,
@@ -108,8 +101,7 @@
       "uz": "Kiyim do‘koni",
       "ar": "محل الملابس",
       "fa": "فروشگاه لباس"
-    },
-    "description": "buying clothes and shoes: sizes, fitting room, colors, wear, dress, shirt, trousers, try on, fashion"
+    }
   },
   {
     "id": 13,
@@ -122,8 +114,7 @@
       "uz": "Aeroport",
       "ar": "المطار",
       "fa": "فرودگاه"
-    },
-    "description": "air travel: flight, ticket, passport, luggage, boarding, customs, security check, departure, arrival, delay, gate"
+    }
   },
   {
     "id": 14,
@@ -136,8 +127,7 @@
       "uz": "Mehmonxona",
       "ar": "الفندق",
       "fa": "هتل"
-    },
-    "description": "staying in a hotel: booking a room, check-in, check-out, key, reception, breakfast, bed, towel, reservation, stay"
+    }
   },
   {
     "id": 15,
@@ -150,8 +140,7 @@
       "uz": "Transport va avtomobil",
       "ar": "المواصلات والسيارة",
       "fa": "حمل‌ونقل و خودرو"
-    },
-    "description": "taxi, bus, train, metro, tram, tickets, stops, stations, driver, fare, travelling around a city; renting and driving a car: driver's licence, petrol, road, traffic, parking, insurance, fuel, speed, accident on the road"
+    }
   },
   {
     "id": 17,
@@ -164,8 +153,7 @@
       "uz": "Diqqatga sazovor joylar",
       "ar": "المعالم السياحية",
       "fa": "جاذبه‌های گردشگری"
-    },
-    "description": "tourism and sightseeing: museums, monuments, tours, guides, beaches, mountains, landmarks, photos, tickets to attractions"
+    }
   },
   {
     "id": 18,
@@ -178,8 +166,7 @@
       "uz": "Uy va ijara",
       "ar": "المنزل والإيجار",
       "fa": "خانه و اجاره"
-    },
-    "description": "home, apartment, rooms, furniture, household items, rent, landlord, neighbours, utilities, repairs, moving"
+    }
   },
   {
     "id": 19,
@@ -192,8 +179,7 @@
       "uz": "Bank va pochta",
       "ar": "البنك والبريد",
       "fa": "بانک و پست"
-    },
-    "description": "banking and money: account, card, cash, loan, deposit, withdraw, exchange currency, savings, payment, ATM; post office and deliveries: letter, parcel, package, send, receive, courier, address, stamp, shipping"
+    }
   },
   {
     "id": 21,
@@ -206,8 +192,7 @@
       "uz": "Telefon va internet",
       "ar": "الهاتف والإنترنت",
       "fa": "تلفن و اینترنت"
-    },
-    "description": "phone calls and the internet: call, message, number, phone, wifi, email, website, password, download, screen, charger"
+    }
   },
   {
     "id": 22,
@@ -220,8 +205,7 @@
       "uz": "Ob-havo",
       "ar": "الطقس",
       "fa": "آب‌وهوا"
-    },
-    "description": "weather and climate: sun, rain, snow, wind, cloud, hot, cold, warm, temperature, storm, forecast"
+    }
   },
   {
     "id": 23,
@@ -234,8 +218,7 @@
       "uz": "Hobbi va sport",
       "ar": "الهوايات والرياضة",
       "fa": "سرگرمی و ورزش"
-    },
-    "description": "free time, hobbies and sport: music, films, reading, games, football, swimming, gym, travel for fun, team, play, exercise"
+    }
   },
   {
     "id": 24,
@@ -248,8 +231,7 @@
       "uz": "Shifokor va dorixona",
       "ar": "الطبيب والصيدلية",
       "fa": "پزشک و داروخانه"
-    },
-    "description": "visiting a doctor or hospital: illness, pain, symptoms, body parts, fever, appointment, treatment, patient, injury, health; pharmacy: medicine, pills, prescription, cough, headache, ointment, dose, side effects, bandage"
+    }
   },
   {
     "id": 26,
@@ -262,8 +244,7 @@
       "uz": "Favqulodda holatlar",
       "ar": "الطوارئ والشرطة",
       "fa": "اضطراری و پلیس"
-    },
-    "description": "emergencies and police: help, danger, fire, accident, theft, lost, ambulance, report a crime, rescue, urgent, safety"
+    }
   },
   {
     "id": 27,
@@ -276,8 +257,7 @@
       "uz": "Oila va munosabatlar",
       "ar": "العائلة والعلاقات",
       "fa": "خانواده و روابط"
-    },
-    "description": "family members, relatives and friends: mother, brother, grandparents, children, kind, friendship, relationship, invite, visit; dating and romance: love, date, kiss, boyfriend, girlfriend, attractive, marriage, partner, feelings for someone"
+    }
   },
   {
     "id": 29,
@@ -290,8 +270,7 @@
       "uz": "Oddiy suhbat",
       "ar": "الحديث العابر",
       "fa": "گپ‌وگفت دوستانه"
-    },
-    "description": "casual conversation: opinions, how are you, weather talk, agreeing and disagreeing, news, feelings, gossip, jokes, asking questions"
+    }
   },
   {
     "id": 30,
@@ -304,8 +283,7 @@
       "uz": "Ish va ofis",
       "ar": "العمل والمكتب",
       "fa": "کار و دفتر"
-    },
-    "description": "job search and interview: CV, experience, skills, salary, employer, hire, qualifications, strengths, apply; working in an office: colleagues, boss, meeting, email, deadline, project, report, task, manager, team, business"
+    }
   },
   {
     "id": 32,
@@ -318,7 +296,6 @@
       "uz": "Universitet",
       "ar": "الجامعة",
       "fa": "دانشگاه"
-    },
-    "description": "studying: school, university, lessons, exam, student, teacher, homework, degree, lecture, library, subject, learn"
+    }
   }
 ]
