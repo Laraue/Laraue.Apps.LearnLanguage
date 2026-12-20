@@ -121,10 +121,7 @@ public class UserSettingsService(
             tmb.AddInlineKeyboardButtons([button]);
         }
 
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(
-                Buttons.Settings_BackButton, TelegramRoutes.Settings)
-        ]);
+        tmb.AddBackMenuButton(TelegramRoutes.Settings);
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -178,9 +175,7 @@ public class UserSettingsService(
             ]);
         }
 
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(Buttons.Settings_BackButton, TelegramRoutes.Settings)
-        ]);
+        tmb.AddBackMenuButton(TelegramRoutes.Settings);
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -200,6 +195,7 @@ public class UserSettingsService(
     public async Task HandleLearnLanguageSettingsViewAsync(ReplyData replyData, CancellationToken ct = default)
     {
         var availableLanguagePairs = await wordsRepository.GetAvailableLearningPairsAsync(ct);
+        var currentLanguageId = (await repository.GetSettingsAsync(replyData.UserId, ct)).LanguageToLearnId;
         var path = new CallbackRoutePath(TelegramRoutes.LearnLanguageSettings, RouteMethod.Post)
             .Freeze();
         
@@ -215,17 +211,12 @@ public class UserSettingsService(
         {
             tmb.AddInlineKeyboardButtons([path
                 .WithQueryParameter(ParameterNames.LanguageToLearn, pair.LanguageToLearn.Id)
-                .ToInlineKeyboardButton($"{LanguageNames.Pair(pair.LanguageToLearn.Code)} ({pair.Count})")]);
+                .ToInlineKeyboardButton(
+                    (pair.LanguageToLearn.Id == currentLanguageId ? "✅ " : string.Empty)
+                    + $"{LanguageNames.Pair(pair.LanguageToLearn.Code)} ({pair.Count})")]);
         }
 
-        tmb.AddInlineKeyboardButtons([
-            path.ToInlineKeyboardButton(Settings.NotSet)
-        ]);
-        
-        tmb.AddInlineKeyboardButtons([
-            InlineKeyboardButton.WithCallbackData(
-                Buttons.Settings_BackButton, TelegramRoutes.Settings)
-        ]);
+        tmb.AddBackMenuButton(TelegramRoutes.Settings);
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -235,6 +226,10 @@ public class UserSettingsService(
         UpdateLearnLanguageSettingsRequest request,
         CancellationToken ct = default)
     {
+        // The language can't be cleared (LAN-64): the old "Not set" button of a message sent earlier changes nothing.
+        if (request.LanguageToLearnId is null)
+            return Task.CompletedTask;
+
         return repository.UpdateLanguageSettingsAsync(
             replyData.UserId,
             new SelectedTranslation(request.LanguageToLearnId),

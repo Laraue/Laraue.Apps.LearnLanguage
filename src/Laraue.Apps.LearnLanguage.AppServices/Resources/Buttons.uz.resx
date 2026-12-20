@@ -32,9 +32,6 @@
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 Til juftligi</value>
     </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>Sozlamalar 🔙</value>
-    </data>
     <data name="Back" xml:space="preserve">
         <value>← Orqaga</value>
     </data>

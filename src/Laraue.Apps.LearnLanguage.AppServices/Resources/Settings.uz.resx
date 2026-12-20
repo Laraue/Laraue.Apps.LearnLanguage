@@ -27,7 +27,7 @@
         <value>Interfeys tilini tanlang</value>
     </data>
     <data name="SelectLearnLanguage" xml:space="preserve">
-        <value>O‘rganish uchun asosiy til juftligini tanlang. Juftlik tanlangan bo‘lsa, u barcha rejimlarda avtomatik ishlatiladi. Aks holda har bir rejim juftlikni tanlashni so‘raydi.</value>
+        <value>O‘rganish uchun til juftligini tanlang. U barcha rejimlarda avtomatik ishlatiladi va boshqa juftlikda viktorina boshlaganingizda almashadi.</value>
     </data>
     <data name="NotSet" xml:space="preserve">
         <value>Tanlanmagan</value>

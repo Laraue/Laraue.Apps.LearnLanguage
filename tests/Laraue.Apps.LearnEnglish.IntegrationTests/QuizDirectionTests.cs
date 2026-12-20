@@ -36,7 +36,7 @@ public class QuizDirectionTests : IntegrationTest
         Assert.Contains("Russian → English", request.Text);
         Assert.Contains(Buttons(request), b => b.Text == "🔄 Translation direction"
                                               && b.CallbackData == Switch(Ru, LearningDirection.EnglishToLanguage));
-        Assert.Contains(Buttons(request), b => b.Text == "➕ More" && b.CallbackData == $"qa?lt={Ru}");
+        Assert.Contains(Buttons(request), b => b.Text == "⚙️ Quiz settings" && b.CallbackData == $"qa?lt={Ru}");
         // Topics, CEFR levels and the other pairs are on the additional screen only.
         Assert.DoesNotContain(Buttons(request), b => b.Text.Contains("Topics") || b.Text.Contains("Alphabet")
                                                     || b.Text.Contains("Other languages"));
@@ -340,7 +340,7 @@ public class QuizDirectionTests : IntegrationTest
 
         await host.SendUpdateAsync(Callback("om"));
         Assert.Equal<(string, string?)[]>(
-            [("🔤 Learn the alphabet", "ab"), ("Menu", "m")],
+            [("🔤 Learn the alphabet", "ab"), ("← Back", "m")],
             Buttons(host.Requests().Last<EditMessageTextRequest>()).Select(b => (b.Text, b.CallbackData)).ToArray());
     }
 

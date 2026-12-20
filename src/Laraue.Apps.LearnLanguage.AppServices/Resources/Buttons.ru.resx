@@ -26,9 +26,6 @@
     <data name="Settings_Language" xml:space="preserve">
         <value>🌐 Язык интерфейса</value>
     </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>Настройки 🔙</value>
-    </data>
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 Языковая пара</value>
     </data>

@@ -361,9 +361,9 @@ public class QuizService(
 
         tmb
             .AddInlineKeyboardButtons([
-                InlineKeyboardButton.WithCallbackData(
-                    QuizMode.OtherLanguagePairs,
-                    TelegramRoutes.QuizLanguagePairs)
+                new CallbackRoutePath(TelegramRoutes.QuizLanguagePairs)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.OtherLanguagePairs)
             ])
             .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
                 .WithTranslationDirection(selectedTranslation));
@@ -566,6 +566,7 @@ public class QuizService(
 
     public async Task OpenLanguagePairsWindowAsync(
         ReplyData replyData,
+        QuizRequest request,
         CancellationToken ct = default)
     {
         if (await HasActiveQuizAsync(replyData.UserId, ct))
@@ -577,6 +578,9 @@ public class QuizService(
         await selectLanguageService.ShowLanguageWindowAsync(
             QuizMode.ButtonName,
             TelegramRoutes.CurrentQuiz,
+            // The list is opened from the quiz settings: back goes there.
+            new CallbackRoutePath(TelegramRoutes.QuizAdditional)
+                .WithTranslationDirection(new SelectedTranslation(request.LanguageToLearnId)),
             replyData,
             ct);
     }
@@ -1068,6 +1072,12 @@ public class QuizService(
             context.Add(quiz);
             
             await context.SaveChangesAsync(ct);
+
+            // The pair a quiz is started in is the main one from now on: the next time the quiz opens at once,
+            // without the language picker (LAN-64).
+            await context.Users
+                .Where(x => x.Id == userId)
+                .ExecuteUpdateAsync(update => update.SetProperty(x => x.LanguageToLearnId, languageId), ct);
             
             return quiz.Id;
         }

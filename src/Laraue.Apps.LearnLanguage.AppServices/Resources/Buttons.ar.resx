@@ -32,9 +32,6 @@
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 الزوج اللغوي</value>
     </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>🔙 الإعدادات</value>
-    </data>
     <data name="Back" xml:space="preserve">
         <value>→ رجوع</value>
     </data>

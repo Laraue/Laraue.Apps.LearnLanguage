@@ -85,7 +85,7 @@ public sealed class AchievementsScreen(
         tmb.AddInlineKeyboardButtons([
             InlineKeyboardButton.WithCallbackData(Buttons.Stat, TelegramRoutes.Stat)
         ]);
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(TelegramRoutes.Results).AddMainMenuButton();
 
         await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
     }
