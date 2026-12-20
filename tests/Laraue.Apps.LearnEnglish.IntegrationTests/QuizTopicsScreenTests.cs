@@ -37,14 +37,20 @@ public class QuizTopicsScreenTests : IntegrationTest
     {
         using var host = GetTelegramTestHost();
         var user = AddUser(host);
-        var rareTopic = host.GetFromDb(db => db.Topics.Where(t => t.WordTopics.Count == 1)
-            .OrderBy(t => t.Id).Select(t => new { t.Id, t.Name }).First());
+        // The topic without words is out of the 30 topics with the most words once the others have a word each.
+        var topicIds = host.GetFromDb(db => db.Topics.OrderBy(t => t.Order).Select(t => t.Id).ToArray());
+        var wordId = host.GetFromDb(db => new[] { db.Words.OrderBy(w => w.Id).Select(w => w.Id).First() })[0];
+        Assert.True(topicIds.Length > 30);
+        foreach (var topicId in topicIds.Take(30))
+            host.InsertIntoDb(new WordTopic { WordId = wordId, TopicId = topicId });
+        var rareTopic = host.GetFromDb(db => db.Topics.Where(t => t.Id == topicIds.Last())
+            .Select(t => new { t.Id, t.Name }).First());
         host.InsertIntoDb(new UserQuizTopic { UserId = user.Id, LanguageId = Ru, TopicId = rareTopic.Id });
 
         await host.SendUpdateAsync(Callback($"ts?lt={Ru}"));
 
         var request = host.Requests().Last<EditMessageTextRequest>();
-        var button = Assert.Single(Buttons(request), b => b.Text == $"✅ {rareTopic.Name} (1)");
+        var button = Assert.Single(Buttons(request), b => b.Text == $"✅ {rareTopic.Name} (0)");
         Assert.Contains($"<b>{rareTopic.Name}</b>", request.Text);
 
         await host.SendUpdateAsync(Callback(button.CallbackData!));
