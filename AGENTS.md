@@ -25,6 +25,11 @@
 - The word dictionary is not a migration. `DictionarySync` applies `translations.json` and the other dictionary
   files at startup and skips the work when their hash is unchanged. When the sync starts to write a new column,
   raise `SyncFormat` (it is part of the hash), otherwise an unchanged file is not synced again.
+- Topics (LAN-62) are situations (cafe, hotel...) from `topics.json`: a stable key (`name`), an `order`, `enabled` and a
+  name per interface language. The words of a topic are in `wordTopics.json`, which `tools/tag_word_topics.py` rebuilds
+  from a local model's answers and `tools/wordTopicOverrides.json` (manual fixes win). Edit the overrides, not
+  `wordTopics.json`, or the next run loses the change. A topic removed from the file is deleted with its word links and
+  the users' selections: disable it (`"enabled": false`) to keep them.
 - Never edit a migration that was applied anywhere: its id changes if it is regenerated, and a database that has
   it fails with "relation already exists". Add a new migration instead. Generate with
   `dotnet ef migrations add <Name> --startup-project ../Laraue.Apps.LearnLanguage.Host` from the DataAccess folder.

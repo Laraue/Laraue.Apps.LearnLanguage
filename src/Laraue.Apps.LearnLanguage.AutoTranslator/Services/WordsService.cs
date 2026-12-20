@@ -146,7 +146,6 @@ public class WordsService : IWordsService
         word.CefrLevel = updateWordDto.CefrLevel;
         word.Word = updateWordDto.Word;
         word.PartOfSpeech = updateWordDto.PartOfSpeech;
-        word.Topics = updateWordDto.Topics;
         word.Frequency = updateWordDto.Frequency;
         word.Meaning = updateWordDto.Meaning;
     }

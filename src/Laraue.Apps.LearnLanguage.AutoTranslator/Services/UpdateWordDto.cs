@@ -9,5 +9,4 @@ public record UpdateWordDto
     public required string Transcription { get; init; }
     public required string Meaning { get; init; }
     public required int Frequency { get; init; }
-    public required string[] Topics { get; init; }
 }

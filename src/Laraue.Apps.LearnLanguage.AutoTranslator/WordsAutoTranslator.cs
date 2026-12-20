@@ -67,7 +67,6 @@ public class WordsAutoTranslator(
                     PartOfSpeech = word.PartOfSpeech,
                     Transcription = translationResult.Transcription,
                     Meaning = translationResult.Meaning,
-                    Topics = translationResult.Topics,
                     Frequency = translationResult.Frequency,
                 };
 
