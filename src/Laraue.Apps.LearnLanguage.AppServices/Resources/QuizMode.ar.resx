@@ -119,6 +119,12 @@
     <data name="AndMore" xml:space="preserve">
         <value>و{0} أخرى</value>
     </data>
+    <data name="ClearAll" xml:space="preserve">
+        <value>🧹 مسح الكل</value>
+    </data>
+    <data name="WordsAvailable" xml:space="preserve">
+        <value>الكلمات المتاحة: {0}</value>
+    </data>
     <data name="All" xml:space="preserve">
         <value>الكل</value>
     </data>

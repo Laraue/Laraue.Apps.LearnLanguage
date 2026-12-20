@@ -43,6 +43,15 @@ public class QuizController(IQuizService service) : TelegramController
         return service.ChangeTopicAsync(ReplyData.FromRequest(context), request, ct);
     }
     
+    [TelegramCallbackRoute(TelegramRoutes.TopicsClear, RouteMethod.Post)]
+    public Task ClearQuizTopicsAsync(
+        RequestContext context,
+        [FromQuery] SelectTopicRequest request,
+        CancellationToken ct)
+    {
+        return service.ClearTopicsAsync(ReplyData.FromRequest(context), request, ct);
+    }
+    
     [TelegramCallbackRoute(TelegramRoutes.CefrLevelSelection)]
     public Task OpenSelectCefrLevelSelectionWindowAsync(
         RequestContext context,

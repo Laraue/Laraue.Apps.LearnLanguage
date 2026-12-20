@@ -20,7 +20,6 @@ public record TranslationResult
     public required string Meaning { get; set; }
     public required Dictionary<string, TranslationResultItem> Items { get; set; } = new ();
     
-    public required string[] Topics { get; set; }
 }
 
 public record TranslationResultItem

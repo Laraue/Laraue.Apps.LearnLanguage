@@ -42,10 +42,47 @@ public class DefaultContextData
         return new (GetJsonData<WordLanguage>("languages.json"));
     }
     
+    /// <summary>
+    /// The topics of topics.json with their names in the interface languages.
+    /// </summary>
+    public static ImportingTopic[] GetTopics()
+    {
+        var topics = GetJsonData<ImportingTopic>("topics.json");
+
+        var duplicate = topics.GroupBy(x => x.Name).FirstOrDefault(g => g.Count() > 1);
+        if (duplicate is not null)
+            throw new InvalidOperationException($"Topic {duplicate.Key} is in topics.json twice");
+
+        return topics;
+    }
+
     public static DictionaryMap<Topic> GetWordTopics()
     {
-        return new (GetJsonData<Topic>("topics.json"));
+        return new (GetTopics().Select(x => new Topic
+        {
+            Id = x.Id,
+            Name = x.Name,
+            Order = x.Order,
+            IsEnabled = x.Enabled,
+        }).ToArray());
     }
+
+    /// <summary>
+    /// The topics of the words from wordTopics.json: the keys of topics.json for every word.
+    /// </summary>
+    public static ImportingWordTopics[] GetWordTopicLinks()
+    {
+        return GetJsonData<ImportingWordTopics>("wordTopics.json");
+    }
+
+    public sealed record ImportingTopic(
+        long Id,
+        string Name,
+        int Order,
+        Dictionary<string, string> Names,
+        bool Enabled = true);
+
+    public sealed record ImportingWordTopics(long WordId, string[] Topics);
     
     public static ImportingWord[] GetWords()
     {

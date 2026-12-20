@@ -8,8 +8,8 @@ using NpgsqlTypes;
 namespace Laraue.Apps.LearnLanguage.DataAccess;
 
 /// <summary>
-/// Applies translations.json to the words, translations and word_topics tables, and letters.json to the scripts
-/// and letters tables (MIN-66). The dictionary used to be seeded with HasData, which put it into every
+/// Applies translations.json to the words and translations tables, topics.json and wordTopics.json to the topics,
+/// topic_names and word_topics tables (LAN-62), and letters.json to the scripts and letters tables (MIN-66). The dictionary used to be seeded with HasData, which put it into every
 /// migration's model and made applying a migration need more memory than the production container has. Words,
 /// translations, topic links, scripts and letters missing from the files are deleted, together with the users'
 /// history for them (the foreign keys cascade).
@@ -20,13 +20,14 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
     /// Everything the synced rows are built from: the words file and the files its names are resolved against.
     /// </summary>
     private static readonly string[] SourceFiles =
-        ["translations.json", "topics.json", "languages.json", "partsOfSpeech.json", "letters.json"];
+        ["translations.json", "topics.json", "wordTopics.json", "languages.json", "partsOfSpeech.json", "letters.json"];
 
     /// <summary>
     /// The version of what the sync writes, a part of the hash: raise it when the sync starts to write more
-    /// columns, so a dictionary file that didn't change is synced again. 2: words.meaning (LAN-55).
+    /// columns, so a dictionary file that didn't change is synced again. 2: words.meaning (LAN-55), 3: topics
+    /// and their names (LAN-62).
     /// </summary>
-    private const int SyncFormat = 2;
+    private const int SyncFormat = 3;
 
     public async Task SyncAsync(CancellationToken ct = default)
     {
@@ -41,7 +42,9 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
 
         var words = DefaultContextData.GetWords();
         var partsOfSpeech = DefaultContextData.GetPartOfSpeeches();
-        var topics = DefaultContextData.GetWordTopics();
+        var topics = DefaultContextData.GetTopics();
+        var topicIds = topics.ToDictionary(x => x.Name, x => x.Id);
+        var wordTopicLinks = DefaultContextData.GetWordTopicLinks();
         var languages = DefaultContextData.GetWordLanguages();
         var scriptsData = DefaultContextData.GetScripts();
 
@@ -64,6 +67,18 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
                 text text NOT NULL,
                 transcription text,
                 PRIMARY KEY (word_id, language_id)
+            ) ON COMMIT DROP;
+            CREATE TEMP TABLE sync_topics (
+                id bigint PRIMARY KEY,
+                name text NOT NULL,
+                "order" integer NOT NULL,
+                is_enabled boolean NOT NULL
+            ) ON COMMIT DROP;
+            CREATE TEMP TABLE sync_topic_names (
+                topic_id bigint,
+                language text,
+                text text NOT NULL,
+                PRIMARY KEY (topic_id, language)
             ) ON COMMIT DROP;
             CREATE TEMP TABLE sync_word_topics (
                 word_id bigint,
@@ -130,13 +145,51 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             "COPY sync_word_topics (word_id, topic_id) FROM STDIN (FORMAT BINARY)",
             ct))
         {
-            foreach (var word in words)
+            foreach (var link in wordTopicLinks)
             {
-                foreach (var topic in word.Topics)
+                foreach (var topic in link.Topics.Distinct())
+                {
+                    if (!topicIds.TryGetValue(topic, out var topicId))
+                        throw new InvalidOperationException(
+                            $"Word {link.WordId} has topic {topic} that is not in topics.json");
+
+                    await import.StartRowAsync(ct);
+                    await import.WriteAsync(link.WordId, NpgsqlDbType.Bigint, ct);
+                    await import.WriteAsync(topicId, NpgsqlDbType.Bigint, ct);
+                }
+            }
+
+            await import.CompleteAsync(ct);
+        }
+
+        await using (var import = await connection.BeginBinaryImportAsync(
+            "COPY sync_topics (id, name, \"order\", is_enabled) FROM STDIN (FORMAT BINARY)",
+            ct))
+        {
+            foreach (var topic in topics)
+            {
+                await import.StartRowAsync(ct);
+                await import.WriteAsync(topic.Id, NpgsqlDbType.Bigint, ct);
+                await import.WriteAsync(topic.Name, NpgsqlDbType.Text, ct);
+                await import.WriteAsync(topic.Order, NpgsqlDbType.Integer, ct);
+                await import.WriteAsync(topic.Enabled, NpgsqlDbType.Boolean, ct);
+            }
+
+            await import.CompleteAsync(ct);
+        }
+
+        await using (var import = await connection.BeginBinaryImportAsync(
+            "COPY sync_topic_names (topic_id, language, text) FROM STDIN (FORMAT BINARY)",
+            ct))
+        {
+            foreach (var topic in topics)
+            {
+                foreach (var (language, text) in topic.Names)
                 {
                     await import.StartRowAsync(ct);
-                    await import.WriteAsync((long)word.Id, NpgsqlDbType.Bigint, ct);
-                    await import.WriteAsync(topics.GetId(topic), NpgsqlDbType.Bigint, ct);
+                    await import.WriteAsync(topic.Id, NpgsqlDbType.Bigint, ct);
+                    await import.WriteAsync(language, NpgsqlDbType.Text, ct);
+                    await import.WriteAsync(text, NpgsqlDbType.Text, ct);
                 }
             }
 
@@ -175,6 +228,36 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
 
             await import.CompleteAsync(ct);
         }
+
+        // A topic missing from the file is deleted with its word links and the users' selections. The topics go
+        // first: a topic changes its name only by the id, so the names never clash on the unique index.
+        var deletedTopics = await ExecuteAsync(connection, """
+            DELETE FROM topics t
+            WHERE NOT EXISTS (SELECT 1 FROM sync_topics s WHERE s.id = t.id)
+            """, ct);
+
+        var upsertedTopics = await ExecuteAsync(connection, """
+            INSERT INTO topics (id, name, "order", is_enabled)
+            SELECT id, name, "order", is_enabled FROM sync_topics
+            ON CONFLICT (id) DO UPDATE SET
+                name = EXCLUDED.name,
+                "order" = EXCLUDED."order",
+                is_enabled = EXCLUDED.is_enabled
+            WHERE (topics.name, topics."order", topics.is_enabled)
+                IS DISTINCT FROM (EXCLUDED.name, EXCLUDED."order", EXCLUDED.is_enabled)
+            """, ct);
+
+        var deletedTopicNames = await ExecuteAsync(connection, """
+            DELETE FROM topic_names n
+            WHERE NOT EXISTS (SELECT 1 FROM sync_topic_names s WHERE s.topic_id = n.topic_id AND s.language = n.language)
+            """, ct);
+
+        var upsertedTopicNames = await ExecuteAsync(connection, """
+            INSERT INTO topic_names (topic_id, language, text)
+            SELECT topic_id, language, text FROM sync_topic_names
+            ON CONFLICT (topic_id, language) DO UPDATE SET text = EXCLUDED.text
+            WHERE topic_names.text IS DISTINCT FROM EXCLUDED.text
+            """, ct);
 
         var deletedWordTopics = await ExecuteAsync(connection, """
             DELETE FROM word_topics t
@@ -283,6 +366,8 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
         logger.LogInformation(
             "Dictionary synced, hash {Hash}. Words: {UpsertedWords} inserted or updated, {DeletedWords} deleted. " +
             "Translations: {UpsertedTranslations} inserted or updated, {DeletedTranslations} deleted. " +
+            "Topics: {UpsertedTopics} inserted or updated, {DeletedTopics} deleted. " +
+            "Topic names: {UpsertedTopicNames} inserted or updated, {DeletedTopicNames} deleted. " +
             "Word topics: {InsertedWordTopics} inserted, {DeletedWordTopics} deleted. " +
             "Scripts: {UpsertedScripts} inserted or updated, {DeletedScripts} deleted. " +
             "Letters: {UpsertedLetters} inserted or updated, {DeletedLetters} deleted",
@@ -291,6 +376,10 @@ public sealed class DictionarySync(DatabaseContext context, ILogger<DictionarySy
             deletedWords,
             upsertedTranslations,
             deletedTranslations,
+            upsertedTopics,
+            deletedTopics,
+            upsertedTopicNames,
+            deletedTopicNames,
             insertedWordTopics,
             deletedWordTopics,
             upsertedScripts,

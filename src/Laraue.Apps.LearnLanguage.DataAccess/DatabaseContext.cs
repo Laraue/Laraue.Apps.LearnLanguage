@@ -28,6 +28,8 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
     public DbSet<UserLanguageSettings> UserLanguageSettings { get; init; }
 
     public DbSet<Topic> Topics { get; init; }
+
+    public DbSet<TopicName> TopicNames { get; init; }
     
     public DbSet<WordTopic> WordTopics { get; init; }
     
@@ -82,6 +84,18 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
         modelBuilder.Entity<WordTopic>()
             .HasKey(x => new { x.WordId, x.TopicId });
+
+        modelBuilder.Entity<TopicName>()
+            .HasKey(x => new { x.TopicId, x.Language });
+
+        modelBuilder.Entity<TopicName>()
+            .HasOne(x => x.Topic)
+            .WithMany(x => x.Names)
+            .HasForeignKey(x => x.TopicId);
+
+        modelBuilder.Entity<Topic>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
         
         modelBuilder.Entity<Word>()
             .HasIndex(x => x.Text);
@@ -198,14 +212,12 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
     private void AddSeedData(ModelBuilder modelBuilder)
     {
         var partsOfSpeech = DefaultContextData.GetPartOfSpeeches();
-        var wordTopics = DefaultContextData.GetWordTopics();
         var wordLanguages = DefaultContextData.GetWordLanguages();
         
         modelBuilder.Entity<WordLanguage>().HasData(wordLanguages.Items);
         modelBuilder.Entity<CefrLevel>().HasData(DefaultContextData.CefrLevels.Items);
-        modelBuilder.Entity<Topic>().HasData(wordTopics.Items);
         modelBuilder.Entity<PartOfSpeech>().HasData(partsOfSpeech.Items);
 
-        // Scripts and letters come from letters.json through DictionarySync, like the words.
+        // Topics, scripts and letters come from topics.json and letters.json through DictionarySync, like the words.
     }
 }

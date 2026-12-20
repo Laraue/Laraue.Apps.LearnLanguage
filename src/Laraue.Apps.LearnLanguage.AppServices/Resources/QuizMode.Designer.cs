@@ -85,6 +85,18 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("AndMore", resourceCulture);
             }
         }
+
+        public static string ClearAll {
+            get {
+                return ResourceManager.GetString("ClearAll", resourceCulture);
+            }
+        }
+
+        public static string WordsAvailable {
+            get {
+                return ResourceManager.GetString("WordsAvailable", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to 🎯 New Quiz.

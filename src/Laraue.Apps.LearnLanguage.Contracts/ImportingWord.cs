@@ -9,6 +9,5 @@ public record ImportingWord
     public string? Meaning { get; set; }
     public string PartOfSpeech { get; set; } = string.Empty;
     public int Frequency { get; set; }
-    public string[] Topics { get; set; } = [];
     public List<ImportingTranslation> Translations { get; set; } = new();
 }

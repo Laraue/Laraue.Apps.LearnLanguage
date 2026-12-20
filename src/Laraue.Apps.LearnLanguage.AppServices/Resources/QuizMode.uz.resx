@@ -119,6 +119,12 @@
     <data name="AndMore" xml:space="preserve">
         <value>va yana {0} ta</value>
     </data>
+    <data name="ClearAll" xml:space="preserve">
+        <value>🧹 Tozalash</value>
+    </data>
+    <data name="WordsAvailable" xml:space="preserve">
+        <value>Mavjud so'zlar: {0}</value>
+    </data>
     <data name="All" xml:space="preserve">
         <value>Hammasi</value>
     </data>

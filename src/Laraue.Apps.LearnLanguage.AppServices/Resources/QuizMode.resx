@@ -126,6 +126,12 @@
     <data name="AndMore" xml:space="preserve">
         <value>and {0} more</value>
     </data>
+    <data name="ClearAll" xml:space="preserve">
+        <value>🧹 Clear all</value>
+    </data>
+    <data name="WordsAvailable" xml:space="preserve">
+        <value>Words available: {0}</value>
+    </data>
     <data name="All" xml:space="preserve">
         <value>All</value>
     </data>

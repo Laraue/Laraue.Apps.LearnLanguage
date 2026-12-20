@@ -19,6 +19,11 @@ public interface IQuizService
         SelectTopicRequest request,
         CancellationToken ct = default);
 
+    Task ClearTopicsAsync(
+        ReplyData replyData,
+        SelectTopicRequest request,
+        CancellationToken ct = default);
+
     Task ChangeTopicAsync(
         ReplyData replyData,
         ChangeTopicRequest request,

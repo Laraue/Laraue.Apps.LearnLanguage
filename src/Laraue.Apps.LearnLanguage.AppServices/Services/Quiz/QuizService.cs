@@ -1,4 +1,5 @@
 ﻿using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
+using System.Globalization;
 using System.Text;
 using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Metrics;
@@ -38,7 +39,6 @@ public class QuizService(
     ITextsService textsService)
     : IQuizService
 {
-    private const int MaxTopicsCount = 30;
     
     // TODO - use settings to setup
     // 10 questions with 4 options fit a phone screen and a short break; 20 with 8 were often left unfinished.
@@ -92,6 +92,18 @@ public class QuizService(
             replyData,
             new SelectTopicRequest { LanguageToLearnId = request.LanguageToLearnId },
             ct);
+    }
+
+    public async Task ClearTopicsAsync(
+        ReplyData replyData,
+        SelectTopicRequest request,
+        CancellationToken ct = default)
+    {
+        var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+
+        await repository.ClearTopicsAsync(replyData.UserId, languageId, ct);
+
+        await OpenSelectTopicWindowAsync(replyData, request, ct);
     }
 
     public async Task OpenSelectCefrLevelWindowAsync(
@@ -225,7 +237,6 @@ public class QuizService(
             .GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
         
         var topics = await repository.GetTopicsAsync(
-            MaxTopicsCount,
             replyData.UserId,
             languageId,
             cefrLevels.Select(x => x.Id).ToArray(),
@@ -241,6 +252,17 @@ public class QuizService(
         var tmb = new TelegramMessageBuilder()
             .AppendRow(QuizMode.TopicsWithIcon)
             .AppendRow(string.Format(QuizMode.Selected, $"<b>{topicNames}</b>"));
+
+        if (activeTopics.Length > 0)
+        {
+            // The words of the whole selection (the topics are alternatives), not of one topic.
+            var wordsCount = await repository.GetQuestionsCountByFilterAsync(
+                languageId,
+                activeTopics.Select(x => x.Id).ToArray(),
+                cefrLevels.Select(x => x.Id).ToArray(),
+                ct);
+            tmb.AppendRow(string.Format(QuizMode.WordsAvailable, wordsCount));
+        }
 
         var buttons = new List<InlineKeyboardButton>();
         foreach (var topic in topics)
@@ -260,6 +282,14 @@ public class QuizService(
 
         foreach (var buttonsRow in buttons.Chunk(2))
             tmb.AddInlineKeyboardButtons(buttonsRow);
+
+        if (activeTopics.Length > 0)
+            tmb.AddInlineKeyboardButtons(
+            [
+                new CallbackRoutePath(TelegramRoutes.TopicsClear, RouteMethod.Post)
+                    .WithTranslationDirection(request)
+                    .ToInlineKeyboardButton(QuizMode.ClearAll),
+            ]);
         
         tmb
             .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.QuizAdditional)
@@ -900,7 +930,6 @@ public class QuizService(
             CancellationToken ct = default);
         
         Task<UserTopicItemDto[]> GetTopicsAsync(
-            int count,
             Guid userId,
             long languageId,
             long[] cefrLevelIds,
@@ -910,6 +939,11 @@ public class QuizService(
             Guid userId,
             long languageId,
             long[] topicIds,
+            CancellationToken ct = default);
+        
+        Task ClearTopicsAsync(
+            Guid userId,
+            long languageId,
             CancellationToken ct = default);
         
         Task UpdateTopicAsync(
@@ -992,6 +1026,8 @@ public class QuizService(
     public class UserTopicItemDto : TopicItemDto
     {
         public required bool IsSelected { get; init; }
+        public required bool IsEnabled { get; init; }
+        public required int Order { get; init; }
     }
 
     public class CefrLevelItemDto
@@ -1341,12 +1377,16 @@ public class QuizService(
             long languageId,
             CancellationToken ct = default)
         {
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
             return context.Topics
                 .Where(t => t.UserQuizTopics.Any(u => u.UserId == userId && u.LanguageId == languageId))
-                .OrderBy(t => t.Name)
+                .OrderBy(t => t.Order)
                 .Select(t => new TopicItemDto
                 {
-                    Name = t.Name,
+                    Name = t.Names.Where(n => n.Language == language).Select(n => n.Text).FirstOrDefault()
+                        ?? t.Names.Where(n => n.Language == "en").Select(n => n.Text).FirstOrDefault()
+                        ?? t.Name,
                     Id = t.Id,
                     WordsCount = t.WordTopics.Count
                 })
@@ -1392,15 +1432,14 @@ public class QuizService(
         }
 
         public async Task<UserTopicItemDto[]> GetTopicsAsync(
-            int count,
             Guid userId,
             long languageId,
             long[] cefrLevelIds,
             CancellationToken ct = default)
         {
-            var query = context.Topics.AsQueryable();
-            
-            var topics = await query
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+            var topics = await context.Topics
                 .Select(topic => new UserTopicItemDto
                 {
                     Id = topic.Id,
@@ -1408,16 +1447,22 @@ public class QuizService(
                         .Count(
                             wt => cefrLevelIds.Length == 0 || cefrLevelIds
                                 .Any(cefrLevelId => wt.Word.CefrLevelId == cefrLevelId)),
-                    Name = topic.Name,
+                    Name = topic.Names.Where(n => n.Language == language).Select(n => n.Text).FirstOrDefault()
+                        ?? topic.Names.Where(n => n.Language == "en").Select(n => n.Text).FirstOrDefault()
+                        ?? topic.Name,
+                    IsEnabled = topic.IsEnabled,
+                    Order = topic.Order,
                     IsSelected = topic.UserQuizTopics
                         .Any(q => q.UserId == userId && q.LanguageId == languageId),
                 })
-                .OrderByDescending(x => x.WordsCount)
-                .Take(count)
                 .ToArrayAsyncEF(ct);
 
+            // A disabled topic and a topic without words (for the selected CEFR levels) are not offered. A selected
+            // one stays on the screen anyway: it still filters the quiz, and the user has to be able to unselect it
+            // (LAN-62).
             return topics
-                .OrderBy(x => x.Name)
+                .Where(x => x.IsSelected || (x.IsEnabled && x.WordsCount > 0))
+                .OrderBy(x => x.Order)
                 .ToArray();
         }
 
@@ -1444,6 +1489,16 @@ public class QuizService(
                 .OrderBy(x => x.Id)
                 .Where(x => x.WordsCount > 0)
                 .ToArrayAsyncEF(ct);
+        }
+
+        public Task ClearTopicsAsync(
+            Guid userId,
+            long languageId,
+            CancellationToken ct = default)
+        {
+            return context.UserQuizTopics
+                .Where(x => x.UserId == userId && x.LanguageId == languageId)
+                .ExecuteDeleteAsync(ct);
         }
 
         public Task UpdateTopicAsync(
