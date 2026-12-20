@@ -33,29 +33,55 @@ public class QuizTopicsScreenTests : IntegrationTest
     }
 
     [Fact]
-    public async Task Screen_ShouldKeepASelectedTopic_EvenWhenItIsOutOfTheTop_AndLetUnselectIt()
+    public async Task Screen_ShouldOfferTheEnabledTopicsWithWords_InTheOrderOfTheFile_ByTheInterfaceLanguage()
+    {
+        using var host = GetTelegramTestHost();
+        AddUser(host, "ru");
+        var expected = host.GetFromDb(db => db.Topics.Where(t => t.IsEnabled && t.WordTopics.Any())
+            .OrderBy(t => t.Order)
+            .Select(t => new RareTopic
+            {
+                Id = t.Id, Name = t.Names.First(n => n.Language == "ru").Text, Count = t.WordTopics.Count,
+            }).ToArray());
+
+        await host.SendUpdateAsync(Callback($"ts?lt={Ru}", "ru"));
+
+        var buttons = Buttons(host.Requests().Last<EditMessageTextRequest>())
+            .Where(b => b.CallbackData!.StartsWith("1 ts?")).ToArray();
+        Assert.Equal(expected.Select(t => $"{t.Name} ({t.Count})"), buttons.Select(b => b.Text));
+    }
+
+    [Fact]
+    public async Task Screen_ShouldNotOfferADisabledTopic_ButKeepItWhenSelected_SoItCanBeUnselected()
     {
         using var host = GetTelegramTestHost();
         var user = AddUser(host);
-        // The topic with the fewest words is out of the 30 topics with the most words.
-        var topics = host.GetFromDb(db => db.Topics
-            .Select(t => new RareTopic { Id = t.Id, Name = t.Name, Count = t.WordTopics.Count })
-            .ToArray());
-        Assert.True(topics.Length > 30);
-        var rareTopic = topics.OrderBy(t => t.Count).ThenByDescending(t => t.Id).First();
-        host.InsertIntoDb(new UserQuizTopic { UserId = user.Id, LanguageId = Ru, TopicId = rareTopic.Id });
+        const long disabledId = 90001;
+        host.InsertIntoDb(new Topic { Id = disabledId, Name = "disabled_topic_test", IsEnabled = false, Order = 1000 });
+        try
+        {
+            await host.SendUpdateAsync(Callback($"ts?lt={Ru}"));
+            Assert.DoesNotContain(Buttons(host.Requests().Last<EditMessageTextRequest>()),
+                b => b.Text.Contains("disabled_topic_test"));
 
-        await host.SendUpdateAsync(Callback($"ts?lt={Ru}"));
+            host.InsertIntoDb(new UserQuizTopic { UserId = user.Id, LanguageId = Ru, TopicId = disabledId });
+            await host.SendUpdateAsync(Callback($"ts?lt={Ru}"));
 
-        var request = host.Requests().Last<EditMessageTextRequest>();
-        var button = Assert.Single(Buttons(request), b => b.Text == $"✅ {rareTopic.Name} ({rareTopic.Count})");
-        Assert.Contains($"<b>{rareTopic.Name}</b>", request.Text);
+            var request = host.Requests().Last<EditMessageTextRequest>();
+            // A topic without a name in the language shows its key.
+            var button = Assert.Single(Buttons(request), b => b.Text == "✅ disabled_topic_test (0)");
+            Assert.Contains("<b>disabled_topic_test</b>", request.Text);
 
-        await host.SendUpdateAsync(Callback(button.CallbackData!));
+            await host.SendUpdateAsync(Callback(button.CallbackData!));
 
-        Assert.Empty(host.GetFromDb(db => db.UserQuizTopics.ToArray()));
-        Assert.DoesNotContain(Buttons(host.Requests().Last<EditMessageTextRequest>()),
-            b => b.Text.Contains(rareTopic.Name) && b.Text.StartsWith("✅"));
+            Assert.Empty(host.GetFromDb(db => db.UserQuizTopics.ToArray()));
+            Assert.DoesNotContain(Buttons(host.Requests().Last<EditMessageTextRequest>()),
+                b => b.Text.Contains("disabled_topic_test"));
+        }
+        finally
+        {
+            await host.ExecuteInDbAsync(db => db.Topics.Where(t => t.Id == disabledId).ExecuteDeleteAsync());
+        }
     }
 
     [Fact]
@@ -109,20 +135,22 @@ public class QuizTopicsScreenTests : IntegrationTest
     private static InlineKeyboardButton[] Buttons(EditMessageTextRequest request) =>
         ((InlineKeyboardMarkup)request.ReplyMarkup!).InlineKeyboard.SelectMany(r => r).ToArray();
 
-    private static User AddUser(AppTelegramTestHost host)
+    private static User AddUser(AppTelegramTestHost host, string? languageCode = null)
     {
         host.ExecuteInDbAsync(db => db.Users.Where(u => u.TelegramId == DefaultUser.Id).ExecuteDeleteAsync())
             .GetAwaiter().GetResult();
-        var user = new User { TelegramId = DefaultUser.Id, GlobalUserId = Guid.NewGuid(), LanguageToLearnId = Ru };
+        var user = new User { TelegramId = DefaultUser.Id, GlobalUserId = Guid.NewGuid(), LanguageToLearnId = Ru,
+            TelegramLanguageCode = languageCode,
+        };
         host.InsertIntoDb(user);
         return user;
     }
 
-    private static Update Callback(string data) => new()
+    private static Update Callback(string data, string? languageCode = null) => new()
     {
         CallbackQuery = new CallbackQuery
         {
-            From = new TelegramUser { Id = DefaultUser.Id, FirstName = "Me" },
+            From = new TelegramUser { Id = DefaultUser.Id, FirstName = "Me", LanguageCode = languageCode },
             Data = data,
             Message = new Message { Id = 1 },
         },

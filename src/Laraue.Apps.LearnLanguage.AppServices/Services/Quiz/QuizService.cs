@@ -1,4 +1,5 @@
 ﻿using Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
+using System.Globalization;
 using System.Text;
 using Laraue.Apps.LearnLanguage.AppServices.Extensions;
 using Laraue.Apps.LearnLanguage.AppServices.Metrics;
@@ -38,7 +39,6 @@ public class QuizService(
     ITextsService textsService)
     : IQuizService
 {
-    private const int MaxTopicsCount = 30;
     
     // TODO - use settings to setup
     // 10 questions with 4 options fit a phone screen and a short break; 20 with 8 were often left unfinished.
@@ -237,7 +237,6 @@ public class QuizService(
             .GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
         
         var topics = await repository.GetTopicsAsync(
-            MaxTopicsCount,
             replyData.UserId,
             languageId,
             cefrLevels.Select(x => x.Id).ToArray(),
@@ -931,7 +930,6 @@ public class QuizService(
             CancellationToken ct = default);
         
         Task<UserTopicItemDto[]> GetTopicsAsync(
-            int count,
             Guid userId,
             long languageId,
             long[] cefrLevelIds,
@@ -1028,6 +1026,8 @@ public class QuizService(
     public class UserTopicItemDto : TopicItemDto
     {
         public required bool IsSelected { get; init; }
+        public required bool IsEnabled { get; init; }
+        public required int Order { get; init; }
     }
 
     public class CefrLevelItemDto
@@ -1377,12 +1377,16 @@ public class QuizService(
             long languageId,
             CancellationToken ct = default)
         {
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
             return context.Topics
                 .Where(t => t.UserQuizTopics.Any(u => u.UserId == userId && u.LanguageId == languageId))
-                .OrderBy(t => t.Name)
+                .OrderBy(t => t.Order)
                 .Select(t => new TopicItemDto
                 {
-                    Name = t.Name,
+                    Name = t.Names.Where(n => n.Language == language).Select(n => n.Text).FirstOrDefault()
+                        ?? t.Names.Where(n => n.Language == "en").Select(n => n.Text).FirstOrDefault()
+                        ?? t.Name,
                     Id = t.Id,
                     WordsCount = t.WordTopics.Count
                 })
@@ -1428,15 +1432,14 @@ public class QuizService(
         }
 
         public async Task<UserTopicItemDto[]> GetTopicsAsync(
-            int count,
             Guid userId,
             long languageId,
             long[] cefrLevelIds,
             CancellationToken ct = default)
         {
-            var query = context.Topics.AsQueryable();
-            
-            var topics = await query
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+            var topics = await context.Topics
                 .Select(topic => new UserTopicItemDto
                 {
                     Id = topic.Id,
@@ -1444,20 +1447,22 @@ public class QuizService(
                         .Count(
                             wt => cefrLevelIds.Length == 0 || cefrLevelIds
                                 .Any(cefrLevelId => wt.Word.CefrLevelId == cefrLevelId)),
-                    Name = topic.Name,
+                    Name = topic.Names.Where(n => n.Language == language).Select(n => n.Text).FirstOrDefault()
+                        ?? topic.Names.Where(n => n.Language == "en").Select(n => n.Text).FirstOrDefault()
+                        ?? topic.Name,
+                    IsEnabled = topic.IsEnabled,
+                    Order = topic.Order,
                     IsSelected = topic.UserQuizTopics
                         .Any(q => q.UserId == userId && q.LanguageId == languageId),
                 })
                 .ToArrayAsyncEF(ct);
 
-            // The selected topics stay on the screen even when they are out of the top: they still filter
-            // the quiz, and the user has to be able to unselect them (LAN-62).
+            // A disabled topic and a topic without words (for the selected CEFR levels) are not offered. A selected
+            // one stays on the screen anyway: it still filters the quiz, and the user has to be able to unselect it
+            // (LAN-62).
             return topics
-                .OrderByDescending(x => x.WordsCount)
-                .Take(count)
-                .Concat(topics.Where(x => x.IsSelected))
-                .DistinctBy(x => x.Id)
-                .OrderBy(x => x.Name)
+                .Where(x => x.IsSelected || (x.IsEnabled && x.WordsCount > 0))
+                .OrderBy(x => x.Order)
                 .ToArray();
         }
 
