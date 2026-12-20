@@ -105,6 +105,26 @@ public class MainLanguageTests : IntegrationTest
         Assert.Equal(De, MainLanguage(host));
     }
 
+    [Fact]
+    public async Task FinishedQuiz_ShouldOfferTheQuizSettings_ThatOpenTheScreenThatStartsAQuiz()
+    {
+        using var host = GetTelegramTestHost();
+        AddUser(host, Ru);
+        await host.SendUpdateAsync(Callback($"1 sq?lt={De}"));
+
+        await host.SendUpdateAsync(Callback("1 fq"));
+
+        var results = host.Requests().Last<EditMessageTextRequest>();
+        var settings = Assert.Single(Buttons(results), b => b.Text == "⚙️ Quiz settings");
+        Assert.Equal($"quiz?lt={De}", settings.CallbackData);
+
+        await host.SendUpdateAsync(Callback(settings.CallbackData!));
+
+        var start = host.Requests().Last<EditMessageTextRequest>();
+        Assert.Contains(Buttons(start), b => b.CallbackData == $"1 sq?lt={De}");
+        Assert.Contains(Buttons(start), b => b.Text == "⚙️ Quiz settings" && b.CallbackData == $"qa?lt={De}");
+    }
+
     private static long? MainLanguage(AppTelegramTestHost host) =>
         host.GetFromDb(db => db.Users.Single(u => u.TelegramId == DefaultUser.Id)).LanguageToLearnId;
 

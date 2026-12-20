@@ -37,9 +37,9 @@ public class QuizDirectionTests : IntegrationTest
         Assert.Contains(Buttons(request), b => b.Text == "🔄 Translation direction"
                                               && b.CallbackData == Switch(Ru, LearningDirection.EnglishToLanguage));
         Assert.Contains(Buttons(request), b => b.Text == "⚙️ Quiz settings" && b.CallbackData == $"qa?lt={Ru}");
-        // Topics, CEFR levels and the other pairs are on the additional screen only.
-        Assert.DoesNotContain(Buttons(request), b => b.Text.Contains("Topics") || b.Text.Contains("Alphabet")
-                                                    || b.Text.Contains("Other languages"));
+        // The other pairs are here, where a quiz starts (LAN-65); topics and CEFR levels are on the settings screen.
+        Assert.Contains(Buttons(request), b => b.Text == "🌐 Other languages…" && b.CallbackData == $"quiz/pairs?lt={Ru}");
+        Assert.DoesNotContain(Buttons(request), b => b.Text.Contains("Topics") || b.Text.Contains("Alphabet"));
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public class QuizDirectionTests : IntegrationTest
 
         // The other pairs of the quiz screen, the list of all pairs: a pair with a saved direction is written so,
         // the rest in the default one.
-        await host.SendUpdateAsync(Callback($"qa?lt={Ru}"));
+        await host.SendUpdateAsync(Callback($"quiz?lt={Ru}"));
         Assert.Contains(Buttons(host.Requests().Last<EditMessageTextRequest>()),
             b => b.Text == "🔁 English → German" && b.CallbackData == $"quiz?lt={De}");
 

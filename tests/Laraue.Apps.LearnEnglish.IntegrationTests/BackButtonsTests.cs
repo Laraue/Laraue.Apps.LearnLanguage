@@ -30,7 +30,7 @@ public class BackButtonsTests : IntegrationTest
     [InlineData("qa", "quiz")]
     [InlineData("ts", "qa")]
     [InlineData("cs", "qa")]
-    [InlineData("quiz/pairs", "qa")]
+    [InlineData("quiz/pairs", "quiz")]
     [InlineData("ab", "om")]
     public async Task Screen_ShouldHaveABackButtonToTheScreenItWasOpenedFrom(string route, string backRoute)
     {

@@ -342,13 +342,30 @@ public class QuizService(
                     .ToInlineKeyboardButton(QuizMode.CefrLevelWithIcon)
             ]);
 
-        // One tap to the other pairs the user practises (MIN-68). The default pair stays as it is.
-        var otherPracticedPairs = await context.PracticedLanguageIds(replyData.UserId)
+        tmb
+            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+                .WithTranslationDirection(selectedTranslation));
+
+        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+    }
+
+    /// <summary>
+    /// One tap to the other pairs the user practises (MIN-68) and to the list of all pairs. The pair of the screen
+    /// stays as it is. They are on the screen that starts a quiz, where the pair is chosen (LAN-65).
+    /// </summary>
+    private async Task AppendOtherPairButtonsAsync(
+        TelegramMessageBuilder tmb,
+        Guid userId,
+        SelectedTranslation selectedTranslation,
+        CancellationToken ct)
+    {
+        var languageId = selectedTranslation.LanguageToLearnId!.Value;
+        var otherPracticedPairs = await context.PracticedLanguageIds(userId)
             .Where(id => id != languageId)
             .Join(context.Languages, id => id, l => l.Id, (id, l) => new PracticedPair(l.Id, l.Name))
             .ToArrayAsyncEF(ct);
         var directions = await context.UserLanguageSettings
-            .Where(x => x.UserId == replyData.UserId)
+            .Where(x => x.UserId == userId)
             .ToDictionaryAsyncEF(x => x.LanguageId, x => x.Direction, ct);
         foreach (var pair in LanguageNames.OrderByName(otherPracticedPairs, p => p.LanguageCode))
         {
@@ -359,16 +376,11 @@ public class QuizService(
             ]);
         }
 
-        tmb
-            .AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.QuizLanguagePairs)
-                    .WithTranslationDirection(selectedTranslation)
-                    .ToInlineKeyboardButton(QuizMode.OtherLanguagePairs)
-            ])
-            .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
-                .WithTranslationDirection(selectedTranslation));
-
-        await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
+        tmb.AddInlineKeyboardButtons([
+            new CallbackRoutePath(TelegramRoutes.QuizLanguagePairs)
+                .WithTranslationDirection(selectedTranslation)
+                .ToInlineKeyboardButton(QuizMode.OtherLanguagePairs)
+        ]);
     }
 
     public async Task ChangeDirectionAsync(
@@ -578,8 +590,8 @@ public class QuizService(
         await selectLanguageService.ShowLanguageWindowAsync(
             QuizMode.ButtonName,
             TelegramRoutes.CurrentQuiz,
-            // The list is opened from the quiz settings: back goes there.
-            new CallbackRoutePath(TelegramRoutes.QuizAdditional)
+            // The list is opened from the screen that starts a quiz: back goes there.
+            new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
                 .WithTranslationDirection(new SelectedTranslation(request.LanguageToLearnId)),
             replyData,
             ct);
@@ -690,6 +702,8 @@ public class QuizService(
                     .WithTranslationDirection(selectedTranslation)
                     .ToInlineKeyboardButton(QuizMode.Additional)
             ]);
+
+        await AppendOtherPairButtonsAsync(tmb, replyData.UserId, selectedTranslation, ct);
 
         tmb.AddBackMenuButton(TelegramRoutes.Menu);
         
@@ -829,6 +843,13 @@ public class QuizService(
                 Buttons.RepeatQuiz,
                 new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
                     .WithTranslationDirection(new SelectedTranslation(languageId)))
+        ]);
+
+        // To change the settings (or the pair) before the next quiz: the screen that starts a quiz has them.
+        tmb.AddInlineKeyboardButtons([
+            new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+                .WithTranslationDirection(new SelectedTranslation(languageId))
+                .ToInlineKeyboardButton(QuizMode.Additional)
         ]);
 
         if (announceTexts)
