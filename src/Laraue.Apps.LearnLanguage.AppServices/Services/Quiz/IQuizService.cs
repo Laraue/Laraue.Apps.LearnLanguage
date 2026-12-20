@@ -12,6 +12,7 @@ public interface IQuizService
     /// </summary>
     Task OpenLanguagePairsWindowAsync(
         ReplyData replyData,
+        QuizRequest request,
         CancellationToken ct = default);
 
     Task OpenSelectTopicWindowAsync(

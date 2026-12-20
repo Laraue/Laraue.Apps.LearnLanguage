@@ -159,7 +159,7 @@ public class MenuService(
             ]);
         }
 
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(TelegramRoutes.Menu);
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
@@ -177,7 +177,7 @@ public class MenuService(
             .AddInlineKeyboardButtons([
                 InlineKeyboardButton.WithCallbackData(Buttons.Leaderboard, TelegramRoutes.Leaderboard)
             ])
-            .AddMainMenuButton();
+            .AddBackMenuButton(TelegramRoutes.Menu);
 
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }

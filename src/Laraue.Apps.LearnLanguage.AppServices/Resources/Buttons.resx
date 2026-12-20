@@ -24,6 +24,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 New Quiz</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 Change quiz</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 My Progress</value>
     </data>
@@ -38,9 +41,6 @@
     </data>
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 Language Pair</value>
-    </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>Settings 🔙</value>
     </data>
     <data name="Back" xml:space="preserve">
         <value>← Back</value>

@@ -17,6 +17,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 Yangi test</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 Viktorinani o‘zgartirish</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 Mening natijalarim</value>
     </data>
@@ -31,9 +34,6 @@
     </data>
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 Til juftligi</value>
-    </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>Sozlamalar 🔙</value>
     </data>
     <data name="Back" xml:space="preserve">
         <value>← Orqaga</value>

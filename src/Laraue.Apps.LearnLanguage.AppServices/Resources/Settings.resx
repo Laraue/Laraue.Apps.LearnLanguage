@@ -34,7 +34,7 @@
         <value>Select the interface language</value>
     </data>
     <data name="SelectLearnLanguage" xml:space="preserve">
-        <value>Select the preferred language pair to learn. When the pair is set, it will be used as default in all modes. Otherwise each learn mode will ask you to select a language pair.</value>
+        <value>Select the language pair to learn. It is used by default in all modes and changes when you start a quiz in another pair.</value>
     </data>
     <data name="NotSet" xml:space="preserve">
         <value>Not set</value>

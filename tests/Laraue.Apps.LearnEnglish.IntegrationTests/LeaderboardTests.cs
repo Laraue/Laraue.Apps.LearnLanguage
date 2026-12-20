@@ -266,7 +266,7 @@ public class LeaderboardTests : IntegrationTest
         var choices = telegramTestHost.Requests().Last<EditMessageTextRequest>();
         Assert.Contains("How should others see you in the leaderboard?", choices.Text);
         Assert.Equal(
-            ["✅ 🙈 Hidden", "Me", "Smith", "Me Smith", "@me_smith", "Settings 🔙"],
+            ["✅ 🙈 Hidden", "Me", "Smith", "Me Smith", "@me_smith", "← Back"],
             Buttons(choices).Select(r => r.Single().Item1).ToArray());
 
         var usernameButton = Buttons(choices).SelectMany(r => r).Single(b => b.Item1 == "@me_smith");
@@ -292,7 +292,7 @@ public class LeaderboardTests : IntegrationTest
 
         var choices = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         Assert.Equal(
-            ["🙈 Hidden", "✅ Me", "Settings 🔙"],
+            ["🙈 Hidden", "✅ Me", "← Back"],
             Buttons(choices).Select(r => r.Single().Item1).ToArray());
     }
 
@@ -323,7 +323,7 @@ public class LeaderboardTests : IntegrationTest
                 [("📊 My Progress", "stat")],
                 [("🏅 Achievements", "achs")],
                 [("🏆 Leaderboard", "lb")],
-                [("Menu", "m")],
+                [("← Back", "m")],
             ],
             buttons);
     }
