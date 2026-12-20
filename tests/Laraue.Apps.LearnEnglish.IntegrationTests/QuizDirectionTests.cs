@@ -37,9 +37,9 @@ public class QuizDirectionTests : IntegrationTest
         Assert.Contains(Buttons(request), b => b.Text == "🔄 Translation direction"
                                               && b.CallbackData == Switch(Ru, LearningDirection.EnglishToLanguage));
         Assert.Contains(Buttons(request), b => b.Text == "⚙️ Quiz settings" && b.CallbackData == $"qa?lt={Ru}");
-        // The other pairs are here, where a quiz starts (LAN-65); topics and CEFR levels are on the settings screen.
-        Assert.Contains(Buttons(request), b => b.Text == "🌐 Other languages…" && b.CallbackData == $"quiz/pairs?lt={Ru}");
-        Assert.DoesNotContain(Buttons(request), b => b.Text.Contains("Topics") || b.Text.Contains("Alphabet"));
+        // The practised pairs are here, where a quiz starts (LAN-65); topics, CEFR levels and all pairs are on the settings screen.
+        Assert.DoesNotContain(Buttons(request), b => b.Text.Contains("Topics") || b.Text.Contains("Alphabet")
+                                                    || b.Text.Contains("Other languages"));
     }
 
     [Fact]

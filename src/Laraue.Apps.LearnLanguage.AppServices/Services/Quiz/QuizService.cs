@@ -343,6 +343,11 @@ public class QuizService(
             ]);
 
         tmb
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.QuizLanguagePairs)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.OtherLanguagePairs)
+            ])
             .AddBackMenuButton(new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
                 .WithTranslationDirection(selectedTranslation));
 
@@ -350,8 +355,8 @@ public class QuizService(
     }
 
     /// <summary>
-    /// One tap to the other pairs the user practises (MIN-68) and to the list of all pairs. The pair of the screen
-    /// stays as it is. They are on the screen that starts a quiz, where the pair is chosen (LAN-65).
+    /// One tap to the other pairs the user practises (MIN-68). The pair of the screen stays as it is. They are on the
+    /// screen that starts a quiz, where the pair is chosen (LAN-65); the list of all pairs is in the quiz settings.
     /// </summary>
     private async Task AppendOtherPairButtonsAsync(
         TelegramMessageBuilder tmb,
@@ -376,11 +381,6 @@ public class QuizService(
             ]);
         }
 
-        tmb.AddInlineKeyboardButtons([
-            new CallbackRoutePath(TelegramRoutes.QuizLanguagePairs)
-                .WithTranslationDirection(selectedTranslation)
-                .ToInlineKeyboardButton(QuizMode.OtherLanguagePairs)
-        ]);
     }
 
     public async Task ChangeDirectionAsync(
@@ -590,8 +590,8 @@ public class QuizService(
         await selectLanguageService.ShowLanguageWindowAsync(
             QuizMode.ButtonName,
             TelegramRoutes.CurrentQuiz,
-            // The list is opened from the screen that starts a quiz: back goes there.
-            new CallbackRoutePath(TelegramRoutes.CurrentQuiz)
+            // The list is opened from the quiz settings: back goes there.
+            new CallbackRoutePath(TelegramRoutes.QuizAdditional)
                 .WithTranslationDirection(new SelectedTranslation(request.LanguageToLearnId)),
             replyData,
             ct);
@@ -687,8 +687,8 @@ public class QuizService(
                 QuizMode.StartButtonName,
                 new CallbackRoutePath(TelegramRoutes.StartQuiz, RouteMethod.Post)
                     .WithTranslationDirection(selectedTranslation))])
-            // The direction is chosen here, before the quiz (LAN-59). Topics, CEFR levels and the other pairs are on
-            // one more screen: the quiz screen keeps to what starts the quiz.
+            // The direction is chosen here, before the quiz (LAN-59). Topics, CEFR levels and the list of all pairs are
+            // on one more screen: the quiz screen keeps to what starts the quiz.
             .AddInlineKeyboardButtons([
                 new CallbackRoutePath(TelegramRoutes.QuizDirection, RouteMethod.Post)
                     .WithQueryParameter(ParameterNames.Direction, (int)(direction == LearningDirection.LanguageToEnglish
@@ -696,16 +696,17 @@ public class QuizService(
                         : LearningDirection.LanguageToEnglish))
                     .WithTranslationDirection(selectedTranslation)
                     .ToInlineKeyboardButton(QuizMode.TranslationDirection)
-            ])
-            .AddInlineKeyboardButtons([
-                new CallbackRoutePath(TelegramRoutes.QuizAdditional)
-                    .WithTranslationDirection(selectedTranslation)
-                    .ToInlineKeyboardButton(QuizMode.Additional)
             ]);
 
         await AppendOtherPairButtonsAsync(tmb, replyData.UserId, selectedTranslation, ct);
 
-        tmb.AddBackMenuButton(TelegramRoutes.Menu);
+        tmb
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.QuizAdditional)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(QuizMode.Additional)
+            ])
+            .AddBackMenuButton(TelegramRoutes.Menu);
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
