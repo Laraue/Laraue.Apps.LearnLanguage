@@ -45,8 +45,8 @@ public class DictionarySyncTopicsTests : IntegrationTest
         Assert.All(topics, t => Assert.True(t.IsEnabled));
         Assert.Equal(expected.Sum(x => x.Names.Count), names.Length);
 
-        var cafe = expected.Single(x => x.Name == "cafe");
-        Assert.Equal("Кафе", names.Single(n => n.TopicId == cafe.Id && n.Language == "ru").Text);
+        var cafe = expected.Single(x => x.Name == "cafe_restaurant");
+        Assert.Equal("Кафе и рестораны", names.Single(n => n.TopicId == cafe.Id && n.Language == "ru").Text);
     }
 
     [Fact]

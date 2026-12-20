@@ -12,11 +12,11 @@
   "emergency"
  ],
  "88": [
-  "post"
+  "bank_post"
  ],
  "286": [
   "time_dates",
-  "doctor"
+  "doctor_pharmacy"
  ],
  "266": [
   "home"
@@ -35,57 +35,54 @@
   "time_dates"
  ],
  "166": [
-  "restaurant",
-  "cafe"
+  "cafe_restaurant"
  ],
  "167": [
-  "restaurant",
-  "cafe"
+  "cafe_restaurant"
  ],
  "181": [
-  "polite"
+  "polite_wants"
  ],
  "182": [
-  "polite"
+  "polite_wants"
  ],
  "183": [
-  "polite"
+  "polite_wants"
  ],
  "267": [
-  "polite"
+  "polite_wants"
  ],
  "269": [
   "phone_internet"
  ],
  "280": [
-  "grocery"
+  "grocery_market"
  ],
  "320": [
   "airport"
  ],
  "321": [
   "airport",
-  "transport"
+  "transport_car"
  ],
  "393": [
-  "family_friends"
+  "family_dating"
  ],
  "417": [
-  "family_friends"
+  "family_dating"
  ],
  "431": [
   "airport",
   "clothes_shop"
  ],
  "443": [
-  "grocery"
+  "grocery_market"
  ],
  "445": [
-  "bank"
+  "bank_post"
  ],
  "447": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "467": [
   "home"
@@ -102,7 +99,7 @@
   "hobbies_sport"
  ],
  "478": [
-  "grocery"
+  "grocery_market"
  ],
  "488": [
   "hotel",
@@ -113,12 +110,11 @@
   "home"
  ],
  "491": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "492": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "540": [
   "hobbies_sport"
@@ -127,42 +123,41 @@
   "hobbies_sport"
  ],
  "545": [
-  "restaurant",
-  "cafe"
+  "cafe_restaurant"
  ],
  "555": [
-  "family_friends",
+  "family_dating",
   "time_dates"
  ],
  "556": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "592": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "599": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "238": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "308": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "843": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "1678": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2105": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "583": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "1989": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "601": [
   "hobbies_sport"
@@ -174,53 +169,52 @@
   "clothes_shop"
  ],
  "618": [
-  "grocery"
+  "grocery_market"
  ],
  "626": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "628": [
-  "family_friends"
+  "family_dating"
  ],
  "629": [
-  "dating"
+  "family_dating"
  ],
  "637": [
-  "grocery",
-  "cafe"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "641": [
   "hotel",
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "664": [
-  "family_friends"
+  "family_dating"
  ],
  "689": [
-  "transport"
+  "transport_car"
  ],
  "691": [
-  "office"
+  "work"
  ],
  "692": [
-  "office"
+  "work"
  ],
  "696": [
-  "grocery"
+  "grocery_market"
  ],
  "698": [
-  "market",
+  "grocery_market",
   "clothes_shop"
  ],
  "701": [
-  "greetings"
+  "greetings_intro"
  ],
  "705": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "706": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "709": [
   "phone_internet"
@@ -236,13 +230,13 @@
   "hobbies_sport"
  ],
  "741": [
-  "car_rental"
+  "transport_car"
  ],
  "743": [
-  "bank"
+  "bank_post"
  ],
  "758": [
-  "bank",
+  "bank_post",
   "numbers_prices"
  ],
  "785": [
@@ -258,11 +252,11 @@
  ],
  "797": [
   "home",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "808": [
-  "bank",
-  "market"
+  "bank_post",
+  "grocery_market"
  ],
  "826": [
   "small_talk"
@@ -272,27 +266,27 @@
  ],
  "828": [
   "numbers_prices",
-  "market"
+  "grocery_market"
  ],
  "829": [
   "numbers_prices",
-  "market"
+  "grocery_market"
  ],
  "838": [
-  "grocery"
+  "grocery_market"
  ],
  "839": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "844": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "847": [
-  "family_friends"
+  "family_dating"
  ],
  "850": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "857": [
   "sightseeing"
@@ -331,7 +325,7 @@
   "time_dates"
  ],
  "912": [
-  "market"
+  "grocery_market"
  ],
  "915": [
   "clothes_shop"
@@ -349,10 +343,10 @@
   "hobbies_sport"
  ],
  "922": [
-  "transport"
+  "transport_car"
  ],
  "923": [
-  "transport"
+  "transport_car"
  ],
  "926": [
   "sightseeing"
@@ -361,10 +355,10 @@
   "clothes_shop"
  ],
  "931": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "933": [
-  "bank"
+  "bank_post"
  ],
  "936": [
   "weather"
@@ -373,7 +367,7 @@
   "weather"
  ],
  "942": [
-  "office"
+  "work"
  ],
  "947": [
   "university"
@@ -392,21 +386,21 @@
  ],
  "1009": [
   "hotel",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1010": [
   "hotel",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1034": [
-  "office",
+  "work",
   "phone_internet"
  ],
  "1045": [
   "hobbies_sport"
  ],
  "1056": [
-  "office"
+  "work"
  ],
  "1118": [
   "phone_internet"
@@ -418,11 +412,11 @@
   "small_talk"
  ],
  "1165": [
-  "restaurant",
+  "cafe_restaurant",
   "home"
  ],
  "1166": [
-  "restaurant",
+  "cafe_restaurant",
   "home"
  ],
  "1167": [
@@ -459,16 +453,16 @@
   "sightseeing"
  ],
  "1226": [
-  "family_friends"
+  "family_dating"
  ],
  "1240": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "1241": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "1250": [
-  "bank"
+  "bank_post"
  ],
  "1254": [
   "emergency"
@@ -483,25 +477,25 @@
   "sightseeing"
  ],
  "1269": [
-  "transport"
+  "transport_car"
  ],
  "1286": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "1287": [
   "home"
  ],
  "1293": [
-  "bank"
+  "bank_post"
  ],
  "1298": [
   "home"
  ],
  "1304": [
-  "market"
+  "grocery_market"
  ],
  "1312": [
-  "family_friends"
+  "family_dating"
  ],
  "1321": [
   "hobbies_sport"
@@ -523,10 +517,10 @@
  ],
  "1333": [
   "time_dates",
-  "dating"
+  "family_dating"
  ],
  "1335": [
-  "family_friends"
+  "family_dating"
  ],
  "1337": [
   "time_dates"
@@ -535,20 +529,20 @@
   "time_dates"
  ],
  "1399": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1403": [
-  "post"
+  "bank_post"
  ],
  "1416": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "1420": [
   "airport"
  ],
  "1502": [
-  "restaurant",
-  "family_friends"
+  "cafe_restaurant",
+  "family_dating"
  ],
  "1509": [
   "directions"
@@ -560,21 +554,21 @@
   "emergency"
  ],
  "1533": [
-  "market",
+  "grocery_market",
   "clothes_shop"
  ],
  "1543": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "1544": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1591": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "1598": [
   "numbers_prices",
-  "bank"
+  "bank_post"
  ],
  "1607": [
   "home"
@@ -601,28 +595,25 @@
   "clothes_shop"
  ],
  "1644": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1645": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1646": [
-  "car_rental"
+  "transport_car"
  ],
  "1647": [
-  "car_rental"
+  "transport_car"
  ],
  "1648": [
-  "transport",
-  "car_rental"
+  "transport_car"
  ],
  "1650": [
-  "car_rental"
+  "transport_car"
  ],
  "1655": [
-  "pharmacy"
+  "doctor_pharmacy"
  ],
  "1671": [
   "hobbies_sport"
@@ -646,11 +637,11 @@
   "directions"
  ],
  "1693": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "1719": [
-  "grocery",
-  "restaurant"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "1721": [
   "numbers_prices"
@@ -669,24 +660,23 @@
  ],
  "1749": [
   "phone_internet",
-  "office"
+  "work"
  ],
  "1750": [
   "phone_internet",
-  "office"
+  "work"
  ],
  "1761": [
   "emergency"
  ],
  "1771": [
-  "office"
+  "work"
  ],
  "1772": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "1773": [
-  "job_interview"
+  "work"
  ],
  "1829": [
   "sightseeing",
@@ -694,20 +684,20 @@
  ],
  "1868": [
   "numbers_prices",
-  "bank"
+  "bank_post"
  ],
  "1874": [
   "time_dates",
-  "greetings"
+  "greetings_intro"
  ],
  "1895": [
   "university"
  ],
  "1909": [
-  "bank"
+  "bank_post"
  ],
  "1910": [
-  "bank"
+  "bank_post"
  ],
  "1924": [
   "hobbies_sport"
@@ -720,19 +710,19 @@
  ],
  "1944": [
   "numbers_prices",
-  "market"
+  "grocery_market"
  ],
  "1945": [
-  "job_interview"
+  "work"
  ],
  "1947": [
-  "job_interview"
+  "work"
  ],
  "2015": [
-  "family_friends"
+  "family_dating"
  ],
  "2016": [
-  "family_friends"
+  "family_dating"
  ],
  "2023": [
   "directions"
@@ -747,7 +737,7 @@
   "clothes_shop"
  ],
  "2040": [
-  "family_friends"
+  "family_dating"
  ],
  "2045": [
   "small_talk"
@@ -785,12 +775,12 @@
   "emergency"
  ],
  "2121": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "2122": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "2102": [
   "small_talk"
@@ -808,13 +798,13 @@
   "emergency"
  ],
  "1798": [
-  "dating"
+  "family_dating"
  ],
  "1588": [
-  "family_friends"
+  "family_dating"
  ],
  "385": [
-  "dating"
+  "family_dating"
  ],
  "2123": [
   "hobbies_sport"
@@ -844,7 +834,7 @@
   "hotel"
  ],
  "2157": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2159": [
   "airport"
@@ -859,11 +849,11 @@
   "airport"
  ],
  "2175": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "2177": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2179": [
   "hobbies_sport"
@@ -875,7 +865,7 @@
   "sightseeing"
  ],
  "2193": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2208": [
   "numbers_prices"
@@ -890,13 +880,13 @@
   "numbers_prices"
  ],
  "2229": [
-  "market"
+  "grocery_market"
  ],
  "2230": [
-  "market"
+  "grocery_market"
  ],
  "2238": [
-  "grocery"
+  "grocery_market"
  ],
  "2239": [
   "time_dates"
@@ -905,20 +895,20 @@
   "home"
  ],
  "2241": [
-  "family_friends"
+  "family_dating"
  ],
  "2242": [
-  "family_friends",
+  "family_dating",
   "small_talk"
  ],
  "2243": [
-  "family_friends"
+  "family_dating"
  ],
  "2252": [
-  "grocery"
+  "grocery_market"
  ],
  "2260": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2264": [
   "small_talk"
@@ -940,29 +930,28 @@
  ],
  "2294": [
   "home",
-  "car_rental"
+  "transport_car"
  ],
  "2295": [
   "home"
  ],
  "2296": [
-  "car_rental"
+  "transport_car"
  ],
  "2297": [
   "airport"
  ],
  "2326": [
-  "market"
+  "grocery_market"
  ],
  "2328": [
-  "family_friends"
+  "family_dating"
  ],
  "2329": [
-  "dating"
+  "family_dating"
  ],
  "2334": [
-  "restaurant",
-  "cafe"
+  "cafe_restaurant"
  ],
  "2341": [
   "clothes_shop"
@@ -977,34 +966,34 @@
   "small_talk"
  ],
  "2352": [
-  "greetings"
+  "greetings_intro"
  ],
  "2353": [
-  "greetings"
+  "greetings_intro"
  ],
  "2355": [
-  "market"
+  "grocery_market"
  ],
  "2368": [
-  "grocery"
+  "grocery_market"
  ],
  "2370": [
-  "family_friends"
+  "family_dating"
  ],
  "2371": [
-  "family_friends"
+  "family_dating"
  ],
  "2372": [
-  "family_friends"
+  "family_dating"
  ],
  "2380": [
-  "polite"
+  "polite_wants"
  ],
  "2384": [
   "small_talk"
  ],
  "2389": [
-  "greetings"
+  "greetings_intro"
  ],
  "2412": [
   "hotel"
@@ -1022,7 +1011,7 @@
   "hobbies_sport"
  ],
  "2427": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2433": [
   "hotel"
@@ -1040,25 +1029,25 @@
   "small_talk"
  ],
  "2467": [
-  "wants"
+  "polite_wants"
  ],
  "2468": [
-  "wants"
+  "polite_wants"
  ],
  "2471": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2473": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2477": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2479": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2482": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2485": [
   "home"
@@ -1067,30 +1056,30 @@
   "airport"
  ],
  "2494": [
-  "greetings"
+  "greetings_intro"
  ],
  "2495": [
-  "greetings"
+  "greetings_intro"
  ],
  "2497": [
   "emergency",
-  "wants"
+  "polite_wants"
  ],
  "2498": [
   "emergency",
-  "wants"
+  "polite_wants"
  ],
  "2504": [
   "directions"
  ],
  "2510": [
-  "greetings"
+  "greetings_intro"
  ],
  "2511": [
-  "greetings"
+  "greetings_intro"
  ],
  "2531": [
-  "car_rental"
+  "transport_car"
  ],
  "2537": [
   "sightseeing"
@@ -1121,7 +1110,7 @@
   "hobbies_sport"
  ],
  "2569": [
-  "doctor",
+  "doctor_pharmacy",
   "emergency"
  ],
  "2575": [
@@ -1143,34 +1132,34 @@
   "numbers_prices"
  ],
  "2594": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2600": [
   "emergency"
  ],
  "2601": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2603": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2604": [
-  "family_friends"
+  "family_dating"
  ],
  "2607": [
-  "introduction"
+  "greetings_intro"
  ],
  "2608": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "2609": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "2625": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2627": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2699": [
   "sightseeing"
@@ -1182,19 +1171,19 @@
   "sightseeing"
  ],
  "2723": [
-  "grocery",
-  "restaurant"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "2734": [
-  "doctor",
+  "doctor_pharmacy",
   "emergency"
  ],
  "2735": [
-  "doctor",
+  "doctor_pharmacy",
   "emergency"
  ],
  "2736": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2749": [
   "directions"
@@ -1224,22 +1213,22 @@
   "phone_internet"
  ],
  "2822": [
-  "job_interview"
+  "work"
  ],
  "2823": [
-  "job_interview"
+  "work"
  ],
  "2827": [
-  "introduction"
+  "greetings_intro"
  ],
  "2828": [
-  "introduction"
+  "greetings_intro"
  ],
  "2840": [
-  "family_friends"
+  "family_dating"
  ],
  "2841": [
-  "family_friends"
+  "family_dating"
  ],
  "2852": [
   "sightseeing"
@@ -1260,8 +1249,7 @@
   "clothes_shop"
  ],
  "2872": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "2876": [
   "small_talk"
@@ -1270,8 +1258,7 @@
   "sightseeing"
  ],
  "2887": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2888": [
   "time_dates"
@@ -1290,10 +1277,10 @@
  ],
  "2906": [
   "phone_internet",
-  "office"
+  "work"
  ],
  "2909": [
-  "family_friends"
+  "family_dating"
  ],
  "2914": [
   "numbers_prices",
@@ -1303,20 +1290,20 @@
   "small_talk"
  ],
  "2919": [
-  "dating"
+  "family_dating"
  ],
  "2920": [
-  "dating"
+  "family_dating"
  ],
  "2922": [
   "home",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2923": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "2924": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "2938": [
   "small_talk"
@@ -1388,19 +1375,19 @@
   "directions"
  ],
  "3007": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3016": [
   "hobbies_sport"
  ],
  "3017": [
-  "grocery"
+  "grocery_market"
  ],
  "3027": [
   "university"
  ],
  "3030": [
-  "post"
+  "bank_post"
  ],
  "3039": [
   "university"
@@ -1447,30 +1434,30 @@
   "emergency"
  ],
  "3140": [
-  "dating",
+  "family_dating",
   "small_talk"
  ],
  "3141": [
-  "dating",
+  "family_dating",
   "small_talk"
  ],
  "3142": [
   "small_talk"
  ],
  "3151": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "3159": [
   "hobbies_sport"
  ],
  "3167": [
-  "post"
+  "bank_post"
  ],
  "3168": [
-  "post"
+  "bank_post"
  ],
  "3185": [
-  "market"
+  "grocery_market"
  ],
  "3186": [
   "small_talk"
@@ -1489,22 +1476,19 @@
   "time_dates"
  ],
  "3213": [
-  "market"
+  "grocery_market"
  ],
  "3214": [
-  "market"
+  "grocery_market"
  ],
  "3217": [
-  "dating",
-  "family_friends"
+  "family_dating"
  ],
  "3218": [
-  "dating",
-  "family_friends"
+  "family_dating"
  ],
  "3219": [
-  "dating",
-  "family_friends"
+  "family_dating"
  ],
  "3236": [
   "university"
@@ -1516,30 +1500,29 @@
   "time_dates"
  ],
  "3249": [
-  "introduction"
+  "greetings_intro"
  ],
  "3250": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "3258": [
   "numbers_prices"
  ],
  "3260": [
-  "grocery",
-  "restaurant"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "3266": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3268": [
-  "doctor",
-  "pharmacy"
+  "doctor_pharmacy"
  ],
  "3274": [
-  "office"
+  "work"
  ],
  "3288": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "3297": [
   "phone_internet"
@@ -1556,8 +1539,8 @@
   "directions"
  ],
  "3316": [
-  "grocery",
-  "cafe"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "3318": [
   "numbers_prices"
@@ -1584,7 +1567,7 @@
   "time_dates"
  ],
  "3367": [
-  "bank",
+  "bank_post",
   "numbers_prices"
  ],
  "3374": [
@@ -1594,27 +1577,26 @@
   "weather"
  ],
  "3386": [
-  "greetings",
+  "greetings_intro",
   "time_dates"
  ],
  "3393": [
-  "family_friends"
+  "family_dating"
  ],
  "3400": [
-  "car_rental",
-  "transport"
+  "transport_car"
  ],
  "3403": [
   "sightseeing"
  ],
  "3405": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3409": [
   "hobbies_sport"
  ],
  "3417": [
-  "family_friends"
+  "family_dating"
  ],
  "3419": [
   "emergency"
@@ -1635,13 +1617,13 @@
   "hobbies_sport"
  ],
  "3434": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3436": [
-  "introduction"
+  "greetings_intro"
  ],
  "3437": [
-  "introduction"
+  "greetings_intro"
  ],
  "3441": [
   "directions"
@@ -1650,10 +1632,10 @@
   "sightseeing"
  ],
  "3448": [
-  "introduction"
+  "greetings_intro"
  ],
  "3449": [
-  "introduction"
+  "greetings_intro"
  ],
  "3455": [
   "directions"
@@ -1665,11 +1647,11 @@
   "directions"
  ],
  "3465": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3476": [
   "home",
-  "family_friends"
+  "family_dating"
  ],
  "3477": [
   "home"
@@ -1735,7 +1717,7 @@
   "directions"
  ],
  "3533": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3549": [
   "time_dates"
@@ -1749,7 +1731,7 @@
   "phone_internet"
  ],
  "3558": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3563": [
   "time_dates"
@@ -1758,39 +1740,39 @@
   "time_dates"
  ],
  "3600": [
-  "market",
-  "wants"
+  "grocery_market",
+  "polite_wants"
  ],
  "3601": [
-  "market",
-  "wants"
+  "grocery_market",
+  "polite_wants"
  ],
  "3603": [
-  "office"
+  "work"
  ],
  "3604": [
   "emergency"
  ],
  "3610": [
-  "grocery"
+  "grocery_market"
  ],
  "3611": [
-  "polite",
+  "polite_wants",
   "small_talk"
  ],
  "3612": [
-  "polite",
+  "polite_wants",
   "small_talk"
  ],
  "3613": [
-  "polite",
+  "polite_wants",
   "small_talk"
  ],
  "3614": [
   "small_talk"
  ],
  "3624": [
-  "grocery"
+  "grocery_market"
  ],
  "3625": [
   "phone_internet"
@@ -1799,10 +1781,10 @@
   "phone_internet"
  ],
  "3630": [
-  "market"
+  "grocery_market"
  ],
  "3631": [
-  "market"
+  "grocery_market"
  ],
  "3644": [
   "directions"
@@ -1817,20 +1799,18 @@
   "directions"
  ],
  "3656": [
-  "grocery"
+  "grocery_market"
  ],
  "3657": [
-  "grocery"
+  "grocery_market"
  ],
  "3659": [
-  "restaurant",
-  "cafe",
-  "wants"
+  "cafe_restaurant",
+  "polite_wants"
  ],
  "3660": [
-  "restaurant",
-  "cafe",
-  "wants"
+  "cafe_restaurant",
+  "polite_wants"
  ],
  "3686": [
   "hobbies_sport"
@@ -1860,13 +1840,13 @@
   "airport"
  ],
  "3730": [
-  "post"
+  "bank_post"
  ],
  "3735": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3736": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3748": [
   "clothes_shop"
@@ -1875,37 +1855,37 @@
   "sightseeing"
  ],
  "3759": [
-  "car_rental"
+  "transport_car"
  ],
  "3760": [
-  "car_rental"
+  "transport_car"
  ],
  "3779": [
   "airport",
-  "transport"
+  "transport_car"
  ],
  "3781": [
-  "dating"
+  "family_dating"
  ],
  "3784": [
   "airport"
  ],
  "3797": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "3804": [
-  "market",
-  "bank"
+  "grocery_market",
+  "bank_post"
  ],
  "3805": [
-  "market",
-  "bank"
+  "grocery_market",
+  "bank_post"
  ],
  "3806": [
-  "bank"
+  "bank_post"
  ],
  "3813": [
-  "office",
+  "work",
   "university"
  ],
  "3815": [
@@ -1918,8 +1898,8 @@
   "small_talk"
  ],
  "3819": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "3821": [
   "numbers_prices"
@@ -1931,13 +1911,13 @@
   "numbers_prices"
  ],
  "3840": [
-  "introduction"
+  "greetings_intro"
  ],
  "3847": [
   "home"
  ],
  "3849": [
-  "car_rental"
+  "transport_car"
  ],
  "3855": [
   "phone_internet"
@@ -1961,7 +1941,7 @@
   "hobbies_sport"
  ],
  "3871": [
-  "grocery"
+  "grocery_market"
  ],
  "3895": [
   "airport"
@@ -1970,11 +1950,11 @@
   "sightseeing"
  ],
  "3902": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "3903": [
   "airport",
-  "transport"
+  "transport_car"
  ],
  "3904": [
   "hobbies_sport"
@@ -1989,18 +1969,16 @@
   "small_talk"
  ],
  "3910": [
-  "polite",
-  "wants"
+  "polite_wants"
  ],
  "3911": [
-  "polite",
-  "wants"
+  "polite_wants"
  ],
  "3912": [
-  "introduction"
+  "greetings_intro"
  ],
  "3913": [
-  "polite"
+  "polite_wants"
  ],
  "3926": [
   "clothes_shop"
@@ -2018,19 +1996,19 @@
   "airport"
  ],
  "3970": [
-  "post"
+  "bank_post"
  ],
  "3971": [
-  "post"
+  "bank_post"
  ],
  "3973": [
   "sightseeing"
  ],
  "3976": [
-  "grocery"
+  "grocery_market"
  ],
  "3980": [
-  "bank",
+  "bank_post",
   "numbers_prices"
  ],
  "3993": [
@@ -2040,21 +2018,20 @@
   "small_talk"
  ],
  "4023": [
-  "polite"
+  "polite_wants"
  ],
  "4024": [
-  "polite"
+  "polite_wants"
  ],
  "4026": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "4050": [
   "numbers_prices",
-  "market"
+  "grocery_market"
  ],
  "4064": [
-  "office"
+  "work"
  ],
  "4068": [
   "emergency"
@@ -2066,7 +2043,7 @@
   "small_talk"
  ],
  "4098": [
-  "job_interview"
+  "work"
  ],
  "4101": [
   "university"
@@ -2078,13 +2055,13 @@
   "hobbies_sport"
  ],
  "4160": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4189": [
-  "wants"
+  "polite_wants"
  ],
  "4191": [
-  "job_interview"
+  "work"
  ],
  "4196": [
   "numbers_prices",
@@ -2097,12 +2074,12 @@
   "small_talk"
  ],
  "4203": [
-  "restaurant",
-  "market"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "4204": [
-  "restaurant",
-  "market"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "4205": [
   "small_talk"
@@ -2114,7 +2091,7 @@
   "hobbies_sport"
  ],
  "4230": [
-  "transport"
+  "transport_car"
  ],
  "4231": [
   "weather"
@@ -2129,14 +2106,14 @@
   "university"
  ],
  "4284": [
-  "market",
-  "restaurant"
+  "grocery_market",
+  "cafe_restaurant"
  ],
  "4289": [
   "hotel"
  ],
  "4291": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4299": [
   "hobbies_sport"
@@ -2183,20 +2160,20 @@
   "small_talk"
  ],
  "4401": [
-  "office"
+  "work"
  ],
  "4402": [
-  "office"
+  "work"
  ],
  "4414": [
-  "wants"
+  "polite_wants"
  ],
  "4415": [
-  "wants"
+  "polite_wants"
  ],
  "4424": [
   "hotel",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4449": [
   "hobbies_sport"
@@ -2205,26 +2182,26 @@
   "hobbies_sport"
  ],
  "4451": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4468": [
-  "transport",
+  "transport_car",
   "airport"
  ],
  "4469": [
-  "transport",
+  "transport_car",
   "airport"
  ],
  "4489": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "4492": [
-  "transport",
+  "transport_car",
   "hobbies_sport"
  ],
  "4493": [
-  "transport",
+  "transport_car",
   "hobbies_sport"
  ],
  "4496": [
@@ -2246,14 +2223,14 @@
   "sightseeing"
  ],
  "4512": [
-  "car_rental",
+  "transport_car",
   "directions"
  ],
  "4527": [
   "hotel"
  ],
  "4539": [
-  "transport",
+  "transport_car",
   "directions"
  ],
  "4547": [
@@ -2284,39 +2261,37 @@
   "emergency"
  ],
  "4577": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "4578": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "4579": [
-  "market"
+  "grocery_market"
  ],
  "4580": [
-  "restaurant",
-  "grocery"
+  "cafe_restaurant",
+  "grocery_market"
  ],
  "4587": [
   "sightseeing"
  ],
  "4588": [
-  "cafe",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4593": [
   "time_dates"
  ],
  "4594": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4595": [
-  "bank"
+  "bank_post"
  ],
  "4610": [
-  "office",
-  "transport"
+  "work",
+  "transport_car"
  ],
  "4615": [
   "university"
@@ -2333,7 +2308,7 @@
   "weather"
  ],
  "4640": [
-  "transport",
+  "transport_car",
   "airport"
  ],
  "4642": [
@@ -2343,16 +2318,16 @@
   "small_talk"
  ],
  "4670": [
-  "market"
+  "grocery_market"
  ],
  "4673": [
-  "post"
+  "bank_post"
  ],
  "4687": [
   "time_dates"
  ],
  "4695": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4704": [
   "numbers_prices"
@@ -2376,28 +2351,28 @@
   "clothes_shop"
  ],
  "4755": [
-  "market",
+  "grocery_market",
   "clothes_shop"
  ],
  "4756": [
-  "market",
+  "grocery_market",
   "clothes_shop"
  ],
  "4757": [
-  "market",
+  "grocery_market",
   "clothes_shop"
  ],
  "4759": [
   "clothes_shop"
  ],
  "4765": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "4770": [
   "hotel"
  ],
  "4777": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "4782": [
   "sightseeing"
@@ -2412,10 +2387,10 @@
   "hobbies_sport"
  ],
  "4812": [
-  "dating"
+  "family_dating"
  ],
  "4816": [
-  "family_friends"
+  "family_dating"
  ],
  "4821": [
   "numbers_prices"
@@ -2442,7 +2417,7 @@
   "hobbies_sport"
  ],
  "4832": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "4834": [
   "clothes_shop"
@@ -2499,19 +2474,19 @@
   "clothes_shop"
  ],
  "4911": [
-  "family_friends"
+  "family_dating"
  ],
  "4912": [
   "hobbies_sport"
  ],
  "4915": [
-  "polite"
+  "polite_wants"
  ],
  "4916": [
-  "polite"
+  "polite_wants"
  ],
  "4923": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4925": [
   "directions"
@@ -2529,10 +2504,10 @@
   "university"
  ],
  "4966": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4985": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "4986": [
   "hobbies_sport"
@@ -2541,10 +2516,10 @@
   "hobbies_sport"
  ],
  "5013": [
-  "post"
+  "bank_post"
  ],
  "5031": [
-  "transport"
+  "transport_car"
  ],
  "5034": [
   "sightseeing"
@@ -2559,19 +2534,19 @@
   "emergency"
  ],
  "5060": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5062": [
-  "transport"
+  "transport_car"
  ],
  "5063": [
-  "transport"
+  "transport_car"
  ],
  "5065": [
-  "market"
+  "grocery_market"
  ],
  "5066": [
-  "market"
+  "grocery_market"
  ],
  "5067": [
   "weather"
@@ -2583,7 +2558,7 @@
   "directions"
  ],
  "5075": [
-  "introduction"
+  "greetings_intro"
  ],
  "5079": [
   "directions"
@@ -2601,7 +2576,7 @@
   "university"
  ],
  "5149": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5153": [
   "clothes_shop"
@@ -2620,16 +2595,16 @@
   "time_dates"
  ],
  "5168": [
-  "grocery"
+  "grocery_market"
  ],
  "5217": [
   "clothes_shop"
  ],
  "5219": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "5220": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "5221": [
   "hobbies_sport"
@@ -2641,16 +2616,16 @@
   "hobbies_sport"
  ],
  "5233": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5238": [
   "clothes_shop"
  ],
  "5239": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5240": [
-  "pharmacy"
+  "doctor_pharmacy"
  ],
  "5252": [
   "small_talk"
@@ -2659,19 +2634,19 @@
   "small_talk"
  ],
  "5262": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5263": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5265": [
-  "bank"
+  "bank_post"
  ],
  "5266": [
-  "transport"
+  "transport_car"
  ],
  "5268": [
-  "cafe"
+  "cafe_restaurant"
  ],
  "5269": [
   "university"
@@ -2696,7 +2671,7 @@
  ],
  "5286": [
   "weather",
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5291": [
   "numbers_prices"
@@ -2714,13 +2689,13 @@
   "university"
  ],
  "5326": [
-  "polite"
+  "polite_wants"
  ],
  "5328": [
-  "polite"
+  "polite_wants"
  ],
  "5329": [
-  "polite"
+  "polite_wants"
  ],
  "5335": [
   "hobbies_sport"
@@ -2735,7 +2710,7 @@
   "time_dates"
  ],
  "5363": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5364": [
   "numbers_prices"
@@ -2750,13 +2725,13 @@
   "numbers_prices"
  ],
  "5384": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5391": [
   "time_dates"
  ],
  "5393": [
-  "transport",
+  "transport_car",
   "airport",
   "sightseeing"
  ],
@@ -2764,10 +2739,10 @@
   "time_dates"
  ],
  "5410": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5411": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5412": [
   "small_talk"
@@ -2779,14 +2754,14 @@
   "time_dates"
  ],
  "5421": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5423": [
   "hotel",
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5427": [
-  "grocery"
+  "grocery_market"
  ],
  "5428": [
   "time_dates"
@@ -2801,7 +2776,7 @@
   "time_dates"
  ],
  "5438": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5453": [
   "sightseeing"
@@ -2825,17 +2800,16 @@
   "sightseeing"
  ],
  "5463": [
-  "family_friends"
+  "family_dating"
  ],
  "5475": [
-  "car_rental",
-  "transport"
+  "transport_car"
  ],
  "5481": [
-  "transport"
+  "transport_car"
  ],
  "5482": [
-  "transport"
+  "transport_car"
  ],
  "5494": [
   "university"
@@ -2844,10 +2818,10 @@
   "university"
  ],
  "5500": [
-  "transport"
+  "transport_car"
  ],
  "5501": [
-  "transport"
+  "transport_car"
  ],
  "5506": [
   "airport"
@@ -2859,7 +2833,7 @@
   "airport"
  ],
  "5511": [
-  "doctor"
+  "doctor_pharmacy"
  ],
  "5527": [
   "sightseeing"
@@ -2868,10 +2842,10 @@
   "clothes_shop"
  ],
  "5537": [
-  "car_rental"
+  "transport_car"
  ],
  "5547": [
-  "transport"
+  "transport_car"
  ],
  "5548": [
   "time_dates"
@@ -2889,29 +2863,29 @@
   "numbers_prices"
  ],
  "5569": [
-  "car_rental"
+  "transport_car"
  ],
  "5573": [
   "weather",
   "clothes_shop"
  ],
  "5577": [
-  "family_friends"
+  "family_dating"
  ],
  "5584": [
-  "transport"
+  "transport_car"
  ],
  "5585": [
-  "transport"
+  "transport_car"
  ],
  "5591": [
   "clothes_shop"
  ],
  "5593": [
-  "job_interview"
+  "work"
  ],
  "5594": [
-  "job_interview"
+  "work"
  ],
  "5601": [
   "clothes_shop"
@@ -2933,14 +2907,13 @@
   "hotel"
  ],
  "5664": [
-  "car_rental"
+  "transport_car"
  ],
  "5674": [
-  "grocery"
+  "grocery_market"
  ],
  "5675": [
-  "car_rental",
-  "transport"
+  "transport_car"
  ],
  "5698": [
   "hobbies_sport"
@@ -2950,23 +2923,23 @@
  ],
  "5715": [
   "sightseeing",
-  "family_friends"
+  "family_dating"
  ],
  "5716": [
   "sightseeing",
-  "family_friends"
+  "family_dating"
  ],
  "5717": [
-  "family_friends"
+  "family_dating"
  ],
  "5734": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5735": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5736": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5738": [
   "hobbies_sport",
@@ -2980,7 +2953,7 @@
   "home"
  ],
  "5742": [
-  "wants"
+  "polite_wants"
  ],
  "5747": [
   "weather"
@@ -2998,10 +2971,10 @@
   "home"
  ],
  "5763": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5764": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5776": [
   "clothes_shop"
@@ -3013,7 +2986,7 @@
   "phone_internet"
  ],
  "5781": [
-  "family_friends"
+  "family_dating"
  ],
  "5782": [
   "time_dates"
@@ -3025,16 +2998,16 @@
   "time_dates"
  ],
  "5790": [
-  "greetings"
+  "greetings_intro"
  ],
  "5791": [
-  "greetings"
+  "greetings_intro"
  ],
  "5792": [
-  "greetings"
+  "greetings_intro"
  ],
  "5793": [
-  "greetings"
+  "greetings_intro"
  ],
  "5800": [
   "directions"
@@ -3052,7 +3025,7 @@
   "weather"
  ],
  "5812": [
-  "car_rental"
+  "transport_car"
  ],
  "5817": [
   "directions"
@@ -3061,7 +3034,7 @@
   "directions"
  ],
  "5848": [
-  "family_friends"
+  "family_dating"
  ],
  "5857": [
   "weather"
@@ -3071,7 +3044,7 @@
   "hotel"
  ],
  "5860": [
-  "restaurant"
+  "cafe_restaurant"
  ],
  "5863": [
   "weather"
@@ -3089,18 +3062,16 @@
   "university"
  ],
  "5886": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "5887": [
-  "job_interview",
-  "office"
+  "work"
  ],
  "5888": [
-  "office"
+  "work"
  ],
  "5890": [
-  "office"
+  "work"
  ],
  "5900": [
   "small_talk"
@@ -3124,13 +3095,13 @@
   "time_dates"
  ],
  "5939": [
-  "introduction"
+  "greetings_intro"
  ],
  "5940": [
-  "family_friends"
+  "family_dating"
  ],
  "5941": [
-  "family_friends"
+  "family_dating"
  ],
  "5947": [
   "numbers_prices"
