@@ -56,13 +56,13 @@ public class QuizMeaningsTests : IntegrationTest
 
         await host.SendUpdateAsync(Callback($"qa?lt={Ru}"));
         var request = host.Requests().Last<EditMessageTextRequest>();
-        Assert.Contains("Meanings: <b>Off</b>", request.Text);
+        Assert.Contains("Show meanings: <b>Off</b>", request.Text);
         Assert.Contains(Buttons(request), b => b.Text == "Show meanings" && b.CallbackData == Toggle(Ru, true));
 
         await host.SendUpdateAsync(Callback(Toggle(Ru, true)));
 
         request = host.Requests().Last<EditMessageTextRequest>();
-        Assert.Contains("Meanings: <b>On</b>", request.Text);
+        Assert.Contains("Show meanings: <b>On</b>", request.Text);
         Assert.Contains(Buttons(request), b => b.Text == "Hide meanings" && b.CallbackData == Toggle(Ru, false));
 
         await host.SendUpdateAsync(Callback(Toggle(Ru, false)));
@@ -93,7 +93,7 @@ public class QuizMeaningsTests : IntegrationTest
         Assert.Equal((true, LearningDirection.LanguageToEnglish), (saved.ShowMeanings, saved.Direction));
 
         await host.SendUpdateAsync(Callback($"qa?lt={De}"));
-        Assert.Contains("Meanings: <b>Off</b>", host.Requests().Last<EditMessageTextRequest>().Text);
+        Assert.Contains("Show meanings: <b>Off</b>", host.Requests().Last<EditMessageTextRequest>().Text);
     }
 
     [Fact]

@@ -133,10 +133,10 @@
         <value>🎯 Продолжить квиз</value>
     </data>
     <data name="ShowMeanings" xml:space="preserve">
-        <value>Значения</value>
+        <value>Показывать значения</value>
     </data>
     <data name="ShowMeaningsButton" xml:space="preserve">
-        <value>Показывать значения</value>
+        <value>Показать значения</value>
     </data>
     <data name="HideMeaningsButton" xml:space="preserve">
         <value>Скрыть значения</value>
