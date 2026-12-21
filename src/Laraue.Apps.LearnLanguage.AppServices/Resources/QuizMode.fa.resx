@@ -135,13 +135,13 @@
         <value>🎯 ادامه آزمون</value>
     </data>
     <data name="ShowMeanings" xml:space="preserve">
-        <value>نمایش معانی</value>
+        <value>نمایش تعریف‌ها</value>
     </data>
     <data name="ShowMeaningsButton" xml:space="preserve">
-        <value>نمایش معانی</value>
+        <value>نمایش تعریف‌ها</value>
     </data>
     <data name="HideMeaningsButton" xml:space="preserve">
-        <value>پنهان کردن معانی</value>
+        <value>پنهان کردن تعریف‌ها</value>
     </data>
     <data name="On" xml:space="preserve">
         <value>روشن</value>

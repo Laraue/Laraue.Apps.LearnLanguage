@@ -135,13 +135,13 @@
         <value>🎯 Testni davom ettirish</value>
     </data>
     <data name="ShowMeanings" xml:space="preserve">
-        <value>Ma’nolarni ko‘rsatish</value>
+        <value>Ta’riflarni ko‘rsatish</value>
     </data>
     <data name="ShowMeaningsButton" xml:space="preserve">
-        <value>Ma’nolarni ko‘rsatish</value>
+        <value>Ta’riflarni ko‘rsatish</value>
     </data>
     <data name="HideMeaningsButton" xml:space="preserve">
-        <value>Ma’nolarni yashirish</value>
+        <value>Ta’riflarni yashirish</value>
     </data>
     <data name="On" xml:space="preserve">
         <value>Yoqilgan</value>

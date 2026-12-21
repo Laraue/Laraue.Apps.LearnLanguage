@@ -135,13 +135,13 @@
         <value>🎯 متابعة الاختبار</value>
     </data>
     <data name="ShowMeanings" xml:space="preserve">
-        <value>إظهار المعاني</value>
+        <value>إظهار التعريفات</value>
     </data>
     <data name="ShowMeaningsButton" xml:space="preserve">
-        <value>إظهار المعاني</value>
+        <value>إظهار التعريفات</value>
     </data>
     <data name="HideMeaningsButton" xml:space="preserve">
-        <value>إخفاء المعاني</value>
+        <value>إخفاء التعريفات</value>
     </data>
     <data name="On" xml:space="preserve">
         <value>مفعّل</value>

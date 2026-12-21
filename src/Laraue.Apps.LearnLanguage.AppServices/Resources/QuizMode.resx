@@ -142,13 +142,13 @@
         <value>🎯 Continue Quiz</value>
     </data>
     <data name="ShowMeanings" xml:space="preserve">
-        <value>Show meanings</value>
+        <value>Show definitions</value>
     </data>
     <data name="ShowMeaningsButton" xml:space="preserve">
-        <value>Show meanings</value>
+        <value>Show definitions</value>
     </data>
     <data name="HideMeaningsButton" xml:space="preserve">
-        <value>Hide meanings</value>
+        <value>Hide definitions</value>
     </data>
     <data name="On" xml:space="preserve">
         <value>On</value>
