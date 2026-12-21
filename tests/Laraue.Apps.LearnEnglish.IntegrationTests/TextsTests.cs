@@ -120,11 +120,11 @@ public class TextsTests : IntegrationTest
 
         var results = host.Requests().Last<EditMessageTextRequest>();
         Assert.Contains("✨ New: AI text from the words you are learning (alpha).", results.Text);
-        // The button to it is between the next quiz and the menu.
+        // The button to it is between the quiz settings and the menu.
         Assert.Equal(
-            ["1 sq?lt=" + Ru, "tx", "m"],
+            ["1 sq?lt=" + Ru, "quiz?lt=" + Ru, "tx", "m"],
             Buttons(results).Select(r => r[0].Item2!));
-        Assert.Equal("✍️ AI text from learning words", Buttons(results)[1][0].Item1);
+        Assert.Equal("✍️ AI text from learning words", Buttons(results)[2][0].Item1);
     }
 
     [Fact]

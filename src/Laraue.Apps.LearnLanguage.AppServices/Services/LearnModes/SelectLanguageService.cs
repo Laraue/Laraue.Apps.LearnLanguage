@@ -33,6 +33,7 @@ public class SelectLanguageService(
                 languageWindowTitle,
                 replyData,
                 new CallbackRoutePath(nextRoute),
+                new CallbackRoutePath(TelegramRoutes.Menu),
                 ct);
         }
         else
@@ -99,6 +100,7 @@ public class SelectLanguageService(
     public Task ShowLanguageWindowAsync(
         string languageWindowTitle,
         string nextRoute,
+        CallbackRoutePath backRoute,
         ReplyData replyData,
         CancellationToken ct = default)
     {
@@ -106,6 +108,7 @@ public class SelectLanguageService(
             languageWindowTitle,
             replyData,
             new CallbackRoutePath(nextRoute),
+            backRoute,
             ct);
     }
 
@@ -113,6 +116,7 @@ public class SelectLanguageService(
         string windowTitle,
         ReplyData replyData,
         CallbackRoutePath nextRoute,
+        CallbackRoutePath backRoute,
         CancellationToken ct = default)
     {
         var tmb = new TelegramMessageBuilder()
@@ -122,7 +126,7 @@ public class SelectLanguageService(
         
         await AppendLanguagePairButtonsAsync(tmb, nextRoute, replyData.UserId, currentLanguageId: null, onlyLanguageIds: null, showDirection: true, ct);
         
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(backRoute).AddMainMenuButton();
         
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }

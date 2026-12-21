@@ -27,7 +27,7 @@
         <value>اختر لغة الواجهة</value>
     </data>
     <data name="SelectLearnLanguage" xml:space="preserve">
-        <value>اختر الزوج اللغوي المفضّل للتعلُّم. عند تحديده، سيُستخدم افتراضيًا في كل الأوضاع. وإلا فسيطلب كل وضع اختيار الزوج اللغوي.</value>
+        <value>اختر الزوج اللغوي للتعلُّم. سيُستخدم افتراضيًا في كل الأوضاع، ويتغيّر عند بدء اختبار بزوج لغوي آخر.</value>
     </data>
     <data name="NotSet" xml:space="preserve">
         <value>غير محدد</value>

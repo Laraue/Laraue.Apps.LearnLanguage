@@ -56,6 +56,7 @@ public class QuizControllerTests : IntegrationTest
                 .HasButtonsRow(new ButtonAssert("Russian → English", "quiz?lt=2"))
                 .HasButtonsRow(new ButtonAssert("Spanish → English", "quiz?lt=5"))
                 .HasButtonsRow(new ButtonAssert("Uzbek → English", "quiz?lt=9"))
+                .HasButtonsRow(new ButtonAssert("← Back", "m"))
                 .HasButtonsRow(new ButtonAssert("Menu", "m")));
     }
     
@@ -90,6 +91,7 @@ public class QuizControllerTests : IntegrationTest
                 .HasButtonsRow(new ButtonAssert("Французский → Английский", "quiz?lt=3"))
                 .HasButtonsRow(new ButtonAssert("Хинди → Английский", "quiz?lt=8"))
                 .HasButtonsRow(new ButtonAssert("Японский → Английский", "quiz?lt=4"))
+                .HasButtonsRow(new ButtonAssert("← Назад", "m"))
                 .HasButtonsRow(new ButtonAssert("Меню", "m")));
     }
 
@@ -216,7 +218,8 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=12"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=12"))
-                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=12"))
+                .HasButtonsRow(new ButtonAssert("🔁 Russian → English", "quiz?lt=2"))
+                .HasButtonsRow(new ButtonAssert("⚙️ Quiz settings", "qa?lt=12"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=12");
@@ -227,8 +230,7 @@ Your progress for these settings
                     new ButtonAssert("🏷 Topics", "ts?lt=12"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=12"))
                 .HasButtonsRow(new ButtonAssert("Show meanings", "1 qm?e=true&lt=12"))
-                .HasButtonsRow(new ButtonAssert("🔁 Russian → English", "quiz?lt=2"))
-                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=12"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=12")));
 
         await SendCallbackAsync(telegramTestHost, "quiz?lt=2");
@@ -239,7 +241,8 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=2"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=2"))
-                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=2"))
+                .HasButtonsRow(new ButtonAssert("🔁 Georgian → English", "quiz?lt=12"))
+                .HasButtonsRow(new ButtonAssert("⚙️ Quiz settings", "qa?lt=2"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=2");
@@ -250,8 +253,7 @@ Your progress for these settings
                     new ButtonAssert("🏷 Topics", "ts?lt=2"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=2"))
                 .HasButtonsRow(new ButtonAssert("Show meanings", "1 qm?e=true&lt=2"))
-                .HasButtonsRow(new ButtonAssert("🔁 Georgian → English", "quiz?lt=12"))
-                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=2"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=2")));
 
         var user = telegramTestHost.GetFromDb(db => db.Users.Single(u => u.Id == userId));
@@ -272,7 +274,7 @@ Your progress for these settings
             assert
                 .HasButtonsRow(new ButtonAssert("🎯 Start Quiz", "1 sq?lt=3"))
                 .HasButtonsRow(new ButtonAssert("🔄 Translation direction", "1 qd?dr=1&lt=3"))
-                .HasButtonsRow(new ButtonAssert("➕ More", "qa?lt=3"))
+                .HasButtonsRow(new ButtonAssert("⚙️ Quiz settings", "qa?lt=3"))
                 .HasButtonsRow(new ButtonAssert("← Back", "m")));
 
         await SendCallbackAsync(telegramTestHost, "qa?lt=3");
@@ -284,7 +286,7 @@ Your progress for these settings
                     new ButtonAssert("🏷 Topics", "ts?lt=3"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=3"))
                 .HasButtonsRow(new ButtonAssert("Show meanings", "1 qm?e=true&lt=3"))
-                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs"))
+                .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=3"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=3")));
     }
 
@@ -297,7 +299,7 @@ Your progress for these settings
         InsertWordQuiz(telegramTestHost, userId, languages.GetId("ru"));
         InsertWordQuiz(telegramTestHost, userId, languages.GetId("ja"));
 
-        await SendCallbackAsync(telegramTestHost, TelegramRoutes.QuizLanguagePairs);
+        await SendCallbackAsync(telegramTestHost, $"{TelegramRoutes.QuizLanguagePairs}?lt=2");
 
         telegramTestHost.Requests().Single<EditMessageTextRequest>().CheckButtonsSequentially(assert =>
             assert
@@ -312,6 +314,7 @@ Your progress for these settings
                 .HasButtonsRow(new ButtonAssert("Persian → English", "quiz?lt=11"))
                 .HasButtonsRow(new ButtonAssert("Spanish → English", "quiz?lt=5"))
                 .HasButtonsRow(new ButtonAssert("Uzbek → English", "quiz?lt=9"))
+                .HasButtonsRow(new ButtonAssert("← Back", "qa?lt=2"))
                 .HasButtonsRow(new ButtonAssert("Menu", "m")));
     }
 

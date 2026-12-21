@@ -46,6 +46,7 @@ public class StatsService(
                 .AddInlineKeyboardButtons([
                     InlineKeyboardButton.WithCallbackData(QuizMode.ButtonName, TelegramRoutes.CurrentQuiz)
                 ])
+                .AddBackMenuButton(TelegramRoutes.Results)
                 .AddMainMenuButton();
             await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
             return;
@@ -157,7 +158,7 @@ public class StatsService(
             ]);
         }
 
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(TelegramRoutes.Results).AddMainMenuButton();
         await client.EditMessageTextAsync(replyData, tmb, ParseMode.Html, cancellationToken: ct);
     }
 
@@ -228,7 +229,7 @@ public class StatsService(
         tmb.AddInlineKeyboardButtons([
             InlineKeyboardButton.WithCallbackData(Buttons.Stat, TelegramRoutes.Stat)
         ]);
-        tmb.AddMainMenuButton();
+        tmb.AddBackMenuButton(TelegramRoutes.Results).AddMainMenuButton();
 
         await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
     }

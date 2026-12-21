@@ -20,9 +20,10 @@ public class QuizController(IQuizService service) : TelegramController
     [TelegramCallbackRoute(TelegramRoutes.QuizLanguagePairs)]
     public Task OpenLanguagePairsWindowAsync(
         RequestContext context,
+        [FromQuery] QuizRequest request,
         CancellationToken ct)
     {
-        return service.OpenLanguagePairsWindowAsync(ReplyData.FromRequest(context), ct);
+        return service.OpenLanguagePairsWindowAsync(ReplyData.FromRequest(context), request, ct);
     }
     
     [TelegramCallbackRoute(TelegramRoutes.TopicSelection)]

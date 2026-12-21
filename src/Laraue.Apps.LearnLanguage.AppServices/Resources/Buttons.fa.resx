@@ -17,6 +17,9 @@
     <data name="RepeatQuiz" xml:space="preserve">
         <value>🎯 آزمون جدید</value>
     </data>
+    <data name="ChangeQuiz" xml:space="preserve">
+        <value>🔀 تغییر آزمون</value>
+    </data>
     <data name="Stat" xml:space="preserve">
         <value>📊 پیشرفت من</value>
     </data>
@@ -31,9 +34,6 @@
     </data>
     <data name="Settings_LearnLanguage" xml:space="preserve">
         <value>📚 جفت زبان</value>
-    </data>
-    <data name="Settings_BackButton" xml:space="preserve">
-        <value>🔙 تنظیمات</value>
     </data>
     <data name="Back" xml:space="preserve">
         <value>→ بازگشت</value>

@@ -87,6 +87,15 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 🔀 Change quiz.
+        /// </summary>
+        public static string ChangeQuiz {
+            get {
+                return ResourceManager.GetString("ChangeQuiz", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 🎯 New Quiz.
         /// </summary>
         public static string RepeatQuiz {
@@ -104,16 +113,7 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Settings 🔙.
-        /// </summary>
-        public static string Settings_BackButton {
-            get {
-                return ResourceManager.GetString("Settings_BackButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
+/// <summary>
         ///   Looks up a localized string similar to 🌐 Interface Language.
         /// </summary>
         public static string Settings_Language {
