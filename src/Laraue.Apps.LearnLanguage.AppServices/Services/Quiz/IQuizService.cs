@@ -43,6 +43,11 @@ public interface IQuizService
     /// <summary>
     /// The settings of the pair's quiz: topics, CEFR levels and the translation direction (LAN-59).
     /// </summary>
+    Task ChangeShowMeaningsAsync(
+        ReplyData replyData,
+        ChangeShowMeaningsRequest request,
+        CancellationToken ct = default);
+
     Task OpenQuizAdditionalWindowAsync(
         ReplyData replyData,
         QuizAdditionalRequest request,

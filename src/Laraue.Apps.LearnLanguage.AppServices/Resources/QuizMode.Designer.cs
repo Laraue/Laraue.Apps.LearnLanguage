@@ -421,5 +421,35 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("InProgress", resourceCulture);
             }
         }
+        public static string ShowMeanings {
+            get {
+                return ResourceManager.GetString("ShowMeanings", resourceCulture);
+            }
+        }
+        
+        public static string ShowMeaningsButton {
+            get {
+                return ResourceManager.GetString("ShowMeaningsButton", resourceCulture);
+            }
+        }
+        
+        public static string HideMeaningsButton {
+            get {
+                return ResourceManager.GetString("HideMeaningsButton", resourceCulture);
+            }
+        }
+        
+        public static string On {
+            get {
+                return ResourceManager.GetString("On", resourceCulture);
+            }
+        }
+        
+        public static string Off {
+            get {
+                return ResourceManager.GetString("Off", resourceCulture);
+            }
+        }
+        
     }
 }

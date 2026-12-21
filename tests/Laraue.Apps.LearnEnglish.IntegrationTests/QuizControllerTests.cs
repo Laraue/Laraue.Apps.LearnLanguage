@@ -175,7 +175,7 @@ Your progress for these settings
             Question 1/10
             
             <b>один</b>
-            indefinite article · A1 · An indefinite article used before a singular, countable noun.
+            indefinite article · A1
             """);
         
         request.CheckButtonsSequentially(buttons => 
@@ -229,6 +229,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=12"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=12"))
+                .HasButtonsRow(new ButtonAssert("Show definitions", "1 qm?e=true&lt=12"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=12"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=12")));
 
@@ -251,6 +252,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=2"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=2"))
+                .HasButtonsRow(new ButtonAssert("Show definitions", "1 qm?e=true&lt=2"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=2"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=2")));
 
@@ -283,6 +285,7 @@ Your progress for these settings
                 .HasButtonsRow(
                     new ButtonAssert("🏷 Topics", "ts?lt=3"),
                     new ButtonAssert("🎓 CEFR Levels", "cs?lt=3"))
+                .HasButtonsRow(new ButtonAssert("Show definitions", "1 qm?e=true&lt=3"))
                 .HasButtonsRow(new ButtonAssert("🌐 Other languages…", "quiz/pairs?lt=3"))
                 .HasButtonsRow(new ButtonAssert("← Back", "quiz?lt=3")));
     }

@@ -317,6 +317,7 @@ public class QuizService(
         var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
         var languageCode = await repository.GetLanguageCodeAsync(languageId, ct);
         var direction = await repository.GetDirectionAsync(replyData.UserId, languageId, ct);
+        var showMeanings = await repository.GetShowMeaningsAsync(replyData.UserId, languageId, ct);
         var topics = await repository.GetUserQuizTopicsAsync(replyData.UserId, languageId, ct);
         var cefrLevels = await repository.GetUserCefrLevelsAsync(replyData.UserId, languageId, ct);
 
@@ -330,7 +331,8 @@ public class QuizService(
             .AppendRow()
             .AppendRow($"{QuizMode.LanguagePair}: <b>{LanguageNames.Pair(languageCode!, direction)}</b>")
             .AppendRow($"{QuizMode.Topics}: <b>{GetTopicNamesString(topics)}</b>")
-            .Append($"{QuizMode.CefrLevel}: <b>{cefrLevelNames}</b>");
+            .AppendRow($"{QuizMode.CefrLevel}: <b>{cefrLevelNames}</b>")
+            .Append($"{QuizMode.ShowMeanings}: <b>{(showMeanings ? QuizMode.On : QuizMode.Off)}</b>");
 
         tmb
             .AddInlineKeyboardButtons([
@@ -340,6 +342,12 @@ public class QuizService(
                 new CallbackRoutePath(TelegramRoutes.CefrLevelSelection)
                     .WithTranslationDirection(selectedTranslation)
                     .ToInlineKeyboardButton(QuizMode.CefrLevelWithIcon)
+            ])
+            .AddInlineKeyboardButtons([
+                new CallbackRoutePath(TelegramRoutes.QuizMeanings, RouteMethod.Post)
+                    .WithQueryParameter(ParameterNames.Enable, !showMeanings)
+                    .WithTranslationDirection(selectedTranslation)
+                    .ToInlineKeyboardButton(showMeanings ? QuizMode.HideMeaningsButton : QuizMode.ShowMeaningsButton)
             ]);
 
         tmb
@@ -398,6 +406,24 @@ public class QuizService(
         await OpenQuizWindowAsync(
             replyData,
             new QuizRequest { LanguageToLearnId = request.LanguageToLearnId },
+            ct);
+    }
+
+    public async Task ChangeShowMeaningsAsync(
+        ReplyData replyData,
+        ChangeShowMeaningsRequest request,
+        CancellationToken ct = default)
+    {
+        // Like the direction, the option is changed before a quiz: an old message can't change one in progress.
+        if (!await HasActiveQuizAsync(replyData.UserId, ct))
+        {
+            var languageId = await ResolveLanguageIdAsync(replyData.UserId, request.LanguageToLearnId, ct);
+            await repository.SetShowMeaningsAsync(replyData.UserId, languageId, request.Enable, ct);
+        }
+
+        await OpenQuizAdditionalWindowAsync(
+            replyData,
+            new QuizAdditionalRequest { LanguageToLearnId = request.LanguageToLearnId },
             ct);
     }
 
@@ -720,6 +746,7 @@ public class QuizService(
 
         var stats = await repository.GetCurrentQuizStatsAsync(replyData.UserId, ct);
         var direction = await repository.GetDirectionAsync(replyData.UserId, stats.LanguageId, ct);
+        var showMeanings = await repository.GetShowMeaningsAsync(replyData.UserId, stats.LanguageId, ct);
 
         if (previousAnswerResult != null)
         {
@@ -749,8 +776,9 @@ public class QuizService(
         if (!string.IsNullOrEmpty(data.CefrLevel))
             details += $" · {data.CefrLevel}";
 
-        // The English definition tells which meaning of the word is asked (LAN-63).
-        if (!string.IsNullOrWhiteSpace(data.Meaning))
+        // The English definition tells which meaning of the word is asked (LAN-63). It is hidden unless the user
+        // turned it on for this pair in the quiz settings (LAN-69).
+        if (showMeanings && !string.IsNullOrWhiteSpace(data.Meaning))
         {
             details += $" · {data.Meaning.Trim().Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")}";
         }
@@ -925,6 +953,8 @@ public class QuizService(
             long languageId,
             LearningDirection direction,
             CancellationToken ct = default);
+        Task<bool> GetShowMeaningsAsync(Guid userId, long languageId, CancellationToken ct = default);
+        Task SetShowMeaningsAsync(Guid userId, long languageId, bool show, CancellationToken ct = default);
         Task<QuestionDto> GetQuestion(Guid userId, CancellationToken ct = default);
         Task SetQuizQuestionStatus(long questionId, UserQuizQuestionStatus status, CancellationToken ct = default);
         Task UpdateTranslationWinStreakAsync(long wordId, long languageId, Guid userId, bool increase, CancellationToken ct = default);
@@ -1579,7 +1609,33 @@ public class QuizService(
                 .Using([new UserLanguageSettings { UserId = userId, LanguageId = languageId, Direction = direction }])
                 .OnTargetKey()
                 .InsertWhenNotMatched()
-                .UpdateWhenMatched()
+                .UpdateWhenMatched((_, source) => new UserLanguageSettings { Direction = source.Direction })
+                .MergeAsync(ct);
+        }
+
+        public async Task<bool> GetShowMeaningsAsync(
+            Guid userId,
+            long languageId,
+            CancellationToken ct = default)
+        {
+            return await context.UserLanguageSettings
+                .Where(x => x.UserId == userId && x.LanguageId == languageId)
+                .Select(x => x.ShowMeanings)
+                .FirstOrDefaultAsyncEF(ct);
+        }
+
+        public Task SetShowMeaningsAsync(
+            Guid userId,
+            long languageId,
+            bool show,
+            CancellationToken ct = default)
+        {
+            return context.UserLanguageSettings
+                .Merge()
+                .Using([new UserLanguageSettings { UserId = userId, LanguageId = languageId, ShowMeanings = show }])
+                .OnTargetKey()
+                .InsertWhenNotMatched()
+                .UpdateWhenMatched((_, source) => new UserLanguageSettings { ShowMeanings = source.ShowMeanings })
                 .MergeAsync(ct);
         }
 
