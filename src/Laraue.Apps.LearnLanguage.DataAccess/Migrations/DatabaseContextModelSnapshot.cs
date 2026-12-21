@@ -16,7 +16,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220164953_AddManagedTopics";
+    public override string LastMigrationId => "20261221123641_AddShowMeanings";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -835,6 +835,10 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                 b.Property<byte>("Direction")
                     .HasColumnType("smallint")
                     .HasColumnName("direction");
+
+                b.Property<bool>("ShowMeanings")
+                    .HasColumnType("boolean")
+                    .HasColumnName("show_meanings");
 
                 b.HasKey("UserId", "LanguageId")
                     .HasName("pk_user_language_settings");

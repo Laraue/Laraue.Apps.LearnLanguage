@@ -141,4 +141,19 @@
     <data name="ContinueButtonName" xml:space="preserve">
         <value>🎯 Continue Quiz</value>
     </data>
+    <data name="ShowMeanings" xml:space="preserve">
+        <value>Meanings</value>
+    </data>
+    <data name="ShowMeaningsButton" xml:space="preserve">
+        <value>Show meanings</value>
+    </data>
+    <data name="HideMeaningsButton" xml:space="preserve">
+        <value>Hide meanings</value>
+    </data>
+    <data name="On" xml:space="preserve">
+        <value>On</value>
+    </data>
+    <data name="Off" xml:space="preserve">
+        <value>Off</value>
+    </data>
 </root>

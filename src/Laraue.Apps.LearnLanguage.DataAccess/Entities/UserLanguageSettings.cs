@@ -20,4 +20,9 @@ public class UserLanguageSettings
     /// Whether the quiz asks the English word or its translation.
     /// </summary>
     public LearningDirection Direction { get; set; }
+
+    /// <summary>
+    /// Whether the quiz question shows the English definition of the meaning (LAN-69). Off by default.
+    /// </summary>
+    public bool ShowMeanings { get; set; }
 }

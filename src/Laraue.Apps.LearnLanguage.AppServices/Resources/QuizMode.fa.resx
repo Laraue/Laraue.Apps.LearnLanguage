@@ -134,4 +134,19 @@
     <data name="ContinueButtonName" xml:space="preserve">
         <value>🎯 ادامه آزمون</value>
     </data>
+    <data name="ShowMeanings" xml:space="preserve">
+        <value>معانی</value>
+    </data>
+    <data name="ShowMeaningsButton" xml:space="preserve">
+        <value>نمایش معانی</value>
+    </data>
+    <data name="HideMeaningsButton" xml:space="preserve">
+        <value>پنهان کردن معانی</value>
+    </data>
+    <data name="On" xml:space="preserve">
+        <value>روشن</value>
+    </data>
+    <data name="Off" xml:space="preserve">
+        <value>خاموش</value>
+    </data>
 </root>

@@ -88,6 +88,15 @@ public class QuizController(IQuizService service) : TelegramController
         return service.ChangeDirectionAsync(ReplyData.FromRequest(context), request, ct);
     }
 
+    [TelegramCallbackRoute(TelegramRoutes.QuizMeanings, RouteMethod.Post)]
+    public Task ChangeShowMeaningsAsync(
+        RequestContext context,
+        [FromQuery] ChangeShowMeaningsRequest request,
+        CancellationToken ct)
+    {
+        return service.ChangeShowMeaningsAsync(ReplyData.FromRequest(context), request, ct);
+    }
+
     [TelegramCallbackRoute(TelegramRoutes.StartQuiz, RouteMethod.Post)]
     public Task StartQuizAsync(
         RequestContext context,
