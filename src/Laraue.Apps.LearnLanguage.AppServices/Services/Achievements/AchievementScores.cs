@@ -1,5 +1,7 @@
 using Laraue.Apps.LearnLanguage.DataAccess;
-using Microsoft.EntityFrameworkCore;
+using Laraue.Apps.LearnLanguage.DataAccess.Entities;
+using LinqToDB;
+using LinqToDB.EntityFrameworkCore;
 
 namespace Laraue.Apps.LearnLanguage.AppServices.Services.Achievements;
 
@@ -24,28 +26,28 @@ public sealed class AchievementScores(DatabaseContext context) : IAchievementSco
 {
     /// <inheritdoc />
     public Task RecalculateAsync(Guid userId, CancellationToken ct = default) =>
-        context.Database.ExecuteSqlAsync(
-            $"""
-             INSERT INTO user_achievement_scores (user_id, points, reached_at)
-             SELECT user_id, COUNT(*) * {AchievementCatalog.PointsPerLevel}, MAX(achieved_at)
-             FROM user_achievements
-             WHERE user_id = {userId}
-             GROUP BY user_id
-             ON CONFLICT (user_id) DO UPDATE SET points = excluded.points, reached_at = excluded.reached_at
-             """,
-            ct);
+        MergeAsync(context.UserAchievements.Where(a => a.UserId == userId), ct);
 
     /// <inheritdoc />
-    public Task RecalculateAllAsync(CancellationToken ct = default) =>
-        // Rows that are already right aren't written again.
-        context.Database.ExecuteSqlAsync(
-            $"""
-             INSERT INTO user_achievement_scores AS s (user_id, points, reached_at)
-             SELECT user_id, COUNT(*) * {AchievementCatalog.PointsPerLevel}, MAX(achieved_at)
-             FROM user_achievements
-             GROUP BY user_id
-             ON CONFLICT (user_id) DO UPDATE SET points = excluded.points, reached_at = excluded.reached_at
-             WHERE (s.points, s.reached_at) IS DISTINCT FROM (excluded.points, excluded.reached_at)
-             """,
-            ct);
+    public Task RecalculateAllAsync(CancellationToken ct = default) => MergeAsync(context.UserAchievements, ct);
+
+    // Counted and written in one statement. Rows that are already right aren't written again.
+    private Task MergeAsync(IQueryable<UserAchievement> achievements, CancellationToken ct) =>
+        context.UserAchievementScores
+            .Merge()
+            .Using(achievements
+                .GroupBy(a => a.UserId)
+                .Select(g => new UserAchievementScore
+                {
+                    UserId = g.Key,
+                    Points = g.Count() * AchievementCatalog.PointsPerLevel,
+                    ReachedAt = g.Max(a => a.AchievedAt),
+                })
+                .ToLinqToDB())
+            .On(x => x.UserId, x => x.UserId)
+            .InsertWhenNotMatched()
+            .UpdateWhenMatchedAnd(
+                (o, n) => o.Points != n.Points || o.ReachedAt != n.ReachedAt,
+                (o, n) => new UserAchievementScore { Points = n.Points, ReachedAt = n.ReachedAt })
+            .MergeAsync(ct);
 }
