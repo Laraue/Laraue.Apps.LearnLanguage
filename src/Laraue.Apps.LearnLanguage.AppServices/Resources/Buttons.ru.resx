@@ -110,4 +110,7 @@
     <data name="Results" xml:space="preserve">
         <value>📈 Результаты</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>Достижения</value>
+    </data>
 </root>

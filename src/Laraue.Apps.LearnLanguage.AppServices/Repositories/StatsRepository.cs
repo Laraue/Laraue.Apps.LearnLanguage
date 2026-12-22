@@ -229,6 +229,73 @@ public class StatsRepository(DatabaseContext context) : IStatsRepository
             : board.Select((id, i) => (id, Place: i + 1)).ToDictionary(x => x.id, x => x.Place);
     }
 
+    public async Task<AchievementLeaderboard> GetAchievementLeaderboardAsync(
+        Guid userId,
+        int count,
+        CancellationToken ct = default)
+    {
+        var scores = context.UserAchievementScores.AsNoTracking();
+        var top = await scores
+            .OrderByDescending(x => x.Points)
+            .ThenBy(x => x.ReachedAt)
+            .ThenBy(x => x.UserId)
+            .Take(count)
+            .ToListAsync(ct);
+        var playersCount = top.Count < count ? top.Count : await scores.CountAsync(ct);
+
+        var ranks = top.Select((x, i) => (x.UserId, Place: i + 1)).ToDictionary(x => x.UserId, x => x.Place);
+        var me = top.FirstOrDefault(x => x.UserId == userId);
+        if (me is null)
+        {
+            me = await scores.FirstOrDefaultAsync(x => x.UserId == userId, ct);
+            if (me is not null)
+            {
+                var (points, reachedAt) = (me.Points, me.ReachedAt);
+                // Below every shown row, even when tied with the last of them.
+                ranks[userId] = Math.Max(count, await scores.CountAsync(
+                    x => x.Points > points || (x.Points == points && x.ReachedAt < reachedAt), ct)) + 1;
+            }
+        }
+
+        var userIds = ranks.Keys.ToArray();
+        var users = await context.Users
+            .Where(u => userIds.Contains(u.Id))
+            .Select(u => new
+            {
+                u.Id,
+                Profile = new TelegramProfile(u.TelegramUserName, u.TelegramFirstName, u.TelegramLastName),
+                u.LeaderboardName,
+                u.TitleAchievement,
+                u.TitleLevel,
+            })
+            .ToDictionaryAsync(u => u.Id, ct);
+        var trophies = (await context.UserTrophies
+                .Where(t => userIds.Contains(t.UserId))
+                .GroupBy(t => new { t.UserId, t.Place })
+                .Select(g => new { g.Key.UserId, g.Key.Place, Count = g.Count() })
+                .ToListAsync(ct))
+            .OrderBy(t => t.Place)
+            .ToLookup(t => t.UserId, t => new TrophyCount(t.Place, t.Count));
+
+        AchievementLeaderboardRow ToRow(UserAchievementScore score)
+        {
+            var user = users[score.UserId];
+            return new AchievementLeaderboardRow(
+                ranks[score.UserId],
+                score.UserId,
+                user.Profile,
+                user.LeaderboardName,
+                user is { TitleAchievement: { } achievement, TitleLevel: { } level } ? new AchievementLevel(achievement, level) : null,
+                score.Points,
+                trophies[score.UserId].ToArray());
+        }
+
+        return new AchievementLeaderboard(
+            top.Select(ToRow).ToArray(),
+            me is null ? null : ToRow(me),
+            playersCount);
+    }
+
     public async Task<SeasonTop> GetSeasonTopAsync(
         DateTime since,
         DateTime until,

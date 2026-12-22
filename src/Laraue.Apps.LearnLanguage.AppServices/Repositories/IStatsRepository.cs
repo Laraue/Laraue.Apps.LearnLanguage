@@ -39,6 +39,14 @@ public interface IStatsRepository
     /// <paramref name="since"/> to <paramref name="until"/>, ranked as on the leaderboard: equal points and
     /// right answers share a place. Only players with points above zero place.
     /// </summary>
+    /// <summary>
+    /// Users ranked by achievement points: the <paramref name="count"/> best and the viewer's own row.
+    /// </summary>
+    Task<AchievementLeaderboard> GetAchievementLeaderboardAsync(
+        Guid userId,
+        int count,
+        CancellationToken ct = default);
+
     Task<SeasonTop> GetSeasonTopAsync(
         DateTime since,
         DateTime until,

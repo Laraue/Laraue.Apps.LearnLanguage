@@ -95,4 +95,10 @@
     <data name="Achievements" xml:space="preserve">
         <value>🏅 دستاوردها: {0} از {1}</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>دستاوردها</value>
+    </data>
+    <data name="Leaderboard_AchievementScoring" xml:space="preserve">
+        <value>{0} امتیاز برای هر سطح دستاورد</value>
+    </data>
 </root>

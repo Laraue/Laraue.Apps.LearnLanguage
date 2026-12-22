@@ -95,4 +95,10 @@
     <data name="Achievements" xml:space="preserve">
         <value>🏅 Достижения: {0} из {1}</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>достижения</value>
+    </data>
+    <data name="Leaderboard_AchievementScoring" xml:space="preserve">
+        <value>{0} очков за каждый уровень достижения</value>
+    </data>
 </root>

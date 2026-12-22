@@ -95,4 +95,10 @@
     <data name="Achievements" xml:space="preserve">
         <value>🏅 الإنجازات: {0} من {1}</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>الإنجازات</value>
+    </data>
+    <data name="Leaderboard_AchievementScoring" xml:space="preserve">
+        <value>{0} نقاط لكل مستوى إنجاز</value>
+    </data>
 </root>

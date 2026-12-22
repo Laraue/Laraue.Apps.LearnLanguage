@@ -355,5 +355,14 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("Achievements_ShowLocked", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Achievements.
+        /// </summary>
+        public static string Leaderboard_Achievements {
+            get {
+                return ResourceManager.GetString("Leaderboard_Achievements", resourceCulture);
+            }
+        }
+        
     }
 }

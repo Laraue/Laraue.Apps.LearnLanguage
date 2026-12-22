@@ -311,4 +311,7 @@
     <data name="LockedTitle" xml:space="preserve">
         <value>🔒 Неполученные достижения</value>
     </data>
+    <data name="Points" xml:space="preserve">
+        <value>Очки: {0}</value>
+    </data>
 </root>

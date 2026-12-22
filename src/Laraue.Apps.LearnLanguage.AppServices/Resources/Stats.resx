@@ -102,4 +102,10 @@
     <data name="Achievements" xml:space="preserve">
         <value>🏅 Achievements: {0} of {1}</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>achievements</value>
+    </data>
+    <data name="Leaderboard_AchievementScoring" xml:space="preserve">
+        <value>{0} points for every achievement level</value>
+    </data>
 </root>

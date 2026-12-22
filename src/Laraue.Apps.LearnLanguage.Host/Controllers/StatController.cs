@@ -22,6 +22,12 @@ public class StatController : TelegramController
         return _statsService.SendStatsAsync(ReplyData.FromRequest(request), statsRequest, ct);
     }
 
+    [TelegramCallbackRoute(TelegramRoutes.AchievementLeaderboard)]
+    public Task SendAchievementLeaderboardAsync(RequestContext request, CancellationToken ct)
+    {
+        return _statsService.SendAchievementLeaderboardAsync(ReplyData.FromRequest(request), ct);
+    }
+
     [TelegramCallbackRoute(TelegramRoutes.Leaderboard)]
     public Task SendLeaderboardAsync(
         RequestContext request,

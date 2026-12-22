@@ -43,6 +43,7 @@ public class AchievementsScreenTests : IntegrationTest
         var request = telegramTestHost.Requests().Single<EditMessageTextRequest>();
         var html = Html(request);
         Assert.StartsWith("🏅 Achievements · 6 of 30\n", html);
+        Assert.Contains("<p>Points: 60</p>", html);
         // The level held with what it means, then the next one's medal with the progress to it; achievements with
         // levels first, then the earned single ones.
         Assert.Equal(

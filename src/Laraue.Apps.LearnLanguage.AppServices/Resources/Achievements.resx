@@ -318,4 +318,7 @@
     <data name="LockedTitle" xml:space="preserve">
         <value>🔒 Locked achievements</value>
     </data>
+    <data name="Points" xml:space="preserve">
+        <value>Points: {0}</value>
+    </data>
 </root>
