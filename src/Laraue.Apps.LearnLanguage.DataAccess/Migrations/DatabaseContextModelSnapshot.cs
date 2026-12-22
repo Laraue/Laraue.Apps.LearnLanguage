@@ -16,7 +16,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221123641_AddShowMeanings";
+    public override string LastMigrationId => "20261222075508_AddAchievementScores";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -822,6 +822,30 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                 b.ToTable("user_achievements");
             });
 
+        modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserAchievementScore", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.Property<int>("Points")
+                    .HasColumnType("integer")
+                    .HasColumnName("points");
+
+                b.Property<DateTime>("ReachedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("reached_at");
+
+                b.HasKey("UserId")
+                    .HasName("pk_user_achievement_scores");
+
+                b.HasIndex("Points", "ReachedAt", "UserId")
+                    .IsDescending(true, false, false)
+                    .HasDatabaseName("ix_user_achievement_scores_points_reached_at_user_id");
+
+                b.ToTable("user_achievement_scores");
+            });
+
         modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserLanguageSettings", b =>
             {
                 b.Property<Guid>("UserId")
@@ -1464,6 +1488,18 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_user_achievements_users_user_id");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Laraue.Apps.LearnLanguage.DataAccess.Entities.UserAchievementScore", b =>
+            {
+                b.HasOne("Laraue.Apps.LearnLanguage.DataAccess.Entities.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_achievement_scores_users_user_id");
 
                 b.Navigation("User");
             });

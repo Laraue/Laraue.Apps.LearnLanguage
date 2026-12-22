@@ -110,4 +110,7 @@
     <data name="Results" xml:space="preserve">
         <value>📈 النتائج</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>الإنجازات</value>
+    </data>
 </root>

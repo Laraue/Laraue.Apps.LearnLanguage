@@ -310,5 +310,23 @@ namespace Laraue.Apps.LearnLanguage.AppServices.Resources {
                 return ResourceManager.GetString("Achievements", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to achievements.
+        /// </summary>
+        public static string Leaderboard_Achievements {
+            get {
+                return ResourceManager.GetString("Leaderboard_Achievements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} points for every achievement level.
+        /// </summary>
+        public static string Leaderboard_AchievementScoring {
+            get {
+                return ResourceManager.GetString("Leaderboard_AchievementScoring", resourceCulture);
+            }
+        }
+        
     }
 }

@@ -311,4 +311,7 @@
     <data name="LockedTitle" xml:space="preserve">
         <value>🔒 دستاوردهای قفل‌شده</value>
     </data>
+    <data name="Points" xml:space="preserve">
+        <value>امتیاز: {0}</value>
+    </data>
 </root>

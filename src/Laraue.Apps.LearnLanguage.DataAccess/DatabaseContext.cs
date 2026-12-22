@@ -68,6 +68,7 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
     public DbSet<BotProfileState> BotProfileStates { get; init; }
 
     public DbSet<UserAchievement> UserAchievements { get; init; }
+    public DbSet<UserAchievementScore> UserAchievementScores { get; init; }
 
     public DbSet<Season> Seasons { get; init; }
 
@@ -161,6 +162,19 @@ public class DatabaseContext : DbContext, IUpdatesQueueDbContext, IJobsDbContext
 
         modelBuilder.Entity<UserAchievement>()
             .HasKey(x => new { x.UserId, x.Achievement, x.Level });
+
+        modelBuilder.Entity<UserAchievementScore>()
+            .HasKey(x => x.UserId);
+
+        modelBuilder.Entity<UserAchievementScore>()
+            .HasOne(x => x.User)
+            .WithMany()
+            .HasForeignKey(x => x.UserId);
+
+        // In the order of the leaderboard by achievement points.
+        modelBuilder.Entity<UserAchievementScore>()
+            .HasIndex(x => new { x.Points, x.ReachedAt, x.UserId })
+            .IsDescending(true, false, false);
 
         // Each week and month is recorded once.
         modelBuilder.Entity<Season>()

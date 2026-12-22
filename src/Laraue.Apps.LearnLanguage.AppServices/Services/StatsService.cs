@@ -217,39 +217,118 @@ public class StatsService(
         if (board.Me is { } my && LeaderboardNames.GetName(my.NameMode, my.Profile) is null)
             tmb.AppendRow($"<footer>{Stats.Leaderboard_NameHidden}</footer>");
 
+        AddLeaderboardButtons(tmb, request.Month ? LeaderboardTab.Month : LeaderboardTab.Week);
+
+        await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
+    }
+
+    public async Task SendAchievementLeaderboardAsync(ReplyData replyData, CancellationToken ct = default)
+    {
+        var board = await statsRepository.GetAchievementLeaderboardAsync(replyData.UserId, LeaderboardSize, ct);
+
+        var tmb = new TelegramMessageBuilder();
+        tmb.AppendRow(string.Format(Stats.Leaderboard_Title, Stats.Leaderboard_Achievements))
+            .AppendRow($"<p>{string.Format(Stats.Leaderboard_AchievementScoring, AchievementCatalog.PointsPerLevel)}</p>");
+
+        var rows = new List<string>();
+        if (board.PlayersCount < MinLeaderboardPlayers)
+        {
+            tmb.AppendRow($"<p>{Stats.Leaderboard_FewPlayers}</p>");
+            if (board.Me is { } me)
+                rows.Add(AchievementRow(me, replyData.UserId));
+        }
+        else
+        {
+            rows.AddRange(board.Top.Select(row => AchievementRow(row, replyData.UserId)));
+            if (board.Me is { } me && board.Top.All(r => r.UserId != me.UserId))
+            {
+                rows.Add("<tr><td colspan=\"4\" align=\"center\">…</td></tr>");
+                rows.Add(AchievementRow(me, replyData.UserId));
+            }
+        }
+
+        if (rows.Count > 0)
+        {
+            tmb.AppendRow("<table bordered compact>")
+                .AppendRow($"<tr><th>#</th><th>{Stats.Leaderboard_Player}</th><th>🏆</th>" +
+                           $"<th align=\"right\">{Stats.Leaderboard_Points}</th></tr>")
+                .AppendRows(rows)
+                .AppendRow("</table>");
+        }
+
+        if (board.Me is { } my && LeaderboardNames.GetName(my.NameMode, my.Profile) is null)
+            tmb.AppendRow($"<footer>{Stats.Leaderboard_NameHidden}</footer>");
+
+        AddLeaderboardButtons(tmb, LeaderboardTab.Achievements);
+
+        await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
+    }
+
+    private enum LeaderboardTab
+    {
+        Week,
+        Month,
+        Achievements,
+    }
+
+    // The boards to switch between, then the way out: the same under each of them.
+    private static void AddLeaderboardButtons(TelegramMessageBuilder tmb, LeaderboardTab current)
+    {
         var periodPath = new CallbackRoutePath(TelegramRoutes.Leaderboard);
         tmb.AddInlineKeyboardButtons([
             periodPath
                 .WithQueryParameter(ParameterNames.Month, false)
-                .ToInlineKeyboardButton(Selected(Buttons.Leaderboard_Week, !request.Month)),
+                .ToInlineKeyboardButton(Selected(Buttons.Leaderboard_Week, current == LeaderboardTab.Week)),
             periodPath
                 .WithQueryParameter(ParameterNames.Month, true)
-                .ToInlineKeyboardButton(Selected(Buttons.Leaderboard_Month, request.Month)),
+                .ToInlineKeyboardButton(Selected(Buttons.Leaderboard_Month, current == LeaderboardTab.Month)),
+            InlineKeyboardButton.WithCallbackData(
+                Selected(Buttons.Leaderboard_Achievements, current == LeaderboardTab.Achievements),
+                TelegramRoutes.AchievementLeaderboard),
         ]);
         tmb.AddInlineKeyboardButtons([
             InlineKeyboardButton.WithCallbackData(Buttons.Stat, TelegramRoutes.Stat)
         ]);
         tmb.AddBackMenuButton(TelegramRoutes.Results).AddMainMenuButton();
+    }
 
-        await client.EditRichMessageAsync(replyData, tmb, cancellationToken: ct);
+    private static string AchievementRow(AchievementLeaderboardRow row, Guid viewerId)
+    {
+        var name = NameCell(row.UserId == viewerId, row.NameMode, row.Profile, row.Title);
+        var trophies = string.Join(" ", row.Trophies.Select(t => $"{Place(t.Place)}{t.Count}"));
+
+        return $"<tr><td align=\"center\">{Place(row.Rank)}</td><td>{name}</td>" +
+               $"<td align=\"center\">{trophies}</td><td align=\"right\">{Number(row.Points)}</td></tr>";
+    }
+
+    private static string Place(int place) => place switch
+    {
+        1 => "🥇",
+        2 => "🥈",
+        3 => "🥉",
+        _ => place.ToString(CultureInfo.InvariantCulture),
+    };
+
+    private static string NameCell(
+        bool isViewer,
+        LeaderboardNameMode nameMode,
+        TelegramProfile profile,
+        AchievementLevel? title)
+    {
+        // The viewer sees their own name as others do, to know how they look on the board.
+        var name = LeaderboardNames.Format(nameMode, profile);
+        if (isViewer)
+            name += $" <b>{Stats.Leaderboard_You}</b>";
+        // The title is on the next line under the name, in the same cell and so in the same table row.
+        if (title is not null)
+            name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
+        return name;
     }
 
     private static string LeaderboardRow(LeaderboardRow row, Guid viewerId)
     {
-        var place = row.Rank switch
-        {
-            1 => "🥇",
-            2 => "🥈",
-            3 => "🥉",
-            _ => row.Rank.ToString(CultureInfo.InvariantCulture),
-        };
-        // The viewer sees their own name as others do, to know how they look on the board.
-        var name = LeaderboardNames.Format(row.NameMode, row.Profile);
-        if (row.UserId == viewerId)
-            name += $" <b>{Stats.Leaderboard_You}</b>";
-        // The title is on the next line under the name, in the same cell and so in the same table row.
-        if (row.Title is { } title)
-            name += $"<br>{AchievementCatalog.ShortTitle(title.Achievement, title.Level)}";
+        var place = Place(row.Rank);
+        var name = NameCell(row.UserId == viewerId, row.NameMode, row.Profile, row.Title);
 
         // Moves since yesterday (LAN-56): places gained or lost, a new icon for a player who wasn't on the board.
         // A column of its own (the header is the delta sign, no translation): on mobile a change after the place

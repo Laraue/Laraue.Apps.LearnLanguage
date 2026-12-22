@@ -20,4 +20,9 @@ public interface IStatsService
     /// Send admin stats to the user.
     /// </summary>
     Task SendAdminStatsAsync(ChatId telegramId, CancellationToken ct = default);
+
+    /// <summary>
+    /// The leaderboard by achievement points (LAN-66).
+    /// </summary>
+    Task SendAchievementLeaderboardAsync(ReplyData replyData, CancellationToken ct = default);
 }

@@ -95,4 +95,10 @@
     <data name="Achievements" xml:space="preserve">
         <value>🏅 Yutuqlar: {0} / {1}</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>yutuqlar</value>
+    </data>
+    <data name="Leaderboard_AchievementScoring" xml:space="preserve">
+        <value>Yutuqning har bir darajasi uchun {0} ball</value>
+    </data>
 </root>

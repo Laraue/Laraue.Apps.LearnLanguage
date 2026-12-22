@@ -34,6 +34,7 @@ public static class TelegramRoutes
 
     public const string Stat = "stat";
     public const string Leaderboard = "lb";
+    public const string AchievementLeaderboard = "lb/a";
     public const string Achievements = "achs";
     public const string AchievementTitles = "achs/t";
     public const string AchievementsLocked = "achs/l";

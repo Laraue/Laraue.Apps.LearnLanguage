@@ -29,7 +29,8 @@ public sealed class AchievementsScreen(
         var held = overview.Items.Sum(i => i.Level);
 
         var tmb = new TelegramMessageBuilder()
-            .AppendRow(string.Format(AchievementTexts.ScreenTitle, held, AchievementCatalog.LevelsCount));
+            .AppendRow(string.Format(AchievementTexts.ScreenTitle, held, AchievementCatalog.LevelsCount))
+            .AppendRow($"<p>{string.Format(AchievementTexts.Points, held * AchievementCatalog.PointsPerLevel)}</p>");
 
         // Seasonal trophies: won again and again, so not part of the count.
         var trophies = await context.UserTrophies

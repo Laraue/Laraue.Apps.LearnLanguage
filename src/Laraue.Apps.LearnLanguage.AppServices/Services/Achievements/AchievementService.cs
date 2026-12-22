@@ -11,7 +11,8 @@ public sealed class AchievementService(
     DatabaseContext context,
     IStatsRepository statsRepository,
     IDateTimeProvider dateTimeProvider,
-    IActivePlayersStats activePlayersStats)
+    IActivePlayersStats activePlayersStats,
+    IAchievementScores achievementScores)
     : IAchievementService
 {
     private const string C1Level = "C1";
@@ -57,8 +58,14 @@ public sealed class AchievementService(
         if (granted.Count == 0)
             return [];
 
-        context.UserAchievements.AddRange(granted);
-        await context.SaveChangesAsync(ct);
+        // Levels and points together: the board never shows one without the other.
+        await using (var transaction = await context.Database.BeginTransactionAsync(ct))
+        {
+            context.UserAchievements.AddRange(granted);
+            await context.SaveChangesAsync(ct);
+            await achievementScores.RecalculateAsync(userId, ct);
+            await transaction.CommitAsync(ct);
+        }
 
         // Several levels at once (catching up): tell about the highest one.
         var highest = granted

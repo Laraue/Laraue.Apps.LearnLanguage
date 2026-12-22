@@ -27,6 +27,11 @@ public static class AchievementCatalog
         }
         .ToDictionary(x => x.Achievement);
 
+    /// <summary>
+    /// What every earned level is worth, easy or hard, so collecting many of them pays off (LAN-66).
+    /// </summary>
+    public const int PointsPerLevel = 10;
+
     private static readonly string[] Medals = ["🥉", "🥈", "🥇", "💎", "👑"];
 
     // Levels completed counts CEFR levels from A1 up.

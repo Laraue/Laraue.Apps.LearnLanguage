@@ -52,6 +52,8 @@ using (var scope = app.Services.CreateScope())
     await using var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
 
     await db.Database.MigrateAsync();
+    // Backfills the points of achievements earned before they existed (LAN-66).
+    await scope.ServiceProvider.GetRequiredService<IAchievementScores>().RecalculateAllAsync();
 
     app.MapTelegramRequests();
 }

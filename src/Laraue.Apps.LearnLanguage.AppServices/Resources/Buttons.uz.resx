@@ -110,4 +110,7 @@
     <data name="Results" xml:space="preserve">
         <value>📈 Natijalar</value>
     </data>
+    <data name="Leaderboard_Achievements" xml:space="preserve">
+        <value>Yutuqlar</value>
+    </data>
 </root>
